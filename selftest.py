@@ -1,408 +1,322 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-selftest.py —— material-paper-parser 自检脚本
+material-note-builder 自检脚本 —— 不需要任何外部文件。
 
-不依赖任何外部文件：自己生成一份带图、带图注、带章节的 PDF，跑完整解析链，
-逐项核对结果。用来回答一个问题：**这个包在你这台机器上能不能工作。**
+为什么要有这个：这个包的卖点是「脚本能抓出编造」，而这句话只有跑起来才能证明。
+但原来的 examples 依赖作者本机 Zotero 里的真论文，换台机器就演示不了，
+评委/同事拿到包的第一件事就卡住。所以这里用 pymupdf 现场造一份两页的
+测试 PDF（有章节、有正文、有图注、有句末标点），再跑完整链路：
+
+    造 PDF → nb_quote 抽引文 → nb_scaffold 猜章节 → build_draft 出草稿
+           → nb_verify 校验「合格笔记 / 掺错笔记」 → nb_claims 查语义反转
 
 用法：
-    python selftest.py              # 全自动，不需要任何参数
-    python selftest.py --keep        # 保留生成的临时文件，便于查看输出
-    python selftest.py --pdf 论文.pdf  # 跳过自造样本，改用你自己的 PDF 跑一遍
-
-退出码：0 = 全部通过；1 = 有项目未通过。
-依赖：pymupdf（`pip install pymupdf`）
+    python selftest.py              # 自造 PDF 跑全套
+    python selftest.py --keep       # 保留中间产物，方便看
+    python selftest.py --pdf 论文.pdf   # 用你自己的 PDF 跑（跳过自造）
+    python selftest.py --json       # 机器可读结果
 """
-import sys
 
-try:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
-    pass
-
-import argparse
+import json
 import os
-import re
 import shutil
-import subprocess
+import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARSE = os.path.join(HERE, "scripts", "mp_parse.py")
-VERIFY = os.path.join(HERE, "scripts", "mp_verify.py")
+sys.path.insert(0, os.path.join(HERE, "scripts"))
 
-results = []
-
-
-def check(name, ok, detail="", skip=False):
-    """skip=True 用于「这份样本根本不含这项内容」的场合（如扫描件里检测图区），
-    记 SKIP 并算通过，而不是把文件本身的属性当成工具失败。"""
-    if skip:
-        results.append((name, True, detail))
-        print("[SKIP] %s  —— %s" % (name, detail))
-        return True
-    results.append((name, bool(ok), detail))
-    mark = "PASS" if ok else "FAIL"
-    line = "[%s] %s" % (mark, name)
-    if detail:
-        line += "  —— %s" % detail
-    print(line)
-    return ok
-
-
-def make_sample_pdf(path):
-    """自造一份 2 页的学术风 PDF：章节、段落、一张真实的位图、图注。
-
-    注意：图区必须是真的 raster image（Page.insert_image），
-    用 draw_rect 画的矢量矩形不会被当成图区 —— 这是测试本身踩过的坑。
-    """
+try:
     import pymupdf
+except ImportError:  # 老版本 PyMuPDF 只有 fitz
+    try:
+        import fitz as pymupdf
+    except ImportError:
+        sys.stderr.write(
+            "缺少依赖 pymupdf。安装：pip install 'pymupdf==1.24.14'\n")
+        sys.exit(2)
 
-    # 造一张 320x220 的灰度位图：横向条纹，模拟显微照片
-    W, H = 320, 220
-    pm = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, W, H), 0)
-    buf = bytearray(pm.samples)
-    for yy in range(H):
-        for xx in range(W):
-            v = 90 + ((yy // 6) % 2) * 60 + (xx * 40 // W)
-            buf[yy * pm.stride + xx] = min(255, max(0, v))
-    pm.samples_mv[:] = bytes(buf)
-    img_png = pm.tobytes("png")
+import nb_pdf
+import nb_quote
+import nb_scaffold
+import nb_verify
+import nb_claims
 
+nb_pdf.utf8_console()
+
+
+# ---------------------------------------------------------------- 造测试 PDF
+
+PAGES = [
+    # (标题行, [正文段落], [图注])
+    (
+        "1. Introduction",
+        [
+            "Ultra-high-purity metals are critical strategic materials for advanced semiconductor devices and detectors.",
+            "The spatial location and chemical environment of trace impurities remain difficult to characterize with conventional methods.",
+            "In this study, we develop a cross-scale methodology to link structural evolution with impurity separation efficiency.",
+        ],
+        ["Fig. 1. Schematic diagram of the cross-scale methodology used in this work."],
+    ),
+    (
+        "2. Results and Discussion",
+        [
+            "The equilibrium distribution coefficients of all typical impurity elements were below one, indicating preferential segregation into the liquid phase.",
+            "Increasing the fusion rate induced a transition in growth orientation from the (104) plane to the (012) plane.",
+            "The overall impurity removal rate of the (012) oriented samples increased from 27.4% to 42.9%.",
+            "These findings provide a quantitative basis for controlling interface microstructures during purification.",
+        ],
+        ["Fig. 2. Impurity removal rate as a function of fusion rate for three crystal orientations."],
+    ),
+    (
+        "3. Conclusion",
+        [
+            "A structure-efficiency relationship in ultra-high-purity metal systems was established using tellurium as a prototype.",
+            "The multi-scale method has the potential to be applied to other ultra-high-purity metal systems.",
+        ],
+        [],
+    ),
+]
+
+
+def make_test_pdf(path):
+    """造一份三页的测试 PDF：有章节标题、正文、图注、一张真位图。"""
     doc = pymupdf.open()
-    for pno in range(2):
-        page = doc.new_page(width=595, height=842)  # A4
-        y = 80
-
-        if pno == 0:
-            page.insert_text((72, y), "1. Introduction", fontsize=15, fontname="helv")
-            y += 34
-            for line in [
-                "Zone refining is widely used to purify metals. The impurity",
-                "content of Na, Ca, Pb, Mg and Se decreased with increasing",
-                "fusion rates in our experiments, which was confirmed by ICP-MS.",
-            ]:
-                page.insert_text((72, y), line, fontsize=11, fontname="helv")
-                y += 18
-            y += 16
-            page.insert_text((72, y), "2. Experimental", fontsize=15, fontname="helv")
-            y += 34
-            for line in [
-                "Commercially available 5N Te was melted in a quartz boat under",
-                "high-purity hydrogen gas at fusion rates of 25, 50, 75 and",
-                "100 mm per hour. One pass was performed for each condition.",
-            ]:
-                page.insert_text((72, y), line, fontsize=11, fontname="helv")
-                y += 18
-        else:
-            page.insert_text((72, y), "3. Results", fontsize=15, fontname="helv")
-            y += 30
-            page.insert_text((72, y), "The microstructure is shown below.",
-                             fontsize=11, fontname="helv")
-            y += 26
-            # 插入真实位图当作图区（320x220 pt）
-            rect = pymupdf.Rect(72, y, 72 + 320, y + 220)
-            page.insert_image(rect, stream=img_png)
-            y += 230
-            page.insert_text((72, y),
-                             "Figure 1. Microstructure of the purified Te sample.",
-                             fontsize=10, fontname="helv")
-            y += 26
-            page.insert_text((72, y), "Fig. 2 shows the corresponding XRD pattern.",
-                             fontsize=11, fontname="helv")
-            y += 26
-            page.insert_text((72, y), "The (012) plane became dominant at 100 mm/h.",
-                             fontsize=11, fontname="helv")
+    for idx, (title, paras, caps) in enumerate(PAGES):
+        page = doc.new_page(width=595, height=842)
+        y = 80.0
+        page.insert_text((60, y), title, fontsize=15, fontname="helv")
+        y += 34
+        # 第一页塞一张真位图（图区检测只认 raster，矢量矩形不算）
+        if idx == 0:
+            pix = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 160, 90))
+            pix.samples_mv[:] = bytes([200] * (160 * 90))
+            page.insert_image(pymupdf.Rect(60, y, 360, y + 150),
+                              stream=pix.tobytes("png"))
+            y += 170
+        for para in paras:
+            # 手工换行，避免 insert_textbox 溢出报警
+            words = para.split()
+            line, lines = "", []
+            for w in words:
+                if len(line) + len(w) + 1 > 62:
+                    lines.append(line)
+                    line = w
+                else:
+                    line = (line + " " + w).strip()
+            if line:
+                lines.append(line)
+            for ln in lines:
+                page.insert_text((60, y), ln, fontsize=10.5, fontname="helv")
+                y += 16
+            y += 8
+        for cap in caps:
+            page.insert_text((60, y), cap, fontsize=9.5, fontname="helv")
+            y += 14
     doc.save(path)
     doc.close()
+    return path
 
 
-def run(args, timeout=600):
-    """跑子进程，返回 (returncode, stdout+stderr)。"""
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    p = subprocess.run([sys.executable] + args, capture_output=True,
-                       timeout=timeout, env=env)
-    out = ""
-    for stream in (p.stdout, p.stderr):
-        if stream:
-            try:
-                out += stream.decode("utf-8", "replace")
-            except Exception:
-                out += str(stream)
-    return p.returncode, out
+GOOD_NOTE = """# 测试论文 —— 结构化笔记
 
+## 引言：问题是什么
+
+- 超高纯金属里杂质的位置和化学态很难表征。【p1】"The spatial location and chemical environment of trace impurities remain difficult to characterize with conventional methods."
+- 作者提出跨尺度方法把组织演化和提纯效率联系起来。【p1】"In this study, we develop a cross-scale methodology to link structural evolution with impurity separation efficiency."
+
+## 结果：看到了什么
+
+- 所有典型杂质元素的平衡分配系数都小于 1，倾向富集到液相。【p2】"The equilibrium distribution coefficients of all typical impurity elements were below one, indicating preferential segregation into the liquid phase."
+- 提高熔速会让择优取向从 (104) 转到 (012)。【p2】"Increasing the fusion rate induced a transition in growth orientation from the (104) plane to the (012) plane."
+- (012) 取向样品的总去除率从 27.4% 提高到 42.9%。【p2】"The overall impurity removal rate of the (012) oriented samples increased from 27.4% to 42.9%."
+
+## 我的判断（主观，不需要页码）
+
+- 最有价值的地方：把「晶面取向」变成可调的工艺参数。
+"""
+
+BAD_NOTE = """# 测试论文 —— 掺错笔记
+
+## 引言：问题是什么
+
+- 超高纯金属里杂质的位置和化学态很难表征。【p1】"The spatial location and chemical environment of trace impurities remain difficult to characterize with conventional methods."
+
+## 结果：看到了什么
+
+- 这句真的在第 2 页，但笔记标成了第 1 页。【p1】"The equilibrium distribution coefficients of all typical impurity elements were below one, indicating preferential segregation into the liquid phase."
+- 编造：熔速越高每个元素的杂质含量都单调下降。【p2】"Increasing the fusion rate always reduces the impurity content for every element."
+- 只标了页码没有引原文。【p2】
+- 这条既没页码也没引文。
+"""
+
+REVERSE_NOTE = """# 语义反转测试
+
+## 结果
+
+- Higher fusion rates always lower the impurity content of every element.【p2】"Increasing the fusion rate induced a transition in growth orientation from the (104) plane to the (012) plane."
+"""
+
+
+# ---------------------------------------------------------------- 检查项
 
 def main():
-    ap = argparse.ArgumentParser(description="material-paper-parser 自检")
-    ap.add_argument("--keep", action="store_true", help="保留临时输出目录")
-    ap.add_argument("--pdf", default=None, help="用指定 PDF 代替自造样本")
-    args = ap.parse_args()
+    ap_keep = "--keep" in sys.argv
+    use_pdf = None
+    if "--pdf" in sys.argv:
+        i = sys.argv.index("--pdf")
+        if i + 1 < len(sys.argv):
+            use_pdf = sys.argv[i + 1]
+    want_json = "--json" in sys.argv
 
-    print("=" * 68)
-    print("material-paper-parser  自检")
-    print("=" * 68)
-    print("Python : %s" % sys.version.split()[0])
-    print("平台   : %s" % sys.platform)
-    print()
+    tmp = tempfile.mkdtemp(prefix="nb_selftest_")
+    checks = []
 
-    # ---- 1. 依赖 ----
+    def check(name, ok, detail=""):
+        checks.append({"name": name, "ok": bool(ok), "detail": str(detail)[:400]})
+        return ok
+
     try:
-        import pymupdf
-        ver = getattr(pymupdf, "__version__", None) or getattr(pymupdf, "version", ("?",))
-        check("依赖 pymupdf 可用", True, "版本 %s" % (ver if isinstance(ver, str) else ver[0]))
-    except Exception as e:
-        try:
-            import fitz as pymupdf  # noqa
-            check("依赖 pymupdf 可用", True, "通过旧名 fitz 导入")
-        except Exception:
-            check("依赖 pymupdf 可用", False, str(e))
-            return finish()
+        pdf = use_pdf or make_test_pdf(os.path.join(tmp, "selftest.pdf"))
+        check("准备 PDF", os.path.isfile(pdf), pdf)
 
-    # ---- 2. 文件完整性 ----
-    need = [PARSE, VERIFY, os.path.join(HERE, "scripts", "_winocr.ps1"),
-            os.path.join(HERE, "SKILL.md")]
-    missing = [os.path.basename(p) for p in need if not os.path.isfile(p)]
-    check("关键文件齐全", not missing,
-          "缺少 %s" % ", ".join(missing) if missing else "4/4 都在")
+        # ---- 1. 文档能打开、页数与文本层对得上
+        doc = nb_pdf.Doc(pdf)
+        npages = doc.npages
+        empty = doc.empty_pages()
+        p1 = doc.page_text(1)
+        doc.close()
+        check("PDF 可打开", npages >= 1, "页数 %d" % npages)
+        check("有文本层（未触发 OCR）", len(empty) == 0, "空白页 %d" % len(empty))
+        check("首页能取到正文", "impurit" in nb_pdf.norm_sig(p1).lower() or
+              len(nb_pdf.norm_sig(p1)) > 80, "%d 字符" % len(p1))
 
-    # Harbor 契约相关文件（缺了不算致命，但会让平台跑不起来，单独报）
-    RUNNER = os.path.join(HERE, "scripts", "mp_case_runner.py")
-    RESYAML = os.path.join(HERE, "environment", "resources.yaml")
-    need2 = [RUNNER, RESYAML]
-    missing2 = [os.path.relpath(p, HERE) for p in need2 if not os.path.isfile(p)]
-    check("Harbor 契约文件齐全", not missing2,
-          "缺少 %s" % ", ".join(missing2) if missing2 else "mp_case_runner.py + resources.yaml 都在")
+        # ---- 2. 引文抽取：有句子、都带页码、不含套话
+        rows = nb_quote.extract(pdf)
+        check("抽到候选引文", len(rows) >= 6, "%d 句" % len(rows))
+        check("每句都带页码", all(isinstance(r.get("page"), int) and r["page"] >= 1
+                                for r in rows), "")
+        boiler = [r for r in rows if any(k in r["text"].lower() for k in
+                                         ("terms and conditions", "downloaded from",
+                                          "creative commons", "all rights reserved"))]
+        check("无出版方套话", len(boiler) == 0, "%d 条" % len(boiler))
 
-    # ---- 3. --help 能跑 ----
-    rc, out = run([PARSE, "--help"])
-    check("mp_parse.py --help", rc == 0, "退出码 %d" % rc)
-    rc, out = run([VERIFY, "--help"])
-    check("mp_verify.py --help", rc == 0, "退出码 %d" % rc)
-    if os.path.isfile(RUNNER):
-        rc, out = run([RUNNER, "--help"])
-        check("mp_case_runner.py --help", rc == 0, "退出码 %d" % rc)
+        # ---- 3. 章节骨架
+        secs = nb_scaffold.guess_sections(pdf, with_pages=True)
+        check("猜出章节", len(secs) >= 2, str(secs))
+        check("章节带页码", all(isinstance(s[1], int) for s in secs), str(secs))
 
-    # ---- 4. 准备测试 PDF ----
-    tmp = tempfile.mkdtemp(prefix="mpselftest_")
-    try:
-        if args.pdf:
-            pdf = os.path.abspath(args.pdf)
-            if not os.path.isfile(pdf):
-                check("测试 PDF 存在", False, pdf)
-                return finish()
-            check("测试 PDF 存在", True, os.path.basename(pdf))
-        else:
-            pdf = os.path.join(tmp, "sample.pdf")
-            make_sample_pdf(pdf)
-            check("自造测试 PDF", os.path.isfile(pdf),
-                  "2 页 / %.0f KB" % (os.path.getsize(pdf) / 1024.0))
+        # ---- 4. 草稿模式
+        draft_path = os.path.join(tmp, "draft.md")
+        dp, dn = nb_quote.build_draft(pdf, draft_path)
+        dtext = open(draft_path, encoding="utf-8").read() if dp else ""
+        check("生成草稿", dp is not None and dn >= 3, "%d 条" % dn)
+        check("草稿每条都抄了原文", dtext.count('【p') >= 3 and '""' not in dtext, "")
 
-        # ---- 5. 解析 ----
-        outdir = os.path.join(tmp, "out")
-        rc, out = run([PARSE, pdf, "-o", outdir])
-        check("解析执行成功", rc == 0, "退出码 %d" % rc)
+        # ---- 5. 合格笔记应该全过
+        good = os.path.join(tmp, "good.md")
+        open(good, "w", encoding="utf-8").write(GOOD_NOTE)
+        gs = nb_verify.verify(good, pdf, verbose=False)
+        summ = gs["summary"]
+        check("合格笔记全部通过", summ["passed"], "OK=%d/%d 通过率 %.1f%%" %
+              (summ["OK"], summ["entries"], summ["pass_rate"] * 100))
+        check("合格笔记无失败项", summ["NOT_FOUND"] == 0 and summ["WRONG_PAGE"] == 0,
+              "NOT_FOUND=%d WRONG_PAGE=%d" % (summ["NOT_FOUND"], summ["WRONG_PAGE"]))
 
-        report_path = os.path.join(outdir, os.path.splitext(os.path.basename(pdf))[0] + ".report.txt")
-        md_path = report_path[:-len(".report.txt")] + ".md"
-        report = ""
-        if os.path.isfile(report_path):
-            with open(report_path, encoding="utf-8") as f:
-                report = f.read()
-        check("生成质量报告", bool(report), report_path.split(os.sep)[-1] if report else "缺失")
+        # ---- 6. 掺错笔记应该被抓
+        bad = os.path.join(tmp, "bad.md")
+        open(bad, "w", encoding="utf-8").write(BAD_NOTE)
+        bs = nb_verify.verify(bad, pdf, verbose=False)
+        bsum = bs["summary"]
+        check("掺错笔记被判失败", not bsum["passed"], "通过率 %.1f%%" % (bsum["pass_rate"] * 100))
+        check("抓到页码错位", bsum["WRONG_PAGE"] >= 1, "WRONG_PAGE=%d" % bsum["WRONG_PAGE"])
+        check("抓到编造引文", bsum["NOT_FOUND"] >= 1, "NOT_FOUND=%d" % bsum["NOT_FOUND"])
+        check("抓到缺引文", bsum["NO_QUOTE"] >= 1, "NO_QUOTE=%d" % bsum["NO_QUOTE"])
+        check("抓到缺页码", bsum["NO_PAGE"] >= 1, "NO_PAGE=%d" % bsum["NO_PAGE"])
 
-        # 页数 / 文本块
-        m = re.search(r"页数:\s*(\d+)", report)
-        npages = int(m.group(1)) if m else 0
-        m = re.search(r"文本块:\s*(\d+)", report)
-        nblocks = int(m.group(1)) if m else 0
-        check("抽出文本块", nblocks > 0, "%d 页 / %d 块" % (npages, nblocks))
+        # ---- 7. 主观小节不参与校验
+        check("「我的判断」不计入", summ.get("skipped_subjective", 0) >= 1,
+              "skipped_subjective=%d" % summ.get("skipped_subjective", 0))
 
-        # 用真实文件跑时：文件本身没有图区、或整本是无文本层扫描件，
-        # 对应的检查项要按「不适用」跳过，不能算工具失败。
-        m_fig = re.search(r"图区:\s*(\d+)", report)
-        n_fig_report = int(m_fig.group(1)) if m_fig else 0
-        m_scan = re.search(r"无文本层页:\s*([0-9,]+)", report)
-        all_scan = bool(m_scan) and len([x for x in m_scan.group(1).split(",") if x]) >= npages > 0
+        # ---- 8. 语义反转检测
+        rev = os.path.join(tmp, "rev.md")
+        open(rev, "w", encoding="utf-8").write(REVERSE_NOTE)
+        # check() 返回 (rows, weak, suspicious) 三元组
+        _rows, _weak, _susp = nb_claims.check(rev)
+        check("提示语义反转", len(_weak) >= 1,
+              "低重合 %d 条 / 几乎无重合 %d 条" % (len(_weak), len(_susp)))
 
-        # ---- 6. Markdown 带页码 ----
-        md = ""
-        if os.path.isfile(md_path):
-            with open(md_path, encoding="utf-8") as f:
-                md = f.read()
-        n_pages_tags = len(re.findall(r"\[p\d+\]", md))
-        check("Markdown 每块带 [pN] 页码", n_pages_tags > 0, "%d 处页码标记" % n_pages_tags)
+        # ---- 9. 零文本层 PDF 要明确拒答而不是逐条报错
+        scan = os.path.join(tmp, "notxt.pdf")
+        d = pymupdf.open()
+        pg = d.new_page(width=595, height=842)
+        pix = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 100, 100))
+        pix.samples_mv[:] = bytes([240] * (100 * 100))
+        pg.insert_image(pymupdf.Rect(60, 60, 545, 780), stream=pix.tobytes("png"))
+        d.save(scan)
+        d.close()
+        ss = nb_verify.verify(good, scan, verbose=False)
+        check("零文本层 PDF 明确拒答",
+              ss["summary"].get("no_text_layer") is True,
+              str(ss["summary"].get("no_text_layer")))
 
-        # ---- 7. 章节识别 ----
-        heads = re.findall(r"^##\s+\[p\d+\]\s+(.+)$", md, re.M)
-        check("识别出章节标题", len(heads) >= 2,
-              " / ".join(h.strip()[:28] for h in heads[:3]) if heads else "一个都没认出",
-              skip=bool(args.pdf) and not heads and all_scan)
+        # ---- 10. 案例结构化结果（交付要求）
+        case = nb_verify.build_case_result(good, pdf, gs)
+        need = ["input", "main_result", "evidence", "status", "uncertainty"]
+        miss = [k for k in need if k not in case]
+        check("案例结构化结果字段齐全", not miss,
+              "缺失 %s" % miss if miss else "5 个必填块齐全")
+        check("结果里带输入哈希", bool(case["input"].get("pdf_sha256"))
+              and bool(case["input"].get("note_sha256")),
+              "pdf/note 各 64 位 sha256")
+        badcase = nb_verify.build_case_result(bad, pdf, bs)
+        check("掺错笔记的状态是 partial", badcase["status"]["state"] == "partial",
+              "%s / uncertainty %d 条"
+              % (badcase["status"]["state"], badcase["uncertainty"]["count"]))
+        check("成功笔记的状态是 success",
+              case["status"]["state"] == "success",
+              "%s" % case["status"]["state"])
+        refcase = nb_verify.build_case_result(good, scan, ss)
+        check("拒答场景状态是 refused", refcase["status"]["state"] == "refused",
+              "%s" % refcase["status"]["state"])
 
-        # ---- 8. 图区 ----
-        figs_dir = os.path.join(outdir, "figs")
-        figs = sorted(os.listdir(figs_dir)) if os.path.isdir(figs_dir) else []
-        figs = [f for f in figs if f.lower().endswith(".png")]
-        real_no_fig = bool(args.pdf) and n_fig_report == 0
-        check("图区裁出 PNG", len(figs) >= 1, "%d 张：%s" % (len(figs), ", ".join(figs)),
-              skip=real_no_fig)
-        if figs:
-            biggest = max(os.path.getsize(os.path.join(figs_dir, f)) for f in figs)
-            check("裁出的图不是空图", biggest > 5000, "最大 %.0f KB" % (biggest / 1024.0))
+        # ---- 11. Harbor 入口端到端（case.json → result.json）
+        import subprocess
+        import nb_case_runner
+        run_out = os.path.join(tmp, "run_out")
+        run_work = os.path.join(tmp, "run_work")
+        rcode = subprocess.call(
+            [sys.executable, os.path.join(HERE, "scripts", "nb_case_runner.py"),
+             "--pdf", pdf, "--out", run_out, "--work", run_work],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        rj = {}
+        if os.path.isfile(os.path.join(run_out, "result.json")):
+            with open(os.path.join(run_out, "result.json"), encoding="utf-8") as f:
+                rj = json.load(f)
+        check("Harbor 入口端到端成功", rcode == 0 and rj.get("status", {}).get("state") == "success",
+              "exit=%d state=%s" % (rcode, rj.get("status", {}).get("state")))
+        need = ["input", "main_result", "evidence", "status", "uncertainty"]
+        check("Harbor result.json 五块齐全",
+              all(k in rj for k in need) and rj.get("case_id") is not None,
+              "case_id=%r" % rj.get("case_id"))
 
-        # ---- 9. 图注配对 ----
-        paired = len(re.findall(r"^\s+p\d+\s+\S+\.png\s+(?:\S+\s+)?\S", report, re.M))
-        check("图注配到图上", paired >= 1, "%d 张配到图注" % paired, skip=real_no_fig)
-
-        # ---- 10. 正文引用不被误判成图注 ----
-        bad = re.findall(r"^\s+p\d+\s+\S+\.png\s+(?:Figure|Fig)\s+\d?[a-z]?\s+[a-z]", report, re.M)
-        check("正文里的「Fig. x 说明…」没被当成图注", not bad,
-              "误判 %d 处" % len(bad) if bad else "正确区分")
-
-        # ---- 11. JSON 可读 ----
-        json_path = md_path[:-3] + ".json"
-        ok_json = False
-        n_blocks_json = 0
-        try:
-            import json
-            with open(json_path, encoding="utf-8") as f:
-                payload = json.load(f)
-            ok_json = True
-            n_blocks_json = len(payload.get("blocks") or [])
-        except Exception as e:
-            check("JSON 可解析", False, str(e))
-        if ok_json:
-            check("JSON 可解析", True, "%d 个 blocks" % n_blocks_json)
-
-        # ---- 12. 案例结构化结果 ----
-        case_path = md_path[:-3] + ".result.json"
-        case_ok = False
-        case_detail = "缺失"
-        try:
-            import json as _json
-            with open(case_path, encoding="utf-8") as f:
-                case = _json.load(f)
-            need = ["input", "main_result", "evidence", "status", "uncertainty"]
-            missing_keys = [k for k in need if k not in case]
-            st = (case.get("status") or {}).get("state")
-            has_hash = bool((case.get("input") or {}).get("sha256"))
-            ev = len((case.get("evidence") or {}).get("items") or [])
-            case_ok = (not missing_keys) and st in ("success", "partial", "unreadable") and ev > 0
-            case_detail = "字段齐全=%s状态=%s证据=%d条" % (not missing_keys, st, ev)
-            if not has_hash:
-                case_ok = False
-                case_detail += "（缺 sha256）"
-        except Exception as e:
-            case_detail = str(e)[:60]
-        check("案例结构化结果 .result.json", case_ok, case_detail)
-
-        # ---- 12.5 Harbor 端到端：case.json → result.json ----
-        if os.path.isfile(RUNNER):
-            cin = os.path.join(tmp, "input")
-            cout = os.path.join(tmp, "appout")
-            cwork = os.path.join(tmp, "appwork")
-            os.makedirs(cin, exist_ok=True)
-            os.makedirs(cout, exist_ok=True)
-            os.makedirs(cwork, exist_ok=True)
-            shutil.copyfile(pdf, os.path.join(cin, "paper.pdf"))
-            with open(os.path.join(cin, "case.json"), "w", encoding="utf-8") as f:
-                _json.dump({"case_id": "selftest-case-001", "pdf": "paper.pdf"}, f)
-            rc, out = run([RUNNER, "--case", os.path.join(cin, "case.json"),
-                           "--out", cout, "--work", cwork])
-            rj = os.path.join(cout, "result.json")
-            ok = False
-            detail = "result.json 缺失"
-            if os.path.isfile(rj):
-                try:
-                    with open(rj, encoding="utf-8") as f:
-                        cr = _json.load(f)
-                    st = cr.get("status") or {}
-                    ok = (cr.get("case_id") == "selftest-case-001"
-                          and st.get("state") in ("success", "partial")
-                          and isinstance(cr.get("uncertainty"), dict))
-                    detail = "case_id=%s state=%s" % (
-                        cr.get("case_id"), st.get("state"))
-                    pd = os.path.join(cout, "parsed")
-                    if not os.path.isdir(pd):
-                        ok = False
-                        detail += "（未把产物复制到 output/parsed/）"
-                except Exception as e:
-                    detail = "result.json 解析失败: %s" % str(e)[:50]
-            check("Harbor 端到端 case.json→result.json", ok, detail)
-
-            # 输入里没有 PDF：必须是 refused，而不是编一份结果出来
-            c2 = os.path.join(tmp, "input_empty")
-            o2 = os.path.join(tmp, "appout2")
-            w2 = os.path.join(tmp, "appwork2")
-            for d in (c2, o2, w2):
-                os.makedirs(d, exist_ok=True)
-            with open(os.path.join(c2, "case.json"), "w", encoding="utf-8") as f:
-                _json.dump({"case_id": "selftest-empty"}, f)
-            rc, out = run([RUNNER, "--case", os.path.join(c2, "case.json"),
-                           "--out", o2, "--work", w2])
-            rj2 = os.path.join(o2, "result.json")
-            ok2 = False
-            det2 = "result.json 缺失"
-            if os.path.isfile(rj2):
-                try:
-                    with open(rj2, encoding="utf-8") as f:
-                        cr2 = _json.load(f)
-                    st2 = (cr2.get("status") or {}).get("state")
-                    ok2 = (st2 == "refused")
-                    det2 = "state=%s 退出码=%d" % (st2, rc)
-                except Exception as e:
-                    det2 = str(e)[:50]
-            check("缺 PDF 时如实拒绝（不编结果）", ok2, det2)
-
-        # ---- 13. 质量复核器 ----
-        rc, out = run([VERIFY, pdf, outdir, "-n", "2"])
-        m = re.search(r"recall\s*[=:]\s*([\d.]+)", out)
-        check("质量复核器跑通", rc == 0 or "FAIL" in out,
-              "recall=%s" % (m.group(1) if m else "n/a"))
-
-        # ---- 14. 错误处理：不存在的文件 ----
-        rc, out = run([PARSE, os.path.join(tmp, "no_such_file.pdf"), "-o", os.path.join(tmp, "x")])
-        nice = ("无法打开" in out) or ("找不到" in out) or ("不存在" in out) or ("无法找到" in out)
-        first_msg = ""
-        for ln in out.strip().splitlines():
-            if "mp_parse" in ln and ("错误" in ln or "Error" in ln):
-                first_msg = ln.strip()
-                break
-        if not first_msg:
-            first_msg = (out.strip().splitlines() or [""])[-1]
-        check("缺文件时给人话而不是 traceback", rc != 0 and nice,
-              "退出码 %d，提示：%s" % (rc, first_msg[:60]))
-
-        print()
-        print("输出目录：%s" % outdir)
-        if args.keep:
-            print("（--keep：临时目录保留，可直接查看 .md / .json / .report.txt）")
-        else:
-            print("（临时目录会在本脚本退出时删除；加 --keep 可保留）")
-        return finish(cleanup=None if args.keep else tmp)
     finally:
-        pass
+        if ap_keep:
+            print("[selftest] 中间产物保留在: %s" % tmp)
+        else:
+            shutil.rmtree(tmp, ignore_errors=True)
 
-
-def finish(cleanup=None):
-    print()
-    print("=" * 68)
-    total = len(results)
-    passed = sum(1 for _, ok, _ in results if ok)
-    print("通过 %d / %d" % (passed, total))
-    if passed == total:
-        print("结论：这个包在你当前环境可以正常工作。")
+    npass = sum(1 for c in checks if c["ok"])
+    if want_json:
+        print(json.dumps({"passed": npass, "total": len(checks), "checks": checks},
+                         ensure_ascii=False, indent=1))
     else:
-        print("结论：有 %d 项未通过，请把上面 FAIL 那几行的完整输出发给作者。" % (total - passed))
-        for name, ok, detail in results:
-            if not ok:
-                print("   ✗ %s  —— %s" % (name, detail))
-    print("=" * 68)
-    if cleanup and os.path.isdir(cleanup):
-        shutil.rmtree(cleanup, ignore_errors=True)
-    return 0 if passed == total else 1
+        for c in checks:
+            print(("  [OK]   " if c["ok"] else "  [FAIL] ") + c["name"] +
+                  (("  —— " + c["detail"]) if c["detail"] else ""))
+        print("\n[selftest] 通过 %d/%d" % (npass, len(checks)))
+    return 0 if npass == len(checks) else 1
 
 
 if __name__ == "__main__":

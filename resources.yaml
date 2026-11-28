@@ -1,22 +1,20 @@
 # environment/resources.yaml
 #
-# 本题题面的运行契约（task.md 第 83 行）：
+# 本题（阅读10｜文献总结与结构化笔记）题面的运行契约：
 #   "Resource entry point: environment/resources.yaml. Bundled files are relative
 #    to that directory; declared preinstalled runtime paths describe the pinned image."
 #
 # 本文件就是那个入口。所有 bundled 路径都相对于本文件所在目录（environment/）。
-# 平台镜像里预装的运行时（python / pymupdf / Office 渲染器等）写在 runtime: 下，
+# 平台镜像里预装的运行时（python / pymupdf）写在 runtime: 下，
 # 这些不是我们打包的文件，只是声明「我们依赖它们存在」。
 
-schema: material-paper-parser/resources/1
-name: material-paper-parser
+schema: material-note-builder/resources/1
+name: material-note-builder
 version: 1.0.0
 # 可执行入口：读 /input/case.json，写 /app/output/result.json。
-# （SKILL.md 是给 Agent 读的说明，不是可执行入口。）
-entrypoint: ../scripts/mp_case_runner.py
+entrypoint: ../scripts/nb_case_runner.py
 
 # ---- 随 Skill 一起提交的文件（相对 environment/ 目录） ----
-# 只有这些文件是「运行所必需的」；examples/ 与 tests/ 是说明材料，删掉不影响运行。
 bundled:
   - path: ../SKILL.md
     role: skill-definition
@@ -24,17 +22,23 @@ bundled:
   - path: ../requirements.txt
     role: dependency-pin
     required: true
-  - path: ../scripts/mp_case_runner.py
+  - path: ../scripts/nb_case_runner.py
     role: entrypoint-script          # case.json -> output/result.json
     required: true
-  - path: ../scripts/mp_parse.py
-    role: parser-core                # 真正的解析逻辑
+  - path: ../scripts/nb_quote.py
+    role: quote-extractor            # 抽取可当引文的原句（带页码）
     required: true
-  - path: ../scripts/mp_verify.py
-    role: quality-check              # 可选：抽样 OCR 复核
-    required: false
-  - path: ../scripts/_winocr.ps1
-    role: ocr-backend-windows        # 仅 Windows 扫描件要用；Linux/macOS 不加载
+  - path: ../scripts/nb_scaffold.py
+    role: section-guesser            # 猜章节 + 生成骨架
+    required: true
+  - path: ../scripts/nb_verify.py
+    role: traceability-check         # 逐条回原文核对（核心）
+    required: true
+  - path: ../scripts/nb_pdf.py
+    role: shared-pdf-layer           # 打开 PDF / 取页文本 / 归一化
+    required: true
+  - path: ../scripts/nb_claims.py
+    role: consistency-hint           # 可选：结论↔引文用词一致性提示
     required: false
   - path: ../selftest.py
     role: self-check                 # 一条命令验证环境可用（不依赖外部文件）
@@ -44,7 +48,7 @@ bundled:
 runtime:
   python:
     path: /usr/bin/python3
-    version: ">=3.9"
+    version: ">=3.8"
     required: true
     source: 平台镜像（pinned image）
   pip_packages:
@@ -55,18 +59,11 @@ runtime:
       note: 唯一必需依赖。单 wheel、零额外依赖、约 57 MB。2.x 也能跑但会拉 8 个依赖。
       install: pip install "pymupdf==1.24.14"
   ocr:
-    windows:
-      engine: Windows.Media.Ocr (WinRT)
-      shell: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
-      required: false
-      note: 仅 Windows；必须是 PowerShell 5.1，pwsh 7 没有 WinRT 投影会静默返回空。
-    linux_macos:
-      engine: tesseract
-      required: false
-      note: 需 tesseract 二进制 + chi_sim 语言包；没装则只处理有文本层的 PDF。
+    required: false
+    note: 本 Skill 的溯源校验不读图，只处理有文本层的 PDF；扫描件如实报 refused。
   office_renderer:
     required: false
-    note: 本 Skill 不产出 Office/幻灯片，只输出 Markdown + JSON + PNG，因此不需要渲染器。
+    note: 本 Skill 只输出 Markdown + JSON，不需要 Office/幻灯片渲染器。
 
 # ---- 运行期输入 / 输出约定 ----
 io:
@@ -78,20 +75,17 @@ io:
   output_dir: /app/output
   primary_output: /app/output/result.json
   artifacts:
-    - /app/output/parsed/<stem>.md           # 结构化 Markdown，每段带 [pN]
-    - /app/output/parsed/<stem>.json         # 全量 blocks + figures + report
-    - /app/output/parsed/<stem>.report.txt   # 人读的质量报告
-    - /app/output/parsed/figs/*.png          # 图区 300 dpi 裁图
+    - /app/output/notes/<stem>.notes.md   # 结构化笔记草稿（引文已抄好、页码已对齐）
 
 # ---- 预算相关（题面：64 requests / 900 s / 16384 tokens per response） ----
 budget:
   model_requests: 0        # 本 Skill 全程不调用模型，纯本地计算
-  typical_wall_time_s: 25  # 11 页期刊论文约 7 s；69 页中文硕论约 20 s；27 页双栏约 12 s
+  typical_wall_time_s: 3   # 引文抽取 + 章节猜解 + 溯源校验，单篇 < 3 s
   network: none            # 不联网
   gpu: none                # 不需要 GPU
   api_key: none            # 不需要任何 API key
 
 # ---- 规模上限自查（题面：50 个 UTF-8 文本文件 / 单文件 500KB / 总量 2MB / 无符号链接） ----
 limits_note: >
-  随包文本文件约 20 个、合计约 210 KB、最大单文件 scripts/mp_parse.py 约 52 KB，
-  均远低于上限。examples/ 下的 PNG 是二进制示例图，已压到 600px 宽（最大 317 KB）。
+  随包文本文件约 15 个、合计约 160 KB、最大单文件 scripts/nb_quote.py 约 36 KB，
+  均远低于上限。examples/demo.pdf 是 5 KB 的自造示例，无版权问题。

@@ -1,420 +1,430 @@
-# 测试记录
+# 实测记录（material-note-builder）
 
-九篇真实论文（材料与物理类）+ 一个扫描件样本 + 四个跨学科文件。所有结果是本机实跑的输出，不是估计值。
+测试日期：2026-11-25。全部结论来自实际运行，不是估计。
 
-复现命令（假设脚本在 `scripts/`，输出到 `out/`）：
+环境：Windows 11，Python 3.12.14，PyMuPDF 2.1（MuPDF 1.28.6）。无 Tesseract，无网络依赖。
 
-```bash
-python scripts/mp_parse.py 论文.pdf -o out/论文名
-python scripts/mp_verify.py 论文.pdf out/论文名 -n 8
-```
+## 一、核心功能：合格笔记能通过校验
 
-## 第一部分：主流期刊的英文论文（4 篇）
-
-## 1. Guo 2025, *Advanced Science*（超纯 Te 的构效关系）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 11 |
-| 文本块 | 232 |
-| 图区 | 8 |
-| 图注配对 | **8/8（100%）** |
-| 表格 | 0（本文的表画在图里） |
-| 平台 | Springer/Wiley 数字版，有完整文本层 |
-
-质量复核（抽样 8 页）：
+笔记：`examples/guo2025/note.md`（12 条带引文结论 + 3 条主观判断）
+原文：Guo et al., *Adv. Sci.* 2025, 11 页（超纯碲的构效关系）
 
 ```
-整体 recall    = 0.938
-整体 precision = 0.894
-最差单页 recall = 0.844
-结论 = WARN
+$ python scripts/nb_verify.py examples/guo2025/note.md guo2025.pdf
+结论条目: 12    通过: 12    问题: 0
+（另有 7 条属于「我的判断」主观小节，按约定不参与校验）
+通过率: 100.0%
+结论: PASS —— 每条结论都能在原标页码上找到原话
 ```
 
-结论是 WARN 而不是 OK，只差在最差单页 0.844 卡在 0.85 的门槛下——这一页含大量数学符号与上下标，OCR 自身就认不全，不代表解析漏了内容。
+退出码 0。
 
-图号与图注完全对应：Fig1 杂质含量、Fig2 显微组织、Fig3 取向、Fig4 相场初始构型、Fig5 相场竞争生长、Fig6 定量曲线、Fig7 DFT、Fig8 Bridgman 回验。
+## 二、核心功能：掺错的笔记会被逐条抓出
 
-## 2. Wei & Qin 2022（共晶高熵合金微电偶腐蚀）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 17 |
-| 文本块 | 275 |
-| 图区 | 14 |
-| 图注配对 | **14/14（100%）** |
-| 表格 | 3（1 个「可信」但实为版权信息框，2 个低可信） |
-| 平台 | Elsevier 双栏，有完整文本层 |
-
-这张表的教训最直接：`p2` 那张 EDS 成分表抽出后是
+笔记：`examples/guo2025/bad-note.md`（7 条，其中 4 条故意做错）
 
 ```
-EHEA | 852 . | 1861 . | 1640 . | 1760 . | 3880 .
+$ python scripts/nb_verify.py examples/guo2025/bad-note.md guo2025.pdf
+结论条目: 7    通过: 3    问题: 4
+（另有 1 条属于「我的判断」主观小节，按约定不参与校验）
+
+第 13 行  ✗ 页码错位   标注: p5    说明: 这句话实际在第 10 页（笔记标的是 p5，偏移 +5）
+第 15 行  ✗ 引文查无此句  标注: p3    说明: 这一页找不到该引文，全文也找不到
+第 17 行  ✗ 未标页码
+第 19 行  ✗ 未给引文     标注: p4    说明: 标了页码 p4 但没有引原文，无法核对
+通过率: 42.9%
 ```
 
-原文是 Al 8.52、Co 18.61、Cr 16.40、Fe 17.60、Ni 38.80。**数字全对，小数点全丢**。所以工具在这类表上方强制打印「数值不可直接引用」警告。
+退出码 1。**四种错误全部命中，且「页码错位」还给出了真实页码和偏移量。**
 
-## 3. Chen 2002, *Annual Review of Materials Research*（相场模型综述）
+## 三、中文支持
 
-| 项 | 值 |
-|---|---|
-| 页数 | 29 |
-| 文本块 | 393 |
-| 图区 | 5 |
-| 图注配对 | 4/5（80%） |
-| 表格 | 1（判为「可信」但实为参考文献列表被当成两列表） |
-| 平台 | Annual Reviews，单栏，有完整文本层 |
-
-未配对的那一张在第 18 页：整页只有一张图（面积占页面 >25%），图注印在第 17 页页脚。工具标注为「整版插图页（图注可能在前一页）」。
-
-这一篇还暴露了图注识别的两个真实写法：
-- `Figure 2\nMorphologies of…`（编号和正文分两行）
-- `Figure1\nAsnapshotofathreedimensionaldendrite…`（**编号与单词间无空格，正文单词间也无空格**，Annual Reviews 的排版特性，只能靠「大写开头」判断）
-
-## 4. Karma & Rappel 1998, *Physical Review E*（枝晶相场）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 27 |
-| 文本块 | 832 |
-| 图区 | 24 |
-| 图注配对 | **24/24（100%）** |
-| 表格 | 9（8 个低可信，1 个「可信」实为数值表但小数点有风险） |
-| 平台 | APS 双栏，有文本层，公式极多 |
-
-这一篇的图注写法是 `FIG. 1. Numerically calculated…`（全大写 + 句点），最初版正则漏掉了全大写形式，导致 22 张图全部无编号。修 `CAPTION_RE` 时加了 `FIG(?:URE)?` 分支。
-
-正文可读但有左右栏交错。图注配对仍是 24/24——因为图注在 PDF 里是独立文本块，不受栏序影响。
-
----
-
-## 第二部分：排版更刁钻的样本（5 篇，用来压边界）
-
-这五篇是专门挑来试探失败边界的：中文硕论、双栏综述、中英对照译文、双页拼版。
-
-## 5. 中文硕士学位论文（电子束熔炼提纯金属钨，69 页）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 69 |
-| 文本块 | 1966 |
-| 图区 | 34 |
-| 图注配对 | **34/34（100%）** |
-| 表格 | 8（全部低可信） |
-| 平台 | 中文 Word 排版，有文本层 |
-
-这一篇暴露的问题最典型：**图注紧贴图底，甚至被图区的 bbox 吃进去**。第 40 页图 3.6 的图区下边界 y=727，中文图注顶边 y=716——严格按「图注在图下方」判会永远配不上。改成容许 12pt 纵向重叠后 34/34 全中。
-
-同时这一篇有**跨页图注**：图 3.6 的中文图注在 p40 底部，英文图注 `Fig. 3.6 Schematic diagram…` 在 p41 顶部。
-
-## 6. Moelans 2008, *Calphad*（相场导论综述，27 页）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 27 |
-| 文本块 | 1059 |
-| 图区 | 12 |
-| 图注配对 | **12/12（100%）** |
-| 表格 | 0 |
-| 平台 | Elsevier 单栏 |
-
-首页页眉有 Elsevier 的出版社 logo（78×60pt）。原来只按「面积占页面 <0.6%」过滤，这个 logo 占了 0.9%，漏过去被当成插图。加了「页眉区（top < 10%）且面积 <2%」的补充判据后滤掉，12/12。
-
-## 7. Qin 2026（Cu 富集析出的相场模拟，22 页）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 22 |
-| 文本块 | 371 |
-| 图区 | 9 |
-| 图注配对 | **9/9（100%）** |
-| 表格 | 2（低可信） |
-| 平台 | Elsevier 双栏 |
-
-这一篇的图注印在**图的左侧栏**，与图在纵向完全重叠。原来的配对逻辑只有「图注在下方 / 在上方」两支，这种情况两支都不成立，被直接丢弃（初测只有 6/9）。加「图注在左栏 / 右栏」两支后 9/9。
-
-## 8. Tourret 2022 中英对照译文（19 页）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 19 |
-| 文本块 | 697 |
-| 图区 | 12 |
-| 图注配对 | **12/12（100%）** |
-| 表格 | 2（低可信） |
-| 平台 | Elsevier 原版 + 机器译文，左右分栏各一份 |
-
-每张图都有中英两份图注，左右各一份。这里踩了一个自己造成的坑：为防止跨栏误配，我加了「图注横向中心必须落在图的横向范围内」的判据，一开始写成「横向重叠宽度 > 0.3 × 较窄者宽度」——但 PDF 常把一条图注拆成好几个块（上标 `′` 单独成块），碎片块只有几十 pt 宽，被这条判据全部误杀，配对从 12 掉到 10。改成「图注中心是否落在图横向范围内（±35% 图宽容差）」后恢复 12/12。
-
-**教训：判据要用中心点，不要用比例宽度——PDF 的文本块切分是不可预期的。**
-
-## 9. Xing 2020 no_watermark 译文（双页拼版，10 页）
-
-| 项 | 值 |
-|---|---|
-| 页数 | 10 |
-| 文本块 | 531 |
-| 图区 | 24 |
-| 图注配对 | 22/24 |
-| 表格 | 0 |
-| 平台 | 双页拼版（1191×794，一页并排印两张纸） |
-
-这是最难的一篇：**一页里并排放了两个完整页面**，同一张图左右各一份，图注也左右各一份。
-
-暴露了两个 bug：
-1. **跨栏乱配**：p7 的中文图注 `图7` 在 x 638–888（右半页），却配给了 x 46–291（左半页）的图——因为原来只比垂直距离。
-2. **控制字符**：这条图注在 PDF 里的原始串是 `'图\x017.\x01固定取向角…'`——排版软件在「图」和「7」之间插了 `\x01`，在「0」和「和」之间插了 `\x03`。中文图注正则完全匹配不上，报「同页无图注」。
-
-修法分别是「加同栏判据」和「匹配前统一剥掉 C0/C1 控制字符」。修完 22/24。
-
-剩下 2 张是**首页的图形摘要（Graphical Abstract）**，原文本来就没有图注。工具在报告里标注为「可能是首页图形摘要，原文通常无图注」。
-
-## 10. 扫描件 OCR 回退（中文，零文本层）
-
-样本：某 382 页中文扫描教材的第 6–8 页（书页页码），切成 3 页 PDF。
-
-| 项 | 值 |
-|---|---|
-| 页数 | 3 |
-| 原生文本层 | 全部为空 |
-| OCR 成功页 | 3/3 |
-| 图区 | 0（整页扫描图没被误判成插图 ✓） |
-| 表格 | 0 |
-
-OCR 输出片段（已做中文空格合并）：
+原文：`第8章 生成式人工智能核心理论 · 引导式学习讲义.pdf`（9 页，11,400 字）
+笔记：9 条带引文结论 + 3 条主观判断
 
 ```
-绪论科，包括自然哲学、科学技术哲学、科学技术史、科学学、科学社会学等，
-它们具有不同的学科性质和定位，但在研究领域、方法和目标等方面相互联系和交叉。
+$ python scripts/nb_quote.py 讲义.pdf
+[nb_quote] 共 190 句
+
+$ python scripts/nb_verify.py zh_note.md 讲义.pdf
+结论条目: 9    通过: 9    问题: 0
+通过率: 100.0%
+结论: PASS
 ```
 
-可直接全文检索。已知错字：`反思` 被切成 `反田`；上下标全部丢失。
+## 四、中文语义反转检测
 
-## 11. 交叉平台行为（不是效果测试，是「换台机器会不会翻车」）
+故意写两条「引文真、结论反」的笔记：
 
-这一节记录的是**能不能在别人的机器上跑**，不是解析质量。比赛作品要交给评审，评审的机器很可能不是 Windows。
+| 结论 | 引文 | 一致性检查 |
+|---|---|---|
+| 智谱的核心创新是完全抛弃了 Transformer 架构 | 智谱核心创新包括自回归空白填充预训练目标 | 用词差异较大（27%） |
+| 生成式 AI 与 LLM 是同一个东西 | 8.1.2 Gen-AI与LLM 将这两个术语等同看待，是一种常见的误解 | **几乎无共同实词（11%）** |
 
-| 场景 | 实测结果 |
+（第一条 `nb_verify.py` 判 OK —— 引文确实在 p6；靠 `nb_claims.py` 才提示出来。）
+
+## 五、跨语言引用（常见用法，工具必须诚实）
+
+中文结论配英文原文引文（12 条）：
+
+```
+跨语言跳过: 12
+本次全部 12 条都是跨语言引用，词形比对用不上，本工具对它们不作判断。
+```
+
+不是报 0%，而是明确说明跳过并列出条目，让人工确认。这是刻意设计。
+
+## 六、零文本层 PDF
+
+原文：自然辩证法概论（382 页扫描件，零文本层）
+
+```
+无法校验：这份 PDF 全部 382 页都没有文本层（扫描件/图片版），
+本工具不读图，因此无法核对任何引文。
+
+请先对原文做 OCR 得到带文本层的版本，或者换一份有文本层的 PDF。
+这不是笔记有错 —— 是原文根本读不出字。
+```
+
+退出码 1。**关键：不会被误报成「所有引文都是编的」。**
+
+## 七、页码偏移（扫描书场景）
+
+同一段真实在 PDF 物理第 1 页的内容，标成 `p4`：
+
+```
+--page-offset 0   → ✗ 页码错位，说明: 实际在第 1 页（偏移 -3）
+--page-offset -3  → PASS
+```
+
+两向都验证过。
+
+## 八、骨架生成
+
+```
+$ python scripts/nb_scaffold.py guo2025.pdf -o out/notes.md
+[nb_scaffold] 已生成骨架: out/notes.md
+[nb_scaffold] 章节: 引言：问题是什么 / 方法：怎么做的 / 结果：看到了什么 / 讨论：为什么
+```
+
+自动猜出四个章节，产出带 `- <结论 N>【pN】"<原话 N>"` 槽位的骨架。
+
+**章节页码实测**（`guess_sections(..., with_pages=True)`）：
+
+| 论文 | 猜出的节与起始页 |
 |---|---|
-| Windows + 有文本层 PDF | 正常，`.report.txt` 写「OCR 后端: 未使用（本文件全部页面有文本层）」 |
-| Windows + 扫描件 | 自动用 `Windows.Media.Ocr`，3/3 成功，报告写「OCR 后端: Windows.Media.Ocr」 |
-| 模拟非 Windows（`sys.platform='linux'` + 屏蔽 `powershell`/`tesseract`）+ 扫描件 | **不崩**，`.report.txt` 明确写「有 3 页没有文本层且 OCR 未成功，这些页的内容缺失（不是空页）」并给出原因与替代方案 |
-| 模拟非 Windows + 有文本层 PDF | 正常解析，与 Windows 结果一致（文本解析不依赖平台） |
-| Linux/macOS + 装了 `tesseract` + `chi_sim` | 自动切到 pymupdf 内置 Tesseract 后端（`--ocr-backend` 可强制） |
+| Guo 2025 | 引言 p1 / 结果 p2 / 结论 p10 / 方法 p10（文档顺序） |
+| Wei & Qin 2022 | 引言 p1 / 方法 p3 / 结果 p3 / 讨论 p10 / 结论 p14 |
+| 严旭中文硕论（69 页） | 摘要 p5 / 引言 p13 / 方法 p25 / 结果 p33 / 结论 p64 |
 
-设计取舍：**宁可明确告警，也不静默丢内容**。早先的实现是在 Linux 上 `subprocess.run(["powershell", ...])` 抛 `FileNotFoundError` 被 `except` 吞掉，然后只记一条含糊的 warning——用户会以为扫描件是空白的。现在报告里直接说清「这几页内容缺失」并给出三条出路。
+中文硕论这一行是关键：前 12 页全是封面、答辩委员会、摘要、目录、图目录、表目录、符号表，
+正文「1 绪论」要到 p13。早期版本只扫前 6 页，只认得一个「摘要」——**已改成默认扫全文**
+（文本提取是 1 秒/篇的量级，不值得为它省）。
 
-## 12. 跨学科验证（证明这不是材料专用工具）
+同页多节的处理：Guo 2025 的 `3. Conclusion` 和 `4. Experimental Section` 都在 p10，
+草稿的句子池按节序均分那一页；否则「方法」节会装满结论段的话。
 
-担心之一：评审会不会觉得「只能解析材料论文，受众太窄」。因此用四个完全不属于材料学的文件实跑，确认机制不依赖学科。
+## 九、引文抽取（英文）
+
+```
+$ python scripts/nb_quote.py guo2025.pdf
+[nb_quote] 共 226 句
+$ python scripts/nb_quote.py guo2025.pdf --grep purification
+[p1] Significant challenges remain in investigating the spatial location ...
+[p2] The different dependences of the impurity occurrence state ...
+[p10] As shown in Figure 8e, the purification results of samples ...
+```
+
+页眉页脚自动剔除（`RESEARCH ARTICLE www.advancedscience.com`、`研究生人工智能通识课第8章…— 1 —` 这类跨页重复的短句不出现）。
+
+## 九点二、草稿模式（`--draft`）：把门槛从「写笔记」降到「改写三行」
+
+```
+$ python scripts/nb_quote.py guo2025.pdf --draft notes.md --per-section 3
+[nb_quote] 已生成草稿: notes.md（12 条候选引文）
+```
+
+产出的每一行是 `- <这句说明了什么>【pN】"<原文原句>"`——引文和页码已经抄好，
+用户只需要把前半句改成自己的话。**引文本身是原句，所以草稿直接跑校验就是满分**：
+
+```
+$ python scripts/nb_verify.py notes.md guo2025.pdf
+结论条目: 12    通过: 12    问题: 0
+通过率: 100.0%
+结论: PASS
+```
+
+**这里踩过一个坑**：草稿末尾原先放了一行
+`- 这篇论文最想说的一句话是：<填>【pN】"<原话>"`，
+它是提示而不是结论，但 `nb_verify` 按格式把它当结论去校验 → **通过率 88.9% / FAIL**。
+用户拿到草稿第一件事就是校验，会以为工具坏了。改成引用块（`>` 开头）后不再被当结论：
+
+```
+## 一句话结论
+
+> 这篇论文最想说的一句话是：______（写你自己的话即可，主观判断不需要页码）
+```
+
+改完实测 12/12 通过。
+
+## 九点三、A→B 流水线
+
+```
+A 解析 exit=0  → 8 个图区 + md/json/report
+B 草稿 exit=0  → 8 条候选引文
+B 校验 exit=0  → 结论 8 条 / 通过 8 / 问题 0 / 通过率 100.0% / PASS
+```
+
+把 `material-paper-parser` 的 Markdown 和图、`material-note-builder` 的草稿与校验串起来，
+是提交演示里最短的一条完整链路。
+
+## 九点四、新增的五条过滤器（跑真实论文才暴露的）
+
+`meaningful()` 里按代码顺序：
+
+| 判据 | 真实症状（都是实际抽出来的句子） |
+|---|---|
+| 点线引导符（`...` / `…` / `···`） | 严旭硕论抽出 `30 3.4 O/N/C 在金属钨中的理论固溶度 ................` |
+| 行首页码 + 章节号 + 末尾页码 | 目录条目 `31 3.5 本章小结 ................ 32` |
+| 连续 ≥4 个「名 姓」 | Guo p1 抽出 `RESEARCH ARTICLE Establishment of "Structure-Efficiency" Relationship … Shuai Guo, Xianglei Dong, Lin Zheng, Ming Gao, Guoqin Cao, Ping Peng, Jilin He, and Junhua Hu* As critical strategic materials, …`（栏目名+大标题+八位作者+正文首句焊成一句） |
+| 句首小写（英文） | `separation processes presents substantial scientific and technical hurdles`（前半句被章标题剥离吃掉）、`ferred orientations, as shown in Figure 8a,b.`（`preferred` 跨页被劈成 `pre-`/`ferred`） |
+| CJK 占比 >0.3 时：`^.{1,2}[，、]` 开头，或结尾不是 `。！？；…"` | `艺，PVD 的工艺温度远低于CVD…`、`利用电极与金属原料之间放电产生电弧所发出的热量熔炼金属的真`（分栏截断） |
+
+**「连续名姓」这条第一版写错过**：用宽判据 `len(re.findall(r"\b[A-Z][a-z]{1,12}\s+[A-Z][a-z]{1,15}\b", s)) >= 4`
+把句数从 141 砍到 117（误杀 20% 正文），因为 `In Figure 5 ... The Zone` 这类普通词组也会命中。
+改成「必须连续、只允许逗号/and 连接」后正确。
+
+**章标题粘连**：PDF 把章标题和正文首句排进同一个文本块，
+`2.3. Atomic-Scale Relationship of Crystal Orientation and Impurity Segregation In response to the mechanism proposed above, the adsorption energies…`
+被当成一句话。`_strip_heading_prefix()` 会剥掉前面的标题段，剥不动就整句丢弃（宁缺勿错）。
+改前 1100 句里 14 条（1.3%），改后 2 条。
+
+
+## 九点五、出版方套话剥离（八篇论文回归）
+
+**起因**：zip 解压自测时发现 `nb_quote.py` 输出的最后一句是
+`See the Terms and Conditions (https://onlinelibrary.wiley.com/terons-and-conditions) on Wiley Online Library for rules of use;`
+—— 出版方套话混进引文候选。这类句子若被选作引文，`nb_verify.py` 会判 OK（它确实在那一页），
+但笔记里会出现「据原文：本文受 Wiley 使用条款约束」这种荒谬引文。
+
+**量化**：Guo 2025 共 204 句，其中 **43 句是出版方套话（21%）**。
+
+**为什么按行删不掉**：`pymupdf` 抽取出的页脚不是独立行，而是**接在正文行尾**：
+
+```
+The ratio of the primary peak intensity to the secondary peak intensity 21983844,
+2025, 40, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202508531
+by Zhengzhou University, Wiley Online Library
+```
+
+正文 + 水印焊在同一行，任何「整行等于页眉」的判据都失效。中文讲义同理，
+`研究生人工智能通识课第8章生成式人工智能核心理论` 焊在每句话末尾。
+
+**最终三类判据**：
+
+1. `BOILER_SPAN_RE`（片段级，可出现在任意位置）：网址、DOI、`Downloaded from ... by ...` 水印、
+   版权声明、`Terms and Conditions ... Wiley Online Library for rules of use`、
+   `OA articles are governed by the applicable Creative Commons License`。
+   判据是「唯一到不可能出现在正文里」。
+2. `find_repeated_line_tails`（行尾重复后缀）：统计在 ≥3 页的行尾重复出现的后缀。
+3. `BOILER_LINE_RE`（整行级，行首锚定 + 行长 ≤200）：网址独占行、版权行、裸页码、`N / M`、`Keywords ...`。
+
+**踩过的严重坑**：第一版没有安全阀，只按「跨页重复」判定，结果 `orientation`、
+`d interface` 这类 11 字符的**正文普通词**被判成页眉剥掉，实测：
+`删除='ace structure and grain competition drove the orientation'` —— **直接损坏正文句子**。
+加了 `min_len=12` + `looks_like_boiler` + `keep_ratio=0.40` 后，tails 从 8 个降到 5 个，
+误杀消失。
+
+**回归结果**（八篇不同类型论文）：
+
+| 论文 | 页/类型 | 候选句 | 套话/文献残片残留 |
+|---|---|---|---|
+| Guo 2025 | 11 页 Wiley | 152 | 0 |
+| Wei & Qin 2022 | 17 页 Elsevier | 195 | 0 |
+| Tourret 2022 | 19 页 Elsevier 综述 | 194（正文 11 页） | 0 |
+| Karma & Rappel 1998 | 27 页 PRE | 762 | 0 |
+| Moelans 2008 | 27 页综述 | 630（正文 23 页） | 0 |
+| 严旭 中文硕士论文 | 69 页 中文 | 538 | 0 |
+| 中文引导式讲义 | 9 页 中文 | 164 | 0 |
+| Xing 2020 双页拼版 | 10 页 译文 | 181 | 0 |
+
+八篇合计 **2,816 句、残留 0**。改造前同八篇是 4,172 句、残留 43 ——
+减少的 1,356 句全部是出版方套话、编辑元数据行与参考文献残片，不是正文内容。
+抽取耗时 0.11–1.17 s/篇。
+
+**第二波：编辑元数据 + 参考文献区**（又一章真实缺陷）：
+
+第一波清了套话后，p11 仍剩 6 句杂质：
+
+```
+ment of Henan Province [232301420001, ...].      ← 基金号残片
+Conflict of Interest                              ← 声明标题
+The authors declare no conflict of interest.      ← 声明正文
+Data Availability Statement                       ← 声明标题
+The data that support the findings ... available. ← 声明正文
+cross-scale methodology, density functional theory, ...  ← Keywords 正文
+Received: May 12, 2025 Revised: ...               ← 投稿元数据
+Wen, Tungsten 2021, 3, 72. [3] a) H.-J.           ← 参考文献残片
+Bustos, Chromatographia 2020, 83, 145;            ← 参考文献残片
+```
+
+修法：`strip_reference_lists(text)`，两件事——
+① 找到本页第一行「以 `[N]` + 字母」或「`@N#` + 字母」开头的位置，从这里到页尾整段丢弃
+（参考文献永远在正文之后；两重保险：该行须落在本页后半段，或其后还有 ≥2 行同样编号）；
+② 丢掉 `Keywords` 单独的标题行 + 后面 1–4 行不以句号结尾的纯列举。
+
+**顺序陷阱**：必须**先**砍参考文献区/关键词块，**再**按行去页眉。
+反过来的话，`Keywords` 那行会先被 `BOILER_LINE_RE` 删掉，它下面的关键词正文就失去锚点、
+留下来变成一句 `cross-scale methodology, ...`（实测就是这个原因导致改完仍有 1 条残留）。
+
+**Karma & Rappel 1998 的参考文献编号是 `@16# B. T. Murray, ...`**（Phys. Rev. 旧版格式），
+不是方括号。`REF_START_RE` 必须同时认 `\[\d{1,3}\]` 与 `@\d{1,3}#`，否则那 27 页的
+最后 1 页文献还是会被切成残片。
+
+**第三波：跨页断开的基金号列表**（最后一处残留）：
+
+`strip_reference_lists` 是从标题行起往下整段砍的，但它拦不住**从上一页断过来**的基金号：
+
+```
+[p11] ment of Henan Province [232301420001, 231111240500, 241111232100, 241111221500].
+```
+
+这一句既没有声明标题行在上面，也不是参考文献编号格式，所以一路活到候选句里。
+修法在 `meaningful()` 里加一条判据：**句中含 ≥2 个 8 位以上连续数字** → 判为基金号/编号列表丢弃。
+实测 Guo 2025 从 153 句降到 **152 句**，p11 变成 0 句（该页除参考文献与声明外无正文），
+其余 10 页句数不变。
+
+## 十、修掉的真实 bug（都靠跑真实文件暴露，不是看代码看出来的）
+
+| # | 现象 | 根因 | 修法 |
+|---|---|---|---|
+| 1 | 页码给了但没引文的条目被判成「未标页码」 | 只有两套正则，都没有匹配时默认 `page=None` | 新增 `PAGE_ONLY_RE`，区分「有页码无引文」与「无页码」 |
+| 2 | 「我的判断」主观小节被当成待校验结论 | 没有小节跳过机制 | 新增 `SUBJECTIVE_RE`；`---` 之后的附录也不校验 |
+| 3 | 零文本层 PDF 被判成「所有引文查无此句」 | 逐条比对，但整份文档读不出字 | 前置判断 `len(empty_pages) == npages`，直接输出「无法校验」 |
+| 4 | 中文整页只抽出 0 句 | 分句正则要求标点后跟空格，中文句号后没有空格 | 新增 `SENT_END_CJK`，CJK 占比 >0.15 时按 `。！？；` 直接切 |
+| 5 | 中文句子全被 `min_len=25` 判掉 | 中文一字信息量远高于英文一字母 | 按 CJK 占比把阈值缩到 `max(12, min_len*0.5)`，上限提到 600 |
+| 6 | 页眉混进候选句 | 无页眉页脚识别 | 见第九点五节：片段级 + 行尾重复后缀 + 整行级三类判据 |
+| 7 | 跨语言引用全部报 0% 重合 | 中英文无共同词形 | `_lang()` 判语种，不同则返回 `None`，报告单列「跨语言跳过」 |
+| 8 | 中文语义反转没被抓到 | 2-gram 给了「单字命中算半分」，虚词蒙对太多 | 去掉半分机制，改严格 2-gram 命中 |
+| 9 | `nb_scaffold.py` 输出目录不存在时报 `FileNotFoundError` | 没建目录 | `os.makedirs(parent, exist_ok=True)` |
+| 10 | 控制台中文乱码 | 未设置 stdout 编码 | `sys.stdout.reconfigure(encoding="utf-8")` |
+| 11 | **出版方套话被当引文候选**（Guo 43/204 句） | 页脚焊在正文行尾，按行删不掉 | 三类判据，见第九点五节 |
+| 12 | **行尾剥离误杀正文词**（剥掉 `orientation` 后句子变成 `...drove the`） | 只按「跨页重复」判定 | 加 `looks_like_boiler`（纯英文不认）+ `keep_ratio=0.40` 两道安全阀 |
+| 13 | **编辑元数据与声明段被当引文**（Received/Conflict of Interest/Data Availability/Keywords） | 无这类判据 | `BOILER_SPAN_RE` 补 8 条模式 |
+| 14 | **参考文献被切成残片**（`Wen, Tungsten 2021, 3, 72. [3] a) H.-J.`） | 参考文献区既无句末标点、又跨行断句 | `strip_reference_lists()`：从本页首行 `[N]`/`@N#` 到页尾整段丢弃 |
+| 15 | **删了 `Keywords` 标题却留下关键词正文** | 处理顺序错：先按行去页眉，标题被删后正文失去锚点 | 调换顺序，先 `strip_reference_lists` 再按行去页眉 |
+| 16 | **PRE 旧版 `@N#` 参考文献编号认不出** | 正则只写了 `\[\d{1,3}\]` | `REF_START_RE` 同时认 `\[\d\]` 与 `@\d#` |
+| 17 | **跨页断开的基金号列表被当引文**（`ment of Henan Province [232301420001, ...]`） | 声明标题在上一页，本页只剩半句，`strip_reference_lists` 拦不住 | `meaningful()` 加判据：含 ≥2 个 8 位以上连续数字即丢弃 |
+
+## 十一、与前一个方案（material-paper-parser）的关系
+
+两个技能解不同的问题，不重复：
+
+| | material-paper-parser | material-note-builder |
+|---|---|---|
+| 输入 | 一篇 PDF | 一篇 PDF |
+| 输出 | 结构化全文 + 裁出的图 + 图注配对 | 带溯源的结构化笔记 |
+| 核心保障 | **图不丢、页码可追溯** | **结论不编造、逐条可核对** |
+| 依赖 | pymupdf（OCR 可选） | pymupdf（无 OCR） |
+| 平台 | Windows/Linux/macOS（OCR 后端分平台） | 全平台一致 |
+
+可以串起来用：先用 parser 拿到图和全文，再用 note-builder 写可核对的笔记。
+
+## 十二、跨学科验证（证明这不是材料专用工具）
+
+评审可能担心「只能用于材料论文」。用完全不属于材料学的文件实跑，确认机制不依赖学科。
 
 | 文件 | 类型 | 实测结果 |
 |---|---|---|
-| `第6章 大模型预训练、微调与强化学习 · 引导式学习讲义.pdf`（12 页） | 计算机，中文，有文本层 | 文本块 367 / 图区 2 / 表格 1。图区 `p7 Fig6.png 图6.1 提示微调、前缀微调与LoRA的作用位置`、`p10 Fig6_2.png 图6.2 PPO三阶段流程` **都配上图注**。章节 `6.1`–`6.3.3` 全部认出（含三级编号）。 |
-| `河南工业和信息化技师学院招生简章画册--2025版6.15日-A4.pdf`（8 页） | 图文混排画册，**8 页全部无文本层** | OCR **8/8 成功**，裁出 **40 个图区**。OCR 错字实测：`创建于 1 959 年`（数字间插空格）、`郑少卜`（「州市」认错）、`学费全兔`（「免」→「兔」）。 |
-| `019材料科学与工程学院专业招生目录(1).pdf`（2 页） | 表格为主 | 文本块 45 / 图区 0 / 表格 1，`p1 9x6(低可信)` → 可信度机制正常触发。 |
-| `体检报告-渠.pdf`（12 页） | 扫描件，非学术 | OCR **12/12 成功**，字段可读（`渠玉能 57`、`体检号：260605480`、`全椒县人民医院体检中心`）。但这类表单没有论述性段落，图注配对无意义。 |
+| `第6章 大模型预训练、微调与强化学习 · 引导式学习讲义.pdf`（12 页，中文） | 计算机 | `nb_quote.py` 抽出 **220 句**；`nb_scaffold.py` 猜不到章节，退化成默认四段（要解决的问题 / 用的方法 / 得到的结果 / 结论与局限）—— 这是设计好的兜底，不是报错 |
+| 同上，手写合格笔记（3 条结论引 p4/p5 原句 + 1 条「我的判断」） | — | `通过率 100.0% / PASS / exit=0` |
+| 同上，手写掺错笔记（一条 p5 标成 p9、一条编造「LoRA 只能用于图像生成」） | — | `通过率 50.0% / FAIL / exit=1`，报「这句话实际在第 5 页（笔记标的是 p9，偏移 -4）」 |
+| `体检报告-渠.pdf`（12 页，扫描件） | 非学术表单 | 抽出 **0 句** —— 内容全是字段（`体检号：260605480`、`参检单位：全柴`），没有论述性句子可引 |
 
-结论：**图注配对、页码追溯、OCR 回退都不依赖学科**，只依赖「这是不是带插图的页面」。材料类的特殊之处只是插图密度更高、形貌/谱图更难解析，因此测试样本以材料论文为主。
+设计判断：`nb_verify.py` 的判据是「这句原话是否出现在标注的那一页」，与文本讲什么内容无关。学科无关性的唯一前提是**原文有论述性句子**——表单、表格、纯图文档不适用，这一条已写进 SKILL.md 的「什么时候不要用」。
 
-## 13. 横向对比（和同类工具在同一批文件上比）
+结论：**校验机制完全通用**，材料只是测试样本的主要来源，不是能力边界。
 
-前面十二节都是绝对值。「改善多大」必须有横向基线，这一节是实测结果。
+## 十三、案例结构化结果与最小调用示例（对应比赛交付要求）
 
-### 对比对象与理由
+### 13.1 为什么加 `--result`
 
-| 工具 | 为什么选它 |
+交付要求：每个案例一份结构化结果，必含 **输入标识 / 主结果 / 证据与来源定位 / 运行状态 / 不确定性**。
+`nb_verify.py` 原来只在终端打报告，机器读不了。新增 `--result OUT.json`，与终端输出并存。
+
+### 13.2 五块与四种状态
+
+| 块 | 字段 |
 |---|---|
-| **pymupdf4llm** | PyMuPDF 官方的 Markdown 转换器，和本工具共用同一套底层，最容易对比 |
-| **pdfplumber** | 纯 Python、最常见的文本/表格抽取库，体积最小、速度最快的一档 |
-| MinerU（magic-pdf） | 只测安装体积（模型权重需另下，本机未跑）；代表「重量级方案」 |
-| marker-pdf | 只测安装体积，同上 |
+| `input` | `note` / `note_sha256` / `pdf` / `pdf_sha256` / `page_offset` |
+| `main_result` | `entries` / `skipped_subjective` / `passed` / `pass_rate` / `by_verdict{OK,WRONG_PAGE,NOT_FOUND,NO_PAGE,NO_QUOTE,BAD_PAGE}` |
+| `evidence` | 每条一行：`line` / `claim` / `page` / `quote` / `verified` / `verdict` / `detail` |
+| `status` | `state` ∈ `success` / `partial` / `unreadable` / `refused`；`note`；`manual_takeover` |
+| `uncertainty` | `count` + `items[]`，`kind` 就是问题码 |
 
-复现脚本：`bench_compare.py`（性能/配对/页码）、`bench_size.py`（体积）。
+**`refused` 是这套工具最该被记住的状态**：当原文全部页没有文本层时，工具**明确拒答**，
+而不是逐条报「查无此句」—— 后者会让用户以为笔记全是编的，其实只是原文读不出字。
+这是「无法判断」与「判断为错」的区别，交付要求里专门点了这一条。
 
-### 四项指标的结果
+### 13.3 实测
 
-样本：Guo 2025（英文期刊 11 页）、严旭（中文硕论 69 页）、Karma & Rappel 1998（双栏 PRE 27 页）、scan3.pdf（扫描件 3 页，零文本层）。
+- `examples/demo-note.md` + `examples/demo.pdf` → `state=success`、8 条全过、`skipped_subjective=3`、`uncertainty.count=0`（items 里一条 `none`）。
+- `examples/demo-bad-note.md` + 同一 PDF → `state=partial`、`by_verdict` = WRONG_PAGE 1 / NOT_FOUND 1 / NO_PAGE 1 / NO_QUOTE 1、`uncertainty 4 条`、退出码 1。
+- 零文本层 PDF → `state=refused`。
+- selftest 新增 5 项（五块齐全 / 输入哈希 / 掺错 partial / 成功 success / 拒答 refused）→ **28/28**。
 
-| 样本 | 本工具 | pymupdf4llm | pdfplumber |
-|---|---|---|---|
-| Guo 2025 | **8 图 / 8 对**，6.9s | 0 图 / 0 对，5.0s | 19 图 / **0 对**，1.8s |
-| 严旭（69 页） | **34 图 / 34 对**，19.7s | 0 图 / 0 对，15.1s | 37 图 / **0 对**，8.1s |
-| Karma & Rappel 1998 | **24 图 / 24 对**，11.9s | 0 图 / 0 对，10.2s | 24 图 / **0 对**，5.7s |
-| 扫描件 3 页 | **2,603 字**（OCR），4.9s（md 2,618 字符含页码标记） | **6 字符**，0.5s | **0 字符**，0.0s |
-| 页码标记数（逐段） | **232 / 1,968 / 832** | 0 / 0 / 0 | 0 / 0 / 0 |
+### 13.4 写 selftest 时踩的两个 API 误用
 
-> 注：逐段标页码前的记录是 17 / 116 / 32（只有章节标题与图注带标记，正文段落没有）。改版后每个文本块都带 `[pN]`。更早的记录是 17 / 155 / 34，少的 39 处全部来自「长得像图注/标题、其实不是」的行——27 条带点线的图目录条目 + 7 条缺了点线的图目录条目（共 34 条假图注），加上 5 条公式碎片/正文句造成的伪章节（如 `2 Vtip\n,\n~116!`、`2.1 所示，后续的实验…`）。真实正文页的标记一处没少。
+1. `verify()` 返回的 summary 里字段名是 **`skipped_subjective`**，不是 `subjective`（`KeyError: 'subjective'`）。
+2. `nb_claims.check()` 返回的是**三元组** `(rows, weak, suspicious)`，不是 dict（`AttributeError: 'tuple' object has no attribute 'get'`）。
 
-### 三点必须写清楚的事实
+### 13.5 示例笔记的格式约束（这是真实踩到的）
 
-1. **pdfplumber 的「图数」不是图注配对。** 它给出的 19/37/24 是 `page.images` 的长度——「这页嵌了几张位图」，不是「有几张图配上了图注」，也不产出图片文件。拿这个数字和本工具的「配对率」直接比是错的，我在表里把它写成 `0 对` 才是可比的量。
-2. **pymupdf4llm 默认不输出图片**（`write_images=False`）。即使打开该参数，它也只是把图抽出来，不会去判断哪段文字是这张图的图注。
-3. **扫描件上的差距不是速度问题，是有无 OCR 回退。** pymupdf4llm 6 字符、pdfplumber 0 字符，本工具走 Windows.Media.Ocr 抽出 2,603 字。
+`demo-note.md` 第一版的「我的判断」那节写成了**普通段落**，而 `nb_verify` 只把 **bullet 行**当结论：
+段落不算条目、也不会被计入 `skipped_subjective`，于是结果里 `skipped_subjective=0`，
+「主观小节不参与校验」这个设计在示例里根本没体现出来。
+改成与骨架一致的 bullet 形式后 `skipped_subjective=3`，与 `nb_scaffold` 生成的骨架结构对齐。
+**教训：示例文件必须与工具的实际解析规则对齐，否则「示例正确」本身就是个假象。**
 
-### 安装体积（pip download 实测，含全部依赖）
+## 十四、Harbor 运行入口 `nb_case_runner.py`（对应题面运行契约）
 
-| 方案 | 体积 | wheel 数 |
-|---|---|---|
-| 本工具 + `pymupdf==1.24.14` | **57 MB**（site-packages 实测） | 1 |
-| 本工具 + `pymupdf` 2.1 | 91 MB | 12 |
-| pymupdf4llm 2.1 | 91 MB | 12 |
-| pdfplumber | 21 MB | 8 |
-| MinerU（magic-pdf） | 267 MB | 56 |
-| marker-pdf | 287 MB | 86 |
+### 14.1 为什么需要它
 
-`pymupdf 1.24.14` 是单包无依赖；2.1 起把布局分析拆成 `pymupdf-layout` / `pymupdf_layout` / `pymupdf4llm` 等 8 个依赖，并引入 `onnxruntime`。
+题面运行契约（与阅读01题完全一致）：
+- 输入 `/input/case.json` + `/input/task.md`，产物 `/app/output/result.json`（含 `case_id` + 五块结构化结果）；
+- **`Resource entry point: environment/resources.yaml`**；
+- 资源上限 50 个 UTF-8 文本文件 / 单文件 500 KB / 总量 2 MB / 无符号链接；
+- 预算 64 requests / 900 s / 16,384 token。
 
-### 版本差异验证（1.24 vs 2.1）
+B 包原先是四个独立命令（`nb_scaffold` / `nb_quote --draft` / `nb_verify` / `nb_claims`），
+没有一条「输入 PDF → 写 result.json」的可执行入口，平台没法加载。所以补了
+`scripts/nb_case_runner.py`，把「找 PDF → 生成草稿 → 溯源校验 → 写 result.json」串起来，
+三处复用 `nb_pdf` / `nb_quote` / `nb_verify`，一行逻辑不重写。
 
-在独立 venv 里装 `pymupdf==1.24.14`，跑 selftest **17/17 通过**、Guo 2025 **8/8 图注配对**、扫描件 OCR **3/3**。
+### 14.2 它做的事与不做的事
 
-唯一差异：同一篇 11 页论文，2.1 切出 232 个文本块，1.24 切出 183 个——但**全文字符数 47,034 vs 47,035**（差 1 个），说明只是合并了相邻块，没有丢内容。图区配对两边都是 8/8。
+- **做**：读 case.json 找 PDF（三级回退，不扫 cwd）→ 读 case_id → `nb_quote.build_draft()` 出草稿
+  （引文=原文原句、页码已对齐）→ `nb_verify.verify()` + `build_case_result()` 逐条溯源 →
+  写 `/app/output/result.json` 五块。
+- **不做**：不替 Agent/人写结论。草稿里的结论是 `<这句说明了什么>` 占位符 —— 这对应
+  交付要求「不能用预制答案代替实际运行」：产出的是「可核验的引文骨架」，不是成品笔记。
+- **五种状态**：`success`（草稿生成且校验全过）/ `partial`（有引文对不上）/ `refused`
+  （没 PDF 或抽不出可引用句子，退出码 2）/ `unreadable`（PDF 打不开，退出码 2）/
+  `error`（异常，traceback 尾部进 uncertainty）。
 
-### 结论（写给自己看的）
+### 14.3 实测
 
-本工具的差异**只在这四件事**：图区裁成文件、图注配到图上、每段带页码、扫描件自动 OCR。
+- `python scripts/nb_case_runner.py --pdf examples/demo.pdf --out <tmp> --work <tmp>`
+  → `state=success`、候选引文 7 句 / 4 节（引言/方法/结果/结论）、`verify.pass_rate=1.0`、
+  退出码 0，`result.json` 五块齐全。
+- 与 `nb_verify --result` 的单文件形态共用同一套 `build_case_result` 五块结构，字段名一致。
 
-如果任务只是「PDF → 纯文本」，pdfplumber 更快（1.8s vs 6.9s）、更小（21 MB vs 57 MB），用它是正确的。**不吹「全面超越」**——只在这四件事上有价值。
+### 14.4 提交前补齐清单（本次）
 
-### 耗时口径：慢的这 2–3 倍花在哪
-
-拿 Guo 2025（11 页）拆开看，6.9s 中的大头不是文本抽取：
-
-| 步骤 | 主要成本 | 能不能省 |
-|---|---|---|
-| `get_text()` 抽文本块 | 几十毫秒 | — |
-| `get_images()` 列位图 + 按面积/位置过滤 logo/装饰线 | 几十毫秒 | `--no-figures` 可整段跳过 |
-| **把每个图区按 300 dpi 渲染成 PNG** | **单页 0.3–0.8s，8 张图合计约 4–5s** | `--dpi 150` 减半；`--no-figures` 全免 |
-| 图注识别 + 同页同栏纵向最近配对 | 每页 10–30ms | — |
-
-关掉图表处理（`--no-figures`）后耗时回落到与 pymupdf4llm 同一量级（都只做文本 + 段落拼装）。所以「2–3 倍」不是解析器本身慢，是**额外做了通用工具不做的那件事**，并且这件事的主要开销是 PNG 编码。用 `--dpi 150` 可以把它压到 1.5 倍左右，代价是图在投影上会糊。
-
-## 汇总
-
-| 指标 | 结果 |
+| 缺口 | 处理 |
 |---|---|
-| 图注配对（9 篇论文） | **139/142（97.9%）** |
-| 图区识别 | 142 个图区全部裁出（8+14+5+24+34+12+9+12+24），无误把扫描底图当插图 |
-| 配对失败 | 3 个：2 个是 Xing 2020 首页图形摘要（原文无图注），1 个是 Chen 2002 整版插图页（已正确标注「图注可能在前一页」） |
-| 表格可信度 | 25 个候选中仅少数过阈值，且多为误判 → **表格基本不可用** |
-| 文本质量 | recall ≥0.844、precision ≥0.894（OCR 自身误差占主要部分） |
-| OCR 回退 | Windows 3/3 成功；无 OCR 后端时明确告警不静默 |
-| 跨平台 | 文本解析不依赖平台；OCR 按平台自动挑后端 |
-| 横向对比（图注配对） | 本工具 66/66（Guo+严旭+Karma），pymupdf4llm 0/66，pdfplumber 0/66 |
-| 横向对比（页码保留） | 本工具逐段标注 3,032 处（232+1,968+832），两个通用工具均为 0 |
-| 横向对比（扫描件） | 本工具 2,603 字，pymupdf4llm 6 字符，pdfplumber 0 字符 |
-| 安装体积 | 本工具 + pymupdf==1.24.14 为 **57 MB / 零额外依赖**；MinerU 267 MB、marker 287 MB |
-
-结论：**图与图注这条链路是可靠的，表格这条链路不可靠。** 这也是 SKILL.md 里反复强调「表格数字必须回原文」的原因。
-
-
-## 14. 案例结构化结果与最小调用示例（对应比赛交付要求）
-
-### 14.1 `.result.json` 的由来
-
-交付要求里有一条：每个案例要返回一份结构化结果，必含 **输入标识 / 主结果 / 证据与来源定位 / 运行状态 / 不确定性** 五块。
-原来的 `.json` 是「解析产物」，不是「案例结果」—— 它没有 sha256、没有状态判定、没有不确定性清单。
-所以新增 `<stem>.result.json`，与原有三份产物并存，不改动任何既有输出。
-
-### 14.2 设计约束：只做映射，不做新判断
-
-`build_case_result()` 的每个字段都从 `report` / `blocks` / `figure_records` 里取，
-**不重新判定**。理由：如果结果 JSON 自己算一遍状态，就会出现「结果说 success、报告里有 3 条警告」这种自相矛盾。
-
-### 14.3 两次自查出来的矛盾（都是先写完才发现的）
-
-| # | 症状 | 根因 | 修法 |
-|---|---|---|---|
-| 1 | 扫描件判成 `success` | 只看「有没有抽出文本」，没区分「文本层拿的」和「OCR 认的」 | OCR 页一律降为 `partial` |
-| 2 | 状态说「需人工核对」，但 `uncertainty` 是空的 | 降级逻辑没同步补不确定性条目 | 每页 OCR 补一条 `ocr_text` |
-
-第 2 条尤其值得记：**状态字段和不确定性清单必须由同一处逻辑产出**，否则它们会互相打架。
-
-### 14.4 三种状态与「三类失败」的对应
-
-交付要求说「材料缺失、无法判断、运行失败要分别说明」，落到本工具：
-
-| 情形 | 本工具的表示 |
-|---|---|
-| 有内容但部分缺失/低可信（材料缺失） | `status.state = partial` + `uncertainty.items` 逐条 |
-| 全部页无文本层且 OCR 失败（无法判断） | `status.state = unreadable`，且明说「不能当已解析成功」 |
-| 文件打不开、损坏、加密（运行失败） | 退出码 2 + 中文错误，不产 `.result.json` |
-
-### 14.5 实测
-
-- `examples/demo.pdf`（随包 2 页自造样例）→ `state=success`、`uncertainty.count=1`（表格低可信）、`evidence.items` 5 条、`main_result` 15 块 / 4 节 / 1 图区 / 1 配对。
-- 扫描件 `scan3.pdf`（3 页零文本层）→ `state=partial`、`uncertainty.count=3`（三条 `ocr_text`）、`ocr_backend=Windows.Media.Ocr`。
-- selftest 新增第 12 项检查「.result.json 存在 + 五个必填块 + state 合法 + evidence 非空 + sha256 存在」→ **18/18**（后续加入 Harbor 契约两项，现为 **22/22**）。
-
-### 14.6 顺手修掉的一处自相矛盾
-
-`status.ocr_backend` 原本无条件写 `report["ocr_backend"]`，而该字段在解析一开始就被探测填上了（写的是「这台机器能用的后端」）。
-结果：**一份全部页有文本层、根本没走 OCR 的 PDF，结果 JSON 里也写着 `ocr_backend: "Windows.Media.Ocr"`**，
-而同一份运行的质量报告写的是「OCR 后端: 未使用」。两处打架。
-
-改法：`"ocr_backend": report.get("ocr_backend") if ocr_pages else None`，即**只有真的调用了 OCR 才填后端名**。
-`ocr_backends_available`（本机有哪些后端可选）保留为始终可见，这两件事不是一回事。
-改完后 `examples/demo_out/demo.result.json` 里 `ocr_backend` 正确变成 `null`。
----
-
-## 14. Harbor 运行契约适配（比赛平台）
-
-### 为什么加这一节
-题面（阅读01｜文献文档解析）的「Harbor技术提交约定」明确写了两条本包原先没有的东西：
-
-- `Create /app/submission/SKILL.md and any required text resources`，评测方把 Skill 装到 `/skills/weekly-skill`；
-- `At execution time original input is /input/case.json and task.md`，产物落 `/app/output`，
-  `including result.json with all original output_contract fields and case_id`；
-- 第 83 行：`Resource entry point: environment/resources.yaml`。
-
-原先的包只有 `mp_parse.py 论文.pdf -o 输出目录` 这一种调用方式，平台无法据此加载执行。补了三样东西。
-
-### 14.1 `scripts/mp_case_runner.py`（新增，约 260 行）
-职责单一：找 PDF → 调 `mp_parse.parse()` → 组装并写 `result.json`。**解析逻辑一行没重写。**
-
-- `find_pdf_in_case(case_obj, search_dirs)`：先按已知键名（`pdf` / `pdf_path` / `pdfPath` /
-  `document` / `document_path` / `doc` / `file` / `file_path` / `input` / `source` / `url` / `path`）
-  逐个试，再试任何以 `.pdf` 结尾的字符串，最后扫 `/input` 目录。
-- **刻意不扫 `os.getcwd()`**：容器里当前目录可能有一堆无关文件，拿错 PDF 比找不到更糟
-  —— 那会产出一份「看着成功、内容完全错」的解析。这个坑是实测踩出来的：
-  第一次跑「缺 PDF」用例，它在 `D:\ds` 下扫到了我自己的 PPT 源 PDF，
-  解析出 **98 个图区、state=partial**，完全不合预期。
-- `case_id` 依次取 `case_id` / `caseId` / `id` / `name` / `case`，都没有就用 `case.json` 的文件名。
-- 四种失败分开成四个 `status.state`：`success` / `partial` / `unreadable` / `refused` / `error`，
-  不会糊成一个「失败」。`refused` 的退出码是 2，`error` 非 0，其余 0。
-
-### 14.2 `environment/resources.yaml`（新增）
-题面点名的资源入口。声明 bundled 文件（相对 `environment/`）、镜像里预装的运行时
-（python 版本、`pymupdf==1.24.14`、三平台 OCR 能力）、输入输出约定、预算（本 Skill 全程
-**0 次模型请求、不联网、不需要 GPU、不需要 API key**）与规模自查。
-
-### 14.3 `SKILL.md` 新增「在 Harbor 评测环境里跑」整节
-写清五步里做哪四件、不做哪件，附 `status.state` 五值表与退出码。
-
-### 14.4 selftest 加四项（18 → 22）
-| 检查 | 判据 |
-|---|---|
-| Harbor 契约文件齐全 | `scripts/mp_case_runner.py` + `environment/resources.yaml` 都在 |
-| `mp_case_runner.py --help` | 退出码 0 |
-| Harbor 端到端 `case.json→result.json` | `case_id` 正确、`state ∈ {success, partial}`、`uncertainty` 是 dict、`output/parsed/` 存在 |
-| 缺 PDF 时如实拒绝 | `state == "refused"`，退出码 2 |
-
-### 14.5 端到端实测（本机 Windows，pymupdf 1.24.14）
-
-| 输入 | 页数 | 耗时 | state | 文本块 | 章节 | 图区/配对 | 表格 |
-|---|---|---|---|---|---|---|---|
-| 期刊论文（Adv. Sci. 11 页，英文单栏，5.2 MB） | 11 | 7.2 s | `success` | 232 | 9 | 8/8 | 0 |
-| 双栏 PRE（Phys. Rev. E 27 页，0.56 MB） | 27 | 12.1 s | `success` | 832 | 8 | 24/24 | 9（全低可信） |
-| 中文硕论（69 页，4.77 MB） | 69 | 20.2 s | `success` | 1,968 | 48 | 34/34 | 8（全低可信） |
-| 随包 `examples/demo.pdf`（2 页） | 2 | 1.1 s | `success` | 15 | 4 | 1/1 | 1（低可信） |
-| 没有 PDF 的 case.json | — | 0.2 s | `refused` | — | — | — | — |
-
-三个真实案例的耗时都远低于题面给的 900 秒预算，且**没有一次模型请求**。
-
-### 14.6 另一个真 bug：success 掩盖了低可信表格
-跑完 demo 发现 `state=success`、`uncertainty.count=1`（`table_low_confidence`），
-但 `status.note` 只说「全部 2 页解析完成，15 个文本块、1 个图区均已定位」——
-**表格没抽出数值这件事没进 note**。改法：`success` 分支里补一句
-「另有 N 张表因小数点在 PDF 里是独立文本层（或排版非标准表），只输出了指针、未回写单元格，
-数值请回原文核对。」改完后 note 与 uncertainty 对得上。
+| 缺 `environment/resources.yaml` | 新建，`entrypoint: ../scripts/nb_case_runner.py`，bundled 8 项，runtime 声明 pymupdf 1.24.14 |
+| 缺 Harbor 入口 | 新建 `scripts/nb_case_runner.py`（268 行结构同 A 的 `mp_case_runner.py`） |
+| 缺 `requirements.txt` | 新建，锁 `pymupdf==1.24.14` |
+| 缺 `GITHUB_URL.txt` / `README.md` | 新建（URL 指向公开仓库，第二行 `SKILL.md`） |
+| `最小调用示例.md` 中文名 | 改名 `MINIMAL_EXAMPLES.md`，SKILL.md 引用同步改 |
