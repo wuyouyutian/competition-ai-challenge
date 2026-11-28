@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 解析产物（体积大，且属于运行输出而非源码）
+_bench_out/
+_ocr_out/
+*.verify.txt
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
