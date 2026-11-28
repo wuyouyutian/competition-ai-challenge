@@ -1,0 +1,1 @@
+The corrosion behavior of AlCoCrFeNi2.1 eutectic high-entropy alloy was investigated in 0.5 M H2SO4 solution. Micro-galvanic corrosion between Cr-rich FCC and Al-rich BCC phases accelerated localized dissolution [1,2]. The corrosion current density decreased by 53% after Nb micro-alloying [3].
