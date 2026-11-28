@@ -1,0 +1,18 @@
+{
+  "papers": [
+    {
+      "source_id": "doc1",
+      "doi": "10.0000/example.primary",
+      "title": "Synthetic Paper One (示意)",
+      "authors": ["A. Author", "B. Author"],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "doc2",
+      "doi": "10.0000/example.secondary",
+      "title": "Synthetic Paper Two (示意)",
+      "authors": ["C. Author"],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

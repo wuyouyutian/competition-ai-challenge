@@ -1,0 +1,7 @@
+{
+  "queries": [
+    {"id": "q1", "question": "哪些方法/工艺与 LDED 直接相关？", "type": "neighborhood", "name": "LDED"},
+    {"id": "q2", "question": "所有『指标』类实体及其关系？", "type": "type_filter", "node_type": "指标"},
+    {"id": "q3", "question": "LDED 与腐蚀电流密度之间是否存在证据链？", "type": "path", "source": "LDED", "target": "腐蚀电流密度"}
+  ]
+}
