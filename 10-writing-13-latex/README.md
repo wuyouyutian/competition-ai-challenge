@@ -42,7 +42,7 @@ python scripts/render_preview.py draft.md -o output/preview.html
 - **编译（无 TeX 的环境）**：报告 `ENGINE_NOT_FOUND`，给出 `xelatex → bibtex → xelatex ×2` 与 `tectonic` 两种命令；不生成 PDF，也不声称成功。
 - **案例入口**：`case_runner.py` 读 `case.json`，把 `case_id` 与 `output_contract` 的每个字段回填进 `result.json`；缺字段写进 `unreported` 并把状态降为 `partial`。
 - **预览**：生成独立 HTML 预览，可在无 TeX 环境下复核结构。
-- **报错定位**：用 `tests/logs/filelineerror.log`（6 条错误、同一根因出现三次）实测，报告归并为 4 个根因、给出 `\usepackage{booktabs}` 等可照抄修复，并提示「其中 5 条错误可由补上对应宏包一次性消除」。用假引擎驱动失败/部分成功/成功三条分支，14/14 断言通过。
+- **报错定位**：用 `tests/logs/filelineerror_log.txt`（6 条错误，其中同一根因出现三次）实测，报告归并为 4 个根因、给出 `\usepackage{booktabs}` 等可照抄修复，并提示「其中 5 条错误可由补上对应宏包一次性消除」。用假引擎驱动失败/部分成功/成功三条分支，15/15 断言通过。
 - **回归测试**：`bash tests/run_test.sh` 覆盖转换、静态检查、编译三条分支（含假引擎）、案例入口、结果信封、重复运行、压力用例、模板分支与静态检查负例；本轮实测全部通过。
 
 ## 边界与限制
