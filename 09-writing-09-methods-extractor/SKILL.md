@@ -196,7 +196,7 @@ python scripts/methods_extract.py --text-file section.txt \
 
 | 用例 | 结果 |
 |---|---|
-| `python selftest.py` | **27/27**（原 14 项 + 材料解析 / 冲突判定 / 等价值 / 复现清单 / 无材料不假装核对 / 冲突降级 6 项 + 类目归一 / 叶键判定 / 区间拆分 / 真冲突不被吞 / 字符串不判冲突 / 区间尺寸对上 / passes 不误报 7 项） |
+| `python selftest.py` | **28/28**（原 14 项 + 材料解析 / 冲突判定 / 等价值 / 复现清单 / 无材料不假装核对 / 冲突降级 6 项 + 类目归一 / 叶键判定 / 区间拆分 / 真冲突不被吞 / 字符串不判冲突 / 区间尺寸对上 / passes 不误报 7 项 + `run_log.txt` 按文件名识别为日志 1 项） |
 | 合成案例（章节 + `config.json` + `run_log.txt` + `train.py`） | 3 个材料文件解析出 19 个键；对齐 **6 一致 / 1 冲突 / 7 正文漏写**；复现清单 7 项，4 项有来源 |
 | 冲突用例：配置 `feed_rate: 6`、正文 `5 mm/h` | 判**冲突**，`run_status` 降 `partial`，`uncertainty` 记 `param_conflict` |
 | 等价值：配置 `2.5e-3`、正文 `2.5×10-3 Pa` | 判**一致**（上标丢失不误报） |
@@ -249,7 +249,7 @@ methods-extractor/
 ├── requirements.txt
 ├── scripts/methods_extract.py      # 定位/抽参/覆盖/回溯/结果信封
 ├── scripts/material_align.py       # 配置·日志·代码解析、参数对齐、复现清单
-├── selftest.py                     # 自检（27 项断言，不需要 PDF）
+├── selftest.py                     # 自检（28 项断言，不需要 PDF）
 ├── tests/test-log.md               # 测试记录
 └── examples/
     ├── README.md                   # 示例说明（合成数据，非测评答案）
