@@ -1,0 +1,13 @@
+{
+  "case_id": "example-001",
+  "output_contract": {
+    "refs_bib": "更新后的文献库文件",
+    "audit": "引用一致性审计报告",
+    "fix_plan": "编号与重复条目的改稿说明"
+  },
+  "materials": {
+    "refs_file": "input/refs.txt",
+    "body": "input/body.txt"
+  },
+  "note": "示例 manifest（合成数据，非平台正式案例）；输出为示意，不是测评答案"
+}

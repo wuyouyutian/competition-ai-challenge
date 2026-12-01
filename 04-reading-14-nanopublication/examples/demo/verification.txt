@@ -1,0 +1,41 @@
+=== 逐条核对 ===
+[PASS] L3 p1  提纯效率的提升与 (012) 择优取向有关，因为该取向降低杂质吸附
+      p1 命中（1 段）
+[PASS] L4 p1  杂质含量随区熔速率升高而下降（ICP-MS 确认）
+      p1 命中（1 段）
+[PASS] L5 p1  采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为
+      p1 命中（1 段）
+[PASS] L6 p2  相场模拟表明界面结构与晶粒竞争导致取向转变
+      p2 命中（1 段）
+[PASS] L7 p2  每根铸锭区熔三次，速率 5 mm/h
+      p2 命中（1 段）
+[PASS] L8 p2  定向凝固前在 723 K 保温 2 小时
+      p2 命中（1 段）
+[PASS] L9 p2  杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw
+      p2 命中（1 段）
+[PASS] L10 p3  三道次后 (012) 织构占比由 12% 升到 68%
+      p3 命中（1 段）
+[PASS] L11 p3  Pb 的偏析系数由 0.08 降到 0.03
+      p3 命中（1 段）
+[PASS] L12 p3  DFT 给出 Pb 在 (012) 上的吸附能为 -0.42 eV
+      p3 命中（1 段）
+[PASS] L13 p3  同一计算给出 (001) 上的吸附能为 -0.11 eV
+      p3 命中（1 段）
+[PASS] L14 p3  定向凝固过程中晶粒竞争抑制 (001) 晶粒长大
+      p3 命中（1 段）
+[PASS] L15 p3  表 1 列出所有铸锭的残余杂质水平
+      p3 命中（1 段）
+[PASS] L16 p4  三次区熔后达到 6N7 纯度
+      p4 命中（1 段）
+[PASS] L17 p4  作者认为该框架可迁移到其他碲基体系
+      p4 命中（1 段）
+[PASS] L18 p2  实验在氢气氛下进行，装料 200 g
+      p2 命中（1 段）
+[PASS] L19 p4  论文建立了超纯碲的构效关系
+      p4 命中（1 段）
+[FAIL] L20 p3  这篇文章还做了 1200 K 的退火实验
+      引文在 p3 查无：Annealing at 1200 K for 48 h was additionally performed.
+[FAIL] L21 p4  样品纯度达到 7N
+      引文在 p4 查无：The final purity reached 7N.
+[FAIL] L22 p2  作者测了 15 种杂质元素
+      引文在 p2 查无：Fifteen impurity elements were quantified in total.

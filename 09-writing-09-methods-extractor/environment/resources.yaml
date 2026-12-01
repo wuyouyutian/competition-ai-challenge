@@ -1,0 +1,75 @@
+# environment/resources.yaml
+#
+# 题面运行契约：「Resource entry point: environment/resources.yaml. Bundled files are
+# relative to that directory; declared preinstalled runtime paths describe the pinned image.」
+
+schema: methods-extractor/resources/1
+name: methods-extractor
+version: 1.1.0
+description: 方法与实验章节写作（定位章节、抽参数与设备、六要素覆盖、数字回溯、带页码候稿）
+entrypoint: ../scripts/methods_extract.py     # 读 /input/case.json，写 /app/output/result.json
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-definition
+    required: true
+  - path: ../scripts/methods_extract.py
+    role: entrypoint-script        # 定位/抽参/覆盖/回溯/结果信封
+    required: true
+  - path: ../requirements.txt
+    role: dependency-declaration
+    required: false
+  - path: ../selftest.py
+    role: self-check               # 14 项断言，不需要 PDF
+    required: false
+  - path: ../tests/test-log.md
+    role: test-record
+    required: false
+  - path: ../examples/case.json
+    role: example-manifest
+    required: false
+  - path: ../examples/input/section.txt
+    role: example-input
+    required: false
+
+runtime:
+  python: ">=3.9"
+  python_packages:
+    - name: pymupdf
+      version: ">=1.24,<3"
+      required: false
+      note: 首选 PDF 文本层读取；缺失时自动回退 pdftotext
+  system_tools:
+    - name: pdftotext            # poppler-utils
+      required: false
+      note: pymupdf 缺失时的 PDF 回退；与 pymupdf 至少有一个即可
+  declared_preinstalled: []
+
+io:
+  input: /input/case.json (+ task.md 与稿件)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - result.json
+    - methods.json
+    - methods.csv
+    - methods_draft.md
+    - report.txt
+    - change_report.md
+
+supported_inputs:
+  manuscripts: [".pdf（需文本层）", ".txt", ".md", ".tex"]
+supported_sections:
+  - "Experimental Section / Experimental Procedures / Materials and Methods（英文）"
+  - "实验设备与实验方法 / 材料与方法 / 实验方法（中文）"
+  - "`--section` 可指定任意标题关键词"
+elements_checked: [步骤, 实验设置, 参数, 数据集/样品, 对照/重复, 复现与限制]
+not_supported:
+  - "综述/纯模拟/纯理论论文：明确拒绝（undetermined），不产出空参数表"
+  - "扫描件（零文本层）：需先 OCR，或用 --text-file 喂文本"
+  - "无单位描述的定性方法（“高温下缓慢熔化”）：不会变成参数"
+
+limits_note: >
+  随包文本文件 11 个、合计约 70 KB、最大单文件 scripts/methods_extract.py 约 37 KB，
+  均低于 50 个 / 500 KB / 2 MB 上限；无软链接、无二进制。

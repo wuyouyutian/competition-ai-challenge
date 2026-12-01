@@ -1,0 +1,6 @@
+=== Nanopublication 生成 ===
+note: auto_note.md
+paper: pages.txt
+paper_uri: urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418 (sha256-urn)
+条目: 5　PASS: 5　FAIL: 0　跳过: 0
+输出 TriG: 5 个 nanopublication

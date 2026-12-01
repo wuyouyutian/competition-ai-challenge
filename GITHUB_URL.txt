@@ -1,2 +1,2 @@
 https://github.com/wuyouyutian/competition-ai-challenge
-SKILL.md
+README.md

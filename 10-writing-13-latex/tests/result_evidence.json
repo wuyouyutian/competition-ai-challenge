@@ -1,0 +1,9 @@
+[
+  {
+    "claim": "引用键已定义",
+    "locator": {
+      "field": "refs.bib",
+      "section": "引用检查"
+    }
+  }
+]

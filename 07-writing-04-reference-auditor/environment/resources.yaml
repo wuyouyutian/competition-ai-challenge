@@ -1,0 +1,83 @@
+# environment/resources.yaml
+#
+# 题面运行契约：「Resource entry point: environment/resources.yaml. Bundled files are
+# relative to that directory; declared preinstalled runtime paths describe the pinned image.」
+
+schema: reference-auditor/resources/1
+name: reference-auditor
+version: 1.1.0
+description: 参考文献与引用一致性审计（解析文献表、扫正文引用、去重、编号重排、BibTeX/RIS 互转）
+entrypoint: ../scripts/case_runner.py          # 平台入口：读 /input/case.json，写 /app/output/result.json
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-definition
+    required: true
+  - path: ../scripts/case_runner.py
+    role: entrypoint-script        # case.json -> 材料发现 -> 审计 -> result.json
+    required: true
+  - path: ../scripts/ref_audit.py
+    role: core-engine              # 解析 / 引用扫描 / 去重 / 重排 / 结果信封
+    required: true
+  - path: ../requirements.txt
+    role: dependency-declaration
+    required: false
+  - path: ../selftest.py
+    role: self-check               # 13 项断言，不依赖 PDF
+    required: false
+  - path: ../tests/test-log.md
+    role: test-record
+    required: false
+  - path: ../examples/input/refs.txt
+    role: example-input
+    required: false
+  - path: ../examples/input/body.txt
+    role: example-input
+    required: false
+  - path: ../examples/case.json
+    role: example-manifest
+    required: false
+
+runtime:
+  python: ">=3.9"
+  python_packages:
+    - name: pymupdf
+      version: ">=1.24,<3"
+      required: false
+      note: 首选 PDF 文本层读取；缺失时自动回退 pdftotext
+  system_tools:
+    - name: pdftotext            # poppler-utils
+      required: false
+      note: pymupdf 缺失时的 PDF 回退；与 pymupdf 至少有一个即可
+  declared_preinstalled: []      # 无私有运行时依赖
+
+io:
+  input: /input/case.json (+ task.md 与稿件/文献库)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - result.json
+    - refs.json
+    - refs.bib
+    - references.md
+    - audit.txt
+    - fix_plan.md        # --fix
+    - refs_fixed.txt     # --fix
+    - refs_fixed.bib     # --fix
+    - body_fixed.txt     # --fix
+
+supported_inputs:
+  manuscripts: [".pdf（需文本层）", ".txt", ".md", ".tex"]
+  reference_libraries: [".bib (BibTeX)", ".ris (RIS)", "编号文献表纯文本"]
+supported_styles:
+  citation: ["[n]", "[n-m]", "[n,m]"]
+  reference_list: ["[n] …", "1. …", "GB/T 7714 条目", "Wiley/IEEE 无类型标记条目"]
+not_supported:
+  - "作者-年份制正文（(Author, 2020)）：只导出文献表，记 partial"
+  - "扫描件（零文本层）：需先 OCR"
+  - "LaTeX \\cite{} 命令式引用：仅审计文献表"
+
+limits_note: >
+  随包文本文件 19 个、合计约 199 KB、最大单文件 examples/yanxu-thesis/refs.json 约 54 KB，
+  均低于 50 个 / 500 KB / 2 MB 上限；无软链接、无二进制。

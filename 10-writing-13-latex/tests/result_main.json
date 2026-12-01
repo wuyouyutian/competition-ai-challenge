@@ -1,0 +1,16 @@
+{
+  "tex_path": "work/main.tex",
+  "bib_path": "work/refs.bib",
+  "lint": {
+    "fail": 0,
+    "warn": 0
+  },
+  "compile": {
+    "state": "ENGINE_NOT_FOUND",
+    "pdf": false,
+    "commands": [
+      "xelatex -interaction=nonstopmode main.tex",
+      "tectonic main.tex"
+    ]
+  }
+}

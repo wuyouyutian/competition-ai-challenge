@@ -1,0 +1,44 @@
+{
+  "topic": "Nb 微合金化对 AlCoCrFeNi2.1 微电偶腐蚀机制的影响",
+  "claims": [
+    {
+      "id": "s1",
+      "move": "M1_territory",
+      "claim": "共晶高熵合金兼具强度与塑性协同",
+      "evidence": [
+        {
+          "key": "ref1",
+          "text": "Eutectic high-entropy alloys show promising strength-ductility synergy [1]."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "move": "M2_gap",
+      "claim": "AlCoCrFeNi2.1 的硫酸腐蚀机制仍不清楚",
+      "evidence": [
+        {
+          "key": "ref2",
+          "text": "Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1 [2]."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "move": "M3_purpose",
+      "claim": "本文研究 Nb 微合金化对该腐蚀机制的影响",
+      "evidence": []
+    },
+    {
+      "id": "s4",
+      "move": "M0_related_work",
+      "claim": "已有工作报道了硫酸介质中的微电偶腐蚀，但未涉及 Nb 微合金化的影响",
+      "evidence": [
+        {
+          "key": "ref2",
+          "text": "Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1."
+        }
+      ]
+    }
+  ]
+}

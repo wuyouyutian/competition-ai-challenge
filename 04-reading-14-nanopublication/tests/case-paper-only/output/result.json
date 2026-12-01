@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T04:45:10Z",
+  "skill": "nanopub-builder",
+  "case_id": "reading14-r2-paper-only",
+  "output_contract": {
+    "trig": "TriG 文件",
+    "count": "PASS 断言条数",
+    "assertions_json": "完整断言 JSON"
+  },
+  "input": {
+    "note": "auto_note.md",
+    "paper": "pages.txt",
+    "paper_sha256": "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418",
+    "paper_bytes": 235
+  },
+  "run_status": {
+    "state": "success",
+    "label": "成功",
+    "reason": "全部 5 条断言核对通过并生成 TriG。",
+    "human_takeover": [],
+    "legacy_status": "success"
+  },
+  "main_result": {
+    "entry_count": 5,
+    "pass_count": 5,
+    "fail_count": 0,
+    "trig_count": 5,
+    "skipped_count": 0,
+    "review_count": 0,
+    "paper_uri": "urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418",
+    "paper_uri_kind": "sha256-urn",
+    "paper_meta": {
+      "title": "Synthetic alloy evidence for runtime verification",
+      "year": "2026",
+      "doi": "",
+      "authors": "",
+      "venue": "",
+      "sha256": "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418",
+      "source": "case.json"
+    },
+    "assertions_json": "nanopubs.json",
+    "trig": "nanopubs.trig.txt",
+    "verification": "verification.txt",
+    "report": "report.txt"
+  },
+  "evidence": {
+    "count": 5,
+    "items": [
+      {
+        "claim": "Alloy alpha increases electrical conductivity",
+        "locator": {
+          "page": 1,
+          "charStart": 9,
+          "charEnd": 54,
+          "sourceCharStart": 9,
+          "sourceCharEnd": 91,
+          "line": 1
+        },
+        "quote": "Alloy alpha increases electrical conductivity",
+        "sourceSentence": "Alloy alpha increases electrical conductivity; Alloy beta decreases open porosity.",
+        "atomicity": {
+          "status": "split-clause",
+          "strategy": "independent-clause-boundary",
+          "reviewRequired": false
+        },
+        "status": "PASS",
+        "spo": {
+          "subject": "Alloy alpha",
+          "relation": "increases",
+          "object": "electrical conductivity",
+          "relationSource": "keyword",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "Alloy beta decreases open porosity.",
+        "locator": {
+          "page": 1,
+          "charStart": 56,
+          "charEnd": 91,
+          "sourceCharStart": 9,
+          "sourceCharEnd": 91,
+          "line": 2
+        },
+        "quote": "Alloy beta decreases open porosity.",
+        "sourceSentence": "Alloy alpha increases electrical conductivity; Alloy beta decreases open porosity.",
+        "atomicity": {
+          "status": "split-clause",
+          "strategy": "independent-clause-boundary",
+          "reviewRequired": false
+        },
+        "status": "PASS",
+        "spo": {
+          "subject": "Alloy beta",
+          "relation": "decreases",
+          "object": "open porosity",
+          "relationSource": "keyword",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "Alloy gamma increases hardness",
+        "locator": {
+          "page": 1,
+          "charStart": 92,
+          "charEnd": 175,
+          "sourceCharStart": 92,
+          "sourceCharEnd": 175,
+          "line": 3
+        },
+        "quote": "Alloy gamma increases hardness and decreases ductility during rapid solidification.",
+        "sourceSentence": "Alloy gamma increases hardness and decreases ductility during rapid solidification.",
+        "atomicity": {
+          "status": "split-shared-subject",
+          "strategy": "shared-subject-restoration",
+          "reviewRequired": false
+        },
+        "status": "PASS",
+        "spo": {
+          "subject": "Alloy gamma",
+          "relation": "increases",
+          "object": "hardness",
+          "relationSource": "keyword",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "Alloy gamma decreases ductility during rapid solidification.",
+        "locator": {
+          "page": 1,
+          "charStart": 92,
+          "charEnd": 175,
+          "sourceCharStart": 92,
+          "sourceCharEnd": 175,
+          "line": 4
+        },
+        "quote": "Alloy gamma increases hardness and decreases ductility during rapid solidification.",
+        "sourceSentence": "Alloy gamma increases hardness and decreases ductility during rapid solidification.",
+        "atomicity": {
+          "status": "split-shared-subject",
+          "strategy": "shared-subject-restoration",
+          "reviewRequired": false
+        },
+        "status": "PASS",
+        "spo": {
+          "subject": "Alloy gamma",
+          "relation": "decreases",
+          "object": "ductility during rapid solidification",
+          "relationSource": "keyword",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "Conductivity is increased by alloy delta during annealing.",
+        "locator": {
+          "page": 1,
+          "charStart": 176,
+          "charEnd": 234,
+          "sourceCharStart": 176,
+          "sourceCharEnd": 234,
+          "line": 5
+        },
+        "quote": "Conductivity is increased by alloy delta during annealing.",
+        "sourceSentence": "Conductivity is increased by alloy delta during annealing.",
+        "atomicity": {
+          "status": "single-atomic",
+          "strategy": "single-clause",
+          "reviewRequired": false
+        },
+        "status": "PASS",
+        "spo": {
+          "subject": "alloy delta",
+          "relation": "increases",
+          "object": "Conductivity",
+          "relationSource": "passive-reversed",
+          "reviewRequired": false,
+          "condition": "annealing"
+        }
+      }
+    ],
+    "note": "locator.page 是 PDF 物理页；charStart/charEnd 是所标页范围拼接文本的偏移；sourceChar* 对应完整父句"
+  },
+  "uncertainty": {
+    "items": [
+      {
+        "kind": "string_level_check",
+        "detail": "核对是字符串级：确认引文出现在该页，不判断语义蕴含是否成立；confidence 不是语义概率"
+      }
+    ],
+    "unreported": [
+      "note 缺失，断言行由脚本从摘要/结论自动抽取，需人工审"
+    ]
+  },
+  "artifacts": [
+    "auto_note.md",
+    "nanopubs.json",
+    "nanopubs.trig.txt",
+    "report.txt",
+    "result.json",
+    "verification.txt"
+  ],
+  "run": {
+    "status": "success",
+    "reason": "全部 5 条断言核对通过并生成 TriG。",
+    "exit_code": 0
+  },
+  "result": {
+    "entry_count": 5,
+    "pass_count": 5,
+    "fail_count": 0,
+    "trig_count": 5,
+    "skipped_count": 0,
+    "review_count": 0,
+    "paper_uri": "urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418",
+    "paper_uri_kind": "sha256-urn",
+    "paper_meta": {
+      "title": "Synthetic alloy evidence for runtime verification",
+      "year": "2026",
+      "doi": "",
+      "authors": "",
+      "venue": "",
+      "sha256": "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418",
+      "source": "case.json"
+    },
+    "assertions_json": "nanopubs.json",
+    "trig": "nanopubs.trig.txt",
+    "verification": "verification.txt",
+    "report": "report.txt"
+  },
+  "trig": "nanopubs.trig.txt",
+  "count": 5,
+  "assertions_json": "nanopubs.json"
+}

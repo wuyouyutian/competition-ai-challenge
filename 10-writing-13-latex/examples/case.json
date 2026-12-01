@@ -1,0 +1,15 @@
+{
+  "case_id": "example-001",
+  "draft": "case.md",
+  "references": "refs.json",
+  "title": "示例稿件：共晶高熵合金的微电偶腐蚀",
+  "author": "示例作者",
+  "affiliation": "示例单位",
+  "output_contract": {
+    "tex_path": "main.tex",
+    "bib_path": "refs.bib",
+    "pdf_path": "main.pdf",
+    "lint": "static check",
+    "compile": "compile report"
+  }
+}

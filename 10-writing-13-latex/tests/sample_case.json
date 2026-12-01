@@ -1,0 +1,15 @@
+{
+  "case_id": "selftest-case",
+  "draft": "sample_draft.md",
+  "references": "sample_refs.json",
+  "title": "海洋微生物环境下铌微合金化双相不锈钢腐蚀机制研究",
+  "author": "Wang Y, Wei L",
+  "affiliation": "School of Materials Science, Harbin Institute of Technology",
+  "output_contract": {
+    "tex_path": "main.tex",
+    "bib_path": "refs.bib",
+    "pdf_path": "main.pdf",
+    "lint": "static check",
+    "compile": "compile report"
+  }
+}

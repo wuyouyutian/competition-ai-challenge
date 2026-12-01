@@ -1,0 +1,601 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper2-en-microgalvanic.pdf",
+  "title": "Corrosion mechanism of eutectic high-entropy alloy induced by",
+  "stats": {
+    "sentences": 46,
+    "by_move": {
+      "M1_territory": 32,
+      "M5_finding": 1,
+      "M2_gap": 5,
+      "M0_related_work": 4,
+      "M3_purpose": 1,
+      "M4_method": 3
+    }
+  },
+  "moves": [
+    {
+      "id": "m001",
+      "chunk": "c000",
+      "section": "Front matter",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "Corrosion Science 206 (2022) 110525",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m002",
+      "chunk": "c002",
+      "section": ", Weimin Qin",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut für Eisenforschung, Max-Planck Str. 1, D-40237 Düsseldorf, Germany ARTICLE INFO Keywords: A.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m003",
+      "chunk": "c002",
+      "section": ", Weimin Qin",
+      "sentence_index": 2,
+      "move": "M1_territory",
+      "sentence": "Acid corrosion ABSTRACT The corrosion behavior of AlCoCrFeNi2.1 eutectic high-entropy alloy (EHEA) in aerated 0.5 M H2SO4 solution was investigated.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m004",
+      "chunk": "c002",
+      "section": ", Weimin Qin",
+      "sentence_index": 3,
+      "move": "M1_territory",
+      "sentence": "The initial and long-term corrosion of EHEA were respectively controlled by the micro-galvanic corrosion cells established between Cr-rich FCC (cathode) and Al-rich/Cr-depleted BCC (anode) phases and between the lamellar (anode) and irregular (cathode) regions.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m005",
+      "chunk": "c002",
+      "section": ", Weimin Qin",
+      "sentence_index": 4,
+      "move": "M1_territory",
+      "sentence": "Correspondingly, the main corrosion type of EHEA transformed from the preferential dissolution of BCC phase to the predominant localized corrosion of the whole lamellar region.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m006",
+      "chunk": "c002",
+      "section": ", Weimin Qin",
+      "sentence_index": 5,
+      "move": "M5_finding",
+      "sentence": "EHEA exhibited electrochemical passivation property comparable to 304 L stainless steel and superior corrosion resistance relative to most Al-containing dual-phase HEAs.",
+      "citations": [],
+      "cues": [
+        "\\bexhibited\\b"
+      ]
+    },
+    {
+      "id": "m007",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "The metal engineering structural materials are widely used in human production and life.",
+      "citations": [],
+      "cues": [
+        "\\bwidely used\\b"
+      ]
+    },
+    {
+      "id": "m008",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 2,
+      "move": "M1_territory",
+      "sentence": "Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2].",
+      "citations": [
+        "1,2"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m009",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 3,
+      "move": "M1_territory",
+      "sentence": "High-entropy alloys (HEAs), as a novel class of advanced structural materials due to their unique atomic structure and well comprehensive properties, have attracted much more attention since 2004 [3–9].",
+      "citations": [
+        "3–9"
+      ],
+      "cues": [
+        "\\bhave attracted\\b"
+      ]
+    },
+    {
+      "id": "m010",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 4,
+      "move": "M1_territory",
+      "sentence": "Among these HEAs, eutectic HEAs (EHEAs) with well strength-ductility combination in a wide temperature as well as good liquidity and castability [10–14] are promising candidates for substituting the conventional engineering structural materials in some industrial applications, in which they are normally exposed to Cl- -containing and acidic environment.",
+      "citations": [
+        "10–14"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m011",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 5,
+      "move": "M2_gap",
+      "sentence": "Unfortunately, although their excellent mechanical properties have been widely reported [15–17], there is very limiting understanding of their service performance.",
+      "citations": [
+        "15–17"
+      ],
+      "cues": [
+        "\\balthough\\b"
+      ]
+    },
+    {
+      "id": "m012",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 6,
+      "move": "M1_territory",
+      "sentence": "To date, the corrosion behavior of some types of HEAs has been explored.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m013",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 7,
+      "move": "M1_territory",
+      "sentence": "Like the conventional corrosion resistance alloys such as stainless steel (SS) [18,19], the element Cr promotes the formation of Cr-rich passive films, which as a barrier protects HEAs from the attack of aggressive species (especially for Cl-and H+) [20,21].",
+      "citations": [
+        "18,19",
+        "20,21"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m014",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 8,
+      "move": "M0_related_work",
+      "sentence": "Normally, the single-phase CoCrFeNi HEA exhibits better corrosion resistance than stainless steels in 3.5 wt% NaCl [22] as well as 0.1 [23] or 0.5 M H2SO4 [24] because of its higher Cr content (23.06 wt%).",
+      "citations": [
+        "22",
+        "23",
+        "24"
+      ],
+      "cues": [
+        "\\bin \\[?\\d"
+      ]
+    },
+    {
+      "id": "m015",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 9,
+      "move": "M2_gap",
+      "sentence": "However, the alloy elements that added into CoCrFeNi-based HEAs for the improvement of mechanical properties usually deteriorate the quality of passive films.",
+      "citations": [],
+      "cues": [
+        "\\bhowever\\b"
+      ]
+    },
+    {
+      "id": "m016",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 10,
+      "move": "M0_related_work",
+      "sentence": "[25,26] reported respectively that Al element resulted in thicker and dispersive passive films with more porous Al-oxide, harmful to the corrosion resistance of AlxCoCrFeNi HEAs in sulfuric acid and 3.5 wt% NaCl.",
+      "citations": [
+        "25,26"
+      ],
+      "cues": [
+        "\\breported\\b"
+      ]
+    },
+    {
+      "id": "m017",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 11,
+      "move": "M0_related_work",
+      "sentence": "They found that the (Al, Ni)-rich BCC phase was preferentially corroded compared with the Cr-rich FCC phase.",
+      "citations": [],
+      "cues": [
+        "\\bfound that\\b"
+      ]
+    },
+    {
+      "id": "m018",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 12,
+      "move": "M1_territory",
+      "sentence": "Similar phenomena were also observed for other HEAs [27–29].",
+      "citations": [
+        "27–29"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m019",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 13,
+      "move": "M2_gap",
+      "sentence": "This suggests that the corrosion resistance of EHEAs obviously depend on the protective properties of passive films, while their microstructures and compositions evolution still need to be further studied.",
+      "citations": [],
+      "cues": [
+        "\\bneed to be\\b"
+      ]
+    },
+    {
+      "id": "m020",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 14,
+      "move": "M0_related_work",
+      "sentence": "In addition, the recent research demonstrated BCC phase in AlCoCrFeNi2.1 EHEA was preferentially dissolved selectively in NaCl solution under the action of micro-galvanic corrosion between BCC (anode, Al and Ni enriched) and FCC (cathode, Cr and Co enriched) phases [30].",
+      "citations": [
+        "30"
+      ],
+      "cues": [
+        "\\bdemonstrated\\b"
+      ]
+    },
+    {
+      "id": "m021",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 15,
+      "move": "M1_territory",
+      "sentence": "This micro-galvanic corrosion cell is considered to exist commonly during corrosion of multi-phase HEAs in Cl- -containing or acidic solutions [31–34].",
+      "citations": [
+        "31–34"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m022",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 16,
+      "move": "M1_territory",
+      "sentence": "Different elemental compositions between micro-anode and micro-cathode break the uniformity of passive film, subsequently increase the pitting or localized sensitivity of multi-phase HEAs [26].",
+      "citations": [
+        "26"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m023",
+      "chunk": "c003",
+      "section": "1. Introduction",
+      "sentence_index": 17,
+      "move": "M1_territory",
+      "sentence": "Furthermore, the high concentration of H+ in the acidic",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m024",
+      "chunk": "c004",
+      "section": "1. Introduction",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "Corrosion Science 206 (2022) 110525",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m025",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36].",
+      "citations": [
+        "35,36"
+      ],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m026",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 2,
+      "move": "M2_gap",
+      "sentence": "Although the corrosion behavior of some single-phase HEAs in acidic solutions has been investigated [37,38], the fundamental understanding on the corrosion mechanism of dual-phase EHEA is remain unclear.",
+      "citations": [
+        "37,38"
+      ],
+      "cues": [
+        "\\balthough\\b",
+        "\\bremains? unclear\\b"
+      ]
+    },
+    {
+      "id": "m027",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 3,
+      "move": "M2_gap",
+      "sentence": "In partic ular, the micro-galvanic corrosion behavior as well as its influence on the corrosion mechanism of EHEAs in acidic solution has yet to be clarified.",
+      "citations": [],
+      "cues": [
+        "\\byet\\b",
+        "\\bhas yet to be\\b"
+      ]
+    },
+    {
+      "id": "m028",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 4,
+      "move": "M3_purpose",
+      "sentence": "In this work, we investigated the corrosion behavior of the as-cast AlCoCrFeNi2.1 EHEA in aerated 0.5 M H2SO4 solution by combining macro-electrochemical, micro-electrochemical scanning vibrating elec trode technique (SVET) and surface characterization techniques.",
+      "citations": [],
+      "cues": [
+        "\\bin this (?:work|study|paper)\\b"
+      ]
+    },
+    {
+      "id": "m029",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 5,
+      "move": "M1_territory",
+      "sentence": "The electrochemical property, morphology and composition evolution of the surface film on EHEA were analyzed by electrochemical impedance spectroscopy (EIS), transmission electron microscope (TEM) and X-ray photoelectron spectroscopy (XPS).",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m030",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 6,
+      "move": "M1_territory",
+      "sentence": "Particularly, the micro-galvanic Fig. 1.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m031",
+      "chunk": "c005",
+      "section": "1. Introduction",
+      "sentence_index": 7,
+      "move": "M1_territory",
+      "sentence": "Microstructure and composition of the as-cast AlCoCrFeNi2.1 EHEA: (a) XRD spectra; (b) EBSD phase image (FCC-blue color; BCC-red color); (c) SEM image (inset is the magnified island-like BCC phase) and (d) the corresponding EDS map; (e) bright field TEM (BF-TEM) image of the lamellar BCC phase marked by yellow dot in (c), and (f) the corresponding EDS map of Cr element; (g) High-resolution TEM (HRTEM) image of the NP and BCC phase (upper left and upper right insets are respective the electron-diffraction pattern of BCC phase and NP from fast Fourier transform (FFT); low left inset is the inverse FFT (IFFT) of the BCC/NP interface).",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m032",
+      "chunk": "c006",
+      "section": "1. Introduction",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "Table 1 Compositions of EHEA as well as the FCC phase, BCC phase and nano-precipitate (wt%).",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m033",
+      "chunk": "c006",
+      "section": "1. Introduction",
+      "sentence_index": 2,
+      "move": "M1_territory",
+      "sentence": "Al Co Cr Fe Ni EHEA 8.52 18.61 16.40 17.60 38.80 FCC 3.19 22.90 23.28 24.80 25.82 BCC 22.65 12.98 4.66 11.18 48.52 NPs 3.16 3.91 80.18 10.02 2.75 L.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m034",
+      "chunk": "c006",
+      "section": "1. Introduction",
+      "sentence_index": 3,
+      "move": "M1_territory",
+      "sentence": "Qin Corrosion Science 206 (2022) 110525 3 corrosion effect of this dual-phase EHEA during corrosion was studied by atomic force microscopy (AFM).",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m035",
+      "chunk": "c006",
+      "section": "1. Introduction",
+      "sentence_index": 4,
+      "move": "M1_territory",
+      "sentence": "On the basis, the corrosion mecha nism of EHEA induced by micro-galvanic corrosion effect in sulfuric acid solution was discussed.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m036",
+      "chunk": "c007",
+      "section": "2.1. Materials preparation",
+      "sentence_index": 1,
+      "move": "M4_method",
+      "sentence": "The as-cast AlCoCrFeNi2.1 EHEA was prepared in a vacuum arc melting furnace using Al, Co, Cr, Fe and Ni metals with a purity of 99.99 wt% as raw materials.",
+      "citations": [],
+      "cues": [
+        "\\busing (?:a|an|the)?\\s*(?:[A-Z]{2,}|[a-z]+\\s+microscope)\\b"
+      ]
+    },
+    {
+      "id": "m037",
+      "chunk": "c007",
+      "section": "2.1. Materials preparation",
+      "sentence_index": 2,
+      "move": "M1_territory",
+      "sentence": "To ensure the microstructure and chemical homogeneity, the alloy ingots were remelted at least 5 times in a hemispherical water-cooled Cu mold.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m038",
+      "chunk": "c007",
+      "section": "2.1. Materials preparation",
+      "sentence_index": 3,
+      "move": "M1_territory",
+      "sentence": "Samples with dimension of 10 × 10 × 3 mm3 were cut from the alloy ingot and ground sequentially from 800 to 3000 grit SiC paper, polished by 1 µm diamond suspension.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m039",
+      "chunk": "c007",
+      "section": "2.1. Materials preparation",
+      "sentence_index": 4,
+      "move": "M1_territory",
+      "sentence": "Then, they were cleaned with deionized water, alcohol, and dried with cold air.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m040",
+      "chunk": "c007",
+      "section": "2.1. Materials preparation",
+      "sentence_index": 5,
+      "move": "M1_territory",
+      "sentence": "The electrochemical samples were connected by a copper wire to the back side and sealed in epoxy resin, leaving only one exposed face with a size of 10 × 10 mm2.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m041",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 1,
+      "move": "M1_territory",
+      "sentence": "The phase constitution of EHEA was analyzed by X-ray diffraction (XRD) and electron backscattered diffraction (EBSD).",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m042",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 2,
+      "move": "M4_method",
+      "sentence": "XRD analysis was conducted on a Bruker D8 Advance X-ray diffractometer using Cu Kα radiation with the scanning rate of 4◦/min and 2θ scanning range of 30–100◦.",
+      "citations": [],
+      "cues": [
+        "\\bwas (?:conducted|performed|carried out)\\b",
+        "\\busing (?:a|an|the)?\\s*(?:[A-Z]{2,}|[a-z]+\\s+microscope)\\b"
+      ]
+    },
+    {
+      "id": "m043",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 3,
+      "move": "M4_method",
+      "sentence": "EBSD observation was carried out in a Carl Zeiss GeminiSEM 300 field-emission scanning electron microscope (SEM) with the Oxford Instruments HKLNordlysMax3 EBSD detector.",
+      "citations": [],
+      "cues": [
+        "\\bwas (?:conducted|performed|carried out)\\b"
+      ]
+    },
+    {
+      "id": "m044",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 4,
+      "move": "M1_territory",
+      "sentence": "The sample for EBSD was mechanically polished by 1 µm diamond suspension and then vibra tionally polished by 0.04 µm silica suspension.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m045",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 5,
+      "move": "M1_territory",
+      "sentence": "The microstructure and elemental distribution of EHEA were observed by a field-emission scanning electron microscope (SEM, Sigma 500, Zeiss) equipped with the Oxford energy dispersive X-ray spectrometer (EDS) and a TEM (JEMS F200, JEOL) operated at 200 kV.",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    },
+    {
+      "id": "m046",
+      "chunk": "c008",
+      "section": "2.2. Microstructural characterization",
+      "sentence_index": 6,
+      "move": "M1_territory",
+      "sentence": "The TEM sample was prepar",
+      "citations": [],
+      "cues": [
+        "默认归入背景；需人工确认"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# environment/resources.yaml
+#
+# 题面运行契约（task.md「Harbor 技术提交约定」）：
+#   "Resource entry point: environment/resources.yaml. Bundled files are relative
+#    to that directory; declared preinstalled runtime paths describe the pinned image."
+#
+# bundled 路径均相对本文件（environment/）；runtime 段是依赖声明，不是随包文件。
+
+schema: intro-related-work-writing/resources/1
+name: intro-related-work-writing
+version: 1.1.0
+# 可执行入口：读 /input/case.json，写 /app/output/result.json
+entrypoint: ../scripts/case_runner.py
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-definition
+    required: true
+  - path: ../scripts/case_runner.py
+    role: entrypoint-script        # case.json -> 分块/移动/草稿/核对/result.json
+    required: true
+  - path: ../scripts/doc_extract.py
+    role: text-extraction          # PDF/MD/TXT -> blocks.json
+    required: true
+  - path: ../scripts/chunk_text.py
+    role: chunking                 # blocks.json -> chunks.json（--key 标注文献）
+    required: true
+  - path: ../scripts/extract_moves.py
+    role: cars-moves               # CARS 修辞移动候选
+    required: true
+  - path: ../scripts/build_outline.py
+    role: outline-and-draft        # plan.json -> 大纲 + 草稿
+    required: true
+  - path: ../scripts/ground_check.py
+    role: grounding-check          # 声明能否回到原文（数字 + 字面重合）
+    required: true
+  - path: ../scripts/validate_draft.py
+    role: draft-validation         # 结构/引用键/证据/可读性 + 事实性
+    required: true
+  - path: ../scripts/make_change_report.py
+    role: change-record            # 修改差异、来源映射、人工确认项
+    required: true
+  - path: ../scripts/make_result.py
+    role: result-envelope          # 组装 result.json（case_id + output_contract）
+    required: true
+  - path: ../references/cars_model.md
+    role: method-notes             # 修辞移动定义与段落建议
+    required: true
+  - path: ../references/citation_format.md
+    role: citation-rules
+    required: true
+  - path: ../references/writing_guidelines.md
+    role: style-guide
+    required: false
+  - path: ../references/result_schema.md
+    role: result-contract
+    required: true
+  - path: ../tests/run_test.sh
+    role: self-check               # 一条命令跑完整链路（含正负例）
+    required: false
+
+runtime:
+  python: ">=3.9"
+  python_packages: []              # 全部脚本只用标准库
+  system_tools:
+    - name: pdftotext
+      required: false
+      note: PDF 材料抽取；与 workbuddy-pdf、pypdf 三选一
+    - name: workbuddy-pdf
+      required: false
+    - name: pypdf
+      required: false
+
+io:
+  input: /input/case.json (+ task.md 与论文材料)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - draft.md
+    - outline.md
+    - chunks.json
+    - moves.json
+    - grounding.md
+    - validation.md
+    - change_report.md
+
+notes: >
+  引用只在 keys/refs 中存在的键上成立；每条带 [@key] 的声明都会做事实性核对：
+  声明中的数字必须出现在该文献的原文分块中，字面重合度低于阈值判 FAIL。
+  跨语言材料（原文英文、草稿中文）只核数字与引用键，判 WEAK 并要求人工确认，
+  不假装完成语义核对。
+
+limits_note: >
+  随包文本文件 30 个、合计约 160 KB、最大单文件 scripts/case_runner.py 约 20 KB，
+  均低于 50 个 / 500 KB / 2 MB 上限；无软链接、无二进制。

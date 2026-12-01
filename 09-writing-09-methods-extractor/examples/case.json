@@ -1,0 +1,12 @@
+{
+  "case_id": "example-001",
+  "output_contract": {
+    "draft": "方法章节成稿",
+    "param_table": "参数表",
+    "coverage": "六要素覆盖表"
+  },
+  "materials": {
+    "text_file": "input/section.txt"
+  },
+  "note": "示例 manifest（合成文本，非平台正式案例）；输出为示意，不是测评答案"
+}

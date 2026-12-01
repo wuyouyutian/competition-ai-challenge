@@ -1,0 +1,12 @@
+{
+  "case_id": "stress-01",
+  "draft": "draft.md",
+  "references": "refs.json",
+  "title": "压力测试稿（合成）",
+  "author": "测试作者",
+  "output_contract": {
+    "tex_path": "main.tex",
+    "bib_path": "refs.bib",
+    "pdf_path": "main.pdf"
+  }
+}

@@ -1,0 +1,18 @@
+# material-paper-parser 依赖
+#
+# 只需一个包：PyMuPDF。
+# 锁 1.24.14 —— 单 wheel、零额外依赖、site-packages 约 57 MB。
+# 若装最新版（2.x）会连带 onnxruntime 等 8 个依赖，体积涨到约 91 MB，
+#   而本工具的功能并不依赖 2.x 的新特性（实测两版全文字符数只差 1 个）。
+#
+# 安装：
+#   python -m pip install -r requirements.txt
+#
+# OCR 说明（不是 Python 依赖）：
+#   Windows —— 用系统自带的 Windows.Media.Ocr，需系统装有中文语言包；
+#              且必须由 Windows PowerShell 5.1 调用，PowerShell 7 无 WinRT 投影。
+#   Linux/macOS —— 需另装 tesseract：apt install tesseract-ocr tesseract-ocr-chi-sim
+#                  或 brew install tesseract tesseract-lang
+#   没有 OCR 时，有文本层的 PDF 仍可正常解析，只有扫描件会缺内容并在报告里明说。
+
+pymupdf==1.24.14

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Extract readable blocks (sections, paragraphs, tables, formulas) from PDF/MD/TXT.
+
+Usage:
+    python doc_extract.py INPUT [-o blocks.json] [--max-chars 0] [--quiet]
+
+PDF text extraction uses the first available backend:
+    1) pdftotext -layout   (usually present; what the platform pdf-text-tool wraps)
+    2) workbuddy-pdf CLI   (md format, when present)
+    3) pypdf, if installed
+
+Inputs: .pdf / .docx / .md / .txt. If the platform exposes pdf-text-tool or
+ocr-tool as harness tools, prefer them for extraction / scanned pages.
+
+No third-party package is required when a CLI backend is present.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HEADING_RE = re.compile(
+    r"^\s*(?:#{1,6}\s+|"
+    r"(?:\d+(?:\.\d+)*\.?\s+)(?=[A-Z][A-Za-z])|"
+    r"(?:Abstract|Keywords|References|Acknowledg\w*|Appendix|Supplementary|Conclusions?|"
+    r"Introduction|Methods?|Results?|Discussion)\s*$)"
+)
+NOISE_RE = re.compile(
+    r"(?:Contents lists available at|journal homepage|https?://doi\.org|"
+    r"Received \d|\brxiv\b|©\s*\d{4}|All rights are reserved|J\.\s*\w+\s+et al\.|"
+    r"N\.\s*\w+\s+et al\.\s*/|Corrosion Science(?: \d+)?$|Computer Coupling of Phase Diagrams)"
+)
+CAPTION_RE = re.compile(r"^\s*(?:Fig\.|Figure|Table\s*\d|[A-Z][a-z]+\.\s+\d)")
+FORMULA_RE = re.compile(r"^[^\w]{0,4}[A-Za-z_εΦμ∂∇\u03c9][^A-Za-z]{0,40}=.{1,80}$")
+SECTION_SKIP = {"references", "acknowledgements", "acknowledgments", "appendix", "supplementary"}
+
+
+def run_cmd(cmd: list[str]) -> str:
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise RuntimeError(f"{cmd[0]} failed ({proc.returncode}): {proc.stderr.strip()[:300]}")
+    return proc.stdout
+
+
+def docx_to_text(path: Path) -> str:
+    """Extract paragraph text from a .docx by reading word/document.xml."""
+    import zipfile
+    from xml.etree import ElementTree as ET
+
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    try:
+        with zipfile.ZipFile(path) as zf:
+            xml = zf.read("word/document.xml")
+    except (KeyError, zipfile.BadZipFile) as exc:
+        raise SystemExit(f"Cannot read {path.name} as .docx: {exc}")
+    root = ET.fromstring(xml)
+    out: list[str] = []
+    for para in root.iter(f"{ns}p"):
+        text = "".join(node.text or "" for node in para.iter(f"{ns}t"))
+        text = text.strip()
+        if text:
+            out.append(text)
+    return "\n\n".join(out)
+
+
+def pdf_to_text(pdf: Path) -> str:
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "doc.txt"
+            run_cmd([pdftotext, "-layout", str(pdf), str(out)])
+            return out.read_text(encoding="utf-8", errors="replace")
+    pdf_cli = shutil.which("workbuddy-pdf")
+    if pdf_cli:
+        for prefix in ([pdf_cli], ["sh", pdf_cli]):
+            try:
+                with tempfile.TemporaryDirectory() as td:
+                    out = Path(td) / "doc.md"
+                    run_cmd(prefix + [str(pdf), str(out), "-f", "md", "-q"])
+                    return out.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                continue
+    try:
+        from pypdf import PdfReader  # type: ignore
+    except ImportError:
+        raise SystemExit(
+            "PDF backend unavailable. Install one of: pdftotext, workbuddy-pdf CLI, pypdf."
+        )
+    reader = PdfReader(str(pdf))
+    return "\n\n".join(page.extract_text() or "" for page in reader.pages)
+
+
+def clean_line(line: str) -> str:
+    line = line.replace("\u00a0", " ")
+    line = re.sub(r"\\\[", "[", line).replace("\\]", "]")
+    line = line.replace("\\*", "")
+    line = re.sub(r"\s+", " ", line).strip()
+    return line
+
+
+def flush_paragraph(buf: list[str], blocks: list[dict], section: str, counter: list[int]) -> None:
+    if not buf:
+        return
+    text = " ".join(buf).strip()
+    # Repair words split by PDF column breaks: "compo sition" -> "composition"
+    # is intentionally not attempted; the translator agent handles context-based repair.
+    text = re.sub(r"(?<=\w)- (?=[a-z])", "-", text)
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = re.sub(r"\(\s+", "(", text)
+    text = re.sub(r"\s+\)", ")", text)
+    if not text:
+        return
+    counter[0] += 1
+    blocks.append(
+        {"id": f"b{counter[0]:03d}", "type": "paragraph", "section": section, "text": text}
+    )
+    buf.clear()
+
+
+def parse_text(text: str) -> list[dict]:
+    blocks: list[dict] = []
+    buf: list[str] = []
+    section = "Front matter"
+    counter = [0]
+    for raw in text.splitlines():
+        line = clean_line(raw)
+        if not line:
+            flush_paragraph(buf, blocks, section, counter)
+            continue
+        if line.startswith("<!--") or NOISE_RE.search(line) or re.fullmatch(r"\d{1,3}", line):
+            flush_paragraph(buf, blocks, section, counter)
+            continue
+        heading_match = HEADING_RE.match(line)
+        md_heading = line.startswith("#")
+        author_like = (line.count(",") >= 2 or len(line) > 95 or line.rstrip().endswith(","))
+        if heading_match and not (md_heading and author_like):
+            flush_paragraph(buf, blocks, section, counter)
+            heading = re.sub(r"^#{1,6}\s*", "", line).strip().rstrip(".")
+            if heading:
+                section = heading
+                counter[0] += 1
+                blocks.append(
+                    {"id": f"b{counter[0]:03d}", "type": "heading", "section": section, "text": heading}
+                )
+            continue
+        if md_heading and author_like:
+            flush_paragraph(buf, blocks, section, counter)
+            continue
+        if section.split() and section.lower().split()[0] in SECTION_SKIP:
+            continue
+        if line.count("|") >= 2 or re.match(r"^\w[\w ]{1,30}\s+[\d.±]+\s+[\d.±]+", line):
+            flush_paragraph(buf, blocks, section, counter)
+            counter[0] += 1
+            blocks.append({"id": f"b{counter[0]:03d}", "type": "table", "section": section, "text": line})
+            continue
+        if (CAPTION_RE.match(line) or FORMULA_RE.match(line)) and len(line) < 260:
+            flush_paragraph(buf, blocks, section, counter)
+            counter[0] += 1
+            btype = "caption" if CAPTION_RE.match(line) else "formula"
+            blocks.append({"id": f"b{counter[0]:03d}", "type": btype, "section": section, "text": line})
+            continue
+        buf.append(line)
+    flush_paragraph(buf, blocks, section, counter)
+    return blocks
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("input", type=Path)
+    ap.add_argument("-o", "--output", type=Path)
+    ap.add_argument("--max-chars", type=int, default=0, help="Truncate source text (0 = no limit)")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+    inp = args.input
+    if not inp.exists():
+        raise SystemExit(f"Input not found: {inp}")
+    suffix = inp.suffix.lower()
+    if suffix == ".pdf":
+        text = pdf_to_text(inp)
+    elif suffix == ".docx":
+        text = docx_to_text(inp)
+    else:
+        text = inp.read_text(encoding="utf-8", errors="replace")
+    if args.max_chars:
+        text = text[: args.max_chars]
+    blocks = parse_text(text)
+    title = next((b["text"] for b in blocks if b["type"] == "heading"), inp.stem)
+    result = {
+        "source": str(inp.resolve()),
+        "title": title,
+        "blocks": blocks,
+        "stats": {
+            "blocks": len(blocks),
+            "characters": sum(len(b["text"]) for b in blocks),
+            "sections": len({b["section"] for b in blocks}),
+        },
+    }
+    out = args.output or inp.with_suffix(".blocks.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.quiet:
+        print(f"Extracted {len(blocks)} blocks / {result['stats']['characters']} chars -> {out}")
+
+
+if __name__ == "__main__":
+    main()

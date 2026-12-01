@@ -1,0 +1,4 @@
+Abstract
+Alloy alpha increases electrical conductivity; Alloy beta decreases open porosity.
+Alloy gamma increases hardness and decreases ductility during rapid solidification.
+Conductivity is increased by alloy delta during annealing.

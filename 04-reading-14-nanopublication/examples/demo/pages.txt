@@ -1,0 +1,11 @@
+Structure-Efficiency Relationship in Ultra-High Purity Tellurium
+
+Abstract
+
+Zone refining of tellurium was performed in a Bridgman furnace. The impurity content of Na, Ca and Pb decreased with increasing fusion rates, as confirmed by ICP-MS. The (012) preferred orientation lowers impurity adsorption and improves purification efficiency. A multi-scale model combining DFT and phase-field simulation is proposed to link interface structure with segregation behaviour.2. Experimental
+
+Commercially available 5N tellurium (200 g) was melted under high-purity hydrogen. Each ingot was refined three times at a feed rate of 5 mm/h. The furnace was held at 723 K for 2 h before directional solidification. Impurity concentrations were measured by inductively coupled plasma mass spectrometry (ICP-MS, Agilent 7900) with a detection limit of 0.01 ppmw. Phase-field simulations reveal that interface structure and grain competition drove the orientation transition from (001) to (012).3. Results and discussion
+
+Fig. 2 shows that the (012) texture fraction increases from 12% to 68% after three passes. The measured segregation coefficient of Pb drops from 0.08 to 0.03, indicating stronger rejection of Pb at the solid-liquid interface. DFT calculations give an adsorption energy of -0.42 eV for Pb on (012), compared with -0.11 eV on (001). Grain competition during directional solidification suppresses the growth of (001) grains. Table 1 lists the residual impurity levels of all ingots.4. Conclusions
+
+A structure-efficiency relationship for ultra-high purity tellurium is established. The (012) preferred orientation reduces Pb adsorption and therefore improves purification efficiency. Three-pass zone refining at 5 mm/h yields 6N7 purity. The proposed multi-scale framework can be transferred to other tellurium-based systems.

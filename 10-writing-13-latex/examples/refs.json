@@ -1,0 +1,6 @@
+{
+  "refs": [
+    {"key": "ref1", "type": "article", "author": "Guo et al.", "title": "Eutectic high-entropy alloys strength-ductility", "journal": "J. Mater. Sci. Technol.", "year": 2026},
+    {"key": "ref2", "type": "article", "author": "Wei L, Qin W", "title": "Corrosion mechanism of eutectic high-entropy alloy", "journal": "Corrosion Science", "year": 2022, "volume": 206}
+  ]
+}

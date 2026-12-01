@@ -1,0 +1,11 @@
+=== 逐条核对 ===
+[PASS] L1 p1  Alloy alpha increases electrical conductivity
+      p1 命中（1 段）
+[PASS] L2 p1  Alloy beta decreases open porosity.
+      p1 命中（1 段）
+[PASS] L3 p1  Alloy gamma increases hardness
+      p1 命中（1 段）
+[PASS] L4 p1  Alloy gamma decreases ductility during rapid solidification.
+      p1 命中（1 段）
+[PASS] L5 p1  Conductivity is increased by alloy delta during annealing.
+      p1 命中（1 段）

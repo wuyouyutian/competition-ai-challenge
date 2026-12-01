@@ -1,0 +1,4 @@
+# nanopub-builder 依赖
+# 核心脚本只用标准库；以下为可选依赖，缺失时自动降级。
+pymupdf>=1.24,<3     # 读 PDF 文本；缺失则改用系统 pdftotext
+rdflib>=6.0          # 可选：第三方 TriG 校验（工具自带结构自查）

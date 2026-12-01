@@ -1,0 +1,69 @@
+version: 1
+entrypoint: ../scripts/nanopub.py
+runtime:
+  language: python
+  python: ">=3.9"
+  timeout_seconds: 900
+  network: false
+system_tools:
+  - name: pdftotext
+    required: false
+    role: PDF 文本兜底抽取；没有 pymupdf 时用它
+    install: apt-get install poppler-utils / brew install poppler
+dependencies:
+  - name: pymupdf
+    required: false
+    role: 读 PDF 文本（含跨行连字符处理）
+    install: pip install "pymupdf>=1.24,<3"
+    fallback: 缺失时自动改用 pdftotext；两者都没有时用 --text-file
+  - name: rdflib
+    required: false
+    role: 第三方 TriG 校验（可选，工具自带结构自查）
+    install: pip install rdflib
+bundled:
+  - path: ../SKILL.md
+    role: skill-manifest
+    required: true
+  - path: ../scripts/nanopub.py
+    role: entry-script
+    required: true
+  - path: ../selftest.py
+    role: self-test
+    required: true
+  - path: ../requirements.txt
+    role: dependency-list
+    required: false
+  - path: ../references/field_dictionary.md
+    role: reference
+    required: true
+  - path: ../references/relation_vocabulary.md
+    role: reference
+    required: true
+  - path: ../examples/demo/note.md
+    role: example-input
+    required: false
+  - path: ../examples/demo/pages.txt
+    role: example-input
+    required: false
+  - path: ../examples/demo/nanopubs.json
+    role: example-output             # 合成数据产物，示意字段，不是任何测评答案
+    required: false
+  - path: ../examples/demo/nanopubs.trig.txt
+    role: example-output
+    required: false
+  - path: ../examples/demo/verification.txt
+    role: example-output
+    required: false
+  - path: ../examples/demo/report.txt
+    role: example-output
+    required: false
+  - path: ../examples/demo/result.json
+    role: example-output
+    required: false
+  - path: ../tests/test-log.md
+    role: test-record
+    required: false
+limits_note: |
+  全部资源为 UTF-8 文本，无二进制、无软链、无绝对路径。
+  文件后缀一律用平台白名单内的类型（.md/.py/.yaml/.json/.txt）；
+  TriG 内容写成 nanopubs.trig.txt 而不是裸 .trig，避免被预检按不支持的类型拦下。

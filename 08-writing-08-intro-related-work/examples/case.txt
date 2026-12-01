@@ -1,0 +1,1 @@
+Eutectic high-entropy alloys show promising strength-ductility synergy [1]. Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1 [2]. However, the effect of Nb micro-alloying on this corrosion mechanism remains unclear.

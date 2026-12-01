@@ -1,0 +1,135 @@
+# environment/resources.yaml
+#
+# 本题题面的运行契约（task.md「Harbor 技术提交约定」）：
+#   "Resource entry point: environment/resources.yaml. Bundled files are relative
+#    to that directory; declared preinstalled runtime paths describe the pinned image."
+#
+# 所有 bundled 路径都相对本文件（environment/）。runtime: 下面是「依赖它们存在」
+# 的声明，不是我们打包的文件。
+
+schema: latex-writing-compilation/resources/1
+name: latex-writing-compilation
+version: 1.2.0
+# 可执行入口：读 /input/case.json，写 /app/output/result.json
+entrypoint: ../scripts/case_runner.py
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-definition
+    required: true
+  - path: ../scripts/case_runner.py
+    role: entrypoint-script          # case.json -> output/result.json（含 case_id 与 output_contract）
+    required: true
+  - path: ../scripts/md_to_latex.py
+    role: converter                  # Markdown -> .tex（含 --template 套模板）
+    required: true
+  - path: ../scripts/make_bib.py
+    role: bibliography               # refs.json -> .bib（作者写法规范化）
+    required: true
+  - path: ../scripts/lint_tex.py
+    role: static-check               # 括号/环境/引用键/label/图片/参考文献声明
+    required: true
+  - path: ../scripts/compile.py
+    role: compile                    # 引擎 -> bibtex -> 引擎，按 PDF+日志判成功
+    required: true
+  - path: ../scripts/make_change_report.py
+    role: change-record               # 修改差异/人工确认项
+    required: true
+  - path: ../scripts/render_preview.py
+    role: preview                    # 无 TeX 环境下的 HTML 结构预览
+    required: false
+  - path: ../scripts/doc_extract.py
+    role: input-extraction           # PDF/TXT -> 文本块与 Markdown（--md）
+    required: false
+  - path: ../scripts/make_result.py
+    role: result-envelope            # 组装 result.json
+    required: true
+  - path: ../references/result_schema.md
+    role: result-contract            # 结果字段口径
+    required: true
+  - path: ../references/template_notes.md
+    role: method-notes               # 模板适配与编译顺序
+    required: false
+  - path: ../references/troubleshooting.md
+    role: troubleshooting
+    required: false
+  - path: ../references/conversion_rules.md
+    role: conversion-rules
+    required: false
+  - path: ../tests/stress/README.md
+    role: test-fixture                 # 压力用例：换行公式/代码块/缺图/字典式参考文献
+    required: false
+  - path: ../tests/stress/draft.md
+    role: test-fixture
+    required: false
+  - path: ../tests/stress/refs.json
+    role: test-fixture
+    required: false
+  - path: ../tests/stress/case.json
+    role: test-fixture
+    required: false
+  - path: ../tests/check_repeat.py
+    role: test                           # 连续两次运行一致性
+    required: false
+  - path: ../tests/check_stress.py
+    role: test                           # 压力用例断言
+    required: false
+  - path: ../tests/check_template.py
+    role: test                           # 模板分支宏包/脚注/告警
+    required: false
+  - path: ../tests/test-log.md
+    role: test-evidence                  # 第二轮本机实测记录
+    required: false
+  - path: ../tests/run_test.sh
+    role: self-check                 # 一条命令跑完整链路（不依赖外部文件）
+    required: false
+
+runtime:
+  python: ">=3.9"
+  python_packages: []                # 全部脚本只用标准库
+  system_tools:
+    - name: xelatex
+      required: false
+      note: 中文/含 ctex 时首选；缺失时按 pdflatex → lualatex → tectonic 顺序回退
+    - name: pdflatex
+      required: false
+    - name: lualatex
+      required: false
+    - name: tectonic
+      required: false
+      note: 无本地宏包时可用；编译轮次由它自己处理
+    - name: bibtex
+      required: false
+      note: 正文含 \cite 且源码声明 \bibliography 时调用；缺失则引用排成 [?] 并判 partial
+    - name: biber
+      required: false
+      note: 源码用 \addbibresource（biblatex）时调用
+    - name: pdftotext
+      required: false
+      note: PDF 草稿抽取；与 workbuddy-pdf、pypdf 三选一
+    - name: pandoc
+      required: false
+      note: DOCX 草稿抽取；缺失时尝试 python-docx，都没有则 undetermined
+
+io:
+  input: /input/case.json (+ task.md 与案例材料)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - main.tex
+    - refs.bib
+    - main.pdf            # 仅在环境有 TeX 引擎时存在
+    - lint_report.md
+    - compile_report.md
+    - preview.html
+    - change_report.md
+
+notes: >
+  compile.py 的 SUCCESS 判据是：每遍引擎退出码 0、PDF 为本次新生成、.log 中无
+  "Citation ... undefined" 与 "There were undefined references"。仅有 PDF 不算成功。
+  没有 TeX 引擎时状态为 partial，给出安装与编译命令，不生成也不声称 PDF。
+
+limits_note: >
+  随包文本文件 37 个、合计约 143 KB、最大单文件 scripts/case_runner.py 约 27 KB，
+  均低于 50 个 / 500 KB / 2 MB 的上限；无软链接、无二进制。

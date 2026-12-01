@@ -1,0 +1,6 @@
+[1] Zhang S., Li W. Grain refinement in tungsten[J]. Journal of Materials Science, 2020, 55(3): 101-110.
+[2] 王强, 李明. 电子束熔炼工艺参数优化[J]. 稀有金属, 2021, 45(02): 12-20.
+[3] Zhang S., Li W. Grain refinement in tungsten[J]. Journal of Materials Science, 2020, 55(3): 101-110.
+[4] Karma A., Rappel W.-J. Quantitative phase-field modeling[J]. Physical Review E, 1998, 57(4): 4323-4345.
+[5] 刘洋. 高纯金属制备技术[M]. 北京: 冶金工业出版社, 2019.
+[6] 陈晨, 赵磊. 钨提纯研究进展[J]. 中国钨业, 2022, 37(01): 33-40.

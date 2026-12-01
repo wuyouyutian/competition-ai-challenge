@@ -1,0 +1,77 @@
+# 参考文献清单（原样）
+
+> 来源：`电子束熔炼提纯金属钨过程中气体及金属杂质去除机制研究_严旭.pdf`　共 **72** 条。
+> 本文件不改写原文；`⚠` 是审计标记，含义见 `audit.txt`。
+
+- [1] 何金江, 吕保国, 贾倩, 等. 集成电路用高纯金属溅射靶材发展研究[J]. 中国工程科学, 2023, 25(01): 79-87.
+- [2] 许彦亭, 郭俊梅, 王传军, 等. 贵金属溅射靶材的研究进展[J]. 机械工程材料, 2021, 45(08): 8-14+102.
+- [3] 何金江, 贺昕, 熊晓东, 等. 集成电路用高纯金属材料及高性能溅射靶材制备研究进展 [J]. 新材料产业, 2015, (09): 47-52.
+- [4] 魏修宇. 半导体用高纯钨靶材的制备技术与应用[J]. 硬质合金, 2017, 34(05): 353-359.
+- [5] Yu Y., Song J., Bai F., et al. Ultra-high purity tungsten and its applications[J]. International Journal of Refractory Metals and Hard Materials, 2015, 5398-103.
+- [6] 张卫刚, 李媛媛, 孙旭东, 等. 半导体芯片行业用金属溅射靶材市场分析[J]. 世界有色金 属, 2018, 12(10): 1‒3.
+- [7] 刘文迪. 集成电路用钨溅射靶材制备技术的研究进展[J]. 中国钨业, 2020, 35(1): 36‒41.
+- [8] 李亚强, 马晓川, 张锦秋, 等. 芯片制程中金属互连工艺及其相关理论研究进展[J]. 表面 技术, 2021, 50(7): 24‒43.
+- [9] 陈林, 黄峰. 一种半导体器件及其制造方法: 201611075036 [P]. 2018-06-05.
+- [10] Nogami T., Zhang X., Kelly J., et al. Comparison of key fine-line BEOL metallization schemes for beyond 7 nm node[C]. Hsinchu: 2017 Symposium on VLSI Technology, 2017.
+- [11] Glebovsky V. G., Markaryants E. A., Titov E. V. Deposition of TiW thin films by magnetron co-sputtering[J]. Materials Letters, 1994, 21(1): 89-93.
+- [12] Maille L., Sant C., Garnier P. A nanometer scale surface morphology study of W thin films[J]. Materials Science and Engineering: C, 2003, 23(6/7/8): 913-918.
+- [13] 李来平, 胡忠武, 殷涛, 等. 高纯难熔金属及其合金单晶的发展[J]. 中国材料进展, 2014, 33(9-10): 560-567.
+- [14] Bozhko S., Glebovsky V. G., Semenov V., et al. Study on the growth of tungsten single crystals of high structural quality[J]. Journal of Crystal Growth, 2008, 311(1): 1-6.　⚠ 与 [24] 疑似重复
+- [15] 胡忠武, 张文, 殷涛, 等. 若干难熔金属提纯的新技术[J]. 稀有金属材料与工程, 2014, 43(10): 2549-2555.
+- [16] 李文良, 罗远辉. 区域熔炼制备高纯金属的综述[J]. 矿冶, 2010, 19(02): 57-62.
+- [17] Lograsso T. A., Schmidt F. A. Solid-state crystal growth of refractory metals by arc-zone melting[J]. Journal of Crystal Growth, 1991, 110(3): 363-372.
+- [18] Liu J., Zee R. H. Growth of molybdenum-based alloy single crystals using electron beam zone melting[J]. Journal of Crystal Growth, 1996, 163(3): 259-265.
+- [19] Glebovsky V. G., Kapchenko I. V., Kireyko V. V., et al. The behaviour of oxygen and carbon in the process of electron-beam zone melting of niobium[J]. Journal of Crystal Growth, 1986, 74(3): 529-534.
+- [20] Geach G. A., Jones F. O. The zone melting of refractory metals including rhenium and tungsten[J]. Journal of the Less Common Metals, 1959, 1(1): 56-59.
+- [21] Prasad D., Munirathnam N., Rao J., et al. Effect of multi-pass, zone length and translation rate on impurity segregation during zone refining of tellurium[J]. Materials Letters, 2006, 60(15): 1875-1879.
+- [22] Mimura K., Sato T., Isshiki M. Purification of lanthanum and cerium by plasma arc zone melting[J]. Journal of Materials Science, 2008, 43(8): 2721-2730.
+- [23] 吴延科, 陈松, 彭家庆, 叶章根, 王力军．电子束悬浮区熔提纯金属铪[C]. 第六届稀有 金属冶金学术委员会全体委员工作会议暨全国稀有金属学术交流会, 2013.
+- [24] Bozhko S., Glebovsky V., Semenov V., et al. On the growth of tungsten single crystals of high structural quality[J]. Journal of Crystal Growth, 2008, 311(1): 1-6.　⚠ 与 [14] 疑似重复
+- [25] 李碚, 张森, 元少勇, 等. 熔炼难熔金属的新技术——真空悬浮熔炼技术[J]. 特种铸造 及有色合金, 2016, 36(04): 435-437.
+- [26] Torti L. M. Purification of tantalum obtained by vacuum arc melting[J]. Journal of The Electrochemical Society, 1960, 107(1): 33-33.
+- [27] Burkhanov G. S., Shishin V. M., Kuzmishchev V. A. Plasma growth of refractory single crystals[M]. Moscow: Metallur- gical, 1981: 113.
+- [28] 李国玲, 田丰, 李里, 等. 氢等离子体电弧熔炼技术在难熔金属提纯中的应用[J]. 稀有 金属材料与工程, 2015, 44(03): 775-780.
+- [29] Mimura K., Lee S., Isshiki M. Removal of alloying elements from zirconium alloys by hydrogen plasma-arc melting[J]. Journal of Alloys and Compounds, 1995, 221(1): 267-273.
+- [30] Lalev M. G., Lim J., Munirathnam R. N., et al. Concentration behavior of non-metallic impurities in Cu rods refined by argon and hydrogen plasma-arc zone melting[J]. Materials Transactions, 2009, 50(3): 618-621.
+- [31] Zha G., Wang Y., Cheng M., et al. Purification of crude selenium by vacuum distillation and analysis[J]. Journal of Materials Research and Technology, 2020, 9(3): 2926-2933.
+- [32] 刘维赛, 焦照临, 马小波, 等. 真空蒸馏分离杂质提纯金属钪研究[J]. 稀有金属与硬质 合金, 2025, 53(01): 12-17.
+- [33] 李亚星. 真空蒸馏提纯锑杂质分离行为研究[D]. 中南大学, 2023.
+- [34] Dong F., Chen Y., Bai Z., et al. Microstructures and mechanical properties of tungsten-tantalum alloys consolidated by electron beam melting, hot pressing and spark plasma sintering[J]. IOP Conference Series: Materials Science and Engineering, 2019, 558(1): 012008.
+- [35] Oh J.M., Lee B.K., Choi G.S., et al. Preparation of ultrahigh purity cylindrical tantalum ingot by electron beam drip melting without sintering process[J]. Materials Science and Technology, 2013, 29(5): 542-546.
+- [36] 王焱辉, 刘奇, 李方, 等. 电子束熔炼法制备高纯金属钒的实验研究[J]. 稀有金属, 2020, 44(08): 891-896.
+- [37] 张英明, 周廉, 孙军, 等. 钛合金电子束冷床熔炼研究进展[J]. 钛工业进展, 2008, (04): 14-19.
+- [38] 刘千里, 李向明, 蒋业华. 电子束冷床熔炼钛及钛合金的研究进展[J]. 热加工工艺, 2016, 45(09): 9-14.
+- [39] 马立蒲, 刘为超. 电子束熔炼技术及其应用[J]. 有色金属加工, 2008, 37(06): 28-31+36.
+- [40] Zeng L.Q., Zhao Z.W., Huo G.H., et al. Mechanism of selective precipitation of molybdenum from tungstate solution[J]. JOM, 2020, 72(2): 800-805.
+- [41] 罗军, 袁喜振. 溶剂萃取法提取钨研究现状[J]. 中国钨业, 2017, 32(2): 56-59.
+- [42] Zelikman G., Abram N. Process for separation of tungsten and molybdenum by extraction[P]. United States: 3969478. 1976-07-13.
+- [43] Guan G.W., Zhang G.Q., Gao C.J. Solvent extraction separation of molybdenum and tungsten from ammonium solution by H2O2-complexation[J]. Hydrometallurgy, 2012, 127: 84-90.
+- [44] 赵立夫, 肖学有, 万林生, 等. 二次离子交换饱和吸附法制取超高纯仲钨酸铵工艺优化 [J]. 中国钨业, 2009, 24(4): 32-35.
+- [45] 李洪桂, 李波, 赵中伟. 钨冶金离子交换新工艺研究[J]. 稀有金属与硬质合金, 2007, (01): 1-4.
+- [46] 王亚峰, 王占卫, 彭立培, 等. 一种高纯钨靶材的制备方法[P]. 中国: CN114457319A, 2022-05-10.
+- [47] 任志东, 白掌军, 李树荣, 等. 真空电子束熔炼制备超高纯钽锭工艺研究[J]. 湖南有色 金属, 2020, 36(06): 53-55.
+- [48] 马运柱, 刘业, 刘文胜, 等. 高纯钨制备工艺的原理及其研究现状[J]. 稀有金属与硬质 合金, 2013, 41(4): 5-9.
+- [49] 刘文胜, 刘书华, 龙路平, 等. 基于有限元法对电子束熔炼提纯钨过程的温度场模拟[J]. 稀有金属, 2014, 38(04): 666-673.
+- [50] You Y.W., Kong X.S., Wu X.B., et al. Interaction of carbon, nitrogen and oxygen with vacancies and solutes in tungsten[J]. RSC Advances, 2015, 5(30): 23261-23270.
+- [51] Schmid K., Manhard A., Linsmeier C., et al. Interaction of nitrogen plasmas with tungsten[J]. Nuclear Fusion, 2010, 50(2): 025006(8pp).
+- [52] Kang T., Yoon N.D. Coarsening of tungsten grains in liquid nickel-tungsten matrix[J]. Metallurgical Transactions A, 1978, 9(3): 433-438.
+- [53] 丁学勇, 范鹏, 韩其勇. 三元系金属熔体中的活度和活度相互作用系数模型[J]. 金属学 报, 1994, (14):49-60.
+- [54] Ju T.H., Ding X.Y., Chen W., et al. A new perspective on geometric thermodynamic models[J]. Journal of Phase Equilibria and Diffusion, 2019, 40(5): 715-724.
+- [55] Chou K., Wei S. A new generation solution model for predicting thermodynamic properties of a multicomponent system from binaries[J]. Metallurgical and Materials Transactions B, 1997, 28(3): 439-445.
+- [56] Manasijevic D., Zivkovic D., Zivkovic Z., et al. Calculation of the thermodynamic properties of the Ga-Sb-Tl liquid alloys[J]. Journal of the Serbian Chemical Society, 2005, 70(1): 9.
+- [57] 石爽. 电子束提纯多晶硅过程中杂质的传输与去除机制研究[D]. 大连理工大学, 2017.
+- [58] Machlin E.S. Kinetics of vacuum induction refining theory[J]. 1960.
+- [59] Tulenbergenov T., Skakov M., Kolodeshnikov A., et al. Interaction between nitrogen plasma and tungsten[J]. Nuclear Materials and Energy, 2017, 1363-67.
+- [60] Engh T. A., Simensen C. j., Wijk O., Principles of metal refining[M]. Oxford University Press, Oxford, 1992,116.
+- [61] Sato Y., Kameda Y., Nagasawa T., et al. Viscosity of molten silicon and the factors affectingmeasurement, Journal of Crystal Growth, 2003, 249: 404-415.
+- [62] Paradis P., Ishikawa T., Yoda S. Viscosity of liquid undercooled tungsten[J]. Journal of Applied Physics, 2005, 97(10): 106101.
+- [63] 游小刚. 电子束精炼制备Inconel 718 合金及其性能研究[D]. 大连理工大学, 2018.
+- [64] Dzberk E., Guthrie R., et al. A kinetic-model for the vacuum refining of inductively stirred copper melts[J]. Metallurgical and transactions B. 1986, 17: 87-103.
+- [65] Sluiter M., Kawazoe Y. Prediction of matrix-precipitate interfacial free energies: Application to Al-Al3Li[J]. Physical review. B, Condensed matter, 1996, 54(15): 10381-10384.
+- [66] 李龙飞, 林腾昌, 梁强, 等. C-HRA-3 镍基耐热合金真空感应熔炼脱氧脱氮热动力学研 究[J]. 铸造技术, 2022, 43(07): 559-566.
+- [67] Nilsson. Christopher and Jemila Habainy. Oxidation of pure tungsten in the temperature interval 400° to 900°C. 2013.
+- [68] Shan Q., Li Z.L., Jiang Y.H., et al. Decomposition of two phase WC and W2C in casting tungsten carbide particles in steel/iron substrate composites[J]. Applied mechanics and materials, 2011, 109(109-109): 120-124.
+- [69] Mitrašinović A. M., Ryan D. Impurity removal and overall rate constant during low pressure treatment of liquid silicon[J]. Journal of Materials Processing Tech, 2011, 212(1): 78-82.
+- [70] Tan Y., Ren S.Q., Shi S., et al. Removal of aluminum and calcium in multicrystalline silicon by vacuum induction melting and directional solidification[J]. Vacuum, 2014, 99272-276.
+- [71] Dai Y.N., Yang B. Vacuum metallurgy of non-ferrous metallic materials, Metallurgical Industry Press 2000.
+- [72] Afarian J., Tangstad M. Vacuum refining of molten silicon[J]. Etallurgical and Materials Transactions B, 2012, 43(6): 1427-1445.

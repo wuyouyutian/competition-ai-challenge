@@ -1,0 +1,11 @@
+{
+  "case_id": "reading14-r2-paper-only",
+  "title": "Synthetic alloy evidence for runtime verification",
+  "year": "2026",
+  "text": "pages.txt",
+  "output_contract": {
+    "trig": "TriG 文件",
+    "count": "PASS 断言条数",
+    "assertions_json": "完整断言 JSON"
+  }
+}

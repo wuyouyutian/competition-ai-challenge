@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T04:42:38Z",
+  "skill": "nanopub-builder",
+  "case_id": null,
+  "output_contract": {},
+  "input": {
+    "note": "note.md",
+    "paper": "pages.txt",
+    "paper_sha256": "8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+    "paper_bytes": 1830
+  },
+  "run_status": {
+    "state": "partial",
+    "label": "部分完成",
+    "reason": "3 条核对失败，未生成对应 TriG；失败原因见 verification.txt。",
+    "human_takeover": [
+      "按 verification.txt 修正 FAIL 条目的页码或引文",
+      "人工复核 result.json 中 spo_review / atomicity_review 标记；不要把证据匹配分当作语义概率"
+    ],
+    "legacy_status": "partial"
+  },
+  "main_result": {
+    "entry_count": 20,
+    "pass_count": 17,
+    "fail_count": 3,
+    "trig_count": 17,
+    "skipped_count": 0,
+    "review_count": 14,
+    "paper_uri": "urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+    "paper_uri_kind": "sha256-urn",
+    "paper_meta": {
+      "title": "Structure-Efficiency Relationship in Ultra-High Purity Tellurium",
+      "year": "",
+      "doi": "",
+      "authors": "",
+      "venue": "",
+      "sha256": "8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+      "source": "unknown"
+    },
+    "assertions_json": "nanopubs.json",
+    "trig": "nanopubs.trig.txt",
+    "verification": "verification.txt",
+    "report": "report.txt"
+  },
+  "evidence": {
+    "count": 20,
+    "items": [
+      {
+        "claim": "提纯效率的提升与 (012) 择优取向有关，因为该取向降低杂质吸附",
+        "locator": {
+          "page": 1,
+          "charStart": 242,
+          "charEnd": 338,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 3
+        },
+        "quote": "The (012) preferred orientation lowers impurity adsorption and improves purification efficiency.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "提纯效率的提升",
+          "relation": "correlates",
+          "object": "(012) 择优取向",
+          "relationSource": "correlate",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "杂质含量随区熔速率升高而下降（ICP-MS 确认）",
+        "locator": {
+          "page": 1,
+          "charStart": 140,
+          "charEnd": 241,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 4
+        },
+        "quote": "The impurity content of Na, Ca and Pb decreased with increasing fusion rates, as confirmed by ICP-MS.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "杂质含量",
+          "relation": "decreases",
+          "object": "（ICP-MS 确认）",
+          "relationSource": "keyword",
+          "condition": "随区熔速率升高",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为",
+        "locator": {
+          "page": 1,
+          "charStart": 339,
+          "charEnd": 467,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 5
+        },
+        "quote": "A multi-scale model combining DFT and phase-field simulation is proposed to link interface structure with segregation behaviour.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "相场模拟表明界面结构与晶粒竞争导致取向转变",
+        "locator": {
+          "page": 2,
+          "charStart": 380,
+          "charEnd": 511,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 6
+        },
+        "quote": "Phase-field simulations reveal that interface structure and grain competition drove the orientation transition from (001) to (012).",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "界面结构与晶粒竞争",
+          "relation": "causes",
+          "object": "取向转变",
+          "relationSource": "keyword",
+          "reportedBy": "相场模拟",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "每根铸锭区熔三次，速率 5 mm/h",
+        "locator": {
+          "page": 2,
+          "charStart": 100,
+          "charEnd": 160,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 7
+        },
+        "quote": "Each ingot was refined three times at a feed rate of 5 mm/h.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "每根铸锭区熔三次，速率 5 mm/h",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "定向凝固前在 723 K 保温 2 小时",
+        "locator": {
+          "page": 2,
+          "charStart": 161,
+          "charEnd": 233,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 8
+        },
+        "quote": "The furnace was held at 723 K for 2 h before directional solidification.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "定向凝固前在 723 K 保温 2 小时",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw",
+        "locator": {
+          "page": 2,
+          "charStart": 234,
+          "charEnd": 379,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 9
+        },
+        "quote": "Impurity concentrations were measured by inductively coupled plasma mass spectrometry (ICP-MS, Agilent 7900) with a detection limit of 0.01 ppmw.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "三道次后 (012) 织构占比由 12% 升到 68%",
+        "locator": {
+          "page": 3,
+          "charStart": 27,
+          "charEnd": 117,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 10
+        },
+        "quote": "Fig. 2 shows that the (012) texture fraction increases from 12% to 68% after three passes.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "三道次后 (012) 织构占比由 12% 升到 68%",
+          "relationSource": "fallback-comparative",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "comparison",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "Pb 的偏析系数由 0.08 降到 0.03",
+        "locator": {
+          "page": 3,
+          "charStart": 118,
+          "charEnd": 184,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 11
+        },
+        "quote": "The measured segregation coefficient of Pb drops from 0.08 to 0.03",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "Pb 的偏析系数由 0.08 降到 0.03",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "DFT 给出 Pb 在 (012) 上的吸附能为 -0.42 eV",
+        "locator": {
+          "page": 3,
+          "charStart": 253,
+          "charEnd": 323,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 12
+        },
+        "quote": "DFT calculations give an adsorption energy of -0.42 eV for Pb on (012)",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "DFT 给出 Pb 在 (012) 上的吸附能",
+          "relation": "is",
+          "object": "-0.42 eV",
+          "relationSource": "copula",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "同一计算给出 (001) 上的吸附能为 -0.11 eV",
+        "locator": {
+          "page": 3,
+          "charStart": 325,
+          "charEnd": 356,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 13
+        },
+        "quote": "compared with -0.11 eV on (001)",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "同一计算给出 (001) 上的吸附能",
+          "relation": "is",
+          "object": "-0.11 eV",
+          "relationSource": "copula",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "定向凝固过程中晶粒竞争抑制 (001) 晶粒长大",
+        "locator": {
+          "page": 3,
+          "charStart": 358,
+          "charEnd": 448,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 14
+        },
+        "quote": "Grain competition during directional solidification suppresses the growth of (001) grains.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "定向凝固过程中晶粒竞争",
+          "relation": "decreases",
+          "object": "(001) 晶粒长大",
+          "relationSource": "keyword",
+          "reviewRequired": false
+        }
+      },
+      {
+        "claim": "表 1 列出所有铸锭的残余杂质水平",
+        "locator": {
+          "page": 3,
+          "charStart": 449,
+          "charEnd": 506,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 15
+        },
+        "quote": "Table 1 lists the residual impurity levels of all ingots.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "表 1 列出所有铸锭的残余杂质水平",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "三次区熔后达到 6N7 纯度",
+        "locator": {
+          "page": 4,
+          "charStart": 202,
+          "charEnd": 255,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 16
+        },
+        "quote": "Three-pass zone refining at 5 mm/h yields 6N7 purity.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "三次区熔后达到 6N7 纯度",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "作者认为该框架可迁移到其他碲基体系",
+        "locator": {
+          "page": 4,
+          "charStart": 256,
+          "charEnd": 343,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 17
+        },
+        "quote": "The proposed multi-scale framework can be transferred to other tellurium-based systems.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "作者认为该框架可迁移到其他碲基体系",
+          "relationSource": "fallback-report-content",
+          "reportedBy": "作者",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "report-content-not-decomposed",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "实验在氢气氛下进行，装料 200 g",
+        "locator": {
+          "page": 2,
+          "charStart": 17,
+          "charEnd": 99,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 18
+        },
+        "quote": "Commercially available 5N tellurium (200 g) was melted under high-purity hydrogen.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "实验在氢气氛下进行，装料 200 g",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "论文建立了超纯碲的构效关系",
+        "locator": {
+          "page": 4,
+          "charStart": 16,
+          "charEnd": 99,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 19
+        },
+        "quote": "A structure-efficiency relationship for ultra-high purity tellurium is established.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "PASS",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "论文建立了超纯碲的构效关系",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "这篇文章还做了 1200 K 的退火实验",
+        "locator": {
+          "page": 3,
+          "charStart": null,
+          "charEnd": null,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 20
+        },
+        "quote": "Annealing at 1200 K for 48 h was additionally performed.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "FAIL",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "这篇文章还做了 1200 K 的退火实验",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "样品纯度达到 7N",
+        "locator": {
+          "page": 4,
+          "charStart": null,
+          "charEnd": null,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 21
+        },
+        "quote": "The final purity reached 7N.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "FAIL",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "样品纯度达到 7N",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      },
+      {
+        "claim": "作者测了 15 种杂质元素",
+        "locator": {
+          "page": 2,
+          "charStart": null,
+          "charEnd": null,
+          "sourceCharStart": null,
+          "sourceCharEnd": null,
+          "line": 22
+        },
+        "quote": "Fifteen impurity elements were quantified in total.",
+        "sourceSentence": null,
+        "atomicity": null,
+        "status": "FAIL",
+        "spo": {
+          "subject": "",
+          "relation": "claims",
+          "object": "作者测了 15 种杂质元素",
+          "relationSource": "fallback",
+          "reviewRequired": true,
+          "extractionWarnings": [
+            "no-safe-spo-pattern",
+            "fallback-review"
+          ]
+        }
+      }
+    ],
+    "note": "locator.page 是 PDF 物理页；charStart/charEnd 是所标页范围拼接文本的偏移；sourceChar* 对应完整父句"
+  },
+  "uncertainty": {
+    "items": [
+      {
+        "kind": "failed_assertion",
+        "detail": "L20 这篇文章还做了 1200 K 的退火实验：引文在 p3 查无：Annealing at 1200 K for 48 h was additionally performed."
+      },
+      {
+        "kind": "failed_assertion",
+        "detail": "L21 样品纯度达到 7N：引文在 p4 查无：The final purity reached 7N."
+      },
+      {
+        "kind": "failed_assertion",
+        "detail": "L22 作者测了 15 种杂质元素：引文在 p2 查无：Fifteen impurity elements were quantified in total."
+      },
+      {
+        "kind": "spo_review",
+        "line": 5,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 7,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 8,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 9,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 10,
+        "detail": "SPO 已保守降级或需复核：comparison,fallback-review；relationSource=fallback-comparative"
+      },
+      {
+        "kind": "spo_review",
+        "line": 11,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 15,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 16,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 17,
+        "detail": "SPO 已保守降级或需复核：report-content-not-decomposed,fallback-review；relationSource=fallback-report-content"
+      },
+      {
+        "kind": "spo_review",
+        "line": 18,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 19,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 20,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 21,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "spo_review",
+        "line": 22,
+        "detail": "SPO 已保守降级或需复核：no-safe-spo-pattern,fallback-review；relationSource=fallback"
+      },
+      {
+        "kind": "string_level_check",
+        "detail": "核对是字符串级：确认引文出现在该页，不判断语义蕴含是否成立；confidence 不是语义概率"
+      }
+    ],
+    "unreported": []
+  },
+  "artifacts": [
+    "nanopubs.json",
+    "nanopubs.trig.txt",
+    "report.txt",
+    "result.json",
+    "verification.txt"
+  ],
+  "run": {
+    "status": "partial",
+    "reason": "3 条核对失败，未生成对应 TriG；失败原因见 verification.txt。",
+    "exit_code": 0
+  },
+  "result": {
+    "entry_count": 20,
+    "pass_count": 17,
+    "fail_count": 3,
+    "trig_count": 17,
+    "skipped_count": 0,
+    "review_count": 14,
+    "paper_uri": "urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+    "paper_uri_kind": "sha256-urn",
+    "paper_meta": {
+      "title": "Structure-Efficiency Relationship in Ultra-High Purity Tellurium",
+      "year": "",
+      "doi": "",
+      "authors": "",
+      "venue": "",
+      "sha256": "8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+      "source": "unknown"
+    },
+    "assertions_json": "nanopubs.json",
+    "trig": "nanopubs.trig.txt",
+    "verification": "verification.txt",
+    "report": "report.txt"
+  }
+}

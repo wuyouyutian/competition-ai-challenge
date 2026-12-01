@@ -1,0 +1,3 @@
+Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1.
+
+The effect of Nb micro-alloying on this corrosion mechanism remains unclear.

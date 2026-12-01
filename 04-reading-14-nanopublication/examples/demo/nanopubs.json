@@ -1,0 +1,600 @@
+{
+  "note": "note.md",
+  "paper": "pages.txt",
+  "paper_uri": "urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+  "paper_uri_kind": "sha256-urn",
+  "paper_meta": {
+    "title": "Structure-Efficiency Relationship in Ultra-High Purity Tellurium",
+    "year": "",
+    "doi": "",
+    "authors": "",
+    "venue": "",
+    "sha256": "8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59",
+    "source": "unknown"
+  },
+  "base": "https://example.org/nanopub/",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "generated_at": "2026-11-30T04:42:38Z",
+  "results": [
+    {
+      "line": 3,
+      "claim": "提纯效率的提升与 (012) 择优取向有关，因为该取向降低杂质吸附",
+      "page": 1,
+      "page2": null,
+      "quote": "The (012) preferred orientation lowers impurity adsorption and improves purification efficiency.",
+      "spo": {
+        "subject": "提纯效率的提升",
+        "relation": "correlates",
+        "object": "(012) 择优取向",
+        "relationSource": "correlate",
+        "reviewRequired": false
+      },
+      "id": "d0dd17b7765c4f8e",
+      "uri": "https://example.org/nanopub/np/d0dd17b7765c4f8e",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/d0dd17b7765c4f8e> {\n  <https://example.org/nanopub/np/d0dd17b7765c4f8e> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/d0dd17b7765c4f8e#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/d0dd17b7765c4f8e#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/d0dd17b7765c4f8e#pubInfo> .\n}\n\n<https://example.org/nanopub/np/d0dd17b7765c4f8e#assertion> {\n  <https://example.org/nanopub/np/d0dd17b7765c4f8e#assertion> a np:Assertion ;\n    npx:subject \"提纯效率的提升\" ;\n    npx:relation npx:correlates ;\n    npx:object \"(012) 择优取向\" ;\n    npx:relationSource \"correlate\" ;\n    rdfs:label \"提纯效率的提升与 (012) 择优取向有关，因为该取向降低杂质吸附\" ;\n    prov:value \"The (012) preferred orientation lowers impurity adsorption and improves purification efficiency.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:page \"1\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/d0dd17b7765c4f8e#provenance> {\n  <https://example.org/nanopub/np/d0dd17b7765c4f8e#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/d0dd17b7765c4f8e#activity> .\n  <https://example.org/nanopub/np/d0dd17b7765c4f8e#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/d0dd17b7765c4f8e#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/d0dd17b7765c4f8e> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"242\"^^xsd:integer ;\n    npx:evidenceCharEnd \"338\"^^xsd:integer ;\n    npx:evidenceQuote \"The (012) preferred orientation lowers impurity adsorption and improves purification efficiency.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p1 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 242,
+        "charEnd": 338
+      }
+    },
+    {
+      "line": 4,
+      "claim": "杂质含量随区熔速率升高而下降（ICP-MS 确认）",
+      "page": 1,
+      "page2": null,
+      "quote": "The impurity content of Na, Ca and Pb decreased with increasing fusion rates, as confirmed by ICP-MS.",
+      "spo": {
+        "subject": "杂质含量",
+        "relation": "decreases",
+        "object": "（ICP-MS 确认）",
+        "relationSource": "keyword",
+        "condition": "随区熔速率升高",
+        "reviewRequired": false
+      },
+      "id": "25b6c1bda2efc25b",
+      "uri": "https://example.org/nanopub/np/25b6c1bda2efc25b",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/25b6c1bda2efc25b> {\n  <https://example.org/nanopub/np/25b6c1bda2efc25b> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/25b6c1bda2efc25b#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/25b6c1bda2efc25b#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/25b6c1bda2efc25b#pubInfo> .\n}\n\n<https://example.org/nanopub/np/25b6c1bda2efc25b#assertion> {\n  <https://example.org/nanopub/np/25b6c1bda2efc25b#assertion> a np:Assertion ;\n    npx:subject \"杂质含量\" ;\n    npx:relation npx:decreases ;\n    npx:object \"（ICP-MS 确认）\" ;\n    npx:condition \"随区熔速率升高\" ;\n    npx:relationSource \"keyword\" ;\n    rdfs:label \"杂质含量随区熔速率升高而下降（ICP-MS 确认）\" ;\n    prov:value \"The impurity content of Na, Ca and Pb decreased with increasing fusion rates, as confirmed by ICP-MS.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:page \"1\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/25b6c1bda2efc25b#provenance> {\n  <https://example.org/nanopub/np/25b6c1bda2efc25b#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/25b6c1bda2efc25b#activity> .\n  <https://example.org/nanopub/np/25b6c1bda2efc25b#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/25b6c1bda2efc25b#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/25b6c1bda2efc25b> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"140\"^^xsd:integer ;\n    npx:evidenceCharEnd \"241\"^^xsd:integer ;\n    npx:evidenceQuote \"The impurity content of Na, Ca and Pb decreased with increasing fusion rates, as confirmed by ICP-MS.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p1 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 140,
+        "charEnd": 241
+      }
+    },
+    {
+      "line": 5,
+      "claim": "采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为",
+      "page": 1,
+      "page2": null,
+      "quote": "A multi-scale model combining DFT and phase-field simulation is proposed to link interface structure with segregation behaviour.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "7e52c529cf755fa6",
+      "uri": "https://example.org/nanopub/np/7e52c529cf755fa6",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/7e52c529cf755fa6> {\n  <https://example.org/nanopub/np/7e52c529cf755fa6> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/7e52c529cf755fa6#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/7e52c529cf755fa6#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/7e52c529cf755fa6#pubInfo> .\n}\n\n<https://example.org/nanopub/np/7e52c529cf755fa6#assertion> {\n  <https://example.org/nanopub/np/7e52c529cf755fa6#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"采用 DFT 与相场耦合的多尺度模型连接界面结构与偏析行为\" ;\n    prov:value \"A multi-scale model combining DFT and phase-field simulation is proposed to link interface structure with segregation behaviour.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:page \"1\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/7e52c529cf755fa6#provenance> {\n  <https://example.org/nanopub/np/7e52c529cf755fa6#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/7e52c529cf755fa6#activity> .\n  <https://example.org/nanopub/np/7e52c529cf755fa6#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/7e52c529cf755fa6#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/7e52c529cf755fa6> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=1> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"339\"^^xsd:integer ;\n    npx:evidenceCharEnd \"467\"^^xsd:integer ;\n    npx:evidenceQuote \"A multi-scale model combining DFT and phase-field simulation is proposed to link interface structure with segregation behaviour.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p1 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 339,
+        "charEnd": 467
+      }
+    },
+    {
+      "line": 6,
+      "claim": "相场模拟表明界面结构与晶粒竞争导致取向转变",
+      "page": 2,
+      "page2": null,
+      "quote": "Phase-field simulations reveal that interface structure and grain competition drove the orientation transition from (001) to (012).",
+      "spo": {
+        "subject": "界面结构与晶粒竞争",
+        "relation": "causes",
+        "object": "取向转变",
+        "relationSource": "keyword",
+        "reportedBy": "相场模拟",
+        "reviewRequired": false
+      },
+      "id": "e7c1ca020de08934",
+      "uri": "https://example.org/nanopub/np/e7c1ca020de08934",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/e7c1ca020de08934> {\n  <https://example.org/nanopub/np/e7c1ca020de08934> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/e7c1ca020de08934#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/e7c1ca020de08934#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/e7c1ca020de08934#pubInfo> .\n}\n\n<https://example.org/nanopub/np/e7c1ca020de08934#assertion> {\n  <https://example.org/nanopub/np/e7c1ca020de08934#assertion> a np:Assertion ;\n    npx:subject \"界面结构与晶粒竞争\" ;\n    npx:relation npx:causes ;\n    npx:object \"取向转变\" ;\n    npx:reportedBy \"相场模拟\" ;\n    npx:relationSource \"keyword\" ;\n    rdfs:label \"相场模拟表明界面结构与晶粒竞争导致取向转变\" ;\n    prov:value \"Phase-field simulations reveal that interface structure and grain competition drove the orientation transition from (001) to (012).\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/e7c1ca020de08934#provenance> {\n  <https://example.org/nanopub/np/e7c1ca020de08934#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/e7c1ca020de08934#activity> .\n  <https://example.org/nanopub/np/e7c1ca020de08934#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/e7c1ca020de08934#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/e7c1ca020de08934> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"380\"^^xsd:integer ;\n    npx:evidenceCharEnd \"511\"^^xsd:integer ;\n    npx:evidenceQuote \"Phase-field simulations reveal that interface structure and grain competition drove the orientation transition from (001) to (012).\" .\n}\n",
+      "status": "PASS",
+      "reason": "p2 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 380,
+        "charEnd": 511
+      }
+    },
+    {
+      "line": 7,
+      "claim": "每根铸锭区熔三次，速率 5 mm/h",
+      "page": 2,
+      "page2": null,
+      "quote": "Each ingot was refined three times at a feed rate of 5 mm/h.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "每根铸锭区熔三次，速率 5 mm/h",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "ee201690b4b3a451",
+      "uri": "https://example.org/nanopub/np/ee201690b4b3a451",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/ee201690b4b3a451> {\n  <https://example.org/nanopub/np/ee201690b4b3a451> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/ee201690b4b3a451#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/ee201690b4b3a451#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/ee201690b4b3a451#pubInfo> .\n}\n\n<https://example.org/nanopub/np/ee201690b4b3a451#assertion> {\n  <https://example.org/nanopub/np/ee201690b4b3a451#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"每根铸锭区熔三次，速率 5 mm/h\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"每根铸锭区熔三次，速率 5 mm/h\" ;\n    prov:value \"Each ingot was refined three times at a feed rate of 5 mm/h.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/ee201690b4b3a451#provenance> {\n  <https://example.org/nanopub/np/ee201690b4b3a451#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/ee201690b4b3a451#activity> .\n  <https://example.org/nanopub/np/ee201690b4b3a451#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/ee201690b4b3a451#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/ee201690b4b3a451> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"100\"^^xsd:integer ;\n    npx:evidenceCharEnd \"160\"^^xsd:integer ;\n    npx:evidenceQuote \"Each ingot was refined three times at a feed rate of 5 mm/h.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p2 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 100,
+        "charEnd": 160
+      }
+    },
+    {
+      "line": 8,
+      "claim": "定向凝固前在 723 K 保温 2 小时",
+      "page": 2,
+      "page2": null,
+      "quote": "The furnace was held at 723 K for 2 h before directional solidification.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "定向凝固前在 723 K 保温 2 小时",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "f3e33c7aefe01d71",
+      "uri": "https://example.org/nanopub/np/f3e33c7aefe01d71",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/f3e33c7aefe01d71> {\n  <https://example.org/nanopub/np/f3e33c7aefe01d71> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/f3e33c7aefe01d71#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/f3e33c7aefe01d71#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/f3e33c7aefe01d71#pubInfo> .\n}\n\n<https://example.org/nanopub/np/f3e33c7aefe01d71#assertion> {\n  <https://example.org/nanopub/np/f3e33c7aefe01d71#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"定向凝固前在 723 K 保温 2 小时\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"定向凝固前在 723 K 保温 2 小时\" ;\n    prov:value \"The furnace was held at 723 K for 2 h before directional solidification.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/f3e33c7aefe01d71#provenance> {\n  <https://example.org/nanopub/np/f3e33c7aefe01d71#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/f3e33c7aefe01d71#activity> .\n  <https://example.org/nanopub/np/f3e33c7aefe01d71#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/f3e33c7aefe01d71#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/f3e33c7aefe01d71> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"161\"^^xsd:integer ;\n    npx:evidenceCharEnd \"233\"^^xsd:integer ;\n    npx:evidenceQuote \"The furnace was held at 723 K for 2 h before directional solidification.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p2 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 161,
+        "charEnd": 233
+      }
+    },
+    {
+      "line": 9,
+      "claim": "杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw",
+      "page": 2,
+      "page2": null,
+      "quote": "Impurity concentrations were measured by inductively coupled plasma mass spectrometry (ICP-MS, Agilent 7900) with a detection limit of 0.01 ppmw.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "380875355681b3e5",
+      "uri": "https://example.org/nanopub/np/380875355681b3e5",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/380875355681b3e5> {\n  <https://example.org/nanopub/np/380875355681b3e5> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/380875355681b3e5#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/380875355681b3e5#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/380875355681b3e5#pubInfo> .\n}\n\n<https://example.org/nanopub/np/380875355681b3e5#assertion> {\n  <https://example.org/nanopub/np/380875355681b3e5#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"杂质浓度用 ICP-MS 测定，检出限 0.01 ppmw\" ;\n    prov:value \"Impurity concentrations were measured by inductively coupled plasma mass spectrometry (ICP-MS, Agilent 7900) with a detection limit of 0.01 ppmw.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/380875355681b3e5#provenance> {\n  <https://example.org/nanopub/np/380875355681b3e5#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/380875355681b3e5#activity> .\n  <https://example.org/nanopub/np/380875355681b3e5#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/380875355681b3e5#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/380875355681b3e5> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"234\"^^xsd:integer ;\n    npx:evidenceCharEnd \"379\"^^xsd:integer ;\n    npx:evidenceQuote \"Impurity concentrations were measured by inductively coupled plasma mass spectrometry (ICP-MS, Agilent 7900) with a detection limit of 0.01 ppmw.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p2 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 234,
+        "charEnd": 379
+      }
+    },
+    {
+      "line": 10,
+      "claim": "三道次后 (012) 织构占比由 12% 升到 68%",
+      "page": 3,
+      "page2": null,
+      "quote": "Fig. 2 shows that the (012) texture fraction increases from 12% to 68% after three passes.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "三道次后 (012) 织构占比由 12% 升到 68%",
+        "relationSource": "fallback-comparative",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "comparison",
+          "fallback-review"
+        ]
+      },
+      "id": "3ae3ad8c901a6fb8",
+      "uri": "https://example.org/nanopub/np/3ae3ad8c901a6fb8",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/3ae3ad8c901a6fb8> {\n  <https://example.org/nanopub/np/3ae3ad8c901a6fb8> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/3ae3ad8c901a6fb8#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/3ae3ad8c901a6fb8#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/3ae3ad8c901a6fb8#pubInfo> .\n}\n\n<https://example.org/nanopub/np/3ae3ad8c901a6fb8#assertion> {\n  <https://example.org/nanopub/np/3ae3ad8c901a6fb8#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"三道次后 (012) 织构占比由 12% 升到 68%\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"comparison\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback-comparative\" ;\n    rdfs:label \"三道次后 (012) 织构占比由 12% 升到 68%\" ;\n    prov:value \"Fig. 2 shows that the (012) texture fraction increases from 12% to 68% after three passes.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/3ae3ad8c901a6fb8#provenance> {\n  <https://example.org/nanopub/np/3ae3ad8c901a6fb8#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/3ae3ad8c901a6fb8#activity> .\n  <https://example.org/nanopub/np/3ae3ad8c901a6fb8#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/3ae3ad8c901a6fb8#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/3ae3ad8c901a6fb8> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"27\"^^xsd:integer ;\n    npx:evidenceCharEnd \"117\"^^xsd:integer ;\n    npx:evidenceQuote \"Fig. 2 shows that the (012) texture fraction increases from 12% to 68% after three passes.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 27,
+        "charEnd": 117
+      }
+    },
+    {
+      "line": 11,
+      "claim": "Pb 的偏析系数由 0.08 降到 0.03",
+      "page": 3,
+      "page2": null,
+      "quote": "The measured segregation coefficient of Pb drops from 0.08 to 0.03",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "Pb 的偏析系数由 0.08 降到 0.03",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "d67e4599b676afb6",
+      "uri": "https://example.org/nanopub/np/d67e4599b676afb6",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/d67e4599b676afb6> {\n  <https://example.org/nanopub/np/d67e4599b676afb6> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/d67e4599b676afb6#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/d67e4599b676afb6#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/d67e4599b676afb6#pubInfo> .\n}\n\n<https://example.org/nanopub/np/d67e4599b676afb6#assertion> {\n  <https://example.org/nanopub/np/d67e4599b676afb6#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"Pb 的偏析系数由 0.08 降到 0.03\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"Pb 的偏析系数由 0.08 降到 0.03\" ;\n    prov:value \"The measured segregation coefficient of Pb drops from 0.08 to 0.03\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/d67e4599b676afb6#provenance> {\n  <https://example.org/nanopub/np/d67e4599b676afb6#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/d67e4599b676afb6#activity> .\n  <https://example.org/nanopub/np/d67e4599b676afb6#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/d67e4599b676afb6#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/d67e4599b676afb6> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"118\"^^xsd:integer ;\n    npx:evidenceCharEnd \"184\"^^xsd:integer ;\n    npx:evidenceQuote \"The measured segregation coefficient of Pb drops from 0.08 to 0.03\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 118,
+        "charEnd": 184
+      }
+    },
+    {
+      "line": 12,
+      "claim": "DFT 给出 Pb 在 (012) 上的吸附能为 -0.42 eV",
+      "page": 3,
+      "page2": null,
+      "quote": "DFT calculations give an adsorption energy of -0.42 eV for Pb on (012)",
+      "spo": {
+        "subject": "DFT 给出 Pb 在 (012) 上的吸附能",
+        "relation": "is",
+        "object": "-0.42 eV",
+        "relationSource": "copula",
+        "reviewRequired": false
+      },
+      "id": "ee634e88feaa89c2",
+      "uri": "https://example.org/nanopub/np/ee634e88feaa89c2",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/ee634e88feaa89c2> {\n  <https://example.org/nanopub/np/ee634e88feaa89c2> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/ee634e88feaa89c2#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/ee634e88feaa89c2#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/ee634e88feaa89c2#pubInfo> .\n}\n\n<https://example.org/nanopub/np/ee634e88feaa89c2#assertion> {\n  <https://example.org/nanopub/np/ee634e88feaa89c2#assertion> a np:Assertion ;\n    npx:subject \"DFT 给出 Pb 在 (012) 上的吸附能\" ;\n    npx:relation npx:is ;\n    npx:object \"-0.42 eV\" ;\n    npx:relationSource \"copula\" ;\n    rdfs:label \"DFT 给出 Pb 在 (012) 上的吸附能为 -0.42 eV\" ;\n    prov:value \"DFT calculations give an adsorption energy of -0.42 eV for Pb on (012)\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/ee634e88feaa89c2#provenance> {\n  <https://example.org/nanopub/np/ee634e88feaa89c2#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/ee634e88feaa89c2#activity> .\n  <https://example.org/nanopub/np/ee634e88feaa89c2#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/ee634e88feaa89c2#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/ee634e88feaa89c2> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"253\"^^xsd:integer ;\n    npx:evidenceCharEnd \"323\"^^xsd:integer ;\n    npx:evidenceQuote \"DFT calculations give an adsorption energy of -0.42 eV for Pb on (012)\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 253,
+        "charEnd": 323
+      }
+    },
+    {
+      "line": 13,
+      "claim": "同一计算给出 (001) 上的吸附能为 -0.11 eV",
+      "page": 3,
+      "page2": null,
+      "quote": "compared with -0.11 eV on (001)",
+      "spo": {
+        "subject": "同一计算给出 (001) 上的吸附能",
+        "relation": "is",
+        "object": "-0.11 eV",
+        "relationSource": "copula",
+        "reviewRequired": false
+      },
+      "id": "a0ca309b33013df4",
+      "uri": "https://example.org/nanopub/np/a0ca309b33013df4",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/a0ca309b33013df4> {\n  <https://example.org/nanopub/np/a0ca309b33013df4> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/a0ca309b33013df4#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/a0ca309b33013df4#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/a0ca309b33013df4#pubInfo> .\n}\n\n<https://example.org/nanopub/np/a0ca309b33013df4#assertion> {\n  <https://example.org/nanopub/np/a0ca309b33013df4#assertion> a np:Assertion ;\n    npx:subject \"同一计算给出 (001) 上的吸附能\" ;\n    npx:relation npx:is ;\n    npx:object \"-0.11 eV\" ;\n    npx:relationSource \"copula\" ;\n    rdfs:label \"同一计算给出 (001) 上的吸附能为 -0.11 eV\" ;\n    prov:value \"compared with -0.11 eV on (001)\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/a0ca309b33013df4#provenance> {\n  <https://example.org/nanopub/np/a0ca309b33013df4#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/a0ca309b33013df4#activity> .\n  <https://example.org/nanopub/np/a0ca309b33013df4#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/a0ca309b33013df4#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/a0ca309b33013df4> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"325\"^^xsd:integer ;\n    npx:evidenceCharEnd \"356\"^^xsd:integer ;\n    npx:evidenceQuote \"compared with -0.11 eV on (001)\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 325,
+        "charEnd": 356
+      }
+    },
+    {
+      "line": 14,
+      "claim": "定向凝固过程中晶粒竞争抑制 (001) 晶粒长大",
+      "page": 3,
+      "page2": null,
+      "quote": "Grain competition during directional solidification suppresses the growth of (001) grains.",
+      "spo": {
+        "subject": "定向凝固过程中晶粒竞争",
+        "relation": "decreases",
+        "object": "(001) 晶粒长大",
+        "relationSource": "keyword",
+        "reviewRequired": false
+      },
+      "id": "4fad69a93d6dda02",
+      "uri": "https://example.org/nanopub/np/4fad69a93d6dda02",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/4fad69a93d6dda02> {\n  <https://example.org/nanopub/np/4fad69a93d6dda02> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/4fad69a93d6dda02#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/4fad69a93d6dda02#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/4fad69a93d6dda02#pubInfo> .\n}\n\n<https://example.org/nanopub/np/4fad69a93d6dda02#assertion> {\n  <https://example.org/nanopub/np/4fad69a93d6dda02#assertion> a np:Assertion ;\n    npx:subject \"定向凝固过程中晶粒竞争\" ;\n    npx:relation npx:decreases ;\n    npx:object \"(001) 晶粒长大\" ;\n    npx:relationSource \"keyword\" ;\n    rdfs:label \"定向凝固过程中晶粒竞争抑制 (001) 晶粒长大\" ;\n    prov:value \"Grain competition during directional solidification suppresses the growth of (001) grains.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/4fad69a93d6dda02#provenance> {\n  <https://example.org/nanopub/np/4fad69a93d6dda02#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/4fad69a93d6dda02#activity> .\n  <https://example.org/nanopub/np/4fad69a93d6dda02#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/4fad69a93d6dda02#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/4fad69a93d6dda02> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"358\"^^xsd:integer ;\n    npx:evidenceCharEnd \"448\"^^xsd:integer ;\n    npx:evidenceQuote \"Grain competition during directional solidification suppresses the growth of (001) grains.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 358,
+        "charEnd": 448
+      }
+    },
+    {
+      "line": 15,
+      "claim": "表 1 列出所有铸锭的残余杂质水平",
+      "page": 3,
+      "page2": null,
+      "quote": "Table 1 lists the residual impurity levels of all ingots.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "表 1 列出所有铸锭的残余杂质水平",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "67a2cf7a746c81ff",
+      "uri": "https://example.org/nanopub/np/67a2cf7a746c81ff",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/67a2cf7a746c81ff> {\n  <https://example.org/nanopub/np/67a2cf7a746c81ff> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/67a2cf7a746c81ff#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/67a2cf7a746c81ff#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/67a2cf7a746c81ff#pubInfo> .\n}\n\n<https://example.org/nanopub/np/67a2cf7a746c81ff#assertion> {\n  <https://example.org/nanopub/np/67a2cf7a746c81ff#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"表 1 列出所有铸锭的残余杂质水平\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"表 1 列出所有铸锭的残余杂质水平\" ;\n    prov:value \"Table 1 lists the residual impurity levels of all ingots.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/67a2cf7a746c81ff#provenance> {\n  <https://example.org/nanopub/np/67a2cf7a746c81ff#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/67a2cf7a746c81ff#activity> .\n  <https://example.org/nanopub/np/67a2cf7a746c81ff#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/67a2cf7a746c81ff#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/67a2cf7a746c81ff> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"449\"^^xsd:integer ;\n    npx:evidenceCharEnd \"506\"^^xsd:integer ;\n    npx:evidenceQuote \"Table 1 lists the residual impurity levels of all ingots.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p3 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 449,
+        "charEnd": 506
+      }
+    },
+    {
+      "line": 16,
+      "claim": "三次区熔后达到 6N7 纯度",
+      "page": 4,
+      "page2": null,
+      "quote": "Three-pass zone refining at 5 mm/h yields 6N7 purity.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "三次区熔后达到 6N7 纯度",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "2befe2c1c186ea29",
+      "uri": "https://example.org/nanopub/np/2befe2c1c186ea29",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/2befe2c1c186ea29> {\n  <https://example.org/nanopub/np/2befe2c1c186ea29> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/2befe2c1c186ea29#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/2befe2c1c186ea29#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/2befe2c1c186ea29#pubInfo> .\n}\n\n<https://example.org/nanopub/np/2befe2c1c186ea29#assertion> {\n  <https://example.org/nanopub/np/2befe2c1c186ea29#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"三次区熔后达到 6N7 纯度\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"三次区熔后达到 6N7 纯度\" ;\n    prov:value \"Three-pass zone refining at 5 mm/h yields 6N7 purity.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:page \"4\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/2befe2c1c186ea29#provenance> {\n  <https://example.org/nanopub/np/2befe2c1c186ea29#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/2befe2c1c186ea29#activity> .\n  <https://example.org/nanopub/np/2befe2c1c186ea29#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/2befe2c1c186ea29#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/2befe2c1c186ea29> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"202\"^^xsd:integer ;\n    npx:evidenceCharEnd \"255\"^^xsd:integer ;\n    npx:evidenceQuote \"Three-pass zone refining at 5 mm/h yields 6N7 purity.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p4 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 202,
+        "charEnd": 255
+      }
+    },
+    {
+      "line": 17,
+      "claim": "作者认为该框架可迁移到其他碲基体系",
+      "page": 4,
+      "page2": null,
+      "quote": "The proposed multi-scale framework can be transferred to other tellurium-based systems.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "作者认为该框架可迁移到其他碲基体系",
+        "relationSource": "fallback-report-content",
+        "reportedBy": "作者",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "report-content-not-decomposed",
+          "fallback-review"
+        ]
+      },
+      "id": "c128a712084ec545",
+      "uri": "https://example.org/nanopub/np/c128a712084ec545",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/c128a712084ec545> {\n  <https://example.org/nanopub/np/c128a712084ec545> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/c128a712084ec545#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/c128a712084ec545#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/c128a712084ec545#pubInfo> .\n}\n\n<https://example.org/nanopub/np/c128a712084ec545#assertion> {\n  <https://example.org/nanopub/np/c128a712084ec545#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"作者认为该框架可迁移到其他碲基体系\" ;\n    npx:reportedBy \"作者\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"report-content-not-decomposed\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback-report-content\" ;\n    rdfs:label \"作者认为该框架可迁移到其他碲基体系\" ;\n    prov:value \"The proposed multi-scale framework can be transferred to other tellurium-based systems.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:page \"4\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/c128a712084ec545#provenance> {\n  <https://example.org/nanopub/np/c128a712084ec545#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/c128a712084ec545#activity> .\n  <https://example.org/nanopub/np/c128a712084ec545#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/c128a712084ec545#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/c128a712084ec545> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"256\"^^xsd:integer ;\n    npx:evidenceCharEnd \"343\"^^xsd:integer ;\n    npx:evidenceQuote \"The proposed multi-scale framework can be transferred to other tellurium-based systems.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p4 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 256,
+        "charEnd": 343
+      }
+    },
+    {
+      "line": 18,
+      "claim": "实验在氢气氛下进行，装料 200 g",
+      "page": 2,
+      "page2": null,
+      "quote": "Commercially available 5N tellurium (200 g) was melted under high-purity hydrogen.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "实验在氢气氛下进行，装料 200 g",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "a5b8af08ea13c05b",
+      "uri": "https://example.org/nanopub/np/a5b8af08ea13c05b",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/a5b8af08ea13c05b> {\n  <https://example.org/nanopub/np/a5b8af08ea13c05b> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/a5b8af08ea13c05b#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/a5b8af08ea13c05b#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/a5b8af08ea13c05b#pubInfo> .\n}\n\n<https://example.org/nanopub/np/a5b8af08ea13c05b#assertion> {\n  <https://example.org/nanopub/np/a5b8af08ea13c05b#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"实验在氢气氛下进行，装料 200 g\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"实验在氢气氛下进行，装料 200 g\" ;\n    prov:value \"Commercially available 5N tellurium (200 g) was melted under high-purity hydrogen.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/a5b8af08ea13c05b#provenance> {\n  <https://example.org/nanopub/np/a5b8af08ea13c05b#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/a5b8af08ea13c05b#activity> .\n  <https://example.org/nanopub/np/a5b8af08ea13c05b#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/a5b8af08ea13c05b#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/a5b8af08ea13c05b> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"17\"^^xsd:integer ;\n    npx:evidenceCharEnd \"99\"^^xsd:integer ;\n    npx:evidenceQuote \"Commercially available 5N tellurium (200 g) was melted under high-purity hydrogen.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p2 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 17,
+        "charEnd": 99
+      }
+    },
+    {
+      "line": 19,
+      "claim": "论文建立了超纯碲的构效关系",
+      "page": 4,
+      "page2": null,
+      "quote": "A structure-efficiency relationship for ultra-high purity tellurium is established.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "论文建立了超纯碲的构效关系",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "30937b61eeab4058",
+      "uri": "https://example.org/nanopub/np/30937b61eeab4058",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/30937b61eeab4058> {\n  <https://example.org/nanopub/np/30937b61eeab4058> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/30937b61eeab4058#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/30937b61eeab4058#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/30937b61eeab4058#pubInfo> .\n}\n\n<https://example.org/nanopub/np/30937b61eeab4058#assertion> {\n  <https://example.org/nanopub/np/30937b61eeab4058#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"论文建立了超纯碲的构效关系\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"论文建立了超纯碲的构效关系\" ;\n    prov:value \"A structure-efficiency relationship for ultra-high purity tellurium is established.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:page \"4\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/30937b61eeab4058#provenance> {\n  <https://example.org/nanopub/np/30937b61eeab4058#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/30937b61eeab4058#activity> .\n  <https://example.org/nanopub/np/30937b61eeab4058#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/30937b61eeab4058#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/30937b61eeab4058> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:verification \"PASS\" ;\n    npx:confidence \"1.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceCharStart \"16\"^^xsd:integer ;\n    npx:evidenceCharEnd \"99\"^^xsd:integer ;\n    npx:evidenceQuote \"A structure-efficiency relationship for ultra-high purity tellurium is established.\" .\n}\n",
+      "status": "PASS",
+      "reason": "p4 命中（1 段）",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 1.0,
+        "detail": "证据引文 1 段逐段命中；1 分仅表示字符串匹配，不表示语义正确概率",
+        "charStart": 16,
+        "charEnd": 99
+      }
+    },
+    {
+      "line": 20,
+      "claim": "这篇文章还做了 1200 K 的退火实验",
+      "page": 3,
+      "page2": null,
+      "quote": "Annealing at 1200 K for 48 h was additionally performed.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "这篇文章还做了 1200 K 的退火实验",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "e0296592ce3523ca",
+      "uri": "https://example.org/nanopub/np/e0296592ce3523ca",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/e0296592ce3523ca> {\n  <https://example.org/nanopub/np/e0296592ce3523ca> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/e0296592ce3523ca#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/e0296592ce3523ca#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/e0296592ce3523ca#pubInfo> .\n}\n\n<https://example.org/nanopub/np/e0296592ce3523ca#assertion> {\n  <https://example.org/nanopub/np/e0296592ce3523ca#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"这篇文章还做了 1200 K 的退火实验\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"这篇文章还做了 1200 K 的退火实验\" ;\n    prov:value \"Annealing at 1200 K for 48 h was additionally performed.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:page \"3\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/e0296592ce3523ca#provenance> {\n  <https://example.org/nanopub/np/e0296592ce3523ca#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/e0296592ce3523ca#activity> .\n  <https://example.org/nanopub/np/e0296592ce3523ca#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/e0296592ce3523ca#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/e0296592ce3523ca> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=3> ;\n    npx:verification \"FAIL\" ;\n    npx:confidence \"0.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceQuote \"Annealing at 1200 K for 48 h was additionally performed.\" .\n}\n",
+      "status": "FAIL",
+      "reason": "引文在 p3 查无：Annealing at 1200 K for 48 h was additionally performed.",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 0.0,
+        "detail": "第 1 段未在该页文本中找到；0 分仅表示证据未匹配",
+        "charStart": null,
+        "charEnd": null
+      }
+    },
+    {
+      "line": 21,
+      "claim": "样品纯度达到 7N",
+      "page": 4,
+      "page2": null,
+      "quote": "The final purity reached 7N.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "样品纯度达到 7N",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "f509bbcc03c5b2fe",
+      "uri": "https://example.org/nanopub/np/f509bbcc03c5b2fe",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/f509bbcc03c5b2fe> {\n  <https://example.org/nanopub/np/f509bbcc03c5b2fe> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/f509bbcc03c5b2fe#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/f509bbcc03c5b2fe#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/f509bbcc03c5b2fe#pubInfo> .\n}\n\n<https://example.org/nanopub/np/f509bbcc03c5b2fe#assertion> {\n  <https://example.org/nanopub/np/f509bbcc03c5b2fe#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"样品纯度达到 7N\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"样品纯度达到 7N\" ;\n    prov:value \"The final purity reached 7N.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:page \"4\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/f509bbcc03c5b2fe#provenance> {\n  <https://example.org/nanopub/np/f509bbcc03c5b2fe#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/f509bbcc03c5b2fe#activity> .\n  <https://example.org/nanopub/np/f509bbcc03c5b2fe#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/f509bbcc03c5b2fe#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/f509bbcc03c5b2fe> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=4> ;\n    npx:verification \"FAIL\" ;\n    npx:confidence \"0.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceQuote \"The final purity reached 7N.\" .\n}\n",
+      "status": "FAIL",
+      "reason": "引文在 p4 查无：The final purity reached 7N.",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 0.0,
+        "detail": "第 1 段未在该页文本中找到；0 分仅表示证据未匹配",
+        "charStart": null,
+        "charEnd": null
+      }
+    },
+    {
+      "line": 22,
+      "claim": "作者测了 15 种杂质元素",
+      "page": 2,
+      "page2": null,
+      "quote": "Fifteen impurity elements were quantified in total.",
+      "spo": {
+        "subject": "",
+        "relation": "claims",
+        "object": "作者测了 15 种杂质元素",
+        "relationSource": "fallback",
+        "reviewRequired": true,
+        "extractionWarnings": [
+          "no-safe-spo-pattern",
+          "fallback-review"
+        ]
+      },
+      "id": "a9a75bbe518eddd9",
+      "uri": "https://example.org/nanopub/np/a9a75bbe518eddd9",
+      "trig": "@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix npx: <https://example.org/ns/nanopub-extension#> .\n\n<https://example.org/nanopub/np/a9a75bbe518eddd9> {\n  <https://example.org/nanopub/np/a9a75bbe518eddd9> a np:Nanopublication ;\n    np:hasAssertion <https://example.org/nanopub/np/a9a75bbe518eddd9#assertion> ;\n    np:hasProvenance <https://example.org/nanopub/np/a9a75bbe518eddd9#provenance> ;\n    np:hasPublicationInfo <https://example.org/nanopub/np/a9a75bbe518eddd9#pubInfo> .\n}\n\n<https://example.org/nanopub/np/a9a75bbe518eddd9#assertion> {\n  <https://example.org/nanopub/np/a9a75bbe518eddd9#assertion> a np:Assertion ;\n    npx:subject \"\" ;\n    npx:relation npx:claims ;\n    npx:object \"作者测了 15 种杂质元素\" ;\n    npx:reviewRequired \"true\"^^xsd:boolean ;\n    npx:extractionWarning \"no-safe-spo-pattern\" ;\n    npx:extractionWarning \"fallback-review\" ;\n    npx:relationSource \"fallback\" ;\n    rdfs:label \"作者测了 15 种杂质元素\" ;\n    prov:value \"Fifteen impurity elements were quantified in total.\" ;\n    dcterms:source <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:page \"2\"^^xsd:integer .\n}\n\n<https://example.org/nanopub/np/a9a75bbe518eddd9#provenance> {\n  <https://example.org/nanopub/np/a9a75bbe518eddd9#assertion> prov:wasDerivedFrom <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    prov:wasGeneratedBy <https://example.org/nanopub/np/a9a75bbe518eddd9#activity> .\n  <https://example.org/nanopub/np/a9a75bbe518eddd9#activity> a prov:Activity ;\n    prov:used <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59> ;\n    prov:endedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime .\n}\n\n<https://example.org/nanopub/np/a9a75bbe518eddd9#pubInfo> {\n    dcterms:title \"Structure-Efficiency Relationship in Ultra-High Purity Tellurium\" ;\n    npx:paperSha256 \"8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59\" ;\n  <https://example.org/nanopub/np/a9a75bbe518eddd9> prov:generatedAtTime \"2026-11-30T04:42:38Z\"^^xsd:dateTime ;\n    prov:wasAttributedTo <https://example.org/agent/doubao> ;\n    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;\n    npx:verifiedAgainst <urn:sha256:8d4f98a3df0669af94404ec76908c99639bcce55b45ad9eaa0e1c553f073ec59#page=2> ;\n    npx:verification \"FAIL\" ;\n    npx:confidence \"0.00\"^^xsd:decimal ;\n    npx:confidenceMethod \"exact-substring\" ;\n    npx:evidenceQuote \"Fifteen impurity elements were quantified in total.\" .\n}\n",
+      "status": "FAIL",
+      "reason": "引文在 p2 查无：Fifteen impurity elements were quantified in total.",
+      "confidence": {
+        "method": "exact-substring",
+        "score": 0.0,
+        "detail": "第 1 段未在该页文本中找到；0 分仅表示证据未匹配",
+        "charStart": null,
+        "charEnd": null
+      }
+    }
+  ],
+  "skipped": []
+}

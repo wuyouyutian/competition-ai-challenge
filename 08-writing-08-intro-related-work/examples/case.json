@@ -1,0 +1,21 @@
+{
+  "case_id": "example-001",
+  "papers": [
+    {
+      "key": "ref1",
+      "path": "source_ref1.txt"
+    },
+    {
+      "key": "ref2",
+      "path": "source_ref2.txt"
+    }
+  ],
+  "plan": "plan.json",
+  "references": "keys.json",
+  "research_question": "Nb 微合金化如何影响共晶高熵合金的微电偶腐蚀？",
+  "output_contract": {
+    "draft_path": "draft.md",
+    "grounding": "grounding report",
+    "validation": "validation report"
+  }
+}

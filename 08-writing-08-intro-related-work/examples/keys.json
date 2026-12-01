@@ -1,0 +1,6 @@
+{
+  "refs": {
+    "ref1": {"year": 2026, "authors": "Guo et al.", "title": "Eutectic high-entropy alloys strength-ductility"},
+    "ref2": {"year": 2022, "authors": "Wei and Qin", "title": "Micro-galvanic corrosion of AlCoCrFeNi2.1"}
+  }
+}

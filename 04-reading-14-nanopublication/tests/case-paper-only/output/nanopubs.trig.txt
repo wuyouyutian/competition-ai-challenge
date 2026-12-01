@@ -1,0 +1,270 @@
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npx: <https://example.org/ns/nanopub-extension#> .
+
+<https://example.org/nanopub/np/49ac8091ba58159b> {
+  <https://example.org/nanopub/np/49ac8091ba58159b> a np:Nanopublication ;
+    np:hasAssertion <https://example.org/nanopub/np/49ac8091ba58159b#assertion> ;
+    np:hasProvenance <https://example.org/nanopub/np/49ac8091ba58159b#provenance> ;
+    np:hasPublicationInfo <https://example.org/nanopub/np/49ac8091ba58159b#pubInfo> .
+}
+
+<https://example.org/nanopub/np/49ac8091ba58159b#assertion> {
+  <https://example.org/nanopub/np/49ac8091ba58159b#assertion> a np:Assertion ;
+    npx:subject "Alloy alpha" ;
+    npx:relation npx:increases ;
+    npx:object "electrical conductivity" ;
+    npx:sourceSentence "Alloy alpha increases electrical conductivity; Alloy beta decreases open porosity." ;
+    npx:atomicity "split-clause" ;
+    npx:relationSource "keyword" ;
+    rdfs:label "Alloy alpha increases electrical conductivity" ;
+    prov:value "Alloy alpha increases electrical conductivity" ;
+    dcterms:source <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:page "1"^^xsd:integer .
+}
+
+<https://example.org/nanopub/np/49ac8091ba58159b#provenance> {
+  <https://example.org/nanopub/np/49ac8091ba58159b#assertion> prov:wasDerivedFrom <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    prov:wasGeneratedBy <https://example.org/nanopub/np/49ac8091ba58159b#activity> .
+  <https://example.org/nanopub/np/49ac8091ba58159b#activity> a prov:Activity ;
+    prov:used <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418> ;
+    prov:endedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime .
+}
+
+<https://example.org/nanopub/np/49ac8091ba58159b#pubInfo> {
+    dcterms:title "Synthetic alloy evidence for runtime verification" ;
+    npx:paperSha256 "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+  <https://example.org/nanopub/np/49ac8091ba58159b> prov:generatedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <https://example.org/agent/doubao> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    npx:verifiedAgainst <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:verification "PASS" ;
+    npx:confidence "1.00"^^xsd:decimal ;
+    npx:confidenceMethod "exact-substring" ;
+    npx:evidenceCharStart "9"^^xsd:integer ;
+    npx:evidenceCharEnd "54"^^xsd:integer ;
+    npx:sourceCharStart "9"^^xsd:integer ;
+    npx:sourceCharEnd "91"^^xsd:integer ;
+    npx:evidenceQuote "Alloy alpha increases electrical conductivity" .
+}
+
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npx: <https://example.org/ns/nanopub-extension#> .
+
+<https://example.org/nanopub/np/b8ac6896ecf2a347> {
+  <https://example.org/nanopub/np/b8ac6896ecf2a347> a np:Nanopublication ;
+    np:hasAssertion <https://example.org/nanopub/np/b8ac6896ecf2a347#assertion> ;
+    np:hasProvenance <https://example.org/nanopub/np/b8ac6896ecf2a347#provenance> ;
+    np:hasPublicationInfo <https://example.org/nanopub/np/b8ac6896ecf2a347#pubInfo> .
+}
+
+<https://example.org/nanopub/np/b8ac6896ecf2a347#assertion> {
+  <https://example.org/nanopub/np/b8ac6896ecf2a347#assertion> a np:Assertion ;
+    npx:subject "Alloy beta" ;
+    npx:relation npx:decreases ;
+    npx:object "open porosity" ;
+    npx:sourceSentence "Alloy alpha increases electrical conductivity; Alloy beta decreases open porosity." ;
+    npx:atomicity "split-clause" ;
+    npx:relationSource "keyword" ;
+    rdfs:label "Alloy beta decreases open porosity." ;
+    prov:value "Alloy beta decreases open porosity." ;
+    dcterms:source <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:page "1"^^xsd:integer .
+}
+
+<https://example.org/nanopub/np/b8ac6896ecf2a347#provenance> {
+  <https://example.org/nanopub/np/b8ac6896ecf2a347#assertion> prov:wasDerivedFrom <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    prov:wasGeneratedBy <https://example.org/nanopub/np/b8ac6896ecf2a347#activity> .
+  <https://example.org/nanopub/np/b8ac6896ecf2a347#activity> a prov:Activity ;
+    prov:used <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418> ;
+    prov:endedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime .
+}
+
+<https://example.org/nanopub/np/b8ac6896ecf2a347#pubInfo> {
+    dcterms:title "Synthetic alloy evidence for runtime verification" ;
+    npx:paperSha256 "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+  <https://example.org/nanopub/np/b8ac6896ecf2a347> prov:generatedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <https://example.org/agent/doubao> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    npx:verifiedAgainst <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:verification "PASS" ;
+    npx:confidence "1.00"^^xsd:decimal ;
+    npx:confidenceMethod "exact-substring" ;
+    npx:evidenceCharStart "56"^^xsd:integer ;
+    npx:evidenceCharEnd "91"^^xsd:integer ;
+    npx:sourceCharStart "9"^^xsd:integer ;
+    npx:sourceCharEnd "91"^^xsd:integer ;
+    npx:evidenceQuote "Alloy beta decreases open porosity." .
+}
+
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npx: <https://example.org/ns/nanopub-extension#> .
+
+<https://example.org/nanopub/np/a21fc8d576983a37> {
+  <https://example.org/nanopub/np/a21fc8d576983a37> a np:Nanopublication ;
+    np:hasAssertion <https://example.org/nanopub/np/a21fc8d576983a37#assertion> ;
+    np:hasProvenance <https://example.org/nanopub/np/a21fc8d576983a37#provenance> ;
+    np:hasPublicationInfo <https://example.org/nanopub/np/a21fc8d576983a37#pubInfo> .
+}
+
+<https://example.org/nanopub/np/a21fc8d576983a37#assertion> {
+  <https://example.org/nanopub/np/a21fc8d576983a37#assertion> a np:Assertion ;
+    npx:subject "Alloy gamma" ;
+    npx:relation npx:increases ;
+    npx:object "hardness" ;
+    npx:sourceSentence "Alloy gamma increases hardness and decreases ductility during rapid solidification." ;
+    npx:atomicity "split-shared-subject" ;
+    npx:relationSource "keyword" ;
+    rdfs:label "Alloy gamma increases hardness" ;
+    prov:value "Alloy gamma increases hardness and decreases ductility during rapid solidification." ;
+    dcterms:source <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:page "1"^^xsd:integer .
+}
+
+<https://example.org/nanopub/np/a21fc8d576983a37#provenance> {
+  <https://example.org/nanopub/np/a21fc8d576983a37#assertion> prov:wasDerivedFrom <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    prov:wasGeneratedBy <https://example.org/nanopub/np/a21fc8d576983a37#activity> .
+  <https://example.org/nanopub/np/a21fc8d576983a37#activity> a prov:Activity ;
+    prov:used <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418> ;
+    prov:endedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime .
+}
+
+<https://example.org/nanopub/np/a21fc8d576983a37#pubInfo> {
+    dcterms:title "Synthetic alloy evidence for runtime verification" ;
+    npx:paperSha256 "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+  <https://example.org/nanopub/np/a21fc8d576983a37> prov:generatedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <https://example.org/agent/doubao> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    npx:verifiedAgainst <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:verification "PASS" ;
+    npx:confidence "1.00"^^xsd:decimal ;
+    npx:confidenceMethod "exact-substring" ;
+    npx:evidenceCharStart "92"^^xsd:integer ;
+    npx:evidenceCharEnd "175"^^xsd:integer ;
+    npx:sourceCharStart "92"^^xsd:integer ;
+    npx:sourceCharEnd "175"^^xsd:integer ;
+    npx:evidenceQuote "Alloy gamma increases hardness and decreases ductility during rapid solidification." .
+}
+
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npx: <https://example.org/ns/nanopub-extension#> .
+
+<https://example.org/nanopub/np/d6c42a512e7c9a96> {
+  <https://example.org/nanopub/np/d6c42a512e7c9a96> a np:Nanopublication ;
+    np:hasAssertion <https://example.org/nanopub/np/d6c42a512e7c9a96#assertion> ;
+    np:hasProvenance <https://example.org/nanopub/np/d6c42a512e7c9a96#provenance> ;
+    np:hasPublicationInfo <https://example.org/nanopub/np/d6c42a512e7c9a96#pubInfo> .
+}
+
+<https://example.org/nanopub/np/d6c42a512e7c9a96#assertion> {
+  <https://example.org/nanopub/np/d6c42a512e7c9a96#assertion> a np:Assertion ;
+    npx:subject "Alloy gamma" ;
+    npx:relation npx:decreases ;
+    npx:object "ductility during rapid solidification" ;
+    npx:sourceSentence "Alloy gamma increases hardness and decreases ductility during rapid solidification." ;
+    npx:atomicity "split-shared-subject" ;
+    npx:relationSource "keyword" ;
+    rdfs:label "Alloy gamma decreases ductility during rapid solidification." ;
+    prov:value "Alloy gamma increases hardness and decreases ductility during rapid solidification." ;
+    dcterms:source <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:page "1"^^xsd:integer .
+}
+
+<https://example.org/nanopub/np/d6c42a512e7c9a96#provenance> {
+  <https://example.org/nanopub/np/d6c42a512e7c9a96#assertion> prov:wasDerivedFrom <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    prov:wasGeneratedBy <https://example.org/nanopub/np/d6c42a512e7c9a96#activity> .
+  <https://example.org/nanopub/np/d6c42a512e7c9a96#activity> a prov:Activity ;
+    prov:used <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418> ;
+    prov:endedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime .
+}
+
+<https://example.org/nanopub/np/d6c42a512e7c9a96#pubInfo> {
+    dcterms:title "Synthetic alloy evidence for runtime verification" ;
+    npx:paperSha256 "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+  <https://example.org/nanopub/np/d6c42a512e7c9a96> prov:generatedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <https://example.org/agent/doubao> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    npx:verifiedAgainst <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:verification "PASS" ;
+    npx:confidence "1.00"^^xsd:decimal ;
+    npx:confidenceMethod "exact-substring" ;
+    npx:evidenceCharStart "92"^^xsd:integer ;
+    npx:evidenceCharEnd "175"^^xsd:integer ;
+    npx:sourceCharStart "92"^^xsd:integer ;
+    npx:sourceCharEnd "175"^^xsd:integer ;
+    npx:evidenceQuote "Alloy gamma increases hardness and decreases ductility during rapid solidification." .
+}
+
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix npx: <https://example.org/ns/nanopub-extension#> .
+
+<https://example.org/nanopub/np/0da54cf968186eb7> {
+  <https://example.org/nanopub/np/0da54cf968186eb7> a np:Nanopublication ;
+    np:hasAssertion <https://example.org/nanopub/np/0da54cf968186eb7#assertion> ;
+    np:hasProvenance <https://example.org/nanopub/np/0da54cf968186eb7#provenance> ;
+    np:hasPublicationInfo <https://example.org/nanopub/np/0da54cf968186eb7#pubInfo> .
+}
+
+<https://example.org/nanopub/np/0da54cf968186eb7#assertion> {
+  <https://example.org/nanopub/np/0da54cf968186eb7#assertion> a np:Assertion ;
+    npx:subject "alloy delta" ;
+    npx:relation npx:increases ;
+    npx:object "Conductivity" ;
+    npx:condition "annealing" ;
+    npx:sourceSentence "Conductivity is increased by alloy delta during annealing." ;
+    npx:atomicity "single-atomic" ;
+    npx:relationSource "passive-reversed" ;
+    rdfs:label "Conductivity is increased by alloy delta during annealing." ;
+    prov:value "Conductivity is increased by alloy delta during annealing." ;
+    dcterms:source <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:page "1"^^xsd:integer .
+}
+
+<https://example.org/nanopub/np/0da54cf968186eb7#provenance> {
+  <https://example.org/nanopub/np/0da54cf968186eb7#assertion> prov:wasDerivedFrom <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    prov:wasGeneratedBy <https://example.org/nanopub/np/0da54cf968186eb7#activity> .
+  <https://example.org/nanopub/np/0da54cf968186eb7#activity> a prov:Activity ;
+    prov:used <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418> ;
+    prov:endedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime .
+}
+
+<https://example.org/nanopub/np/0da54cf968186eb7#pubInfo> {
+    dcterms:title "Synthetic alloy evidence for runtime verification" ;
+    npx:paperSha256 "7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418" ;
+    dcterms:issued "2026"^^xsd:gYear ;
+  <https://example.org/nanopub/np/0da54cf968186eb7> prov:generatedAtTime "2026-11-30T04:45:10Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <https://example.org/agent/doubao> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    npx:verifiedAgainst <urn:sha256:7ad2ff766258bd5f4d903d9339e76dd3eae0cd41a6ae2c5287bc82d257606418#page=1> ;
+    npx:verification "PASS" ;
+    npx:confidence "1.00"^^xsd:decimal ;
+    npx:confidenceMethod "exact-substring" ;
+    npx:evidenceCharStart "176"^^xsd:integer ;
+    npx:evidenceCharEnd "234"^^xsd:integer ;
+    npx:sourceCharStart "176"^^xsd:integer ;
+    npx:sourceCharEnd "234"^^xsd:integer ;
+    npx:evidenceQuote "Conductivity is increased by alloy delta during annealing." .
+}

@@ -1,0 +1,13 @@
+2. Experimental Section
+
+2.1 Materials
+
+Tellurium powder (5N purity, 200 g) was purchased from Alfa Aesar. Argon gas (99.999%) was used as protective atmosphere.
+
+2.2 Zone refining
+
+The zone refining process was carried out in a Bridgman furnace (MTI-1200). The feed rate was 5 mm/h and the zone length was 15 mm. The chamber was evacuated to 10−3 Pa before melting. Each ingot was refined three times.
+
+2.3 Characterization
+
+The samples were characterized by ICP-MS (Agilent 7900) and XRD. All measurements were repeated three times.
