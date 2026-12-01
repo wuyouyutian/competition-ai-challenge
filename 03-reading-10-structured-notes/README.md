@@ -45,9 +45,11 @@ python $SK/scripts/make_result.py --skill literature-structured-notes --input pa
 
 ## 实际测试
 
-- **材料**：本机真实论文 Wang et al., *Corrosion Science*（2026），S32205 双相不锈钢 Nb 微合金化微生物腐蚀，取前 9000 字符节选。
-- 提取 30 块 / 13 个分块；候选抽取得到 8 项指标、20 条关系提示。
-- 校验 **0 FAIL / 0 WARN**；交互 HTML 通过 JS 语法检查；result.json 状态 success、证据 2 条。
+- **材料**：包内合成全文 `examples/paper_full.txt`（中文，摘要/方法/结果/结论四段），以及真实论文 Wang et al., *Corrosion Science*（2026）节选。
+- **抽取式字段（本轮新增）**：字段填充 **3/5**——一句话速览、研究问题、方法、关键发现都从原文选到并带页码；贡献与局限如实标 `missing_field`（该文本确实没有这两段），不拿套话顶替。
+- **红线测试**：`tests/check_fields.py` **13/13**——全部 quote 逐句回原文比对、跨字段不复用同一句、抽不到必须留空。
+- **指标链路**：此前 `candidates.json` 生成后无人读取、指标与图表永远为空；现已接通，同一案例得到 6 项数值指标（量名抽到「点蚀电位」「扫描速率」）。
+- 提取 30 块 / 13 个分块；校验 **0 FAIL / 0 WARN**；`bash tests/run_test.sh` 一条命令跑通全链路。
 
 ## 边界与限制
 
