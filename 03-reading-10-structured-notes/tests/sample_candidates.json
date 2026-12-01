@@ -1,0 +1,264 @@
+{
+  "source": "paper4-en-unknown.pdf",
+  "title": "Enhancing the microbiologically influenced corrosion resistance of S32205",
+  "meta_candidates": {
+    "title": [
+      {
+        "text": "a,1",
+        "chunk_id": "c000"
+      }
+    ],
+    "authors": [],
+    "year": [],
+    "venue": [],
+    "doi": []
+  },
+  "metrics": [
+    {
+      "value": "0.25",
+      "unit": "wt%",
+      "context": "This study investigated 0.25 wt% niobium (Nb) microalloying enhancing th … iobium microalloyed S32205 0.25 Nb DSS (0.25 wt%, named 0.25 Nb). The elemental composit",
+      "chunk_ids": [
+        "c008",
+        "c011"
+      ],
+      "count": 2,
+      "suffix": ""
+    },
+    {
+      "value": "53",
+      "unit": "%",
+      "context": "istance and charge-transfer resistance, 53% lower corrosion current density and 24%",
+      "chunk_ids": [
+        "c008"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "24",
+      "unit": "%",
+      "context": "53% lower corrosion current density and 24% higher pitting potential under biotic c",
+      "chunk_ids": [
+        "c008"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "48",
+      "unit": "%",
+      "context": ". Surface and biofilm analyses revealed 48% reduced bac terial adhesion and 35% enh",
+      "chunk_ids": [
+        "c008"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "35",
+      "unit": "%",
+      "context": "led 48% reduced bac terial adhesion and 35% enhanced passive film stability on the",
+      "chunk_ids": [
+        "c008"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "0.35",
+      "unit": "wt%",
+      "context": "ides and nitrides [36]. The addition of 0.35 wt% Nb increased the self-corrosion potenti",
+      "chunk_ids": [
+        "c010"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "10",
+      "unit": "%",
+      "context": "− 1 (OD600 ≈ 0.8) before inoculation. A 10% (v/v) bacterial inoculum was added into",
+      "chunk_ids": [
+        "c012"
+      ],
+      "count": 1,
+      "suffix": ""
+    },
+    {
+      "value": "24",
+      "unit": "h",
+      "context": "gs at 30 ◦C with shaking at 150 rpm for 24 h. Synthetic seawater medium was prepared",
+      "chunk_ids": [
+        "c012"
+      ],
+      "count": 1,
+      "suffix": ""
+    }
+  ],
+  "figures_tables": [],
+  "relation_hints": [
+    {
+      "hint": "causal",
+      "phrase": "attributed to",
+      "before": "ility on the Nb-bearing DSS. The improved MIC resistance is",
+      "after": "inclusion isolation, enhanced passive film stability and re",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "promoted",
+      "before": "ruginosa and Shewanella algae. The addition of Nb",
+      "after": "the formation of Nb-rich Z-phase pre cipitates th",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "lower",
+      "before": "on resistance and charge-transfer resistance, 53%",
+      "after": "corrosion current density and 24% higher pitting",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "higher",
+      "before": "ance, 53% lower corrosion current density and 24%",
+      "after": "pitting potential under biotic conditions. Surfac",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "reduced",
+      "before": "itions. Surface and biofilm analyses revealed 48%",
+      "after": "bac terial adhesion and 35% enhanced passive film",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "enhanced",
+      "before": "revealed 48% reduced bac terial adhesion and 35%",
+      "after": "passive film stability on the Nb-bearing DSS. The",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "improved",
+      "before": "passive film stability on the Nb-bearing DSS. The",
+      "after": "MIC resistance is attributed to inclusion isolati",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "enhanced",
+      "before": "resistance is attributed to inclusion isolation,",
+      "after": "passive film stability and reduced biofilm accumu",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "compare",
+      "phrase": "reduced",
+      "before": "on isolation, enhanced passive film stability and",
+      "after": "biofilm accumulation, suggesting that Nb microall",
+      "chunk_id": "c008"
+    },
+    {
+      "hint": "causal",
+      "phrase": "caused by",
+      "before": "frastructure, microbiologically influenced corrosion (MIC),",
+      "after": "microorganisms, is of particular concern due to their damag",
+      "chunk_id": "c009"
+    },
+    {
+      "hint": "causal",
+      "phrase": "due to",
+      "before": "n (MIC), caused by microorganisms, is of particular concern",
+      "after": "their damage in the aggressive marine environment and the p",
+      "chunk_id": "c009"
+    },
+    {
+      "hint": "causal",
+      "phrase": "due to",
+      "before": "as S32205, are extensively utilized in marine applications",
+      "after": "their excellent mechanical properties and corrosion resista",
+      "chunk_id": "c009"
+    },
+    {
+      "hint": "causal",
+      "phrase": "driven by",
+      "before": "y pathway is extracellular electron transfer-MIC (EET-MIC),",
+      "after": "the utilization of electrons from metal oxidation by electr",
+      "chunk_id": "c009"
+    },
+    {
+      "hint": "compare",
+      "phrase": "enhanced",
+      "before": "he stability and compactness of passive films was",
+      "after": "by the addition of B by increasing the density of",
+      "chunk_id": "c009"
+    },
+    {
+      "hint": "causal",
+      "phrase": "induced by",
+      "before": "tance and biofilm inhibition to the enhanced MIC resistance",
+      "after": "Nb microalloying. The underlying mechanism associated with",
+      "chunk_id": "c010"
+    },
+    {
+      "hint": "compare",
+      "phrase": "promoted",
+      "before": "ce of stainless steel [31,32]. The addition of Ce",
+      "after": "the formation of stable Ce oxides and reduced mic",
+      "chunk_id": "c010"
+    },
+    {
+      "hint": "compare",
+      "phrase": "reduced",
+      "before": "Ce promoted the formation of stable Ce oxides and",
+      "after": "micro-crevice areas between the matrix and in clu",
+      "chunk_id": "c010"
+    },
+    {
+      "hint": "compare",
+      "phrase": "increased",
+      "before": "es and nitrides [36]. The addition of 0.35 wt% Nb",
+      "after": "the self-corrosion potential of the steel matrix",
+      "chunk_id": "c010"
+    },
+    {
+      "hint": "compare",
+      "phrase": "promoted",
+      "before": "self-corrosion potential of the steel matrix and",
+      "after": "the formation of a denser oxide film, which is be",
+      "chunk_id": "c010"
+    },
+    {
+      "hint": "compare",
+      "phrase": "enhanced",
+      "before": "orrosion resistance and biofilm inhibition to the",
+      "after": "MIC resistance induced by Nb microalloying. The u",
+      "chunk_id": "c010"
+    }
+  ],
+  "section_hints": {
+    "method": [
+      "c007",
+      "c009",
+      "c011"
+    ],
+    "research_question": [
+      "c010"
+    ],
+    "contributions": [
+      "c010"
+    ]
+  },
+  "stats": {
+    "chunks": 13,
+    "meta_title": 1,
+    "meta_doi": 0,
+    "meta_year": 0,
+    "metrics": 8,
+    "figures_tables": 0,
+    "relation_hints": 20
+  }
+}

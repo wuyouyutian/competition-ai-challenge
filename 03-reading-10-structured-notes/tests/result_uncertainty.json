@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "kind": "scope",
+      "detail": "节选仅含摘要与引言",
+      "impact": "medium"
+    }
+  ],
+  "unreported": [
+    "DOI 未提取"
+  ]
+}

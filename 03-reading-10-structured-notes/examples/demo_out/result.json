@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T05:40:54Z",
+  "skill": "literature-structured-notes",
+  "case_id": "example-full-01",
+  "output_contract": {
+    "notes": "结构化笔记 Markdown 路径",
+    "sections": "章节表路径"
+  },
+  "input": {
+    "case_json": "case_full.json",
+    "material": "paper_full.txt",
+    "material_bytes": 1158,
+    "material_sha256": "888af59d1f216f8461497fb9060a1bd29c76b7093476d895eb589e20ed9f2079"
+  },
+  "run_status": {
+    "state": "partial",
+    "label": "部分完成",
+    "reason": "已按论文实测章节生成骨架与章节覆盖表（6 节，缺 无），语义字段待确认后回填",
+    "human_takeover": [
+      "按 SKILL.md 第 3 步确认 research_question/method/findings 后重跑 make_result.py"
+    ],
+    "legacy_status": "partial"
+  },
+  "main_result": {
+    "title": "铌微合金化对 S32205 双相不锈钢微生物腐蚀抗力的影响（合成示例）",
+    "year": "unknown",
+    "doi": "",
+    "section_count": 6,
+    "sections": [
+      {
+        "name": "摘要",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "1 引言",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "2 材料与方法",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "3 结果与讨论",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "4 结论",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "参考文献",
+        "page": 1,
+        "blocks": 2
+      }
+    ],
+    "coverage": [
+      {
+        "element": "摘要/问题",
+        "present": true,
+        "section": "摘要",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "引言",
+        "present": true,
+        "section": "1 引言",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "方法",
+        "present": true,
+        "section": "2 材料与方法",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "结果",
+        "present": true,
+        "section": "3 结果与讨论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "讨论",
+        "present": true,
+        "section": "3 结果与讨论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "结论",
+        "present": true,
+        "section": "4 结论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "限制",
+        "present": true,
+        "section": "4 结论",
+        "found_in": "body",
+        "snippet": "化通过核壳结构提升 S32205 的抗微生物腐蚀能力。本研究未开展长期浸泡试验，长期服役行为尚不清楚。",
+        "covered_by_notes": false,
+        "covered": true
+      }
+    ],
+    "missing_elements": [],
+    "chunk_count": 7,
+    "block_count": 14,
+    "finding_count": 0,
+    "metric_count": 0,
+    "draft": true,
+    "notes_markdown": "结构化笔记.md",
+    "notes_html": "结构化笔记.html",
+    "sections_json": "sections.json"
+  },
+  "evidence": {
+    "count": 0,
+    "items": [],
+    "note": "locator 的 page 来自 block/page 计数；chunk 见 work/chunks.json"
+  },
+  "uncertainty": {
+    "items": [
+      {
+        "kind": "draft",
+        "detail": "本文件是脚本生成的骨架草稿；语义字段（研究问题/方法/结论表述）需按 SKILL.md 第 3 步确认"
+      },
+      {
+        "kind": "chunks",
+        "detail": "共 7 个分块，见 work/chunks.json"
+      }
+    ],
+    "unreported": []
+  },
+  "artifacts": [
+    "notes.json",
+    "result.json",
+    "sections.json",
+    "结构化笔记.html",
+    "结构化笔记.md"
+  ],
+  "run": {
+    "status": "partial",
+    "reason": "已按论文实测章节生成骨架与章节覆盖表（6 节，缺 无），语义字段待确认后回填"
+  },
+  "result": {
+    "title": "铌微合金化对 S32205 双相不锈钢微生物腐蚀抗力的影响（合成示例）",
+    "year": "unknown",
+    "doi": "",
+    "section_count": 6,
+    "sections": [
+      {
+        "name": "摘要",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "1 引言",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "2 材料与方法",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "3 结果与讨论",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "4 结论",
+        "page": 1,
+        "blocks": 2
+      },
+      {
+        "name": "参考文献",
+        "page": 1,
+        "blocks": 2
+      }
+    ],
+    "coverage": [
+      {
+        "element": "摘要/问题",
+        "present": true,
+        "section": "摘要",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "引言",
+        "present": true,
+        "section": "1 引言",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "方法",
+        "present": true,
+        "section": "2 材料与方法",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "结果",
+        "present": true,
+        "section": "3 结果与讨论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "讨论",
+        "present": true,
+        "section": "3 结果与讨论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "结论",
+        "present": true,
+        "section": "4 结论",
+        "found_in": "heading",
+        "snippet": "",
+        "covered_by_notes": false,
+        "covered": true
+      },
+      {
+        "element": "限制",
+        "present": true,
+        "section": "4 结论",
+        "found_in": "body",
+        "snippet": "化通过核壳结构提升 S32205 的抗微生物腐蚀能力。本研究未开展长期浸泡试验，长期服役行为尚不清楚。",
+        "covered_by_notes": false,
+        "covered": true
+      }
+    ],
+    "missing_elements": [],
+    "chunk_count": 7,
+    "block_count": 14,
+    "finding_count": 0,
+    "metric_count": 0,
+    "draft": true,
+    "notes_markdown": "结构化笔记.md",
+    "notes_html": "结构化笔记.html",
+    "sections_json": "sections.json"
+  },
+  "notes": "结构化笔记.md",
+  "sections": "sections.json"
+}

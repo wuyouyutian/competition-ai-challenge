@@ -1,60 +1,78 @@
-# material-note-builder
+# 文献总结与结构化笔记（literature-structured-notes）
 
-从一篇 PDF 生成「每句话都能回溯到原文」的结构化笔记。
+## 解决了什么问题
 
-核心不是「会总结」，而是**「总结会不会编造」**。每条结论必须带页码与原文原话，
-脚本逐条回原文核对，抓出三类问题：
+读几十页论文后，笔记常常变成流水账摘要：没有固定字段、结论找不到出处、数值指标散落各处、无法复核也不能复用。本 Skill 把「提取 → 分块 → 候选 → 抽取式填字段 → 装配 → 校验」固化为可复用流程，产出分级结构化笔记，每条结论带原文证据与定位，不确定项单独标注而非混入结论。
 
-1. **凭空写** —— 原文根本没有的结论；
-2. **引文真、结论变** —— 引文一字不差，结论说的是另一件事甚至相反（最危险）；
-3. **页码错 / 缺出处** —— 找不到来源的结论。
+关键的一步是**抽取式填字段**：研究问题、方法、关键发现、贡献、局限这五格，如果用模板句填空就是编造，留空则笔记没用。本 Skill 走第三条路——只从论文里**选句**，每句带页码与块号，`provenance` 里留逐句凭据；抽不到就写 `missing_field`，绝不拿套话顶替。所以即使没有模型参与、只跑脚本，笔记也不是空壳。
 
-## 快速开始
+## 输入输出
+
+| 项目 | 说明 |
+|---|---|
+| 输入 | PDF / Markdown / TXT 文献；或已有 `chunks.json` |
+| 中间产物 | `blocks.json`、`chunks.json`、`candidates.json`（元数据/指标/图表/关系候选）、**`fields`（抽取式字段与逐句凭据）**、`notes.json`（装配后的笔记） |
+| 输出 | `结构化笔记.md`、`结构化笔记.html`（离线交互）、`notes.json`、`sections.json`（章节与覆盖表）、`笔记校验报告.md`、`result.json` |
+
+## 使用方法
+
+平台案例一条命令：
 
 ```bash
-pip install -r requirements.txt          # 唯一依赖 pymupdf
-python selftest.py                       # 自检 28 项，不依赖外部文件
-
-# 生成结构化笔记草稿（引文已抄好、页码已对齐，只差写结论）
-python scripts/nb_quote.py 论文.pdf --draft notes.md
-
-# 逐条回原文校验（核心）
-python scripts/nb_verify.py notes.md 论文.pdf
-
-# 出机器可读的结构化结果（五块：输入/主结果/证据/状态/不确定性）
-python scripts/nb_verify.py notes.md 论文.pdf --result out.json
+python scripts/run_case.py --case /input/case.json --out /app/output --work /app/work
 ```
 
-## 四个脚本
+手工逐步（调试或改流程时用）：
 
-| 脚本 | 回答什么问题 |
-|---|---|
-| `nb_scaffold.py` | 按论文章节生成待填的笔记骨架 |
-| `nb_quote.py` | 原文里哪些句子可以当引文（`--draft` 直接出草稿） |
-| `nb_verify.py` | 这条引文真的在这一页吗（核心校验） |
-| `nb_claims.py` | 结论和引文在说同一件事吗（一致性提示） |
-
-## 平台运行入口（Harbor）
-
+```bash
+SK=~/.workbuddy/skills/literature-structured-notes   # 或本项目 .workbuddy/skills 下的路径
+mkdir -p work output
+python $SK/scripts/doc_extract.py paper.pdf -o work/blocks.json
+python $SK/scripts/chunk_text.py work/blocks.json -o work/chunks.json
+python $SK/scripts/extract_summary.py work/chunks.json -o work/candidates.json
+python $SK/scripts/draft_fields.py work/chunks.json -o work/fields.json   # 抽取式填字段
+# 由执行 Skill 的模型按 references/schema.md 确认候选，写出 work/notes.json
+python $SK/scripts/build_notes.py work/notes.json -o output/结构化笔记.md --html output/结构化笔记.html
+python $SK/scripts/validate_notes.py work/notes.json -o output/笔记校验报告.md --strict
+python $SK/scripts/make_result.py --skill literature-structured-notes --input paper.pdf \
+  --main work/main_result.json --evidence work/evidence.json \
+  --uncertainty work/uncertainty.json --status success \
+  --artifact output/结构化笔记.md --artifact output/结构化笔记.html \
+  --output output/result.json
 ```
-python scripts/nb_case_runner.py          # 读 /input/case.json → 写 /app/output/result.json
-```
 
-详细运行契约见 `environment/resources.yaml`。完整说明、实测效果、失败处理见 `SKILL.md`。
+## 实际测试
 
-## 文件
+- **材料**：本机真实论文 Wang et al., *Corrosion Science*（2026），S32205 双相不锈钢 Nb 微合金化微生物腐蚀，取前 9000 字符节选。
+- 提取 30 块 / 13 个分块；候选抽取得到 8 项指标、20 条关系提示。
+- 校验 **0 FAIL / 0 WARN**；交互 HTML 通过 JS 语法检查；result.json 状态 success、证据 2 条。
 
-- `SKILL.md` —— 完整技能说明（什么时候用/不要用、处理逻辑、失败与限制、常见问题）
-- `MINIMAL_EXAMPLES.md` —— 最小调用示例（输入/命令/示意输出，均标明为示例）
-- `selftest.py` —— 自检，造测试 PDF 跑完整链路，28 项
-- `requirements.txt` —— 锁 `pymupdf==1.24.14`（单 wheel 零依赖，约 57 MB）
-- `environment/resources.yaml` —— Harbor 运行契约入口
-- `GITHUB_URL.txt` —— 本仓库公开链接（第一行 URL，第二行 SKILL.md 相对路径）
+## 边界与限制
 
-## 依赖
+- L1/L2 笔记用于归档与快速判断，不替代精读；L3 精读笔记按需生成。
+- 候选抽取为启发式，召回有限；语义总结由执行模型完成，必须保留证据可追溯。
+- 不查重、不校验科学结论真伪；数值、单位与结论强度词保持原文。
 
-- Python 3.8+
-- **唯一依赖：pymupdf**。不需要 OCR、不联网、不需要 API key、不需要任何大模型。
+## 平台交付契约（交付必读）
 
-> 本工具只处理「有文本层」的 PDF；纯扫描件会如实报「无法校验」而不是硬猜。
-> 与学科无关：只问「你写的结论能不能在标注那页找到原句」。
+### 依赖、版本与来源
+
+- 运行环境：Python **3.9+**；所有脚本**仅使用标准库**，无 `pip install` 步骤。
+- PDF 文字提取（可选）：`workbuddy-pdf` CLI、`pdftotext`、或 `pypdf`（三选一即可）；MD/TXT 输入不需任何外部工具。
+- 脚本、规范与测试均随 zip 提供，路径相对 Skill 根目录，不依赖作者个人文件；无网络请求。
+
+### 完整调用与自查方法
+
+1. 按「使用方法」运行；中间产物写 `work/`，成品写 `output/`。
+2. `bash tests/run_test.sh`：用包内自带数据复跑（含结构化结果断言），全部 PASS 即环境正常。
+3. 对照 `references/schema.md` 逐字段核对；每条结论的 locator 必须能回到源文本。
+4. 查看 `examples/README.md` 的最小调用示例（示意输出，非平台正式案例结果）。
+
+### 结构化结果
+
+每个案例写入 `output/result.json`（`scripts/make_result.py` 生成），含输入标识（basename+sha256）、主结果、证据与来源定位、运行状态、不确定性与未报告项。主结果关键键：`meta`、`tldr`、`structured`（research_question/method/findings/metrics/figures_tables/contributions/limitations）、`relations`、`validation`。
+
+- 状态口径：正常 success；部分字段缺失或待确认 partial；材料不可读 undetermined。
+- 失败处理：PDF 无文本层先 OCR，仍失败写 undetermined；字段缺失标 unknown 并进 unreported；证据缺失为 FAIL，回补后重跑；模型不可用仅交付候选产物、状态 partial。
+
+材料缺失、无法判断、运行失败分别说明，不混为一谈；关键结论必须可回到材料定位，无法判断的不写成事实。

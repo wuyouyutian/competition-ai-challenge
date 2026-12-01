@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "title": "Nb microalloying enhancing the microbiologically influenced corrosion resistance of S32205 duplex stainless steel",
+    "authors": "Yuqi Wang, Di Wang, Yazhuang Li, Yufei Ren, Enze Zhou, Bijun Xie, Tingyue Gu, Fuhui Wang, Dake Xu",
+    "venue": "Corrosion Science (2026)",
+    "year": 2026,
+    "doi": "",
+    "domain": "微生物腐蚀 / 双相不锈钢 / 微合金化"
+  },
+  "tldr": {
+    "one_liner": "0.25 wt% Nb 微合金化通过形成包覆夹杂物的 Nb 富集 Z 相核壳结构抑制点蚀萌生，显著提升 S32205 双相不锈钢在含菌海水中的微生物腐蚀抗力。",
+    "key_findings": [
+      {
+        "claim": "Nb 微合金化促进 Nb 富集 Z 相析出并包覆夹杂物，形成抑制点蚀萌生的核壳结构",
+        "locator": {
+          "chunk": "c008"
+        }
+      },
+      {
+        "claim": "0.25 wt% Nb 微合金化增强 S32205 的 MIC 抗力",
+        "locator": {
+          "chunk": "c008"
+        }
+      },
+      {
+        "claim": "Nb、Ti、V 等微合金元素在控制夹杂物诱导腐蚀中起关键作用",
+        "locator": {
+          "chunk": "c010"
+        }
+      },
+      {
+        "claim": "Ce 氧化物具有抑制细菌黏附与生物膜形成的抗菌作用",
+        "locator": {
+          "chunk": "c010"
+        }
+      }
+    ]
+  },
+  "structured": {
+    "research_question": "Nb 微合金化如何通过改变夹杂物与组织提升 S32205 双相不锈钢在含菌海水中的微生物腐蚀抗力。",
+    "method": "对比 S32205（0 Nb）与 0.25 wt% Nb 微合金化 S32205（0.25 Nb）；在含海洋细菌 P. aeruginosa 与 S. algae 的人工海水中浸泡 7 天，做电化学测试；LB 培养基培养，接种浓度约 1×10⁷ CFU mL⁻¹（OD600≈0.8），10%（v/v）接种。",
+    "findings": [
+      {
+        "claim": "Nb 促进 Nb 富集 Z 相析出，包覆夹杂物形成核壳结构，抑制点蚀萌生",
+        "evidence": "The addition of Nb promoted the formation of Nb-rich Z-phase precipitates that encapsulate inclusions, creating core-shell structures that effectively suppress pit initiation.",
+        "locator": {
+          "chunk": "c008"
+        }
+      },
+      {
+        "claim": "0.25 wt% Nb 微合金化增强 S32205 的 MIC 抗力",
+        "evidence": "This study investigated 0.25 wt% niobium (Nb) microalloying enhancing the microbiologically influenced corrosion (MIC) resistance of S32205 duplex stainless steel.",
+        "locator": {
+          "chunk": "c008"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Nb 添加量",
+        "value": "0.25",
+        "unit": "wt%",
+        "condition": "0.25 Nb 试样",
+        "locator": {
+          "chunk": "c011",
+          "field": "table 1"
+        }
+      },
+      {
+        "name": "初始细菌浓度",
+        "value": "1×10⁷",
+        "unit": "CFU mL⁻¹",
+        "condition": "接种前",
+        "locator": {
+          "chunk": "c012"
+        }
+      },
+      {
+        "name": "细菌接种比例",
+        "value": "10",
+        "unit": "% (v/v)",
+        "condition": "LB 培养基",
+        "locator": {
+          "chunk": "c012"
+        }
+      }
+    ],
+    "figures_tables": [
+      {
+        "kind": "table",
+        "number": "1",
+        "caption": "0 Nb 与 0.25 Nb 两种材料的元素组成",
+        "locator": {
+          "chunk": "c011",
+          "field": "table"
+        }
+      }
+    ],
+    "contributions": "首次阐明 Nb 微合金化通过 Z 相核壳结构包覆夹杂物抑制点蚀萌生、提升 S32205 在含菌海水中的 MIC 抗力的机制。",
+    "limitations": "节选仅覆盖摘要与引言、材料与方法前半部分；完整局限与未来工作需回读讨论与结论章节。"
+  },
+  "relations": [
+    {
+      "subject": "Nb 微合金化",
+      "predicate": "促进",
+      "object": "Nb 富集 Z 相析出",
+      "evidence": "The addition of Nb promoted the formation of Nb-rich Z-phase precipitates",
+      "source_chunk": "c008"
+    },
+    {
+      "subject": "Z 相核壳结构",
+      "predicate": "抑制",
+      "object": "点蚀萌生",
+      "evidence": "core-shell structures that effectively suppress pit initiation",
+      "source_chunk": "c008"
+    }
+  ],
+  "validation": {
+    "fail": 0,
+    "warn": 0
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "source": "paper4-en-unknown.pdf",
+  "title": "Enhancing the microbiologically influenced corrosion resistance of S32205",
+  "chunks": [
+    {
+      "id": "c000",
+      "section": "Yuqi Wang",
+      "block_ids": [
+        "b004"
+      ],
+      "context": "",
+      "text": "a,1",
+      "char_count": 3
+    },
+    {
+      "id": "c001",
+      "section": ", Di Wang",
+      "block_ids": [
+        "b006"
+      ],
+      "context": "",
+      "text": "a,b,1,",
+      "char_count": 6
+    },
+    {
+      "id": "c002",
+      "section": ", Yazhuang Li",
+      "block_ids": [
+        "b008"
+      ],
+      "context": "",
+      "text": "a",
+      "char_count": 1
+    },
+    {
+      "id": "c003",
+      "section": ", Yufei Ren",
+      "block_ids": [
+        "b010"
+      ],
+      "context": "",
+      "text": "a",
+      "char_count": 1
+    },
+    {
+      "id": "c004",
+      "section": ", Yunqi Guo",
+      "block_ids": [
+        "b012"
+      ],
+      "context": "",
+      "text": "a, Shucai Zhang c, Jiaqi Li a",
+      "char_count": 29
+    },
+    {
+      "id": "c005",
+      "section": ", Enze Zhou",
+      "block_ids": [
+        "b014"
+      ],
+      "context": "",
+      "text": "a",
+      "char_count": 1
+    },
+    {
+      "id": "c006",
+      "section": ", Bijun Xie",
+      "block_ids": [
+        "b016"
+      ],
+      "context": "",
+      "text": "d,, Tingyue Gu e, Fuhui Wang a",
+      "char_count": 30
+    },
+    {
+      "id": "c007",
+      "section": ", Dake Xu",
+      "block_ids": [
+        "b018",
+        "b019",
+        "b020",
+        "b021"
+      ],
+      "context": "",
+      "text": "a, a State Key Laboratory of Digital Steel, School of Materials Science and Engineering, Northeastern University, Shenyang 110819, China b State Key Laboratory of Advanced Marine Materials, Ningbo Institute of Materials Technology and Engineering, Chinese Academy of Sciences, Ningbo 315201, China c School of Metallurgy, Northeastern University, Shenyang 110819, China d Department of Mechanical and Aerospace Engineering, University of California, Irvine, CA 92697, USA e Department of Chemical and Biomolecular Engineering, Institute for Corrosion and Multiphase Technology, Ohio University, Athens, OH 45701, USA ARTICLE INFO Keywords: Microbiologically influenced corrosion Nb microalloying Duplex stainless steel Biofilm Pseudomonas aeruginosa Shewanella algae ABSTRACT",
+      "char_count": 772
+    },
+    {
+      "id": "c008",
+      "section": ", Dake Xu",
+      "block_ids": [
+        "b022"
+      ],
+      "context": "",
+      "text": "This study investigated 0.25 wt% niobium (Nb) microalloying enhancing the microbiologically influenced corrosion (MIC) resistance of S32205 duplex stainless steel (DSS) in seawater containing marine bacteria Pseu domonas aeruginosa and Shewanella algae. The addition of Nb promoted the formation of Nb-rich Z-phase pre cipitates that encapsulate inclusions, creating core-shell structures that effectively suppress pit initiation. After 7 days of immersion in artificial seawater, electrochemical results demonstrated that the Nb-microalloyed steel exhibited larger polarization resistance and charge-transfer resistance, 53% lower corrosion current density and 24% higher pitting potential under biotic conditions. Surface and biofilm analyses revealed 48% reduced bac terial adhesion and 35% enhanced passive film stability on the Nb-bearing DSS. The improved MIC resistance is attributed to inclusion isolation, enhanced passive film stability and reduced biofilm accumulation, suggesting that Nb microalloying is a promising strategy for improving the MIC resistance of DSS in marine environments.",
+      "char_count": 1101
+    },
+    {
+      "id": "c009",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b024"
+      ],
+      "context": "",
+      "text": "Corrosion-induced maintenance, replacement, and downtime have a significant economic impact in various industries [1–3]. In the context of marine infrastructure, microbiologically influenced corrosion (MIC), caused by microorganisms, is of particular concern due to their damage in the aggressive marine environment and the potential for catastrophic structural failures [4–7]. Duplex stainless steels (DSS), such as S32205, are extensively utilized in marine applications due to their excellent mechanical properties and corrosion resistance [8–13]. However, despite these advantages, DSS remain susceptible to MIC, a process initiated and exacerbated by the formation of biofilms on metal surface [14,15]. Marine MIC is generally more complicated than abiotic corrosion because microbial metabolism continuously modifies the interfacial chemistry and accelerates passive film degradation. It is a process in which microorganisms and their metabolic activities accelerate the corrosion of metals in marine environments. One primary mechanism is metabolite-MIC (M-MIC), which occurs when microbes release corrosive chemicals [16–19]. Another key pathway is extracellular electron transfer-MIC (EET-MIC), driven by the utilization of electrons from metal oxidation by electroactive sessile cells [20–23]. These two mechanisms often coexist in marine environments, making MIC signif icantly more complex than abiotic corrosion and posing substantial challenges to the long-term durability of marine structural materials. To mitigate these threats, microalloying has emerged as a useful strategy for tailoring the microstructure and enhancing the corrosion resistance of alloys [24–26]. The efficacy of microalloying heavily de pends on the type and content of the trace elements [27–29]. For instance, Zr-Ti complex deoxidation was shown to refine MnS inclusions and form uniformly dispersed fine oxides, effectively suppressing pit initiation and enhancing corrosion resistance of high strength low alloy steels in seawater [30]. The stability and compactness of passive films was enhanced by the addition of B by increasing the density of Cr2O3 and",
+      "char_count": 2148
+    },
+    {
+      "id": "c010",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b025"
+      ],
+      "context": "",
+      "text": "Mo-rich oxides, thereby enhancing the corrosion resistance of stainless steel [31,32]. The addition of Ce promoted the formation of stable Ce oxides and reduced micro-crevice areas between the matrix and in clusions, which were typically associated with pit initiation [33,34]. Ce oxide also has antimicrobial properties that inhibit bacterial adhesion and biofilm formation [35]. Microalloying elements such as Nb, Ti, and V, play a pivotal role in controlling inclusion-induced corrosion through the formation of stable precipitates like carbides and nitrides [36]. The addition of 0.35 wt% Nb increased the self-corrosion potential of the steel matrix and promoted the formation of a denser oxide film, which is beneficial for enhancing the corrosion resistance of high strength steels in acidic environments [37]. The microstructure of ferritic stainless steel was modified by Nb by segregating at grain boundaries and preferentially reacting with carbon to form NbC, which prevented the precipitation of chromium carbides, thereby enhancing the intergranular corrosion resistance [38]. Based on the principle of heterogeneous nucleation, corrosion-resistant Nb-containing Z-phase precipitates were utilized to encapsulate harmful inclusions, signifi cantly enhancing the corrosion resistance of DSS [39–41]. This encap sulation creates a core-shell structure that isolates the inclusion from a corrosive environment, significantly improving the local corrosion resistance of the surrounding matrix [42–46]. Although these studies demonstrated that Nb effectively improves corrosion resistance through passive film stabilization and inclusion modification, almost all previous investigations were conducted under abiotic conditions. The influence of Nb microalloying on MIC, especially in marine environments where biofilm formation dominates the corrosion process, remains largely unexplored. In this study, the MIC behavior of Nb-microalloyed S32205 DSS was systematically investigated under sterile, Pseudomonas aeruginosa and Shewanella algae environments. By combining biofilm characterization, electrochemical measurements, passive film analysis and microstruc tural observations, this work aims to distinguish the respective contri butions of intrinsic corrosion resistance and biofilm inhibition to the enhanced MIC resistance induced by Nb microalloying. The underlying mechanism associated with inclusion encapsulation, passive film stabi lization and bacterial attachment is also discussed.",
+      "char_count": 2505
+    },
+    {
+      "id": "c011",
+      "section": "2.1. Materials and sample preparation",
+      "block_ids": [
+        "b028"
+      ],
+      "context": "",
+      "text": "The materials studied were S32205 DSS (named 0 Nb) and niobium microalloyed S32205 0.25 Nb DSS (0.25 wt%, named 0.25 Nb). The elemental compositions of the two materials are shown in Table 1.",
+      "char_count": 191
+    },
+    {
+      "id": "c012",
+      "section": "2.2. Microbial strains and culture media",
+      "block_ids": [
+        "b030"
+      ],
+      "context": "",
+      "text": "In this experiment, marine bacteria, P. aeruginosa, and S. algae, were selected for corrosion experiments. The bacteria were cultured aerobi cally in Luria-Bertani (LB) medium (g L− 1), which consists of 10.0 tryptone, 5.0 yeast extract, and 10.0 NaCl. The bacterial suspension was cultured to the exponential growth phase before use. The initial bacte rial concentration was adjusted to approximately 1 × 107 CFU mL− 1 (OD600 ≈ 0.8) before inoculation. A 10% (v/v) bacterial inoculum was added into sterile medium before immersion. The liquid culture was maintained in 100 mL conical flasks capped with sponge plugs at 30 ◦C with shaking at 150 rpm for 24 h. Synthetic seawater medium was prepared for the experiment with the following composition (g L− 1): 23.476 NaCl",
+      "char_count": 770
+    }
+  ],
+  "stats": {
+    "chunks": 13,
+    "characters": 7558
+  }
+}

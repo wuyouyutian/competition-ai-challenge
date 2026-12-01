@@ -1,0 +1,100 @@
+version: 1
+entrypoint: ../scripts/run_case.py
+runtime:
+  language: python
+  python: ">=3.9"
+  timeout_seconds: 900
+  network: false
+system_tools:
+  - name: pdftotext
+    required: false
+    role: PDF 文字提取（保留 \f 分页，页码来自这里）
+    install: apt-get install poppler-utils / brew install poppler
+  - name: pdfinfo
+    required: false
+    role: 读 PDF 内嵌元数据（标题/作者/DOI）
+    install: 同上，随 poppler-utils
+  - name: workbuddy-pdf
+    required: false
+    role: 首选 PDF→Markdown 转换 CLI（有则优先）
+    install: 平台自带时可用；没有则自动回退 pdftotext
+dependencies:
+  - name: pypdf
+    required: false
+    role: 无 pdftotext 时的 PDF 文本与元数据兜底
+    install: pip install pypdf
+  - name: pymupdf
+    required: false
+    role: 读 PDF 元数据（pdfinfo 缺失时）
+    install: pip install pymupdf
+bundled:
+  - path: ../SKILL.md
+    role: skill-manifest
+    required: true
+  - path: ../scripts/run_case.py
+    role: entry-script
+    required: true
+  - path: ../scripts/doc_extract.py
+    role: script
+    required: true
+  - path: ../scripts/chunk_text.py
+    role: script
+    required: true
+  - path: ../scripts/extract_summary.py
+    role: script
+    required: true
+  - path: ../scripts/draft_fields.py
+    role: script                       # 抽取式填字段（原文选句 + 页码），run_case 直接 import
+    required: true
+  - path: ../tests/check_fields.py
+    role: test                         # 红线测试：每句回原文比对、跨字段去重、抽不到留空
+    required: false
+  - path: ../scripts/build_notes.py
+    role: script
+    required: true
+  - path: ../scripts/validate_notes.py
+    role: script
+    required: true
+  - path: ../scripts/make_result.py
+    role: script
+    required: true
+  - path: ../references/schema.md
+    role: reference
+    required: true
+  - path: ../references/writing_guide.md
+    role: reference
+    required: true
+  - path: ../references/result_schema.md
+    role: reference
+    required: true
+  - path: ../README.md
+    role: doc
+    required: false
+  - path: ../examples/README.md
+    role: example
+    required: false
+  - path: ../examples/case.txt
+    role: example-input
+    required: false
+  - path: ../examples/case.json
+    role: example-input
+    required: false
+  - path: ../examples/demo_out/示例说明.md
+    role: example-output-note       # 明确标注为合成示意，不是测评答案
+    required: false
+  - path: ../examples/demo_out/结构化笔记.md
+    role: example-output
+    required: false
+  - path: ../examples/demo_out/sections.json
+    role: example-output
+    required: false
+  - path: ../examples/demo_out/result.json
+    role: example-output
+    required: false
+  - path: ../tests/run_test.sh
+    role: test
+    required: false
+limits_note: |
+  全部资源为 UTF-8 文本，无二进制、无软链、无本机绝对路径。
+  后缀一律用平台白名单内的类型（.md/.py/.yaml/.json/.txt/.sh）；
+  TriG/HTML 这类非白名单后缀不要作为资源提交，运行时产物不受此限。

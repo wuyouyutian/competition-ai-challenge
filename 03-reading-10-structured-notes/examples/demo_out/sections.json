@@ -1,0 +1,85 @@
+{
+  "sections": [
+    {
+      "name": "摘要",
+      "page": 1,
+      "blocks": 2
+    },
+    {
+      "name": "1 引言",
+      "page": 1,
+      "blocks": 2
+    },
+    {
+      "name": "2 材料与方法",
+      "page": 1,
+      "blocks": 2
+    },
+    {
+      "name": "3 结果与讨论",
+      "page": 1,
+      "blocks": 2
+    },
+    {
+      "name": "4 结论",
+      "page": 1,
+      "blocks": 2
+    },
+    {
+      "name": "参考文献",
+      "page": 1,
+      "blocks": 2
+    }
+  ],
+  "coverage": [
+    {
+      "element": "摘要/问题",
+      "present": true,
+      "section": "摘要",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "引言",
+      "present": true,
+      "section": "1 引言",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "方法",
+      "present": true,
+      "section": "2 材料与方法",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "结果",
+      "present": true,
+      "section": "3 结果与讨论",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "讨论",
+      "present": true,
+      "section": "3 结果与讨论",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "结论",
+      "present": true,
+      "section": "4 结论",
+      "found_in": "heading",
+      "snippet": ""
+    },
+    {
+      "element": "限制",
+      "present": true,
+      "section": "4 结论",
+      "found_in": "body",
+      "snippet": "化通过核壳结构提升 S32205 的抗微生物腐蚀能力。本研究未开展长期浸泡试验，长期服役行为尚不清楚。"
+    }
+  ]
+}

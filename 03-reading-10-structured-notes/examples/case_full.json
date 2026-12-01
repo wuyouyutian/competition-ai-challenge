@@ -1,0 +1,6 @@
+{
+  "case_id": "example-full-01",
+  "material": "paper_full.txt",
+  "output_contract": {"notes": "结构化笔记 Markdown 路径", "sections": "章节表路径"},
+  "note": "合成示例论文（含 摘要/引言/方法/结果/讨论/结论/参考文献），用于演示章节对齐与覆盖表；非真实论文，也不是平台案例。"
+}

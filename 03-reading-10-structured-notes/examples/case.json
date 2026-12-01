@@ -1,0 +1,10 @@
+{
+  "case_id": "example-demo-01",
+  "material": "case.txt",
+  "output_contract": {
+    "notes": "结构化笔记 Markdown 路径",
+    "sections": "章节表路径",
+    "count": "结论条数"
+  },
+  "note": "本文件是示意输入：指向同目录的合成摘要 case.txt，用于演示 run_case.py 的接口；不是平台正式案例。"
+}

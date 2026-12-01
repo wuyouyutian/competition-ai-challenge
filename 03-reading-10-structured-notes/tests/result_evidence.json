@@ -1,0 +1,15 @@
+[
+  {
+    "claim": "Nb 促进 Z 相析出并包覆夹杂物",
+    "locator": {
+      "chunk": "c008",
+      "field": "abstract"
+    }
+  },
+  {
+    "claim": "0.25 wt% Nb 提升 MIC 抗力",
+    "locator": {
+      "chunk": "c008"
+    }
+  }
+]

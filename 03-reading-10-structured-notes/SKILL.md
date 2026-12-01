@@ -1,433 +1,217 @@
 ---
-name: material-note-builder
-description: 从一篇 PDF 生成「每句话都能回溯到原文」的结构化笔记：每条结论必须带页码与原文原话，脚本逐条回原文核对，抓出编造、页码错、以及「引文真但结论变」的隐性错误。适用于读文献做笔记、写组会汇报、文献综述前的信息整理，以及审任何 AI 生成的内容是否可信。不适用于：只想快速看摘要、需要翻译全文、需要复现图表数值、纯扫描件（无文本层）、表单类文档（没有论述性句子可引）。
+name: literature-structured-notes
+description: 文献总结与结构化笔记 Skill，把论文 PDF/Markdown/TXT 整理成分级结构化笔记（一句话速览 + 研究问题/方法/关键发现/数值指标/图表/贡献/局限），每条结论带原文证据与定位，输出可归档的 Markdown、可离线交互的 HTML 与统一结构化结果。当用户要求总结论文、整理文献笔记、做结构化笔记、提取关键结论与指标、写文献速览或需要把几十页文献压缩成可复核笔记时使用本 Skill。
+agent_created: true
 ---
 
-# material-note-builder
+# 文献总结与结构化笔记（Literature Structured Notes）
 
-## 解决的问题
+## Overview
 
-让 AI 读文献做笔记，最大的风险不是漏内容，是**它编得很顺**。
+把「读几十页文献 → 整理成笔记」固化为可复核流程：脚本做提取、装配与校验，模型做语义总结。产出分级笔记（L1 一句话速览 + L2 结构化字段，L3 精读笔记按需），每条结论带 `evidence`（原文证据）与 `locator`（定位），无法判断的内容写入 `uncertainty` 而非事实。
 
-编造有两种形态，第二种更危险：
+## 何时使用
 
-1. **凭空写**：写出一条原文里根本没有的结论。
-2. **引文真、结论变**：引文一字不差地抄自原文，但结论说的是另一件事，甚至相反。
-   例如原文说「所有杂质分配系数都小于 1」，笔记写成「分配系数各不相同、效果可能反号」。
+- 用户要求「总结这篇论文 / 整理文献笔记 / 做结构化笔记 / 提炼关键结论与指标」。
+- 需要把论文压缩成可归档、可检索、可复核的结构化笔记，而非流水账摘要。
+- 需要批量阅读文献并产出统一格式的速览（tldr）。
 
-第二种连人工复核都容易放过 —— 引文能对上，人会下意识认为整条可信。
+## 工作流
 
-这个技能把「可信」变成可执行的两步：
+所有脚本位于 `scripts/`；`python` 指 Python 3。笔记 schema 见 `references/schema.md`，写作指南见 `references/writing_guide.md`，结果信封见 `references/result_schema.md`。
 
-- 每条结论**必须**带页码和原文原话：`结论【p12】"原文"`。
-- 写完后跑脚本回原文逐条核对，脚本说 PASS 才算完成。
-
-**这套机制与学科无关**：它比对的是「你写的结论能不能在标注那一页找到原句」，不关心原文讲的是合金还是文学。文科、社科、医学、法学、计算机都能用 —— 只要原文有论述性句子可引。
-
-## 什么时候用
-
-- 精读一篇论文/一本书/一份报告，要留下半年后还能看懂的笔记。
-- 准备组会/文献汇报，讲稿里每句话都要能在原文找到根据。
-- 做文献综述前的信息整理：多篇文献的关键结论要能追溯。
-- 审别人的笔记或 AI 生成的内容，判断哪些是真的、哪些是编的。
-
-## 什么时候不要用
-
-- 只想扫一眼摘要，不需要逐条溯源 —— 直接读 PDF 更快。
-- 需要翻译全文 —— 那是翻译任务，不是笔记任务。
-- 需要复现图表里的具体数值 —— 请回原文读图，本工具不读图。
-- **原文没有文本层（纯扫描件）** —— 本工具不读图，校验环节会明确告诉你「无法校验，这篇读不出字」，而不是给你错的结论。
-- **表单类文档**（体检报告、成绩单、报名表）—— 内容以字段为主，没有完整句子可引，抽出的候选句会是 0 句。这不是故障，是这类文档不适用。
-
-## 怎么用
-
-> 想直接照抄一份完整示例（输入、命令、示意输出、怎么读结果），看 `MINIMAL_EXAMPLES.md`。
-> 这一节只讲命令本身。
-
-### 在 Harbor 评测环境里跑（比赛/平台调用形态）
-
-平台的每个案例都是同一个形状：输入放 `/input/`，产物落 `/app/output/`。这种情况下用
-`scripts/nb_case_runner.py`，不用手动敲一串命令：
+### 第 0 步：一条命令起步（平台案例）
 
 ```bash
-python scripts/nb_case_runner.py
-# 等价于：
-python scripts/nb_case_runner.py --case /input/case.json --task /input/task.md \
-                                 --out /app/output --work /app/work
+python scripts/run_case.py --case /input/case.json --out /app/output --work /app/work
 ```
 
-它做四件事，**不做第五件**：
+它读 `case.json` 里的 `case_id`、`output_contract` 与材料路径（没有就给案例目录扫描兜底），然后：
 
-1. 读 `/input/case.json`，按已知键名（`pdf` / `pdf_path` / `document` / `file` / `input` …）
-   找 PDF；找不到就扫 `/input/` 目录；**刻意不扫当前目录**——拿错 PDF 比找不到更糟。
-2. 读 `case_id`（`case_id` / `id` / `name` 依次尝试；都没有就用文件名），写进结果。
-3. 调 `nb_quote.build_draft()` 生成结构化笔记草稿（**引文是原文原句、页码已对齐**），
-   再调 `nb_verify.verify()` 逐条回原文核对（逻辑一行没重写）。
-4. 写 `/app/output/result.json`，五个必填块齐全：`input` / `main_result` / `evidence` /
-   `status` / `uncertainty`，外加 `case_id` 与 `generated_by`。
-5. **不编造任何内容**：找不到 PDF 就 `state=refused`，抽不出可引用的句子也 `state=refused`
-   （纯扫描件/表单类文档），PDF 打不开就 `state=unreadable`，异常就 `state=error`。
-   三种情况在 `status.state` 上是分开的值，不会被糊成一个「失败」。
+1. 抽 blocks（每个块带 `page`）→ 分块（每个 chunk 带 `page` 与 `pages` 区间）；
+2. 切章节、算**章节覆盖表**（摘要/问题、引言、方法、结果、讨论、结论、限制各自命中哪一节、是标题命中还是正文提及）；
+3. 生成**骨架草稿** `notes_draft.json`，渲染 `结构化笔记.md` / `.html`，写 `notes.json`、`sections.json`；
+4. 写 `result.json`：`case_id` + 契约字段回填 + 四态 `run_status` + 章节覆盖 + 证据 + 不确定项。
 
-`status.state` 的取值与含义：
+草稿状态的 `run_status` 是 `partial`，并在 `uncertainty` 里写明"语义字段待确认"——脚本不替模型编研究问题与结论。回填完成后加 `--final work/notes.json` 再跑一次，状态才会转成 `success`。
 
-| state | 含义 | 退出码 |
+### 第 1 步：提取文本块与分块（手工路径）
+
+```bash
+python scripts/doc_extract.py INPUT.pdf -o work/blocks.json
+python scripts/chunk_text.py work/blocks.json -o work/chunks.json --max-chars 1400 --overlap 80
+```
+
+PDF 提取优先 workbuddy-pdf CLI，其次 pdftotext / pypdf。若提取过少，核对扫描件。
+
+章节标题识别覆盖：Markdown `#`、阿拉伯/中文编号（`2.1 试验材料`、`三、结果`）、纯英文节名（Abstract/Results and Discussion/…）、纯中文节名（摘要/引言/材料与方法/结果与讨论/结论/参考文献/致谢/附录）、全大写节名。`\f` 分页符被用来记录每个 block 的**物理页码**，笔记里的 `locator.page` 直接可用，不必人工数页。
+
+### 第 2 步：抽取总结候选（启发式，非结论）
+
+```bash
+python scripts/extract_summary.py work/chunks.json -o work/candidates.json
+```
+
+产出元数据、指标（数值+单位）、图表题注、关系（因果/比较）与章节提示候选。候选只是线索，必须回到原文确认。
+
+### 第 2.5 步：抽取式填字段（没有模型也能出内容）
+
+```bash
+python scripts/draft_fields.py work/chunks.json -o work/fields.json
+```
+
+笔记最容易出事的是「研究问题/方法/结论」这三格：留空则笔记没用，编一句则是假证据。这一步走第三条路——**只选原文句子**：
+
+| 字段 | 从哪找 | 取法 |
 |---|---|---|
-| `success` | 草稿生成，且逐条溯源校验全过 | 0 |
-| `partial` | 有引文对不上（页码错/编造/缺出处）—— `uncertainty` 逐条列出 | 0 |
-| `refused` | 输入里没有 PDF，或抽不出可引用的句子（纯扫描件/表单）—— **如实拒答，不硬编** | 2 |
-| `unreadable` | PDF 打不开 / 读不出页数 | 2 |
-| `error` | 中途抛异常（traceback 尾部进 `uncertainty`） | 非 0 |
+| research_question | 摘要 / 引言 | 命中 aim / here we / 本文 / 旨在 等主题句 |
+| method | 方法 / 实验章节 | 命中 we used / 采用 / 制备 / 测试 等操作句 |
+| findings | 结果 / 讨论 / 结论 | 优先带数值单位的句子（最多 5 条） |
+| contributions | 摘要 / 引言 / 结论 | 命中 contribution / novel / 首次 / 提出 |
+| limitations | 讨论 / 结论 | 命中 limitation / future work / 局限 / 有待 |
+| tldr.one_liner | 摘要首句 | 超长才截断，并标注「…（截断，原文见 p.N）」 |
 
-> 注意：草稿里的「结论」是 `<这句说明了什么>` 占位符 —— 这是本技能的定位：把「哪句能当引文、
-> 在哪一页」替 Agent/人找好并逐条核过，**结论由 Agent 或人填**，填完再跑一次 `nb_verify.py` 校验。
-> 这正对应「不能用预制答案代替实际运行」——它产出的是「可核验的引文骨架」，不是成品笔记。
+四条硬规矩：
 
-依赖声明与镜像里预装的运行时写在 `environment/resources.yaml`（题面点名的资源入口）。
+1. **每个字都来自原文**：`provenance.<字段>.extraction = "sentence-select"`，附 `quote`、`chunk`、`page`。测试里逐句回原文比对，对不上就算失败。
+2. **抽不到就空着**：字段为 `null`，并写进 `uncertainty` 的 `missing_field`，不拿模板句凑数。
+3. **跨字段不重复**：已被「研究问题」占用的句子不再进「方法/贡献/局限」（findings 例外，摘要里的结论本来就是发现）。
+4. **章节找不到要说明**：章节标题识别失败时退化为全文检索，`provenance.degraded = true` 并在 `note` 里写明。
 
-### 第一步：生成骨架
+`run_case.py` 已默认执行这一步，所以命令行跑一次就能得到有内容的笔记；`field_coverage` 会给出「哪几格有内容、来自哪几页」。
 
-```
-python scripts/nb_scaffold.py 论文.pdf -o notes.md
-```
+### 第 3 步：确认并组织笔记（模型完成，可选改写）
 
-会按论文自己的章节结构生成待填的格子：
+按 `references/schema.md` 写出 `work/notes.json`：
 
-```
-## 结果：看到了什么
+- `meta`：标题/作者/期刊/年份/DOI，缺失标 `unknown`。
+- `tldr`：一句话核心贡献 + 3–6 条关键结论（每条带 locator）。
+- `structured`：research_question、method、findings、metrics、figures_tables、contributions、limitations、open_questions。
+- `relations`：只保留有原文证据的关系。
+- `uncertainty`：推断、猜测、未报告项。
 
-- <结论 1>【pN】"<原话 1>"
-- <结论 2>【pN】"<原话 2>"
-```
+要求：每条 findings/metrics/relations 带 `evidence` + `locator`；数值与单位忠实原文；不确定项不得写成事实。
 
-以及一个「我的判断（主观，不需要页码）」小节 —— 那一节是给你写观点的，
-不参与校验，因为主观内容本来就没有原文可引。
+第 2.5 步已经填好的字段可以**改写**成更凝练的表达，但改写必须保留 `evidence`（原文句子）与 `locator`——删掉证据的改写不能进笔记。第 2.5 步没抽到的字段（如局限）由模型补写时，同样要给出原文依据，否则写进 `uncertainty` 而不是当成论文自述。
 
-**如果你连「哪句能当引文」都不想自己翻**，用草稿模式一步到位：
+### 第 4 步：装配笔记
 
-```
-python scripts/nb_quote.py 论文.pdf --draft notes.md --per-section 3
-```
-
-它按论文自己的章节页码切块，每节挑 3 句**已经抄好页码和原话**的候选，输出：
-
-```
-## 结果：看到了什么
-
-- <这句说明了什么>【p2】"The equilibrium distribution coefficients of all typical impurity elements were below one…"
-- <这句说明了什么>【p7】"Increasing the fusion rate induced a transition in growth orientation…"
+```bash
+python scripts/build_notes.py work/notes.json -o output/结构化笔记.md --html output/结构化笔记.html
 ```
 
-你只要把 `<这句说明了什么>` 换成自己的话，其余不动即可。这一步就把「手写笔记」
-的门槛降到「改写三行中文」。
+产出可归档 Markdown 与可离线交互 HTML（可折叠字段、证据高亮、指标表）。
 
-> 章节是按章节标题的**页码**粗分的。同一页有多个章节标题时（期刊常把
-> Conclusion 和 Experimental Section 排在相邻页），引文可能落错节；
-> 引文本身和页码都是对的，把那几条挪到合适的节里即可。
+### 第 5 步：校验
 
-### 第二步：找原话
-
-**不要凭记忆写引文。** 先跑：
-
-```
-python scripts/nb_quote.py 论文.pdf --grep 关键词
+```bash
+python scripts/validate_notes.py work/notes.json -o output/笔记校验报告.md [--strict]
 ```
 
-输出 `[p12] 原句`。从这些真实句子里挑，复制进笔记。
+检查覆盖率、证据完整性、一致性与红线（推断是否混入结论）。FAIL 回补，WARN 逐条说明。
 
-### 第三步：写结论 + 填引文
+### 第 6 步：封装结构化结果（手工路径）
 
-每条写成一行：
-
-```
-- 提高熔速会让取向从 (104) 转到 (012)，同时杂质含量下降【p1】"Experimental results show that increasing fusion rates induced transitions in growth orientation from (104) to (012) with reduced impurity content"
-```
-
-规则：
-- **页码是 PDF 物理页**（不是期刊印刷页码；扫描书有书页偏移时用 `--page-offset`）。
-- **引文必须是原文里连续的一段**，可以用 `...` 表示省略中间部分（每段都必须能在该页找到）。
-- **中文笔记引中文原句，英文原文引英文原句**，不要翻译完当引文 —— 翻译过的话没有核对价值。
-
-### 第四步：校验（这一步不能省）
-
-```
-python scripts/nb_verify.py notes.md 论文.pdf
+```bash
+python scripts/make_result.py --skill literature-structured-notes --input INPUT \
+  --case /input/case.json \
+  --main work/main_result.json --evidence work/evidence.json \
+  --uncertainty work/uncertainty.json --status success \
+  --artifact output/结构化笔记.md --artifact output/结构化笔记.html \
+  --artifact output/notes.json --artifact output/sections.json \
+  --output output/result.json
 ```
 
-输出 PASS 才算完成。它会逐条告诉你：
+`--case` 让信封带上 `case_id` 与 `output_contract`，并按字段名里的关键词回填（`notes/markdown/md` → 笔记 Markdown，`html` → HTML，`json` → notes.json，`section/章节` → sections.json，`count/条数` → 证据条数，`case/标识` → case_id）。产物名要能对上，否则该字段回填为空。
 
-| 状态 | 含义 | 怎么修 |
-|---|---|---|
-| ✓ 通过 | 这句引文确实在这一页 | — |
-| ✗ 页码错位 | 引文在全文别处，页码给错了 | 直接给的那个页号 |
-| ✗ 引文查无此句 | 全文都找不到这句 | 回原文重找，或删掉这条结论 |
-| ✗ 未标页码 | 没有 `【pN】` | 补页码 |
-| ✗ 未给引文 | 有页码但没有原话 | 补引文 |
-| ✗ 页码越界 | 页码超过总页数 | 检查页码 |
+## 资源
 
-### 第五步（可选）：查结论与引文是否在说同一件事
+- `scripts/run_case.py`：**平台入口**，读 `case.json` 一条命令产出草稿笔记与 `result.json`。
+- `scripts/doc_extract.py` / `chunk_text.py`：提取与分块（与其余 Skill 同源），block 与 chunk 均带页码。
+- `scripts/extract_summary.py`：候选抽取（数值、图表题注、关系线索）。
+- `scripts/draft_fields.py`：**抽取式填字段**——从原文选句填 research_question / method / findings / contributions / limitations 与一句话速览，每句带页码与块号；抽不到就留空，不生成。
+- `scripts/build_notes.py`：装配 Markdown + 交互 HTML。
+- `scripts/validate_notes.py`：校验。
+- `scripts/make_result.py`：统一结构化结果封装。
+- `references/schema.md`：笔记字段规范与分级。
+- `references/writing_guide.md`：总结与笔记撰写指南、自检清单。
+- `references/result_schema.md`：平台统一结果规范（含 `case_id`、`output_contract`、覆盖表）。
+- `tests/check_fields.py`：抽取式字段的红线测试——逐句回原文比对、跨字段去重、抽不到留空。
+- `environment/resources.yaml`：资源清单与依赖声明。
 
-```
-python scripts/nb_claims.py notes.md
-```
+## 实际测试
 
-`nb_verify.py` 只保证「这句引文真的在这一页」，不保证「这条结论是这句引文推出来的」。
-这一步按实词重合度给出提示：重合度过低 = 结论几乎没用到引文里的话，可能各说各话。
+本机实测（无模型参与，纯脚本跑）：
 
-**它是提示器不是判决器**：重合度低也可能只是你换了个说法。
-但换说法本身就该人工确认 —— 换说法最容易被读成另一件事。
-
-跨语言引用（中文结论 + 英文原文）会自动跳过并单列出来，因为词形根本不重合，
-任何分数都没有意义。这类条目必须人工确认。
-
-## 输出：一份合格的笔记长什么样
-
-```markdown
-# 论文标题 —— 结构化笔记
-
-## 一句话结论
-
-- 这篇论文用 DFT、相场、区熔实验三条线论证了「(012) 择优取向能降低杂质吸附」【p1】"Phase-field simulations reveal that the interface structure and grain competition drove the orientation transitions from (001) to (012)."
-
-## 结果：看到了什么
-
-- (012) 面对所有被研究的杂质元素吸附能都高于 (101) 与 (104)【p9】"Notably, the (012) plane exhibited higher adsorption energies for all investigated impurity elements than the (101) and (104) planes"
-
-## 我的判断（主观，不需要页码）
-
-- 最值钱的地方是把「哪个晶面更该长」从经验问题变成了可计算的判据。
+```bash
+bash tests/run_test.sh
 ```
 
-## 实测效果
-
-**英文期刊论文**（Guo et al., *Adv. Sci.* 2025，11 页）：
-
-| 指标 | 结果 |
+| 用例 | 结果 |
 |---|---|
-| 抽取候选句 | 117 句（已自动剔除页眉页脚、出版方套话、编辑元数据、参考文献区、作者单位块、目录行） |
-| 出版方套话 / 文献残片残留 | **0 条**（改前 43 条套话 + 5 条文献残片） |
-| 合格笔记 | 12 条结论全部通过校验，`pass_rate = 1.0` |
-| 故意掺错 7 条的笔记 | 精准抓出 4 处：1 处页码错位（还指出真实页码与偏移）、1 处引文查无此句、1 处未标页码、1 处未给引文 |
-| 跨语言条目 | 12 条全部识别为「词形不重合、需人工确认」，未被误报 |
-| 草稿模式 | 一章 3 条、共 12 条，全部落在正确章节且都带真实页码 |
+| `tests/check_fields.py`（新增红线测试） | **13/13**：全部 quote 逐句回原文比对、跨字段不复用、抽不到留空 |
+| `examples/paper_full.txt` 完整案例 | 章节 6、分块 7、字段填充 3/5、发现 2 条、数值指标 6 项、状态 `partial`（草稿） |
+| 字段抽取 | 一句话速览/研究问题/方法/关键发现 均抽到并带页码；贡献、局限如实标注"未抽取到" |
+| 分块、装配、校验、结果信封 | 全部通过 |
 
-**中文讲义**（7 页）：
+实测暴露并修掉的三处问题（都不是设想出来的）：
 
-| 指标 | 结果 |
-|---|---|
-| 抽取候选句 | 145 句（已自动剔除焊在行尾的页眉） |
-| 出版方套话残留 | **0 条**（改前 9 条） |
-| 合格笔记 | 9 条结论全部通过校验 |
-| 中文语义反转测试 | 结论「智谱完全抛弃 Transformer」配真实引文 → 一致性检查报「用词差异较大（重合 27%）」；结论「生成式 AI 与 LLM 是同一个东西」→ 报「几乎无共同实词（重合 11%）」 |
-
-**八篇不同类型论文的引文候选回归**（每篇一个 PDF，抽取耗时 0.14–1.17 s）：
-
-| 论文 | 页/类型 | 候选句 | 套话/文献残片残留 |
-|---|---|---|---|
-| Guo 2025 | 11 页 Wiley | 117 | 0 |
-| Wei & Qin 2022 | 17 页 Elsevier | 169 | 0 |
-| Chen 2002 | 29 页 Annu. Rev. 综述 | 425 | 0 |
-| Karma & Rappel 1998 | 27 页 PRE | 608 | 0 |
-| Moelans 2008 | 27 页综述 | 549 | 0 |
-| 严旭 中文硕士论文 | 69 页 中文 | 409 | 0 |
-| Xing 2020 双页拼版 | 10 页 译文 | 158 | 0 |
-| 中文引导式讲义 | 7 页 中文 | 145 | 0 |
-
-八篇合计 **2,580 句、残留 0**（用本包自己的 `BOILER_SPAN_RE` 判残留，不另写关键词）。
-改造前同批文件是 4,172 句、残留 43 —— 减少的 1,592 句全是出版方套话、编辑元数据行、
-参考文献残片、作者单位块与目录行，不是正文内容。
-
-**扫描件**（382 页零文本层）：校验器明确输出「这份 PDF 全部 382 页都没有文本层，
-本工具不读图 —— 这不是笔记有错，是原文根本读不出字」，不会被误判成「笔记全编的」。
-
-**跨学科验证**（证明这不是材料专用工具）——用完全不属于材料学的文件实跑：
-
-| 文件 | 类型 | 结果 |
+| # | 现象 | 根因 |
 |---|---|---|
-| 大模型课程讲义（第 6 章，12 页，中文） | 计算机 | `nb_quote.py` 抽出 **220 句**；手写合格笔记 3 条 → **100% PASS**；掺错笔记（一条 p5 标成 p9、一条编造「LoRA 只能用于图像生成」）→ **FAIL**，报出「这句话实际在第 5 页（笔记标的是 p9，偏移 -4）」 |
-| 医院体检报告（12 页，扫描件） | 非学术表单 | 抽出 **0 句** —— 内容全是字段（`体检号：260605480`、`参检单位：全柴`），没有论述性句子可引。这是**适用边界**，不是故障 |
+| 1 | 笔记「数值指标」「图表清单」永远为空 | `extract_summary.py` 生成的 `candidates.json` 写出后没人读取，链路断了 |
+| 2 | 笔记字段全是「（待确认）」，纯脚本产出空壳 | `draft_notes()` 只搭骨架，语义字段留给模型；没有模型时没有内容 |
+| 3 | 字段为空时 `run_case.py` 抛 `AttributeError` | 覆盖判定对 `None.count()` 取子串计数，未判空 |
 
-`nb_scaffold.py` 在非材料文献上猜不到章节时会退化成默认四段（要解决的问题 / 用的方法 / 得到的结果 / 结论与局限），这是设计好的兜底，不是报错。
+详细的运行输出与已知限制见 `tests/test-log.md`。
 
-结论：**校验机制与学科无关**，它只问「你写的结论能不能在标注那页找到原句」。唯一的真实限制是原文必须有论述性句子。
+## 平台交付契约
 
-## 三个脚本的分工
+### 用途与适用条件
 
-| 脚本 | 回答什么问题 | 会不会误判 |
-|---|---|---|
-| `nb_quote.py` | 原文里有哪些句子可以当引文 | 只做候选，不判断 |
-| `nb_verify.py` | 这条引文真的在这一页吗 | 不会 —— 强归一化后整句包含，不用模糊相似度 |
-| `nb_claims.py` | 结论和引文在说同一件事吗 | 会 —— 所以它是提示器，靠人确认 |
+把论文 PDF/MD/TXT 整理为分级结构化笔记（速览 + 研究问题/方法/发现/指标/图表/贡献/局限），每条结论带证据与定位，产出可归档 Markdown、离线交互 HTML 与统一结构化结果。
 
-**`nb_verify.py` 为什么不用模糊相似度**：0.8 相似即通过，会把「换了个说法的编造」
-判成通过，而换个说法正是幻觉最典型的形态。宁可严格。
+适用于论文、综述、技术报告的整篇或节选总结。输入必须是可提取文字的 PDF/MD/TXT；扫描件需先 OCR。
 
-## 处理逻辑要点
+### 调用方式与输入输出
 
-- **强归一化**：比对时只保留字母/数字/汉字并转小写。全半角标点、空格、引号、
-  连字符、控制字符的差异全部消掉，连字 `ﬁ`→`fi` 也还原 —— 期刊 PDF 用连字排
-  `puriﬁcation`，不还原就搜不到 `purification`。
-- **中文分句**：中文句号后一般不带空格，只按「标点+空白」切会把整页糊成一句。
-  所以 CJK 占比高的段落改为按 `。！？；` 直接切。
-- **页眉页脚（两类，判据不同）**：
-  1. **片段级**：网址、DOI、`Downloaded from ... by ...` 水印、版权声明、
-     `Terms and Conditions ... Wiley Online Library for rules of use`、
-     `OA articles are governed by the applicable Creative Commons License`
-     —— 这些串唯一到不可能出现在正文里，全局删。
-  2. **行尾重复后缀**：很多 PDF 把页眉页脚**直接接在正文行尾**（实测中文讲义的
-     「研究生人工智能通识课第8章生成式人工智能核心理论」焊在每句话末尾），
-     按行删不掉。所以统计「在 ≥3 页的行尾重复出现」的后缀。
-     **两道安全阀必须保留**：① 片段必须含数字/网址/©/成串中文/期刊名，
-     纯英文单词一律不认（否则 `orientation` 这类正文词会被误杀）；
-     ② 剥完后该行至少剩原长 40%，否则放弃剥离。
-  3. **编辑元数据与声明段**：`Received/Revised/Published online: <日期>`、
-     `Conflict of Interest`、`Data Availability Statement`、`Keywords` ——
-     每篇都有，和论文内容无关，去掉能减少一半噪声。
-  4. **参考文献区与关键词块**：从本页第一行「以 `[N]` 或 `@N#` 开头」处到页尾整段丢弃
-     （参考文献永远在正文之后），再丢掉 `Keywords` 后 1–4 行纯列举。
-     **为什么必须做**：不砍的话，参考文献会被切成 `Wen, Tungsten 2021, 3, 72.` /
-     `Bustos, Chromatographia 2020, 83, 145;` 这种残片，它们过 `nb_verify`
-     不算错（确实在那一页），但被当引文写进笔记就是一句废话。
-     Phys. Rev. 旧版用 `@N#` 编号，两处正则都别漏。
-     判定要看「是否落在本页后半段」或「后面还有 ≥2 行同样编号」——
-     正文里的 `purity.[7] Additionally` 是嵌在行中的，行首锚定就不会误删。
-  5. **跨页断开的基金号**：`ment of Henan Province [232301420001, 231111240500, ...]`
-     —— 声明标题在上一页，本页只剩半句，上面的「从标题往下砍」拦不住。
-     判据：句中含 ≥2 个 8 位以上连续数字即丢弃。
-- **主观小节**：`我的判断`/`主观`/`个人评价` 标题下、以及 `---` 之后的附录，不参与校验。
-- **零文本层**：整份 PDF 都没有文本层时直接说「无法校验」，不逐条报「查无此句」。
+输入：文献文件（PDF/MD/TXT，由 `/input/case.json` 指定）。输出：`结构化笔记.md`、`结构化笔记.html`、`notes.json`、`sections.json`（章节与覆盖表）、`笔记校验报告.md`、`result.json`（含 `case_id` 与契约回填）。
 
-## 失败与限制（一段话说完）
+在对话中直接说「总结这篇论文 / 做结构化笔记」即可触发；命令行见 `examples/README.md` 与包内 `README.md`。
 
-| 情形 | 本工具的行为 | 你该做什么 |
-|---|---|---|
-| 笔记里某条结论对不上 | 报 `WRONG_PAGE` / `NOT_FOUND` / `NO_PAGE` / `NO_QUOTE`，退出码 1，`state=partial` | 按终端里给的行号逐条改 |
-| 原文全部页无文本层 | `state=refused`，明确说「这不是笔记有错，是原文根本读不出字」 | 换有文本层的 PDF，或先用 OCR 工具处理 |
-| 结论与引文语言不同 | `nb_claims` 判「跨语言跳过」，明确说不作判断 | 人工确认意思是否一致 |
-| 结论与引文意思相反 | `nb_claims` 报「几乎无共同实词」并给出重合度 | 这条最该人工看：引文真、结论变，是 AI 笔记最危险的错 |
-| 笔记文件或 PDF 打不开 | 退出码 2，中文错误，不产 JSON | 检查路径、是否加密 |
-| 表单类文档（体检报告/成绩单） | 抽到 0 句候选 | 这类文档没有论述性句子，不适用，不是故障 |
-| 需要翻译全文 | 不做翻译 | 本工具的引文必须是原文原话，翻译过的不能当引文 |
+### 运行必需资源与版本
 
-一句话：**它不替你写笔记，也不替你判断结论对不对；它只保证「你标的那一页上确实有这句原话」。**
+- Python 3.9+，脚本**仅用标准库**；无必需第三方包。
+- PDF 文字提取按序尝试：`workbuddy-pdf` CLI → `pdftotext -layout` → 可选 `pypdf`；三者皆无时 `run_status=undetermined` 并说明缺什么。
+- PDF 元数据（标题/作者/DOI）按序尝试：`pdfinfo` → `pymupdf` → `pypdf`，都没有就留 `unknown`，不猜。
+- 所有脚本与规范随本包提供（`scripts/`、`references/`、`tests/`、`examples/`），路径相对 Skill 根目录，不依赖作者个人文件或手工操作。
 
-## 常见问题
+### 异常处理
 
-**Q: 报「页码错位」，但我确实在第 12 页看到的。**
-A: 那是**期刊印刷页码**。用 `--page-offset` 换算：如果这段在 PDF 物理第 15 页、
-印刷标 12，就加 `--page-offset 3`。
+- **PDF 无文本层 / 提取 0 字符**：先 OCR，仍失败则 `run_status=undetermined`，说明材料不可读，不得据此总结。
+- **字段缺失 / 元数据 unknown**：校验给 WARN，逐项在 `uncertainty.unreported` 说明，不臆造。
+- **证据缺失**：findings/metrics/relations 缺 evidence 或 locator 为 FAIL，回到第 3 步补证据，不交付无据结论。
+- **模型不可用**：`run_case.py` 仍产出骨架草稿 + 章节覆盖表，`run_status=partial`，并在 `uncertainty` 写清哪些字段待确认。
+- **`case.json` 里没有材料路径**：先按键值找，再扫案例目录（跳过 `out/output/work` 等产物目录与 `task.md/SKILL.md/README.md`），仍找不到则 `undetermined`。
+- **章节缺失**：覆盖表把摘要/问题、引言、方法、结果、讨论、结论、限制逐项标出，缺失项写进 `uncertainty`，不用通用模板硬凑。
 
-**Q: 引文里有省略号会怎样？**
-A: 按 `...` 切段，**每段都必须在该页找到**。省略号可以跨句子，不能跨页。
+### 结构化结果（每个案例必须返回）
 
-**Q: 中文论文能用吗？**
-A: 能。实测中文讲义 190 句抽取、9 条结论校验全通过。中文分句和阈值都已单独适配。
+运行结束写入 `output/result.json`（`scripts/make_result.py` 生成，规范见 `references/result_schema.md`）：输入标识（basename + sha256）、主结果、带 locator 的证据、运行状态、不确定性与未报告项。
 
-**Q: 扫描件能用吗？**
-A: 不能，本工具不读图。需要先 OCR 得到带文本层的 PDF。
+- 主结果键：`meta`、`tldr`、`structured`（research_question/method/findings/metrics/figures_tables/contributions/limitations/open_questions）、`relations`、`sections`、`coverage`（章节覆盖表）、`missing_elements`。
+- 证据 locator 优先 `page`（物理页，block/chunk 已带页码），可再叠加 `section`、`chunk`、`paragraph`、`figure`、`table`、`field`。
+- 状态：正常 `success`；部分字段缺失或待确认 `partial`；材料不可读 `undetermined`。
 
-**Q: 一致性检查报了一片「跨语言」，是不是坏了？**
-A: 没坏。中文笔记引英文原文时，两种语言没有共同词形，任何分数都没意义，
-所以工具跳过并单列，让你人工看。这是设计意图，不是故障。
+### 最小调用示例
 
-**Q: `nb_verify.py` 说 PASS，就说明笔记可以用了吗？**
-A: 说明**每条引文都对得上原文那一页**。它不判断你有没有曲解意思 ——
-那要靠 `nb_claims.py` 提示 + 你自己读。工具能挡住「引文是编的」，
-挡不住「你故意把话说反」。
+`examples/` 含一组输入、完整调用命令与**示意输出**（已标注为示例，非平台正式案例结果）。
 
-## 目录结构
+## 边界与限制
 
-```
-material-note-builder/
-├── SKILL.md
-├── README.md                仓库首页说明（快速开始 + 四脚本分工 + Harbor 入口）
-├── MINIMAL_EXAMPLES.md      可照抄的最小示例：输入 / 命令 / 示意输出（标明为示例）
-├── requirements.txt         锁 pymupdf==1.24.14（唯一依赖，单 wheel 零额外依赖）
-├── GITHUB_URL.txt           公开仓库链接（第一行 URL，第二行 SKILL.md 相对路径）
-├── selftest.py              自检（造测试 PDF，跑完整链路，28 项检查）
-├── scripts/
-│   ├── nb_pdf.py           共享 PDF 层（打开、取页文本、归一化、找 PDF）
-│   ├── nb_scaffold.py      生成带溯源槽位的骨架
-│   ├── nb_quote.py         抽取可当引文的原句（带页码；--draft 直接出草稿）
-│   ├── nb_verify.py        逐条回原文校验（核心）
-│   ├── nb_claims.py        结论与引文的用词一致性提示
-│   └── nb_case_runner.py   Harbor 入口：/input/case.json → /app/output/result.json
-├── environment/
-│   └── resources.yaml      资源入口：依赖版本、预装运行时、输入输出约定、预算与规模自查
-├── references/
-│   └── why-quote-first.md  为什么必须「先找引文再写结论」
-└── examples/
-    ├── demo.pdf            随包示例原文（2 页 5 KB，自造，无版权问题）
-    ├── demo-note.md        针对 demo.pdf 的合格笔记（8 条全通过）
-    └── guo2025/
-        ├── note.md         真实期刊笔记样例（12 条全通过）
-        └── bad-note.md     故意掺错的笔记（4 处被抓）
-```
-
-## 案例结构化结果（`--result`）
-
-交付/批处理场景需要一份机器可读的结果，加 `--result OUT.json`：
-
-```
-python scripts/nb_verify.py examples/demo-note.md examples/demo.pdf --result out.json
-```
-
-五块固定：
-
-| 块 | 内容 |
-|---|---|
-| `input` | 输入标识：`note` / `note_sha256` / `pdf` / `pdf_sha256` / `page_offset` |
-| `main_result` | 主结果：`entries` / `skipped_subjective` / `passed` / `pass_rate` / `by_verdict{OK,WRONG_PAGE,NOT_FOUND,NO_PAGE,NO_QUOTE,BAD_PAGE}` |
-| `evidence` | 每条结论一行：`line` / `claim` / `page` / `quote` / `verified` / `verdict` / `detail` |
-| `status` | `state` ∈ `success` / `partial` / `unreadable` / `refused`；`note`；`manual_takeover` |
-| `uncertainty` | `count` + `items[]`，`kind` 就是上面那几种问题码，附「须回原文第 N 页手工核对」 |
-
-**四种状态的含义**（对应「材料缺失 / 无法判断 / 运行失败要分别说明」）：
-
-- `success` —— 每条结论都在标注页找到原话。
-- `partial` —— 有结论对不上（编造 / 页码错 / 缺页码 / 缺引文）。`uncertainty` 逐条列出，`manual_takeover` 给拼接好的待核对位置。
-- `refused` —— **无法判断**：原文全部页无文本层，工具明确拒答而不是逐条报「查无此句」。这不是笔记有错。
-- `unreadable` —— 文件读不出（极少见）。
-- 笔记文件或 PDF 打不开时以退出码 2 报中文错误，不产 JSON —— 这是「运行失败」，与 `refused`（能开但读不出字）不同。
-
-实测（随包 `examples/demo.pdf`）：`success`、8 条全过、`pass_rate 1.0`；`bad-note.md` 是 `partial`，4 条问题逐条定位。
-
-> `examples/guo2025/note.md` 与 `bad-note.md` 都指向一篇真实期刊论文（Guo et al., *Adv. Sci.* 2025, e08531，开放获取）。
-> 该论文的 PDF **不随包分发**（版权考虑）：想复现这两份样例的校验结果，请自行下载原文放到
-> `examples/guo2025/` 下并命名为 `note.pdf`，再运行
-> `python scripts/nb_verify.py examples/guo2025/note.md examples/guo2025/note.pdf`。
-> 想验证「工具本身能跑」，用随包的 `demo.pdf` + `demo-note.md` 即可，不需要任何外部文件。
-
-## 先跑自检
-
-拿到包的第一件事，验证环境没问题：
-
-```
-python selftest.py
-```
-
-它不需要任何外部文件 —— 自己用 pymupdf 现造一份三页测试 PDF（有章节、正文、
-图注、真位图），然后跑完整链路，核对 **28 项**：能不能打开、有没有文本层、引文抽取、
-章节猜解、草稿生成、合格笔记是否全过、掺错笔记是否被抓（页码错位 / 编造引文 /
-缺引文 / 缺页码）、主观小节是否跳过、语义反转是否提示、零文本层 PDF 是否明确拒答、
-以及案例结构化结果的五块字段与三种状态是否对上。
-
-```
-[OK]   合格笔记全部通过  —— OK=5/5 通过率 100.0%
-[OK]   掺错笔记被判失败  —— 通过率 20.0%
-[OK]   抓到页码错位  —— WRONG_PAGE=1
-[OK]   抓到编造引文  —— NOT_FOUND=1
-[OK]   案例结构化结果字段齐全  —— 5 个必填块齐全
-[OK]   拒答场景状态是 refused  —— refused
-
-[selftest] 通过 28/28
-```
-
-也可以拿自己的论文跑：`python selftest.py --pdf 你的论文.pdf`。
-
-## 环境要求
-
-- Python 3.8+
-- **唯一依赖：pymupdf**（`pip install pymupdf`）
-- 不需要 OCR、不需要联网、不需要 API key、不需要任何大模型
-- 全平台：Windows / Linux / macOS
+- 总结不替代精读；L1/L2 笔记用于归档与快速判断，L3 精读笔记按需生成。
+- 候选抽取为启发式，召回有限；语义总结由执行模型完成，必须保留证据可追溯。
+- 不查重、不校验科学结论真伪；数值、单位与结论强度词保持原文。
+- **抽取式字段是"选句"不是"写摘要"**：读起来可能不如人写的凝练，但它保证每句都能在原文找到。要更凝练就改写，改写必须带证据。
+- 章节识别靠标题正则，写法太偏时退化为全文检索（`provenance.degraded=true`）；此时「方法」字段可能抽到摘要里的句子，需人工确认。
+- 数值指标的量名取"数值前最近的名词短语"，中文按标点与常见动词切分；切不出像样量名时宁可留空，由 `condition` 列给完整上下文。
+- 贡献/局限这两格常常抽不到：很多论文不单列 limitation，只在讨论里带一句。抽不到就留空并写 `missing_field`，**不拿"未来工作"的套话顶替**。
