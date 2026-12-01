@@ -18,7 +18,7 @@ description: 参考文献与引用管理：把论文文献表与正文引用对�
 | 正文引了、文献表里没有（编号写错、漏条目） | 扫正文 `[n]`/`[n-m]`/`[n,m]`（自动展开区间）与文献表编号比对，列 `missing_cited`，结论判 **FAIL** |
 | 文献表有、正文从没引用（凑数文献、删段落忘删条目） | 列 `unused`，并在 `references.md` 逐条标 `⚠ 正文未引用` |
 | 编号断档、同一篇文献两个编号 | 列 `gaps`；按 DOI 相同或标题相似度 ≥0.86（且年份相同）判重复，列 `duplicates` 并给出相似度 |
-| 缺年份/缺期刊/缺 DOI，中文 GB/T 7714 跨行、带 `[J]/[C]/[D]/[M]` 标记 | 逐条解析出作者、标题、期刊、年、卷、页、DOI、类型；缺失项在第五节列出，字段留空不补 |
+| 缺年份/缺期刊/缺 DOI，中文 GB/T 7714 跨行、带 `[J]/[C]/[D]/[M]` 及复合 `[J/OL]`/`[M/CD]`/`[EB/OL]`/`[DB/OL]`/`[CP/DK]` 标记 | 逐条解析出作者、标题、期刊、年、卷、页、DOI、类型、载体（online/CD-ROM/disk）、URL；缺失项在第五节列出，字段留空不补 |
 
 需要"改"而不只是"查"时，`--fix` 追加两件事：
 
@@ -81,6 +81,7 @@ description: 参考文献与引用管理：把论文文献表与正文引用对�
 - `output_contract` 原样回显；每个契约字段按同名键回填到顶层，产不出的写进 `uncertainty.unreported` 并把 `success` 降为 `partial`。
 - `input` 只记录文件名、字节数与 sha256，不记录作者机器路径。
 - `evidence.locator` 用 `page`（PDF 物理页）+ `ref`（文献编号），可回到原文页。
+- `evidence.items` 除逐条文献外，还直接带审计结论证据：`missing_cited` 带正文原始 token 与上下文，`unused` 带条目原文摘录与页号，`duplicate` 带两条原文摘录、相似度分值与判定理由，评委只看 `result.json` 即可复核。
 - 兼容镜像：`run.status` / `result` 保留旧字段名，旧消费方仍可读。
 
 ### 3.2 运行状态口径
@@ -136,7 +137,7 @@ python scripts/ref_audit.py --refs-file refs.bib --body-file body.txt --fix -o o
 
 ## 五、方法
 
-1. **定位文献区**：找 `References/Bibliography/参考文献` 标题；没有标题时找连续 `[1] [2] [3]` 序列（Wiley 排版）；遇到致谢/附录即停。
+1. **定位文献区**：找 `References/Bibliography/参考文献` 标题；没有标题时找连续 `[1] [2] [3]` 序列（Wiley 排版）；遇到致谢/附录即停。页脚水印只剔除「整行就是 URL」与下载/版权/页码行，条目正文里的 URL 与期刊缩写（如 `Adv. Sci.`）不剔除。
 2. **解析条目**：编号 → 作者、标题、期刊、年、卷、期、页、DOI、类型（`[J]/[C]/[D]/[M]` 或 `@article/@inproceedings`）。跨行拼接后再拆字段，拆不出就留空。
 3. **扫正文引用**：正则抓 `[n]`、`[n-m]`、`[n,m]`；排除数学区间（前置 `∈ = < > ±`）与晶向/晶面指数（`[100]` 且邻近 orient/lattice/晶向等词）。
 4. **去重**：DOI 相同判同一篇；否则标题去标点后 `SequenceMatcher` ≥0.86 且年份相同/缺失判疑似重复。
@@ -182,8 +183,9 @@ python scripts/ref_audit.py --refs-file refs.bib --body-file body.txt --fix -o o
 - Wiley/IEEE 旧式多子条目（a)–f)）按一个编号审计，不拆子条目；BibTeX 整条原文放 `title`，避免造出假作者。
 - 页码是 PDF 物理页，不是期刊印刷页码。
 - 重排只处理 `[n]` 标记；图注、表注、脚注里的引用若也是 `[n]` 会被一并改写，若使用 `\cite{}` 等命令则不在处理范围。
-- 重复判定阈值 `0.86`（报疑似）/`0.95`（自动合并）可在代码里调，CLI 暂未暴露。
+- 重复判定阈值 `0.86`（报疑似）/`0.95`（自动合并）已暴露为 CLI 参数 `--dup-threshold` / `--merge-threshold`；DOI 判重前会先归一化（去 `https://doi.org/`、`http://dx.doi.org/` 前缀，URL 解码 `%28` 等，去首尾空白，统一小写）。
 - 解析不出的字段留空，不补、不猜。
+- 文献区收集在遇到致谢/附录/作者简介/基金项目/利益冲突/Data availability/Supplementary/About the authors/作者贡献等后续小节时停止；单篇超过 800 条或 40 秒即截断，并在 `audit.txt` 与 `result.json` 的 `uncertainty` 里写明截断位置，绝不静默 PASS。
 
 ## 九、文件结构
 

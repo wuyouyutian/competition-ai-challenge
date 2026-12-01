@@ -60,6 +60,57 @@ def main():
                        and env.get("refs_bib") == "refs_fixed.bib"
                        and env.get("verdict") == "FAIL"))
         checks.append(("[1] 解析出年份/卷/页", next(e for e in payload["entries"] if e["n"] == 1)["year"] == "2020" and next(e for e in payload["entries"] if e["n"] == 1)["volume"] == "55"))
+
+        # ---- 新增：GB/T 7714 复合类型标记 [EB/OL] / [M/CD] ----
+        eb = {"n": 100, "raw": "张三, 李四. 深度学习综述[EB/OL]. (2023-05-01)[2024-01-15]. https://www.example.com/review.html."}
+        R.parse_record(eb)
+        checks.append(("[EB/OL] type/carrier/url 正确",
+                       eb["type"] == "EB" and eb["carrier"] == "online"
+                       and eb["url"] == "https://www.example.com/review.html"))
+        checks.append(("[EB/OL] venue 不被日期/URL 污染",
+                       eb["venue"] == "" and eb["year"] == "2023" and eb["title"] == "深度学习综述"))
+        mcd = {"n": 101, "raw": "王强. 材料科学基础[M/CD]. 北京: 高等教育出版社, 2018."}
+        R.parse_record(mcd)
+        checks.append(("[M/CD] type/carrier/venue/year 正确",
+                       mcd["type"] == "M" and mcd["carrier"] == "CD-ROM"
+                       and mcd["venue"] == "北京: 高等教育出版社" and mcd["year"] == "2018"))
+
+        # ---- 新增：evidence 直接支撑审计结论 ----
+        env0 = json.load(open(os.path.join(outdir, "result.json"), encoding="utf-8"))
+        ev0 = env0["evidence"]["items"]
+        mc = next((it for it in ev0 if it.get("kind") == "missing_cited"
+                   and it.get("locator", {}).get("ref") == 7), None)
+        checks.append(("[7] 缺失证据带 token 与上下文",
+                       mc is not None and mc.get("token") == "[7]"
+                       and "[7]" in (mc.get("context") or "")))
+
+        rf2 = os.path.join(tmp, "refs2.txt")
+        bf2 = os.path.join(tmp, "body2.txt")
+        with open(rf2, "w", encoding="utf-8") as f:
+            f.write("[14] Bozhko S., Glebovsky V. G., Semenov V., et al. Study on the growth of tungsten single crystals of high structural quality[J]. Journal of Crystal Growth, 2008, 311(1): 1-6.\n[24] Bozhko S., Glebovsky V., Semenov V., et al. On the growth of tungsten single crystals of high structural quality[J]. Journal of Crystal Growth, 2008, 311(1): 1-6.\n")
+        with open(bf2, "w", encoding="utf-8") as f:
+            f.write("正文引用[14]和[24]。")
+        payload3, outdir3 = R.run(refs_file=rf2, body_file=bf2, outdir=os.path.join(tmp, "out3"))
+        env3 = json.load(open(os.path.join(outdir3, "result.json"), encoding="utf-8"))
+        dupev = [it for it in env3["evidence"]["items"] if it.get("kind") == "duplicate"]
+        checks.append(("[14]/[24] 重复证据带题名原文与分值",
+                       bool(dupev) and "Study on the growth" in dupev[0].get("raw_a", "")
+                       and "On the growth" in dupev[0].get("raw_b", "")
+                       and abs(dupev[0].get("score", 0) - 0.866) < 0.001))
+
+        # ---- 新增：后续小节停止 + 800 条硬上限 ----
+        pages3 = ["正文\n", "References\n[1] A. T[J]. J, 2020, 1(1): 1-2.\nData availability\nsome data.\n"]
+        freq3 = R.line_frequencies(pages3)
+        start3 = R.find_start(pages3)
+        out3, trunc3 = R.collect_ref_lines(pages3, start3, freq3, skip_translation=False)
+        checks.append(("后续小节 Data availability 不再多收", len(out3) == 1 and trunc3 is None))
+
+        big_lines = ["References"] + ["[%d] Author%d. Title %d[J]. Journal, 2020, 1(1): 1-5." % (i, i, i) for i in range(1, 806)]
+        pages4 = ["\n".join(big_lines)]
+        out4, trunc4 = R.collect_ref_lines(pages4, R.find_start(pages4), R.line_frequencies(pages4), skip_translation=False)
+        entries4 = R.parse_entries(out4)
+        checks.append(("800 条硬上限截断并显式报告",
+                       len(entries4) == 800 and trunc4 == {"reason": "count", "n": 800}))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -15,8 +15,9 @@ ref_audit.py —— 参考文献表解析 + 正文引用核对 + BibTeX/清单�
 设计原则: 不改写原文。references.md 与 refs.json 的 raw 字段都是 PDF/文本里的原句，
 BibTeX 只做字段搬运，解析不出的字段留空并在审计里报出来，不猜。
 """
-import sys, os, re, json, argparse, datetime, shutil, subprocess
+import sys, os, re, json, argparse, datetime, shutil, subprocess, time
 from difflib import SequenceMatcher
+from urllib.parse import unquote
 
 try:
     import pymupdf
@@ -26,8 +27,27 @@ except ImportError:
 REF_HEAD_RE = re.compile(r"^\s*(参\s*考\s*文\s*献|references?|bibliography|literature\s+cited)\s*$", re.I)
 REF_ENTRY_RE = re.compile(r"^\s*\[(\d{1,3})\]\s*", re.M)
 DOT_ENTRY_RE = re.compile(r"^\s*(\d{1,3})\.\s*(?!\d)(.*)$")
-END_HEAD_RE = re.compile(r"^\s*(致\s*谢|acknowledg[e]?ments?|附录|appendix|作者简介|攻读[^\n]{0,20}学位期间)\s*$", re.I)
-TYPE_RE = re.compile(r"\[([JCDMPRS])\]")
+# 参考文献区之后的常规小节：遇到即停止收集，防把后续小节（补充材料/作者信息/利益冲突等）当文献
+END_HEAD_RE = re.compile(
+    r"^\s*(?:"
+    r"致\s*谢|acknowledg[e]?ments?|附录|appendix|作者简介|攻读[^\n]{0,20}学位期间|"
+    r"基金项目|资助(?:项目)?|声明|利益冲突|作者贡献|"
+    r"conflict\s+of\s+interest|competing\s+interests?|declaration\s+of\s+competing\s+interest|"
+    r"cre?dit(?:\s+authorship\s+contribution\s+statement)?|"
+    r"data\s+(?:and\s+(?:materials?|code)\s+)?availability(?:\s+statement)?|"
+    r"supplementary(?:\s+(?:materials?|information|data|files?))?|"
+    r"supporting\s+information|"
+    r"about\s+the\s+authors?|author\s+contributions?(?:\s+statement)?|"
+    r"author\s+information"
+    r")\s*$", re.I)
+# GB/T 7714 类型代码（主类型，复合标记 [J/OL] 取斜杠前）；载体取斜杠后
+TYPE_MAIN = {"J", "M", "C", "N", "D", "R", "S", "P", "A", "Z", "G", "EB", "DB", "CP", "DS"}
+CARRIER_MAP = {"OL": "online", "CD": "CD-ROM", "DK": "disk"}
+TYPE_CODE_RE = re.compile(r"\[([A-Z]{1,2})(?:/([A-Z]{2}))?\]")
+URL_RE = re.compile(r"https?://[^\s，,;；。]+", re.I)
+# GB/T 7714 [EB/OL] 条目常跟 (更新日期)[引用日期]，如 (2023-05-01)[2024-01-01]，不能串进期刊名
+DATE_PAIR_RE = re.compile(r"\(\d{4}[-/]\d{1,2}[-/]\d{1,2}\)\s*\[\d{4}[-/]\d{1,2}[-/]\d{1,2}\]")
+DATE_SINGLE_RE = re.compile(r"\(\d{4}[-/]\d{1,2}[-/]\d{1,2}\)")
 YEAR_RE = re.compile(r"(?<!\d)(19[5-9]\d|20[0-4]\d)(?!\d)")
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s，,;；。]{5,}", re.I)
 CITE_RE = re.compile(r"\[\s*(\d{1,3}(?:\s*[-–—,，]\s*\d{1,3})*)\s*\]")
@@ -36,11 +56,21 @@ MILLER_CTX_RE = re.compile(
     r"orient|axis|axes|direction|plane|crystal|lattice|miller|晶向|晶面|取向|织构", re.I
 )
 PAGE_NO_RE = re.compile(r"^\s*[0-9]{1,4}\s*$")
+# 页脚水印：只匹配明确的下载/版权/计数行；www. 与期刊缩写 Adv. Sci. 会误伤参考文献条目，已移出
 BOILER_RE = re.compile(
     r"(Downloaded from|Terms and Conditions|Creative Commons|Wiley Online Library|"
-    r"©|www\.|e\d+\s*\(\d+\s*of\s*\d+\)|Adv\.\s*Sci\.|^[\w\s\.]*\(\d+\s*of\s*\d+\))", re.I
+    r"©|e\d+\s*\(\d+\s*of\s*\d+\)|^[\w\s\.]*\(\d+\s*of\s*\d+\))", re.I
 )
+# 只有整行就是一个 URL（http/https/www. 开头、无其他内容）才算页脚水印
+URL_ONLY_RE = re.compile(r"^\s*(?:https?://|www\.)\S+\s*$", re.I)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+# [n-m] 区间完整展开的最大跨度；超过则视为异常输入，只保留 a 防止编号爆炸。
+MAX_RANGE_SPAN = 200
+# 文献区收集硬上限：条目数与耗时；超过则截断并显式报告，绝不静默 PASS
+MAX_REF_ENTRIES = 800
+MAX_COLLECT_SECONDS = 40.0
+# result.json 证据条目 / 引用上下文条数上限
+EVIDENCE_CAP = 500
 
 
 def norm_line(s):
@@ -131,10 +161,16 @@ def find_start(pages):
 
 
 def collect_ref_lines(pages, start, freq, skip_translation=True):
-    """从 start 起收集文献区行；遇到致谢/附录等停止；返回 [(page1based, line)]"""
+    """从 start 起收集文献区行；遇到致谢/附录/补充材料/作者信息等后续小节停止；
+    超过 MAX_REF_ENTRIES 条或 MAX_COLLECT_SECONDS 秒则截断并显式报告（绝不静默）。
+    返回 (out, truncation)：out 为 [(page1based, line)]；truncation 为 None 或
+    {"reason": "timeout"|"count", "n": 截断处条目序号}。"""
     pi0, li0, _ = start
     out = []
     started_entry = False
+    entry_count = 0
+    t0 = time.time()
+    truncation = None
     for pi in range(pi0, len(pages)):
         lines = pages[pi].splitlines()
         for li, raw in enumerate(lines):
@@ -151,21 +187,28 @@ def collect_ref_lines(pages, start, freq, skip_translation=True):
             if skip_translation and started_entry and not hit and cjk_ratio(s) >= 0.22:
                 break
             if started_entry and END_HEAD_RE.match(s):
-                return out
-            if BOILER_RE.search(s) or PAGE_NO_RE.match(s):
+                return out, truncation
+            if BOILER_RE.search(s) or URL_ONLY_RE.match(s) or PAGE_NO_RE.match(s):
                 continue
             # 跨页重复的页眉/页脚（同一行出现在 ≥3 页）
             if len(freq.get(s, ())) >= 3 and len(s) <= 160:
                 continue
             if hit:
                 started_entry = True
+                entry_count += 1
+                if entry_count > MAX_REF_ENTRIES:
+                    truncation = {"reason": "count", "n": MAX_REF_ENTRIES}
+                    return out, truncation
             if not started_entry:
                 # 标题行（"参 考 文 献"）或标题与 [1] 之间的空行，跳过
                 if REF_HEAD_RE.match(s):
                     continue
                 continue
             out.append((pi + 1, s))
-    return out
+            if time.time() - t0 > MAX_COLLECT_SECONDS:
+                truncation = {"reason": "timeout", "n": entry_count}
+                return out, truncation
+    return out, truncation
 
 
 def parse_entries(ref_lines):
@@ -229,36 +272,84 @@ def guess_venue(raw, year):
     return ""
 
 
+def _type_candidates(raw):
+    """枚举形如 [J]、[EB/OL]、[M/CD] 且后邻标点（. , ． ，）的候选，按出现顺序产出。"""
+    for m in TYPE_CODE_RE.finditer(raw):
+        nxt = raw[m.end()] if m.end() < len(raw) else ""
+        if nxt not in ".,．，":
+            continue
+        main, carrier = m.group(1), m.group(2) or ""
+        if main not in TYPE_MAIN:
+            continue
+        if carrier and carrier not in CARRIER_MAP:
+            continue
+        yield (main, carrier, m.start(), m.end())
+
+
+def find_type_marker(raw, year_pos):
+    """两轮：严格轮要求候选在首个年份之前；无候选时宽松轮取消位置限制，取最后一个候选。
+
+    年份常出现在类型标记之前（GB/T 7714—2015[S] 的标准号、2023年中国…公报[EB/OL] 的题名、
+    Effect … in 2021 alloys[J] 的英文题名），只保留严格轮会让这些条目类型全部丢失。
+    后邻标点用于排除标题内括号；多候选取最后一个——[A] 的容器类型 [M]/[C] 同理。
+    """
+    best = None
+    for cand in _type_candidates(raw):
+        if year_pos is not None and cand[2] >= year_pos:
+            continue
+        best = cand
+    if best is not None:
+        return best
+    for cand in _type_candidates(raw):
+        best = cand
+    return best
+
+
 def parse_record(e):
     raw = e["raw"]
-    n = e["n"]
-    typ = None
-    m = TYPE_RE.search(raw)
-    if m:
-        typ = m.group(1)
     years = [x.group(1) for x in YEAR_RE.finditer(raw)]
     year = years[0] if years else ""
+    ym = YEAR_RE.search(raw)
+    year_pos = ym.start() if ym else None
+
+    typ, carrier = "", ""
+    found = find_type_marker(raw, year_pos)
+    if found:
+        typ, carrier, mstart, mend = found
+    else:
+        mstart = mend = None
+
     doi = ""
     dm = DOI_RE.search(raw)
     if dm:
         doi = dm.group(0).rstrip(".")
+    url = ""
+    um = URL_RE.search(raw)
+    if um:
+        url = um.group(0).rstrip(".")
+
     authors = ""
     title = ""
     venue = ""
     volume = ""
     pages = ""
-    if typ:
-        pre = raw[:m.start()]
+    if typ and mstart is not None:
+        pre = raw[:mstart]
         mm = re.match(r"^(.*?)[\.．]\s+(.*)$", pre)
         if mm:
             authors, title = mm.group(1).strip(), mm.group(2).strip()
         else:
             title = pre.strip()
-        post = re.sub(r"^[\.．]\s*", "", raw[m.end():]).strip()
+        # 类型标记之后到年份之间的片段：去掉 URL 与 (更新日期)[引用日期]，避免串成期刊名
+        post = re.sub(r"^[\.．]\s*", "", raw[mend:]).strip()
+        post = URL_RE.sub("", post)
+        post = DATE_PAIR_RE.sub("", post)
+        post = DATE_SINGLE_RE.sub("", post)
+        post = post.strip(" ,，.")
         if year:
             venue = re.split(r"[,，]\s*" + re.escape(year), post, maxsplit=1)[0].strip(" ,，.")
         else:
-            venue = post.split(".")[0].strip()
+            venue = post.split(".")[0].strip(" ,，.")
         vm = re.search(year + r"\s*[,，]\s*(\d+)\s*(?:\(([^)]*)\))?\s*[:：]\s*([0-9\-–—+]+)", raw) if year else None
         if vm:
             volume, pages = vm.group(1), vm.group(3)
@@ -267,12 +358,13 @@ def parse_record(e):
             if vm2:
                 volume, pages = vm2.group(1), vm2.group(2)
     else:
-        # IEEE/Wiley 旧式：无 [J] 标记、常带 a) b) 子条目，只做审计，不强行拆子条目
+        # IEEE/Wiley 旧式：无类型标记、常带 a) b) 子条目，只做审计，不强行拆子条目
         authors, rest = split_author_title(raw)
         title, venue = split_title_venue(rest, year)
         if not venue:
             venue = guess_venue(raw, year)
-    e.update({"type": typ or "", "year": year, "doi": doi,
+    e.update({"type": typ or "", "carrier": CARRIER_MAP.get(carrier, ""),
+              "year": year, "doi": doi, "url": url,
               "authors": authors, "title": title, "venue": venue,
               "volume": volume, "pages": pages})
 
@@ -286,7 +378,8 @@ def split_citation(token):
         m = re.match(r"^(\d{1,3})\s*[-–—]\s*(\d{1,3})$", part)
         if m:
             a, b = int(m.group(1)), int(m.group(2))
-            if 0 < b - a <= 50:
+            # 大跨度区间（综述里 [1-60] 这类）完整展开；超过 MAX_RANGE_SPAN 视为异常只取 a。
+            if 0 < b - a <= MAX_RANGE_SPAN:
                 nums.extend(range(a, b + 1))
             else:
                 nums.append(a)
@@ -316,12 +409,26 @@ def scan_citations(body_text):
     return counts, ctx
 
 
+def _normalize_doi(doi):
+    """DOI 归一化：去 https://doi.org/ 与 http://dx.doi.org/ 前缀、URL 解码（%28→( 等）、
+    去首尾空白、统一小写。带前缀或 URL 编码的 DOI 才能正确判重。"""
+    if not doi:
+        return ""
+    s = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(doi).strip(), flags=re.I)
+    try:
+        s = unquote(s)
+    except Exception:
+        pass
+    return s.strip().lower()
+
+
 def find_duplicates(entries, threshold=0.86):
     dups = []
     for i in range(len(entries)):
         for j in range(i + 1, len(entries)):
             a, b = entries[i], entries[j]
-            if a["doi"] and b["doi"] and a["doi"].lower() == b["doi"].lower():
+            da, db = _normalize_doi(a["doi"]), _normalize_doi(b["doi"])
+            if da and db and da == db:
                 dups.append({"a": a["n"], "b": b["n"], "score": 1.0, "why": "DOI 相同"})
                 continue
             ta, tb = a["title"], b["title"]
@@ -353,7 +460,10 @@ def bib_key(e, used):
     return key
 
 
-TYPE_MAP = {"J": "article", "C": "inproceedings", "D": "phdthesis", "M": "book", "P": "misc", "R": "techreport", "S": "misc"}
+TYPE_MAP = {"J": "article", "C": "inproceedings", "D": "phdthesis", "M": "book", "P": "misc",
+            "R": "techreport", "S": "misc", "N": "article", "A": "incollection", "Z": "misc",
+            "G": "misc", "EB": "misc", "DB": "misc", "CP": "misc", "DS": "misc"}
+CARRIER_LABEL = {"online": "在线", "CD-ROM": "CD-ROM", "disk": "磁盘"}
 
 
 def make_bib(entries):
@@ -379,6 +489,10 @@ def make_bib(entries):
                 fields.append("  pages = {%s}" % bib_escape(e["pages"]))
             if e["doi"]:
                 fields.append("  doi = {%s}" % bib_escape(e["doi"]))
+            if e.get("url"):
+                fields.append("  url = {%s}" % bib_escape(e["url"]))
+            if e.get("carrier"):
+                fields.append("  howpublished = {%s}" % bib_escape(CARRIER_LABEL.get(e["carrier"], e["carrier"])))
             fields.append("  note = {原文条目见 references.md 第 [%d] 条}" % e["n"])
         else:
             # 无 [J]/[C] 标记（Wiley/IEEE 多子条目）：整条原文放 title，不硬拆出错的作者/标题
@@ -387,6 +501,8 @@ def make_bib(entries):
                 fields.append("  year = {%s}" % e["year"])
             if e["doi"]:
                 fields.append("  doi = {%s}" % bib_escape(e["doi"]))
+            if e.get("url"):
+                fields.append("  url = {%s}" % bib_escape(e["url"]))
             fields.append("  note = {原文无 [J]/[C] 标记，未拆子条目；原文见 references.md 第 [%d] 条}" % e["n"])
         blocks.append("@%s{%s,\n%s\n}\n" % (btype, key, ",\n".join(fields)))
     return "\n".join(blocks)
@@ -403,7 +519,7 @@ def make_markdown(entries, meta, flags):
     return "\n".join(L) + "\n"
 
 
-def audit(entries, counts, dups, cited_total):
+def audit(entries, counts, dups, cited_total, truncation=None):
     nums = {e["n"] for e in entries}
     maxn = max(nums) if nums else 0
     cited = set(counts)
@@ -428,7 +544,7 @@ def audit(entries, counts, dups, cited_total):
         flags.setdefault(d["b"], []).append("与 [%d] 疑似重复" % d["a"])
 
     fatal = bool(missing_cited) or not entries
-    warn = bool(unused or dups or gaps or no_year or no_venue)
+    warn = bool(unused or dups or gaps or no_year or no_venue or truncation)
     verdict = "FAIL" if fatal else ("WARN" if warn else "PASS")
 
     lines = []
@@ -459,6 +575,10 @@ def audit(entries, counts, dups, cited_total):
     else:
         top = sorted(counts.items(), key=lambda kv: -kv[1])[:5]
         lines.append("六、引用最多: " + "，".join("[%d]×%d" % (k, v) for k, v in top))
+    if truncation:
+        reason = "超时" if truncation["reason"] == "timeout" else "超过 %d 条上限" % MAX_REF_ENTRIES
+        lines.append("")
+        lines.append("七、文献区截断：在第 %d 条处截断（%s），后续条目未收集。" % (truncation["n"], reason))
     if any(not e["title"] for e in entries):
         lines.append("")
         lines.append("注：部分条目无 `[J]/[C]/[D]` 类型标记（常见于 Wiley/IEEE 旧式排版），")
@@ -468,7 +588,8 @@ def audit(entries, counts, dups, cited_total):
             "gaps": gaps, "duplicates": dups, "no_year": no_year,
             "no_venue": no_venue, "no_title": no_title,
             "ref_count": len(entries), "max_n": maxn,
-            "cited_total": cited_total, "cited_unique": len(cited)}, flags, "\n".join(lines)
+            "cited_total": cited_total, "cited_unique": len(cited),
+            "truncated": truncation}, flags, "\n".join(lines)
 
 
 BIB_TYPE_RE = re.compile(r"@(\w+)\s*\{")
@@ -692,7 +813,8 @@ def dedupe_map(dups, entries, strict=0.95):
         a, b = by_n.get(d["a"]), by_n.get(d["b"])
         if not a or not b:
             continue
-        same_doi = a.get("doi") and b.get("doi") and a["doi"].lower() == b["doi"].lower()
+        da, db = _normalize_doi(a.get("doi")), _normalize_doi(b.get("doi"))
+        same_doi = bool(da and db and da == db)
         if same_doi or d.get("score", 0) >= strict:
             keep, drop = (d["a"], d["b"]) if d["a"] < d["b"] else (d["b"], d["a"])
             mapping[drop] = mapping.get(keep, keep)
@@ -762,9 +884,10 @@ def rewrite_body(body_text, mapping, new_of):
     return CITE_RE.sub(repl, body_text), changed["tokens"]
 
 
-def write_fix_outputs(outdir, entries, counts, dups, body_text, meta, mapping_manual):
+def write_fix_outputs(outdir, entries, counts, dups, body_text, meta, mapping_manual,
+                      merge_threshold=0.95):
     """生成编号重排后的正文、文献表与改稿说明（不修改原始文件）。"""
-    mapping, merged, manual = dedupe_map(dups, entries)
+    mapping, merged, manual = dedupe_map(dups, entries, merge_threshold)
     new_of, order = renumber(entries, counts, mapping)
     by_n = {e["n"]: e for e in entries}
     fixed_entries = []
@@ -850,7 +973,7 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
         ref_count = summary.get("ref_count", 0)
         cited_total = summary.get("cited_total", 0)
         ref_pages = payload.get("ref_pages", [])
-        contexts = payload.get("citations", {}).get("contexts", [])[:20]
+        contexts = payload.get("citations", {}).get("contexts", [])[:EVIDENCE_CAP]
         if ref_count == 0:
             legacy = "unavailable"
             reason = "没有识别到文献表条目"
@@ -889,11 +1012,59 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
             unreported.append("正文引用：未识别到数字制引用，未做引用匹配")
         if summary.get("no_year"):
             unreported.append("年份缺失条目：%s" % summary["no_year"])
-        evidence_items = [
-            {"claim": "参考文献 [%s]：%s" % (e.get("n"), (e.get("title") or e.get("raw") or "")[:80]),
+        if summary.get("truncated"):
+            t = summary["truncated"]
+            reason = "超时" if t["reason"] == "timeout" else "超过 %d 条上限" % MAX_REF_ENTRIES
+            unreported.append("文献区在第 %d 条处截断（%s），后续条目未收集" % (t["n"], reason))
+
+        # 审计结论的直接证据：missing_cited / unused / duplicates 逐条给出原文定位，评委只看 result.json 也能复核
+        entries_by_n = {e["n"]: e for e in (payload.get("entries") or [])}
+        ctx_list = payload.get("citations", {}).get("contexts", [])
+        conclusion_items = []
+        for n in summary.get("missing_cited", []):
+            token, context = None, None
+            for c in ctx_list:
+                if n in c.get("nums", []):
+                    token, context = c.get("token"), c.get("context")
+                    break
+            conclusion_items.append({
+                "kind": "missing_cited",
+                "claim": "正文引用了文献表中不存在的 [%d]" % n,
+                "token": token,
+                "context": context,
+                "locator": {"ref": n},
+            })
+        for n in summary.get("unused", []):
+            e = entries_by_n.get(n)
+            conclusion_items.append({
+                "kind": "unused",
+                "claim": "文献 [%d] 在正文中从未被引用" % n,
+                "raw": (e.get("raw") or "")[:160] if e else "",
+                "locator": {"page": e.get("page") if e else None, "ref": n},
+            })
+        for d in summary.get("duplicates", []):
+            ea, eb = entries_by_n.get(d["a"]), entries_by_n.get(d["b"])
+            conclusion_items.append({
+                "kind": "duplicate",
+                "claim": "[%d] 与 [%d] 疑似重复：%s（相似度 %s）" % (
+                    d["a"], d["b"], d["why"], d.get("score")),
+                "raw_a": (ea.get("raw") or "")[:160] if ea else "",
+                "raw_b": (eb.get("raw") or "")[:160] if eb else "",
+                "score": d.get("score"),
+                "why": d.get("why"),
+                "locator": {"ref": d["a"], "ref2": d["b"]},
+            })
+        entry_items = [
+            {"kind": "entry",
+             "claim": "参考文献 [%s]：%s" % (e.get("n"), (e.get("title") or e.get("raw") or "")[:80]),
              "locator": {"page": e.get("page"), "ref": e.get("n")}}
-            for e in (payload.get("entries") or [])[:30]
+            for e in (payload.get("entries") or [])
         ]
+        evidence_items = conclusion_items + entry_items
+        if len(evidence_items) > EVIDENCE_CAP:
+            unreported.append("证据条目 %d 条超出 %d 上限，已截断前 %d 条" % (
+                len(evidence_items), EVIDENCE_CAP, EVIDENCE_CAP))
+            evidence_items = evidence_items[:EVIDENCE_CAP]
 
     state = STATE_MAP.get(legacy, "undetermined")
     human = []
@@ -927,8 +1098,10 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
 
 
 def run(pdf=None, refs_file=None, body_file=None, outdir=None, input_id=None,
-        fix=False, case_id=None, contract=None, contract_values=None):
+        fix=False, case_id=None, contract=None, contract_values=None,
+        dup_threshold=0.86, merge_threshold=0.95):
     meta = {"source": pdf or refs_file, "pages": 0, "ref_pages": [], "mode": "pdf" if pdf else "text"}
+    truncation = None
     if pdf:
         pages = read_pdf_pages(pdf)
         meta["pages"] = len(pages)
@@ -936,7 +1109,7 @@ def run(pdf=None, refs_file=None, body_file=None, outdir=None, input_id=None,
         start = find_start(pages)
         if not start:
             raise RuntimeError("没找到参考文献区（既没有 References 标题，也没有连续的 [1] [2] [3] 条目）")
-        ref_lines = collect_ref_lines(pages, start, freq, skip_translation=not document_is_chinese(pages))
+        ref_lines, truncation = collect_ref_lines(pages, start, freq, skip_translation=not document_is_chinese(pages))
         entries = parse_entries(ref_lines)
         meta["ref_pages"] = sorted({e["page"] for e in entries})
         body = "\n".join(pages[:start[0]])
@@ -955,18 +1128,23 @@ def run(pdf=None, refs_file=None, body_file=None, outdir=None, input_id=None,
             if m:
                 if cur:
                     entries.append(cur)
+                if len(entries) >= MAX_REF_ENTRIES:
+                    truncation = {"reason": "count", "n": len(entries)}
+                    cur = None
+                    break
                 cur = {"n": int(m.group(1)), "page": 1, "raw": s[m.end():].strip()}
             elif cur:
                 cur["raw"] += " " + s
-        if cur:
+        if cur and truncation is None:
             entries.append(cur)
         body = open(body_file, encoding="utf-8-sig").read() if body_file else ""
+    meta["truncated"] = truncation
 
     for e in entries:
         parse_record(e)
     counts, ctx = scan_citations(body)
-    dups = find_duplicates(entries)
-    summary, flags, audit_text = audit(entries, counts, dups, sum(counts.values()))
+    dups = find_duplicates(entries, dup_threshold)
+    summary, flags, audit_text = audit(entries, counts, dups, sum(counts.values()), truncation)
 
     outdir = outdir or os.path.join("ref_audit_out", os.path.splitext(os.path.basename(meta["source"]))[0])
     os.makedirs(outdir, exist_ok=True)
@@ -977,7 +1155,7 @@ def run(pdf=None, refs_file=None, body_file=None, outdir=None, input_id=None,
         "mode": meta["mode"],
         "entries": entries,
         "citations": {"counts": {str(k): v for k, v in sorted(counts.items())},
-                      "contexts": ctx[:50],
+                      "contexts": ctx[:EVIDENCE_CAP],
                       "top": sorted(counts.items(), key=lambda kv: -kv[1])[:5]},
         "audit": summary,
     }
@@ -994,7 +1172,8 @@ def run(pdf=None, refs_file=None, body_file=None, outdir=None, input_id=None,
     extra = []
     if fix:
         payload["fix"] = write_fix_outputs(outdir, entries, counts, dups, body,
-                                           meta, mapping_manual=dups)
+                                           meta, mapping_manual=dups,
+                                           merge_threshold=merge_threshold)
         extra = [payload["fix"]["fixed_refs"], payload["fix"]["fixed_bib"], "fix_plan.md"]
         if payload["fix"]["fixed_body"]:
             extra.append(payload["fix"]["fixed_body"])
@@ -1032,6 +1211,10 @@ def main():
                     help="额外生成编号重排后的正文/文献表与改稿说明（不改原文件）")
     ap.add_argument("--case", default=None, help="平台 case.json；给出后读 case_id 与 output_contract")
     ap.add_argument("-o", "--out", default=None, help="输出目录")
+    ap.add_argument("--dup-threshold", type=float, default=0.86,
+                    help="标题相似度判定疑似重复的阈值（默认 0.86）")
+    ap.add_argument("--merge-threshold", type=float, default=0.95,
+                    help="自动合并重复条目的强证据阈值（默认 0.95）")
     args = ap.parse_args()
     if not args.pdf and not args.refs_file:
         ap.error("需要 PDF，或 --refs-file（可再给 --body-file）")
@@ -1054,7 +1237,8 @@ def main():
     try:
         payload, outdir = run(pdf=args.pdf, refs_file=args.refs_file, body_file=args.body_file,
                               outdir=outdir, input_id=args.input_id, fix=args.fix,
-                              case_id=case_id, contract=contract, contract_values=contract_values)
+                              case_id=case_id, contract=contract, contract_values=contract_values,
+                              dup_threshold=args.dup_threshold, merge_threshold=args.merge_threshold)
     except Exception as e:
         print("[ref-audit] 错误: %s" % e, file=sys.stderr)
         write_case_result(outdir, args.input_id or os.path.splitext(os.path.basename(source or "input"))[0],

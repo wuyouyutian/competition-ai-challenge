@@ -23,7 +23,7 @@ bundled:
     role: dependency-declaration
     required: false
   - path: ../selftest.py
-    role: self-check               # 13 项断言，不依赖 PDF
+    role: self-check               # 20 项断言，不依赖 PDF
     required: false
   - path: ../tests/test-log.md
     role: test-record
@@ -79,5 +79,5 @@ not_supported:
   - "LaTeX \\cite{} 命令式引用：仅审计文献表"
 
 limits_note: >
-  随包文本文件 19 个、合计约 199 KB、最大单文件 examples/yanxu-thesis/refs.json 约 54 KB，
+  随包文本文件 19 个、合计约 212 KB、最大单文件 examples/yanxu-thesis/refs.json 约 54 KB，
   均低于 50 个 / 500 KB / 2 MB 上限；无软链接、无二进制。

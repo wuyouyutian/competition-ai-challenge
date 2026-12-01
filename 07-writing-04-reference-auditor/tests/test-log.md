@@ -69,7 +69,7 @@ D:\ds\mp_test\venv_clean\Scripts\python.exe selftest.py
 - 扫描件零文本层不处理；先 OCR 或 `--refs-file`。
 - Wiley/IEEE 多子条目按一个编号审计，不拆 a)–f)；BibTeX 只做整条占位。
 - 页码是 PDF 物理页，不是期刊印刷页。
-- 重复阈值 0.86 写在函数里，CLI 暂未暴露；需要时改 `find_duplicates(entries, threshold=...)`。
+- 重复阈值 `--dup-threshold`（0.86）/`--merge-threshold`（0.95）已暴露为 CLI 参数；DOI 判重先归一化（去 doi.org/dx.doi.org 前缀、URL 解码、去首尾空白、统一小写）。
 
 ## 6. 产物位置
 
