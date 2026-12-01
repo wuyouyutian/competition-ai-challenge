@@ -1,0 +1,16 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2023.6.1)  1 DEC 2026 13:50
+entering extended mode
+**main.tex
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+(./ctexart.cls
+Document Class: ctexart 2023/05/01 v2.5.6 Chinese typesetting (CTeX)
+)
+Package: ctex 2023/05/01 v2.5.6 Chinese typesetting
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+Package: hyperref 2023-04-04 v7.00y Hypertext links for LaTeX
+(./main.aux)
+[1] (./main.aux) )
+Output written on main.pdf (1 page).
+Transcript written on main.log.

@@ -20,18 +20,26 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import diagnose as diag  # noqa: E402  （同目录脚本，随包分发）
+
 ENGINE_ORDER = ["xelatex", "pdflatex", "lualatex", "tectonic"]
+# 刻意不用 -halt-on-error：它让引擎停在第一条错误上，作者只看得到症状。
+# nonstopmode + file-line-error 会把每一处错误连同 `文件:行号:` 一起写进 .log，
+# 由 diagnose.py 归并成根因；是否成功改由「.log 里有无错误」判定，不靠退出码。
 ENGINE_ARGS = {
-    "xelatex": ["-interaction=nonstopmode", "-halt-on-error"],
-    "pdflatex": ["-interaction=nonstopmode", "-halt-on-error"],
-    "lualatex": ["-interaction=nonstopmode", "-halt-on-error"],
-    "tectonic": ["--keep-intermediates"],
+    "xelatex": ["-interaction=nonstopmode", "-file-line-error"],
+    "pdflatex": ["-interaction=nonstopmode", "-file-line-error"],
+    "lualatex": ["-interaction=nonstopmode", "-file-line-error"],
+    "tectonic": ["--keep-intermediates", "--keep-logs"],
 }
 BIB_DECL = re.compile(r"\\bibliography\s*\{([^}]*)\}")
 ADD_BIB_DECL = re.compile(r"\\addbibresource\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}")
@@ -42,13 +50,23 @@ BLG_WARN = re.compile(r"^Warning--(.+)$", re.M)
 
 
 def find_engine(preferred: str | None = None) -> str | None:
+    """返回引擎的**完整路径**：编译时 cwd 会切到 .tex 所在目录，
+    只留一个命令名的话，PATH 一变就找不到自己了。
+    """
     if preferred:
-        return shutil.which(preferred)
+        return shutil.which(preferred) or (preferred if Path(preferred).exists() else None)
     for name in ENGINE_ORDER:
         found = shutil.which(name)
         if found:
-            return name
+            return found
     return None
+
+
+def engine_name(engine: str | None) -> str:
+    """展示与查表都用不带扩展名的名字：xelatex.exe / /usr/bin/xelatex 都归一成 xelatex。"""
+    if not engine:
+        return ""
+    return Path(engine).stem if os.name == "nt" else Path(engine).name
 
 
 def detect_bib(tex_text: str) -> tuple[str | None, list[str]]:
@@ -65,7 +83,11 @@ def detect_bib(tex_text: str) -> tuple[str | None, list[str]]:
 
 
 def run(cmd: list[str], cwd: Path) -> tuple[int, str]:
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+    argv = list(cmd)
+    # Windows 上的 .bat/.cmd 不能被 CreateProcess 直接执行，要经命令解释器转一手
+    if os.name == "nt" and argv and str(argv[0]).lower().endswith((".bat", ".cmd")):
+        argv = [os.environ.get("COMSPEC", "cmd.exe"), "/c", *argv]
+    proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
@@ -91,6 +113,10 @@ def main() -> None:
                     help="engine 最少运行遍数（有参考文献时建议 3：compile→bib→compile→compile）")
     ap.add_argument("--bibtool", choices=["auto", "bibtex", "biber", "none"], default="auto")
     ap.add_argument("--json", type=Path, help="同时写一份机器可读的编译摘要")
+    ap.add_argument("--diagnose", type=Path,
+                    help="错误诊断报告路径（默认与 -o 同目录的 diagnose.md）")
+    ap.add_argument("--repro", type=Path,
+                    help="复现记录路径（默认与 -o 同目录的 reproduce.md）")
     args = ap.parse_args()
 
     tex = args.tex.resolve()
@@ -106,6 +132,13 @@ def main() -> None:
         "undefined_citations": [],
         "undefined_refs": [],
         "state": None,
+        "errors": [],
+        "error_count": 0,
+        "causes": [],
+        "diagnose": None,
+        "reproduce": None,
+        "engine_version": None,
+        "distribution": None,
     }
 
     engine = find_engine(args.engine)
@@ -128,21 +161,39 @@ def main() -> None:
         ]
         if tool:
             lines += [
-                f"xelatex -interaction=nonstopmode {tex.name}",
+                f"xelatex -interaction=nonstopmode -file-line-error {tex.name}",
                 f"{tool} {tex.stem}",
-                f"xelatex -interaction=nonstopmode {tex.name}",
-                f"xelatex -interaction=nonstopmode {tex.name}",
+                f"xelatex -interaction=nonstopmode -file-line-error {tex.name}",
+                f"xelatex -interaction=nonstopmode -file-line-error {tex.name}",
             ]
         else:
-            lines += [f"xelatex -interaction=nonstopmode {tex.name}"]
+            lines += [f"xelatex -interaction=nonstopmode -file-line-error {tex.name}"]
         lines += ["", "# 或使用 tectonic（自动下载依赖）", f"tectonic {tex.name}", "```", "",
                   "已交付的 `.tex` 与 `.bib` 可直接用于上述命令；静态检查结果见 `lint_report.md`。"]
         summary["state"] = "ENGINE_NOT_FOUND"
+
+        # 无引擎时这两份照写：一份说明「没有日志可诊断」而不假装诊断过，
+        # 一份记下本次环境与输入校验，便于换机器复现。
+        diag_path = args.diagnose or (args.output.parent / "diagnose.md")
+        diag_path.parent.mkdir(parents=True, exist_ok=True)
+        diag_path.write_text(
+            "# 编译诊断\n\n本次运行没有可用的 TeX 引擎，未执行编译、没有生成 `.log`，"
+            "因此没有日志可诊断。\n\n"
+            "错误定位（逐条错误 + 文件:行号 + 根因归并）需要真实编译作为输入；"
+            "在有引擎的机器上运行后，本文件会列出每条错误与可一次性消除多条错误的根因。\n"
+            "本工具不会凭空生成错误清单。\n", encoding="utf-8")
+        summary["diagnose"] = diag_path.name
+        empty = diag.parse_log("", tex.name)
+        repro = diag.repro_info(empty, tex, "", "", 0, tool or "")
+        repro_path = args.repro or (args.output.parent / "reproduce.md")
+        repro_path.write_text(diag.render_repro(repro), encoding="utf-8")
+        summary["reproduce"] = repro_path.name
+
         _emit(lines, summary, args)
         return
 
-    lines += [f"## 使用引擎：{engine}", ""]
-    summary["engine"] = engine
+    lines += [f"## 使用引擎：{engine_name(engine)}", ""]
+    summary["engine"] = engine_name(engine)
 
     # 编译前删掉旧 PDF：否则"PDF 存在"可能只是上一轮的残留
     stale = tex.with_suffix(".pdf")
@@ -183,10 +234,14 @@ def main() -> None:
                     ok = False
                     lines += ["", "```text", out[-1500:], "```"]
                 lines.append("")
-        rc, out = run([engine, *ENGINE_ARGS.get(engine, []), tex.name], tex.parent)
+        ename = engine_name(engine)
+        rc, out = run([engine, *ENGINE_ARGS.get(ename, []), tex.name], tex.parent)
         summary["passes"] = i + 1
         if rc != 0:
-            lines += [f"### 第 {i + 1} 遍编译失败（exit {rc}）", "", "```text", out[-2500:], "```", ""]
+            # nonstopmode 下引擎会把能报的错误全报完再退出；
+            # 这里不贴原始输出的尾巴（那只是最后一行），错误由 diagnose 逐条整理。
+            lines += [f"### 第 {i + 1} 遍编译返回 {rc}", "",
+                      "引擎以非零码退出，说明源码有错误；逐条诊断见下方根因表与 `diagnose.md`。", ""]
             ok = False
             break
 
@@ -194,9 +249,38 @@ def main() -> None:
     cites, refs = unresolved(log_text)
     summary["undefined_citations"] = cites
     summary["undefined_refs"] = refs
+
+    # 日志分诊：所有错误 + 行号 + 根因（不只第一条）
+    parsed = diag.parse_log(log_text, tex.name)
+    groups = diag.group_causes(parsed["errors"])
+    real_errors = [e for e in parsed["errors"] if not e.get("derived")]
+    summary["errors"] = [{"file": e.get("file"), "line": e.get("line"),
+                          "kind": e["kind"], "message": e["message"]} for e in parsed["errors"]]
+    summary["error_count"] = len(real_errors)
+    summary["causes"] = [{"kind": g["kind"], "package": g.get("package"),
+                          "count": g["count"], "lines": g["lines"][:8]} for g in groups]
+
+    diag_path = args.diagnose or (args.output.parent / "diagnose.md")
+    diag_path.parent.mkdir(parents=True, exist_ok=True)
+    diag_path.write_text(diag.render(parsed, groups), encoding="utf-8")
+    summary["diagnose"] = diag_path.name
+
     pdf = tex.with_suffix(".pdf")
     fresh = pdf.exists() and pdf.stat().st_mtime >= started - 2
     summary["pdf"] = str(pdf) if fresh else None
+
+    if real_errors:
+        out = ["### 编译报错：按根因归并", "",
+               f"本次共 {len(parsed['errors'])} 条错误（真错误 {len(real_errors)} 条），"
+               f"归并为 {len(groups)} 个根因。完整清单（含文件:行号与原始消息）见 "
+               f"`{diag_path.name}`。", "",
+               "| 根因 | 条数 | 位置 |", "|---|---:|---|"]
+        for g in groups[:8]:
+            out.append(f"| {diag._group_label(g)} | {g['count']} | "
+                       f"{'、'.join(g['lines'][:3]) or '—'} |")
+        out += ["", "先按上表修根因再重编；逐条改派生错误通常是在做无用功。", ""]
+        lines += out
+        ok = False
 
     if cites or refs or UNDEF_ANY.search(log_text):
         ok = False
@@ -213,14 +297,34 @@ def main() -> None:
         lines += [f"### 已生成 PDF", "", f"- 路径：`{pdf}`", f"- 编译遍数：{summary['passes']}", ""]
     else:
         lines += ["### 未生成 PDF", "",
-                  "引擎没有产出新的 PDF（可能被 `-halt-on-error` 中止，或输出被重定向到别处）。", ""]
+                  "引擎没有产出新的 PDF：源码里有致命错误，或输出被重定向到别处。"
+                  f"错误清单见 `{diag_path.name}`。", ""]
 
-    state = "SUCCESS" if (ok and fresh) else ("PARTIAL" if fresh else "FAILED")
+    # 有错误时即便落了 PDF 也不算成功：nonstopmode 产出的 PDF 可能是残缺的
+    if real_errors or not fresh:
+        state = "FAILED"
+    elif cites or refs or UNDEF_ANY.search(log_text):
+        state = "PARTIAL"
+    else:
+        state = "SUCCESS"
     summary["state"] = state
+
+    # 复现记录：引擎/发行版/宏包版本/命令/轮次/输入校验
+    cmd_line = f"{engine_name(engine)} {' '.join(ENGINE_ARGS.get(engine_name(engine), []))} {tex.name}"
+    repro = diag.repro_info(parsed, tex, engine_name(engine), cmd_line, summary["passes"], tool or "")
+    repro_path = args.repro or (args.output.parent / "reproduce.md")
+    repro_path.write_text(diag.render_repro(repro), encoding="utf-8")
+    summary["reproduce"] = repro_path.name
+    summary["engine_version"] = repro.get("engine_version")
+    summary["distribution"] = repro.get("distribution")
+
     lines += [f"状态：`{state}`"]
     if state == "PARTIAL":
         lines += ["", "含义：PDF 已生成，但引用/交叉引用未完全解析或参考文献步骤未成功；"
                       "这不是可投稿的成品，需修复后重编。"]
+    elif state == "FAILED":
+        lines += ["", f"含义：源码未编译通过。按 `{diag_path.name}` 的根因表修复后重跑；"
+                      "同一份复现记录见 `reproduce.md`。"]
     _emit(lines, summary, args)
 
 

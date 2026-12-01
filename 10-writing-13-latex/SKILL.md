@@ -14,8 +14,9 @@ description: LaTeX 写作与编译 Skill。把带 [@key] 引用、公式、表�
 - `scripts/case_runner.py`：**案例入口**，读 `/input/case.json` → 找材料 → 跑全链路 → 写 `/app/output/result.json`（含 `case_id` 与 `output_contract` 回填）
 - `scripts/md_to_latex.py`：Markdown → LaTeX（`[@key]` → `\cite{}`；跨行 `$$…$$` 与原生 `equation/align` 环境整体保留不转义；围栏代码块走 `verbatim`、带语言标记走 `lstlisting` 并补宏包；脚注定义与引用自动配对；`[文本](url)` → `\href`；表格列对齐按分隔行生成；支持 `--template` 把正文填进期刊模板）
 - `scripts/make_bib.py`：JSON 参考文献 → `.bib`，接受四种写法（列表 / `refs` 列表 / `{key:{…}}` 字典 / CSL-JSON），作者写法自动规范成 `A and B`；一条都解析不出来时直接报错，不写空 `.bib`
-- `scripts/lint_tex.py`：LaTeX 静态检查（括号、环境、引用键、label、图片、参考文献声明）
-- `scripts/compile.py`：检测引擎并编译，**含 bibtex/biber 轮次**；无引擎时输出明确指引
+- `scripts/lint_tex.py`：LaTeX 静态检查（括号、环境、引用键、label、图片、参考文献声明、**表格列数与 `&` 数**、**公式编号缺 label**、**宏包加载顺序/冲突**）
+- `scripts/compile.py`：检测引擎并编译，**含 bibtex/biber 轮次**；编译参数为 `-interaction=nonstopmode -file-line-error`（**不用 `-halt-on-error`**，见下），失败时产出逐条诊断
+- `scripts/diagnose.py`：**日志分诊**——把 `.log` 里**所有**错误连同 `文件:行号` 提出来，按根因归并（缺一个宏包可能解释 30 条错误），派生噪声单独标注，并给出可照抄的修复（`\usepackage{...}`）；同时产出复现记录（引擎/发行版/宏包版本/命令/轮次/输入校验）
 - `scripts/doc_extract.py`：PDF/TXT → 文本块与 Markdown（`--md`）
 - `scripts/render_preview.py`：无 TeX 环境下的 HTML 结构预览
 - `scripts/make_change_report.py`：修改记录（输入标识、结构统计或与原 `.tex` 的 unified diff、检查/编译结果、人工确认项）
@@ -68,7 +69,8 @@ python scripts/lint_tex.py work/main.tex --bib work/refs.bib -o output/lint_repo
 ### 第 4 步：编译或给出明确指引
 
 ```bash
-python scripts/compile.py work/main.tex -o output/compile_report.md --json work/compile.json
+python scripts/compile.py work/main.tex -o output/compile_report.md --json work/compile.json \
+    --diagnose output/diagnose.md --repro output/reproduce.md
 python scripts/render_preview.py draft.md -o output/preview.html
 ```
 
@@ -76,21 +78,38 @@ python scripts/render_preview.py draft.md -o output/preview.html
 
 - 每遍引擎退出码为 0；
 - PDF 是**本轮新生成**的（编译前会删掉旧 PDF）；
-- `.log` 里没有 `Citation ... undefined` / `There were undefined references`。
+- `.log` 里**没有 `!` 错误**，也没有 `Citation ... undefined` / `There were undefined references`。
 
-只有三条同时满足才是 `SUCCESS`；PDF 生成了但还有未解析引用是 `PARTIAL`（PDF 里会印 `[?]`，不能当成品）；引擎报错是 `FAILED`；没有引擎是 `ENGINE_NOT_FOUND`，只给命令、不生成 PDF。
+只有三条同时满足才是 `SUCCESS`；PDF 生成了但还有未解析引用是 `PARTIAL`（PDF 里会印 `[?]`，不能当成品）；引擎报错或日志里有错误是 `FAILED`；没有引擎是 `ENGINE_NOT_FOUND`，只给命令、不生成 PDF。
+
+### 第 5 步：看懂报错（`diagnose.md`）
+
+编译不过时，`diagnose.md` 给的不是"第一条错误"，而是全部错误加根因：
+
+- **不截断**：参数用 `-interaction=nonstopmode -file-line-error`，引擎会把每一处错误连同 `文件:行号:` 写进 `.log`。用 `-halt-on-error` 只能看到第一条，作者容易改错地方。
+- **归并根因**：`\toprule`/`\midrule`/`\bottomrule` 三处报错其实是"缺 `booktabs`"一件事，报告里合并成一条，并说明"补上它可一次消掉 3 条错误"。
+- **标注派生噪声**：`Emergency stop`、`TeX capacity exceeded`、`Too many errors` 几乎总是前一条错误的结果，单独归为"派生"，提醒先修根因而不是逐条改。
+- **给能照抄的修复**：内置常用命令→宏包映射（booktabs / siunitx / multirow / mhchem / amssymb / xcolor / tabularx …），命中就写 `\usepackage{booktabs}`；不在表内的命令名会明确说"核对拼写"，不做猜测。
+- **不假装**：没有引擎、没有 `.log` 时，报告直接写"没有日志可诊断"，不凭空生成错误清单。
+
+### 第 6 步：复现得了（`reproduce.md`）
+
+每次编译都写一份复现记录：引擎与版本（取自日志头）、发行版（TeX Live 2023 / MiKTeX / tectonic）、加载的宏包与版本、完整编译命令、引擎遍数、参考文献工具、`main.tex` 与 `.bib` 的 SHA-256。别人拿同一份记录在同一发行版上重跑，应得到同一产物；版本不同则排版会有细微差异——这一点也写在记录里，不打包票。
 
 ## 输入输出
 
 | 项目 | 内容 |
 |---|---|
 | 输入 | Markdown 草稿；JSON 参考文献；可选图片与 settings.json |
-| 输出 | `main.tex`、`refs.bib`、静态检查报告、编译报告或编译指引、HTML 预览 |
+| 输出 | `main.tex`、`refs.bib`、静态检查报告、编译报告或编译指引、**`diagnose.md`（逐条错误+根因）**、**`reproduce.md`（复现记录）**、HTML 预览 |
 
 ## 边界与限制
 
 - 转换器覆盖常见学术写作元素，不覆盖复杂宏包、自定义类与跨页浮动体精调。
 - 静态检查不能替代真实编译；只有 `compile_report.md` 状态为 `SUCCESS` 才表示确实生成了 PDF。
+- 错误归并靠"命令→宏包"内置表：表外的命令只报"核对拼写"，不会猜是哪个宏包的；`file-line-error` 模式下个别包（如 tikz 内部）报的行号可能指向 `\input` 的文件而非主文件，报告里按日志原样给出文件名。
+- 派生判定是启发式：`Emergency stop` 一类几乎总是前因的后果，但若作者只贴了半段日志，也可能把真错误标成派生——报告里两份清单都列，可互相核对。
+- 复现记录里的宏包版本取自日志的 `Package: xxx <日期> <版本>` 行；用了 `\listfiles` 才有完整清单，没有就只记日志里出现过的那些，不补推测值。
 - 本 Skill 不查重、不校验科学结论。
 
 
@@ -104,7 +123,7 @@ python scripts/render_preview.py draft.md -o output/preview.html
 
 ### 调用方式与输入输出
 
-输入：Markdown + refs JSON。输出：`main.tex`、`refs.bib`、静态检查报告、编译报告/指引、HTML 预览、`result.json`。
+输入：Markdown + refs JSON。输出：`main.tex`、`refs.bib`、静态检查报告、编译报告/指引、`diagnose.md`（逐条报错与根因）、`reproduce.md`（复现记录）、HTML 预览、`result.json`。
 
 在对话中直接说对应任务即可触发；命令行调用见 `examples/README.md` 与包内 `README.md`。
 
@@ -112,7 +131,8 @@ python scripts/render_preview.py draft.md -o output/preview.html
 
 - Python 3.9+，**仅用标准库**；无第三方 Python 包依赖。
 - PDF 文字提取按序尝试：`workbuddy-pdf` CLI → `pdftotext -layout` → 可选 `pypdf`；任一可用即可，MD/TXT 输入无需外部工具。
-- LaTeX 编译为可选项：本机有 `xelatex`/`pdflatex`/`tectonic` 时才实际编译，无引擎时输出明确指引。
+- LaTeX 编译为可选项：本机有 `xelatex`/`pdflatex`/`tectonic` 时才实际编译，无引擎时输出明确指引（此时 `diagnose.md` 明确写"没有日志可诊断"，不编造错误）。
+- 编译参数固定为 `-interaction=nonstopmode -file-line-error`，不用 `-halt-on-error`：前者才能一次拿到全部错误与行号。
 - 所有脚本、模板、词表与规范均随本包提供（`scripts/`、`references/`、`tests/`、`examples/`），路径相对 Skill 根目录，不依赖作者个人文件或手工操作。
 
 ### 异常处理
@@ -127,10 +147,11 @@ python scripts/render_preview.py draft.md -o output/preview.html
 
 运行结束写入 `output/result.json`，字段与生成方式见 `references/result_schema.md`，由 `scripts/make_result.py` 组装：`case_id`、`output_contract` 及其逐个字段、输入标识（basename + sha256）、主结果、带 locator 的证据、运行状态、不确定性与未报告项。
 
-- 主结果键：`tex_path`、`bib_path`、`pdf_path`、`change_report`、`lint`（fail/warn）、`compile`（state/engine/bib_tool/passes/pdf）、`undefined_citations`、`undefined_refs`、`template`、`steps`。
+- 主结果键：`tex_path`、`bib_path`、`pdf_path`、`change_report`、`diagnose`、`reproduce`、`lint`（fail/warn）、`compile`（state/engine/bib_tool/passes/pdf/**error_count**/**engine_version**/**distribution**）、`undefined_citations`、`undefined_refs`、`template`、`steps`。
+- 证据里单列两条：错误条数与根因数（locator 指向 `diagnose.md`）、复现记录（locator 指向 `reproduce.md`）；编译失败时 `uncertainty` 记 `compile_failed` 并写明首个根因所在位置。
 - 修改记录：`/app/output/change_report.md`（每次运行都产出）。输入是 `.tex` 时给 unified diff，输入是草稿时给结构对应表；同时列出检查/编译结果与需人工确认的项。
 - `output_contract` 里声明的字段会**逐个回填到顶层同名键**；产不出的字段写进 `uncertainty.unreported`，并把 `success` 降级为 `partial`（不假装齐全）。
-- 状态：编译 `SUCCESS` 且静态检查 0 FAIL 才 `success`；有未解析引用、静态检查 FAIL、无引擎时 `partial`；没有草稿或草稿无法转换 `undetermined`；输入缺失/超出范围 `refused`。
+- 状态：编译 `SUCCESS` 且静态检查 0 FAIL 才 `success`；有未解析引用、静态检查 FAIL、无引擎、编译报错（已给出逐条诊断）时 `partial`——工具跑通并有可执行结论，但产物还不能直接用；没有草稿或草稿无法转换 `undetermined`；输入缺失/超出范围 `refused`。
 
 ### 最小调用示例
 

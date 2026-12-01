@@ -347,7 +347,9 @@ def compile_case(mats: dict, settings: dict, work: Path) -> dict:
     compile_md = work / "compile_report.md"
     compile_json = work / "compile.json"
     rc, out = run_script("compile.py", [str(ctx["tex"]), "-o", str(compile_md),
-                                        "--json", str(compile_json)])
+                                        "--json", str(compile_json),
+                                        "--diagnose", str(work / "diagnose.md"),
+                                        "--repro", str(work / "reproduce.md")])
     ctx["compile"] = load_json(compile_json, None)
     if ctx["compile"] is None:
         ctx["issues"].append("编译未产出结果：" + out.strip()[-200:])
@@ -390,7 +392,19 @@ def decide_status(ctx: dict) -> tuple[str, str]:
     if state == "SUCCESS" and lint.get("fail", 1) == 0:
         return "success", "编译成功且无静态检查 FAIL"
     bits = []
-    if state != "SUCCESS":
+    if state == "FAILED":
+        n = comp.get("error_count") or 0
+        causes = comp.get("causes") or []
+        if n:
+            head = causes[0] if causes else None
+            hint = ""
+            if head:
+                pkg = head.get("package")
+                hint = f"，首因缺少宏包 {pkg}" if pkg else ""
+            bits.append(f"编译未通过：{n} 条错误归并为 {len(causes)} 个根因{hint}")
+        else:
+            bits.append("编译状态 FAILED")
+    elif state != "SUCCESS":
         bits.append(f"编译状态 {state}")
     if lint.get("fail", 0):
         bits.append(f"静态检查 {lint['fail']} 项 FAIL")
@@ -474,6 +488,13 @@ def evidence_items(ctx: dict) -> list[dict]:
     if ctx.get("change_report"):
         items.append({"claim": "改动内容、检查结果与人工确认项",
                       "locator": {"field": "change_report.md"}})
+    if comp.get("error_count"):
+        items.append({"claim": f"编译报错 {comp['error_count']} 条，归并为 "
+                               f"{len(comp.get('causes') or [])} 个根因（含文件:行号）",
+                      "locator": {"field": "diagnose.md"}})
+    if comp.get("engine") or comp.get("engine_version"):
+        items.append({"claim": "复现记录：引擎/发行版/宏包版本/命令/轮次/输入校验",
+                      "locator": {"field": "reproduce.md"}})
     return items
 
 
@@ -484,6 +505,12 @@ def uncertainty(ctx: dict, mats: dict, settings: dict) -> tuple[list[dict], list
     if comp.get("state") == "ENGINE_NOT_FOUND":
         items.append({"kind": "no_engine",
                       "detail": "运行环境没有 xelatex/pdflatex/tectonic，未实际编译；已给出安装与命令。"})
+    if comp.get("state") == "FAILED":
+        head = (comp.get("causes") or [{}])[0]
+        where = "、".join((head.get("lines") or [])[:3]) or "见 diagnose.md"
+        items.append({"kind": "compile_failed",
+                      "detail": f"源码未编译通过：{comp.get('error_count') or 0} 条错误，"
+                                f"首个根因在 {where}；逐条错误与修复建议见 diagnose.md"})
     for cite in comp.get("undefined_citations") or []:
         items.append({"kind": "undefined_citation", "detail": f"引用键未在 .bib 中定义：{cite}"})
     for ref in comp.get("undefined_refs") or []:
@@ -557,7 +584,8 @@ def main() -> int:
         src = ctx.get(key)
         if src and Path(src).exists():
             safe_copy(src, out / Path(src).name)
-    for name in ("lint_report.md", "compile_report.md", "change_report.md", "draft.md"):
+    for name in ("lint_report.md", "compile_report.md", "change_report.md", "draft.md",
+                 "diagnose.md", "reproduce.md"):
         if (work / name).exists():
             safe_copy(work / name, out / name)
 
@@ -572,9 +600,12 @@ def main() -> int:
         "draft_note": ctx.get("draft_note"),
         "steps": ctx.get("steps") or [],
         "lint": {k: (ctx.get("lint") or {}).get(k) for k in ("fail", "warn", "cite_keys", "labels", "figures")},
+        "diagnose": "diagnose.md",
+        "reproduce": "reproduce.md",
         "compile": {
             **{k: (ctx.get("compile") or {}).get(k)
-               for k in ("state", "engine", "bib_tool", "bib_ok", "passes")},
+               for k in ("state", "engine", "bib_tool", "bib_ok", "passes",
+                         "error_count", "engine_version", "distribution")},
             # 只存文件名：结果文件不记录作者机器的绝对路径
             "pdf": Path(ctx["pdf"]).name if ctx.get("pdf") else None,
         },
@@ -604,7 +635,8 @@ def main() -> int:
         argv += ["--case", str(case_path)]
     argv += ["--input", str(mats["draft"]) if mats.get("draft") else str(args.case)]
     for name in ("main.tex", "refs.bib", "main.pdf", "preview.html",
-                 "lint_report.md", "compile_report.md", "change_report.md"):
+                 "lint_report.md", "compile_report.md", "change_report.md",
+                 "diagnose.md", "reproduce.md"):
         if (out / name).exists():
             argv += ["--artifact", name]
     rc, log = run_script("make_result.py", argv)

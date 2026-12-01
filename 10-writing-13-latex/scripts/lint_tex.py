@@ -21,6 +21,125 @@ def bib_keys(text: str) -> set[str]:
     return set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", text))
 
 
+# ---- 表格列数 ----------------------------------------------------------------
+
+def count_columns(decl: str) -> int:
+    """把 `tabular` 的列声明折算成列数。
+
+    处理 `|c|c|`、`p{2cm}`、`m{1em}`、`@{}`、`>{\\bfseries}`、`*{3}{c}`。
+    认不出的一律不计，宁可少报也不误报。
+    """
+    s = decl
+    # *{3}{c} -> ccc
+    for _ in range(4):
+        s2 = re.sub(r"\*\{(\d+)\}\{([^{}]*)\}", lambda m: m.group(2) * int(m.group(1)), s)
+        if s2 == s:
+            break
+        s = s2
+    # 去掉参数型修饰：p{...} m{...} b{...} @{...} >{...} <{...}
+    s = re.sub(r"[pmb]\s*\{[^{}]*\}", "C", s)
+    s = re.sub(r"[@<>!]\s*\{[^{}]*\}", "", s)
+    s = s.replace("|", "").replace(" ", "")
+    return sum(1 for ch in s if ch in "lcrLCRXSP")
+
+
+def check_tables(text: str) -> list[tuple[str, str]]:
+    """表格每行的 `&` 数必须与列声明一致，否则编译报 "Extra alignment tab"。"""
+    out: list[tuple[str, str]] = []
+    for m in re.finditer(r"\\begin\{(tabular\*?|tabularx|longtable|array)\}", text):
+        env = m.group(1)
+        pos = m.end()
+        # 可选位置参数 [t]/[b]
+        if re.match(r"\s*\[[^\]]*\]", text[pos:]):
+            pos += re.match(r"\s*\[[^\]]*\]", text[pos:]).end()
+        args = []
+        need = 2 if env == "tabularx" else 1
+        for _ in range(need):
+            mm = re.match(r"\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", text[pos:])
+            if not mm:
+                break
+            args.append(mm.group(1))
+            pos += mm.end()
+        if len(args) < need:
+            continue
+        decl = args[-1]
+        cols = count_columns(decl)
+        if cols <= 0:
+            continue
+        end = text.find("\\end{%s}" % env, pos)
+        if end < 0:
+            continue
+        body = text[pos:end]
+        line_no = text[:pos].count("\n") + 1
+        rows = re.split(r"\\\\(?:\s*\[[^\]]*\])?", body)
+        for k, row in enumerate(rows):
+            clean = re.sub(r"\\(?:multicolumn|multirow)\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{[^{}]*\}", "", row)
+            clean = clean.replace("\\&", "").replace("\\\\", "")
+            if not clean.strip():
+                continue
+            if re.search(r"\\(?:hline|toprule|midrule|bottomrule|cline|cmidrule|addlinespace)", clean):
+                continue
+            amp = clean.count("&")
+            if amp == 0 and k == 0:
+                continue  # 表头前的说明行
+            if amp != cols - 1:
+                snippet = " ".join(clean.split())[:48]
+                out.append(("FAIL", "表格列数",
+                            f"第 {line_no} 行起的 {env} 声明 {cols} 列，某行有 {amp} 个 `&`"
+                            f"（应为 {cols - 1} 个）：`{snippet}`"))
+                break
+    return out
+
+
+# ---- 公式编号与宏包顺序 ------------------------------------------------------
+
+MATH_ENVS = ("equation", "equation*", "align", "align*", "gather", "gather*",
+             "multline", "multline*", "eqnarray", "eqnarray*")
+
+
+def check_math_labels(text: str) -> list[tuple[str, str]]:
+    """带编号的公式最好有 \\label，否则无法被 \\eqref 引用（写论文时是硬伤）。"""
+    out = []
+    for env in MATH_ENVS:
+        if env.endswith("*"):
+            continue  # 带星号的不编号
+        for m in re.finditer(r"\\begin\{%s\}(.*?)\\end\{%s\}" % (re.escape(env), re.escape(env)),
+                             text, re.S):
+            line_no = text[:m.start()].count("\n") + 1
+            if "\\label{" not in m.group(1):
+                out.append(("WARN", "公式编号",
+                            f"第 {line_no} 行的 {env} 环境没有 \\label，正文无法用 \\eqref 引用它"))
+    return out
+
+
+def check_preamble_order(text: str) -> list[tuple[str, str]]:
+    """题面点名的"宏包选择与加载顺序"：hyperref 太靠前、ctex 与 inputenc 同用都会真出错。"""
+    out = []
+    pkgs = [(m.group(1), m.start()) for m in
+            re.finditer(r"\\usepackage(?:\[[^\]]*\])?\{([^}]*)\}", text)]
+    names = [p for p, _ in pkgs for p in p.strip().split(",")]
+    if "ctex" in names and "inputenc" in names:
+        out.append(("FAIL", "宏包",
+                    "ctex 与 inputenc 同时加载：XeLaTeX 下会报选项冲突，去掉 inputenc"))
+    if "hyperref" in names:
+        after = [n for n in names[names.index("hyperref") + 1:] if n in
+                 ("cleveref", "glossaries", "bookmark")]
+        strict_after = [n for n in names[names.index("hyperref") + 1:]
+                        if n not in ("cleveref", "glossaries")]
+        if strict_after:
+            out.append(("WARN", "宏包",
+                        f"hyperref 之后又加载了 {strict_after[:3]}：hyperref 一般应最后加载，"
+                        "否则交叉引用可能失效"))
+        if after:
+            out.append(("WARN", "宏包",
+                        f"{after[:3]} 需在 hyperref 之后加载，当前顺序正确"))
+    if "fontspec" in names and "ctex" in names:
+        if names.index("ctex") < names.index("fontspec"):
+            out.append(("WARN", "宏包",
+                        "ctex 在 fontspec 之前加载：字体设置可能被覆盖，建议 ctex 在后或统一用 ctex 的字体接口"))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("tex", type=Path)
@@ -98,6 +217,14 @@ def main() -> None:
 
     if "\\bibliography{" not in text or "\\bibliographystyle{" not in text:
         add("WARN", "参考文献", "缺少 \\bibliography 或 \\bibliographystyle")
+
+    # 「改得对」相关的结构检查：表格列数、公式编号、宏包顺序
+    for sev, cat, msg in check_tables(text):
+        add(sev, cat, msg)
+    for sev, cat, msg in check_math_labels(text):
+        add(sev, cat, msg)
+    for sev, cat, msg in check_preamble_order(text):
+        add(sev, cat, msg)
 
     counts = Counter(sev for sev, _, _ in findings)
     lines = [

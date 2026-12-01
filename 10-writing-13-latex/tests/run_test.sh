@@ -109,4 +109,10 @@ python "$ROOT/scripts/case_runner.py" --case "$ROOT/tests/stress/case.json" \
 python "$ROOT/tests/check_stress.py" "$STR"
 python "$ROOT/tests/check_template.py" "$ROOT"
 
+# ---- 编译分支（无 TeX 也能跑：用假引擎驱动失败/成功/部分成功三条路径）----
+python "$ROOT/tests/check_engine.py"
+
+# ---- 静态检查负例（表格列数 / 公式 label / 宏包顺序）----
+python "$ROOT/tests/check_lint.py"
+
 echo "TEST PASS -> $OUT"

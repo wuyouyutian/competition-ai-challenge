@@ -14,7 +14,7 @@
 | `<contract 字段>` | 任意 | 每个声明的字段按同名键回填到顶层；产不出的在 `uncertainty.unreported` 里列名，且状态降为 `partial` |
 | `input` | object | 输入标识：`identifier`、`basename`、`bytes`、`sha256`；不记录私有绝对路径 |
 | `run_status` | object | `state` ∈ `success`/`partial`/`undetermined`/`refused`；`label` 中文；`reason`；`human_takeover` 人工接管位置 |
-| `main_result` | object | 本题的主结果：`tex_path` / `bib_path` / `pdf_path` / `change_report` / `lint` / `compile` / `undefined_citations` / `undefined_refs` / `template` / `steps` |
+| `main_result` | object | 本题的主结果：`tex_path` / `bib_path` / `pdf_path` / `change_report` / `diagnose` / `reproduce` / `lint` / `compile` / `undefined_citations` / `undefined_refs` / `template` / `steps` |
 | `evidence` | object | `count` + `items[]`，每条含 `claim` 与 `locator` |
 | `uncertainty` | object | 不确定项与 `unreported[]` 未报告项 |
 | `artifacts` | array | 本次运行产出的其他文件路径 |
@@ -40,7 +40,23 @@
 | literature-knowledge-graph | `nodes[]`、`edges[]`（每条带 `evidence`+`source_chunk`）、`stats`、`validation` |
 | academic-language-polish | `polished_text`、`edits[]`、`before`/`after` 指标、`recheck` |
 | intro-related-work-writing | `outline`、`draft`、`claims[]`（声明—证据）、`validation` |
-| latex-writing-compilation | `tex_path`、`bib_path`、`lint`（FAIL/WARN）、`compile`（状态与命令，不得伪造 PDF） |
+| latex-writing-compilation | `tex_path`、`bib_path`、`lint`（FAIL/WARN）、`compile`（状态/引擎/遍数/`error_count`/`engine_version`/`distribution`，不得伪造 PDF）、`diagnose`（逐条错误与根因）、`reproduce`（复现记录） |
+
+## 编译诊断与复现记录（LaTeX 题专用）
+
+`compile` 的判据与普通人理解的"编译通过"不同，这里写清楚，便于核对：
+
+| 字段 | 含义 |
+|---|---|
+| `state` | `SUCCESS`（每遍退出码 0 + 本轮新 PDF + 日志无 `!` 错误无未解析引用）/ `PARTIAL`（有 PDF 但引用未解析）/ `FAILED`（日志有错误或无 PDF）/ `ENGINE_NOT_FOUND`（没装引擎，未编译） |
+| `error_count` | 日志里**真错误**条数（不含 `Emergency stop` 一类派生噪声） |
+| `causes` | 按根因归并后的分组：`kind`、`package`、`count`、`lines`（`文件:行号`） |
+| `engine_version` / `distribution` | 取自日志头，如 `XeTeX 3.141592653-2.6-0.999995` / `TeX Live 2023`；日志没给就为 `null`，不补推测值 |
+
+`diagnose.md` 与 `reproduce.md` 总是产出：
+
+- `diagnose.md`：全部错误（不截断）+ 文件:行号 + 根因表 + 可照抄的 `\usepackage` 修复 + 派生噪声清单 + 未解析引用 + overfull 统计。**没有引擎时明确写"没有日志可诊断"**，不编造错误。
+- `reproduce.md`：引擎、引擎版本、发行版、编译命令、引擎遍数、参考文献工具、加载的宏包与版本、输入文件的 SHA-256。
 
 ## 生成方式
 

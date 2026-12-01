@@ -4,12 +4,14 @@
 
 Markdown 草稿离可投稿的 LaTeX 工程还有一段距离：`[@key]` 引用没转成 `\cite{}`、特殊字符未转义、参考文献键和 `.bib` 对不上、图片路径写错。本 Skill 把转换、文献库生成、静态检查和编译串成闭环，并且**没有 TeX 引擎时如实说明未编译**，不伪造 PDF。
 
+编译不通过时，难点从来不是「报错了」，而是**从第一条错误往下读到哪一条才是真病因**。本 Skill 用 `-interaction=nonstopmode -file-line-error` 一次取回全部错误与行号，由 `diagnose.py` 归并成根因（缺一个 `booktabs` 会连带三条 `Undefined control sequence`，报告里合成一条并给出 `\usepackage{booktabs}`），把 `Emergency stop` 一类标成派生噪声，并把这次的引擎/发行版/宏包版本/命令/轮次与输入校验写进 `reproduce.md`，让别人能复现同一份产物。
+
 ## 输入输出
 
 | 项目 | 内容 |
 |---|---|
 | 输入 | Markdown/PDF/TXT/DOCX/TeX 草稿；JSON 或 `.bib` 参考文献；可选模板（`.tex`/`.cls`）、图片与 settings.json；正式评测时还读取 `/input/case.json` |
-| 输出 | `main.tex`、`refs.bib`、`main.pdf`（有引擎时）、静态检查报告、编译报告/编译指引、修改记录 `change_report.md`、HTML 结构预览、`result.json` |
+| 输出 | `main.tex`、`refs.bib`、`main.pdf`（有引擎时）、静态检查报告、编译报告/编译指引、**`diagnose.md`（逐条错误 + 根因）**、**`reproduce.md`（复现记录）**、修改记录 `change_report.md`、HTML 结构预览、`result.json` |
 
 ## 使用方法
 
@@ -40,7 +42,8 @@ python scripts/render_preview.py draft.md -o output/preview.html
 - **编译（无 TeX 的环境）**：报告 `ENGINE_NOT_FOUND`，给出 `xelatex → bibtex → xelatex ×2` 与 `tectonic` 两种命令；不生成 PDF，也不声称成功。
 - **案例入口**：`case_runner.py` 读 `case.json`，把 `case_id` 与 `output_contract` 的每个字段回填进 `result.json`；缺字段写进 `unreported` 并把状态降为 `partial`。
 - **预览**：生成独立 HTML 预览，可在无 TeX 环境下复核结构。
-- **回归测试**：`bash tests/run_test.sh` 覆盖转换、静态检查、真实编译、案例入口、结果信封、重复运行、压力用例与模板分支；本轮实测全部通过。
+- **报错定位**：用 `tests/logs/filelineerror.log`（6 条错误、同一根因出现三次）实测，报告归并为 4 个根因、给出 `\usepackage{booktabs}` 等可照抄修复，并提示「其中 5 条错误可由补上对应宏包一次性消除」。用假引擎驱动失败/部分成功/成功三条分支，14/14 断言通过。
+- **回归测试**：`bash tests/run_test.sh` 覆盖转换、静态检查、编译三条分支（含假引擎）、案例入口、结果信封、重复运行、压力用例、模板分支与静态检查负例；本轮实测全部通过。
 
 ## 边界与限制
 

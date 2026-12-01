@@ -32,6 +32,9 @@ bundled:
   - path: ../scripts/compile.py
     role: compile                    # 引擎 -> bibtex -> 引擎，按 PDF+日志判成功
     required: true
+  - path: ../scripts/diagnose.py
+    role: log-diagnosis              # .log -> 全部错误 + 文件:行号 + 根因归并 + 修复建议；复现记录
+    required: true                   # compile.py 直接 import，缺了跑不起来
   - path: ../scripts/make_change_report.py
     role: change-record               # 修改差异/人工确认项
     required: true
@@ -76,6 +79,24 @@ bundled:
     required: false
   - path: ../tests/check_template.py
     role: test                           # 模板分支宏包/脚注/告警
+    required: false
+  - path: ../tests/check_engine.py
+    role: test                           # 假引擎驱动 失败/成功/部分成功 三条编译分支（无 TeX 也能跑）
+    required: false
+  - path: ../tests/check_lint.py
+    role: test                           # 静态检查负例：表格列数 / 公式 label / 宏包顺序
+    required: false
+  - path: ../tests/logs/broken.log
+    role: test-fixture                   # 6 条错误（缺宏包/缺字体/数学模式/缺图/派生）的 XeLaTeX 日志
+    required: false
+  - path: ../tests/logs/filelineerror.log
+    role: test-fixture                   # -file-line-error 格式，同根因出现三次
+    required: false
+  - path: ../tests/logs/clean.log
+    role: test-fixture                   # 无错误、可判 SUCCESS 的日志
+    required: false
+  - path: ../tests/logs/partial.log
+    role: test-fixture                   # 无错误但有未解析引用的日志，应判 PARTIAL
     required: false
   - path: ../tests/test-log.md
     role: test-evidence                  # 第二轮本机实测记录
@@ -122,14 +143,21 @@ io:
     - main.pdf            # 仅在环境有 TeX 引擎时存在
     - lint_report.md
     - compile_report.md
+    - diagnose.md        # 逐条错误 + 根因 + 修复建议（无引擎时明确写"没有日志可诊断"）
+    - reproduce.md       # 引擎/发行版/宏包版本/命令/轮次/输入 SHA-256
     - preview.html
     - change_report.md
 
 notes: >
-  compile.py 的 SUCCESS 判据是：每遍引擎退出码 0、PDF 为本次新生成、.log 中无
-  "Citation ... undefined" 与 "There were undefined references"。仅有 PDF 不算成功。
-  没有 TeX 引擎时状态为 partial，给出安装与编译命令，不生成也不声称 PDF。
+  compile.py 的 SUCCESS 判据是：每遍引擎退出码 0、PDF 为本次新生成、.log 中无 `!` 错误
+  且无 "Citation ... undefined" 与 "There were undefined references"。仅有 PDF 不算成功。
+  编译参数固定 -interaction=nonstopmode -file-line-error，刻意不用 -halt-on-error：
+  后者让引擎停在第一条错误上，作者只看得到症状；前者把全部错误连同 文件:行号 写进 .log，
+  再由 diagnose.py 归并成根因（缺一个宏包可能解释三十条错误）、把 Emergency stop 一类
+  标为派生噪声、给出可照抄的 \usepackage 修复。
+  没有 TeX 引擎时状态为 partial，给出安装与编译命令，不生成也不声称 PDF；
+  diagnose.md 此时明确写"没有日志可诊断"，不编造错误清单。
 
 limits_note: >
-  随包文本文件 37 个、合计约 143 KB、最大单文件 scripts/case_runner.py 约 27 KB，
+  随包文本文件 44 个、合计约 296 KB、最大单文件 scripts/case_runner.py 约 30 KB，
   均低于 50 个 / 500 KB / 2 MB 的上限；无软链接、无二进制。
