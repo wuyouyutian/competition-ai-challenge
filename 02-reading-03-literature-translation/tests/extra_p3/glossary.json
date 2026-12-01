@@ -1,0 +1,209 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper3-en-rapidsolid.pdf",
+  "terms": [
+    {
+      "en": "LPBF",
+      "zh": "激光粉末床熔融",
+      "type": "缩写",
+      "count": 9,
+      "context": "properties due to its focused beam, localized melting, rapid solidi fication and cooling, and repeat thermal cycles [13]. Laser powder bed fusion (LPBF) is a prevalent AM technology, which has been demonstrated for fabri",
+      "note": ""
+    },
+    {
+      "en": "AM",
+      "zh": "增材制造",
+      "type": "缩写",
+      "count": 6,
+      "context": "Eutectic high-entropy alloys (EHEAs), emerging as a novel class of structural materials integrating the characteristics of both high entropy alloys and eutectic alloys, have garnered increasing atten tion in the past two",
+      "note": ""
+    },
+    {
+      "en": "microstructure",
+      "zh": "显微组织",
+      "type": "术语",
+      "count": 6,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "AlCoCrFeNi2",
+      "zh": "",
+      "type": "化学式",
+      "count": 3,
+      "context": "sibility of achieving on-demand solidification microstructures in EHEAs through LPBF has yet to be conclusively demonstrated, high lighting both a practical challenge and a promising research direc tion. This study focus",
+      "note": ""
+    },
+    {
+      "en": "CET",
+      "zh": "",
+      "type": "缩写",
+      "count": 3,
+      "context": "grains nucleate heterogeneously, suppressing columnar growth and triggering the columnar-to-equiaxed transition (CET). Typically, the strongly textured columnar grain structure provides superior creep resistance and enab",
+      "note": ""
+    },
+    {
+      "en": "EHEA",
+      "zh": "共晶高熵合金",
+      "type": "缩写",
+      "count": 3,
+      "context": "Eutectic high-entropy alloys (EHEAs), emerging as a novel class of structural materials integrating the characteristics of both high entropy alloys and eutectic alloys, have garnered increasing atten tion in the past two",
+      "note": ""
+    },
+    {
+      "en": "Solidification",
+      "zh": "凝固",
+      "type": "术语",
+      "count": 3,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "Additive manufacturing",
+      "zh": "增材制造",
+      "type": "短语",
+      "count": 2,
+      "context": "Eutectic high-entropy alloys (EHEAs), emerging as a novel class of structural materials integrating the characteristics of both high entropy alloys and eutectic alloys, have garnered increasing atten tion in the past two",
+      "note": ""
+    },
+    {
+      "en": "AFS",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "AlCoCrFeNi2.1 EHEA samples with dimensions of 10 mm (width) × 10 mm (length) × 10 mm (height) were manufactured using an LPBF machine (AFS-M120, Beijing Longyuan AFS Corpo ration). The machine was equipped with a ytterbi",
+      "note": ""
+    },
+    {
+      "en": "Columnar-to-equiaxed transition",
+      "zh": "柱状晶向等轴晶转变",
+      "type": "术语",
+      "count": 2,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "Eutectic high-entropy alloy",
+      "zh": "共晶高熵合金",
+      "type": "术语",
+      "count": 2,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "high-entropy alloy",
+      "zh": "高熵合金",
+      "type": "术语",
+      "count": 2,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "Laser powder bed fusion",
+      "zh": "激光粉末床熔融",
+      "type": "短语",
+      "count": 2,
+      "context": "properties due to its focused beam, localized melting, rapid solidi fication and cooling, and repeat thermal cycles [13]. Laser powder bed fusion (LPBF) is a prevalent AM technology, which has been demonstrated for fabri",
+      "note": ""
+    },
+    {
+      "en": "Materials Science",
+      "zh": "",
+      "type": "短语",
+      "count": 2,
+      "context": "Journal of Materials Science & Technology 262 (2026) 1–12",
+      "note": ""
+    },
+    {
+      "en": "melt pool",
+      "zh": "熔池",
+      "type": "术语",
+      "count": 2,
+      "context": "ables the successful production of engineering components with complex geometries, holding great potential for applications. As noted earlier, based on the inherently large parameter space in LPBF processing, achieving c",
+      "note": ""
+    },
+    {
+      "en": "Northwestern Polytechnical University",
+      "zh": "",
+      "type": "短语",
+      "count": 2,
+      "context": ", Xi Li a a Shanghai Key Lab of Advanced High-temperature Materials and Precision Forming, Shanghai Jiao Tong University, Shanghai 200240, China b State Key Laboratory of Solidification Processing, Northwestern Polytechn",
+      "note": ""
+    },
+    {
+      "en": "build direction",
+      "zh": "构建方向",
+      "type": "术语",
+      "count": 1,
+      "context": "ables the successful production of engineering components with complex geometries, holding great potential for applications. As noted earlier, based on the inherently large parameter space in LPBF processing, achieving c",
+      "note": ""
+    },
+    {
+      "en": "finite element modeling",
+      "zh": "有限元建模",
+      "type": "术语",
+      "count": 1,
+      "context": "sibility of achieving on-demand solidification microstructures in EHEAs through LPBF has yet to be conclusively demonstrated, high lighting both a practical challenge and a promising research direc tion. This study focus",
+      "note": ""
+    },
+    {
+      "en": "Furthermore",
+      "zh": "此外",
+      "type": "术语",
+      "count": 1,
+      "context": "grains nucleate heterogeneously, suppressing columnar growth and triggering the columnar-to-equiaxed transition (CET). Typically, the strongly textured columnar grain structure provides superior creep resistance and enab",
+      "note": ""
+    },
+    {
+      "en": "high entropy alloy",
+      "zh": "高熵合金",
+      "type": "术语",
+      "count": 1,
+      "context": "Eutectic high-entropy alloys (EHEAs), emerging as a novel class of structural materials integrating the characteristics of both high entropy alloys and eutectic alloys, have garnered increasing atten tion in the past two",
+      "note": ""
+    },
+    {
+      "en": "However",
+      "zh": "然而",
+      "type": "术语",
+      "count": 1,
+      "context": "Eutectic high-entropy alloys (EHEAs), emerging as a novel class of structural materials integrating the characteristics of both high entropy alloys and eutectic alloys, have garnered increasing atten tion in the past two",
+      "note": ""
+    },
+    {
+      "en": "lamellar",
+      "zh": "片层状",
+      "type": "术语",
+      "count": 1,
+      "context": "sibility of achieving on-demand solidification microstructures in EHEAs through LPBF has yet to be conclusively demonstrated, high lighting both a practical challenge and a promising research direc tion. This study focus",
+      "note": ""
+    },
+    {
+      "en": "Moreover",
+      "zh": "此外",
+      "type": "术语",
+      "count": 1,
+      "context": "properties due to its focused beam, localized melting, rapid solidi fication and cooling, and repeat thermal cycles [13]. Laser powder bed fusion (LPBF) is a prevalent AM technology, which has been demonstrated for fabri",
+      "note": ""
+    },
+    {
+      "en": "solidification parameters",
+      "zh": "凝固参数",
+      "type": "术语",
+      "count": 1,
+      "context": "sibility of achieving on-demand solidification microstructures in EHEAs through LPBF has yet to be conclusively demonstrated, high lighting both a practical challenge and a promising research direc tion. This study focus",
+      "note": ""
+    },
+    {
+      "en": "thermal gradient",
+      "zh": "温度梯度",
+      "type": "术语",
+      "count": 1,
+      "context": "ables the successful production of engineering components with complex geometries, holding great potential for applications. As noted earlier, based on the inherently large parameter space in LPBF processing, achieving c",
+      "note": ""
+    }
+  ],
+  "stats": {
+    "total": 25,
+    "seeded": 20
+  }
+}

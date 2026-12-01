@@ -104,6 +104,10 @@ def main():
                        it4.get("furnace.length_mm", {}).get("status") == "consistent"))
         checks.append(("passes=3 与正文「3 个样品」判一致，不误报漏写",
                        it4.get("furnace.passes", {}).get("status") == "consistent"))
+        # 平台预检不收 .log，运行日志改以 .txt 交付；仍要能认出它是日志而非正文
+        checks.append(("run_log.txt 按文件名识别为日志材料",
+                       A.kind_of("examples/input/run_log.txt") == "log"
+                       and A.kind_of("examples/input/section.txt") is None))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

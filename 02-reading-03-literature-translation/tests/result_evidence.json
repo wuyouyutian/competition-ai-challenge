@@ -1,0 +1,9 @@
+[
+  {
+    "claim": "源文献卷期页码",
+    "locator": {
+      "chunk": "c000",
+      "field": "title"
+    }
+  }
+]

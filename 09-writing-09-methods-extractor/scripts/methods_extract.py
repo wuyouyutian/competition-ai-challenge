@@ -540,7 +540,12 @@ def load_case(case_path):
             elif key_hint in ("text", "text_file", "section_text", "manuscript", "draft"):
                 disc.setdefault("text_file", path)
             elif low.endswith((".txt", ".md", ".tex")):
-                disc.setdefault("text_file", path)
+                # run_log.txt 这类是材料（日志），不是待抽取的章节正文
+                if (key_hint in ("log_file", "log", "run_log", "train_log", "stdout")
+                        or material_align.kind_of(path) == "log"):
+                    disc.setdefault("materials", []).append(path)
+                else:
+                    disc.setdefault("text_file", path)
             elif low.endswith(".json"):
                 disc.setdefault("config", path)
                 disc.setdefault("materials", []).append(path)

@@ -1,0 +1,14 @@
+{
+  "units": [
+    {
+      "chunk_id": "c000",
+      "section": "Front matter",
+      "source": "Corrosion Science 206 (2022) 110525",
+      "translation": "《腐蚀科学》206 卷（2022）110525"
+    }
+  ],
+  "checks": {
+    "fail": 0,
+    "warn": 0
+  }
+}

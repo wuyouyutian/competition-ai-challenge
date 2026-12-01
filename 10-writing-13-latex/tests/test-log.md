@@ -82,7 +82,7 @@ bash tests/run_test.sh
 
 ## 诊断效果（用 `tests/logs/` 里的日志样本）
 
-`tests/logs/filelineerror.log`：6 条错误（`\toprule`、`\midrule`、`\bottomrule`、`\multirow`、
+`tests/logs/filelineerror_log.txt`：6 条错误（`\toprule`、`\midrule`、`\bottomrule`、`\multirow`、
 `tabularx` 环境、`Fatal error`），归并成 **4 个根因**：
 
 | 根因 | 条数 | 位置 | 修复 |
@@ -94,7 +94,7 @@ bash tests/run_test.sh
 
 报告里会直接写"其中 5 条错误可由补上对应宏包一次性消除，不需要逐条改代码"。
 
-`tests/logs/broken.log`（无 `file-line-error` 前缀的旧式日志）：6 条错误 → 5 真 + 1 派生，
+`tests/logs/broken_log.txt`（无 `file-line-error` 前缀的旧式日志）：6 条错误 → 5 真 + 1 派生，
 文件名通过日志的括号栈还原成 `main.tex`，行号从 `l.NN` 取；缺字体、数学模式错位、
 缺图片各自给不同修复建议。
 

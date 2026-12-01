@@ -2,7 +2,7 @@
 """在**没有 TeX 引擎**的机器上验证编译分支。
 
 做法是造一个假引擎（Windows 用 .bat，类 Unix 用 sh），它只做两件事：
-把预置的 .log 复制成 main.log、按剧本写或不写 main.pdf、返回指定退出码。
+把预置的日志样本复制成 main.log、按剧本写或不写 main.pdf、返回指定退出码。
 这样 `compile.py` 的成功 / 部分成功 / 失败三条路径都能被断言，不依赖 TeX Live。
 
     python tests/check_engine.py            # 只跑断言
@@ -80,7 +80,7 @@ def main() -> int:
     checks: list[tuple[str, bool, str]] = []
     try:
         # 1) 编译失败：日志里 6 条错误，应逐条列出并归并成根因
-        bad = run_case(tmp, "broken.log", 1, write_pdf=False)
+        bad = run_case(tmp, "broken_log.txt", 1, write_pdf=False)
         s = bad["summary"]
         checks.append(("失败场景 state=FAILED", s["state"] == "FAILED", s["state"]))
         checks.append(("失败场景统计到 5 条真错误", s["error_count"] == 5, str(s["error_count"])))
@@ -98,18 +98,24 @@ def main() -> int:
         checks.append(("失败时不声称生成 PDF", s["pdf"] is None, str(s["pdf"])))
 
         # 2) 同一根因多次出现：应合并为一条，而不是逐条列
-        fl = run_case(tmp, "filelineerror.log", 1, write_pdf=False)
+        fl = run_case(tmp, "filelineerror_log.txt", 1, write_pdf=False)
         g = fl["summary"]["causes"]
         booktabs = [c for c in g if c.get("package") == "booktabs"]
-        checks.append(("file-line-error 格式也能解析出全部错误",
-                       fl["summary"]["error_count"] == 6,
-                       str(fl["summary"]["error_count"])))
+        # `==> Fatal error` 带提示符前缀，必须仍被判为派生，
+        # 所以真错误是 5 条（不是 6 条），派生单独成组
+        checks.append(("file-line-error 格式解析：5 条真错误 + 1 条派生",
+                       fl["summary"]["error_count"] == 5
+                       and any(c["kind"] == "derived" for c in fl["summary"]["causes"]),
+                       f"{fl['summary']['error_count']} / {[c['kind'] for c in fl['summary']['causes']]}"))
+        checks.append(("==> Fatal error 被识别为派生而非未识别",
+                       "未识别" not in fl["diagnose"].split("## 逐条错误")[0],
+                       "仍有未识别根因"))
         checks.append(("同根因合并：booktabs 三条并成一条",
                        len(booktabs) == 1 and booktabs[0]["count"] == 3,
                        str(booktabs[:1])))
 
         # 3) 编译成功：无错误 + 新 PDF + 引用已解析
-        good = run_case(tmp, "clean.log", 0, write_pdf=True)
+        good = run_case(tmp, "clean_log.txt", 0, write_pdf=True)
         checks.append(("成功场景 state=SUCCESS", good["summary"]["state"] == "SUCCESS",
                        good["summary"]["state"]))
         checks.append(("成功场景记录 PDF", bool(good["summary"]["pdf"]), str(good["summary"]["pdf"])))
@@ -118,7 +124,7 @@ def main() -> int:
                        "versions"))
 
         # 4) 有 PDF 但引用未解析：不得记为成功
-        part = run_case(tmp, "partial.log", 0, write_pdf=True)
+        part = run_case(tmp, "partial_log.txt", 0, write_pdf=True)
         checks.append(("有未解析引用 -> PARTIAL 而非 SUCCESS",
                        part["summary"]["state"] == "PARTIAL", part["summary"]["state"]))
         checks.append(("未解析引用键被列出",

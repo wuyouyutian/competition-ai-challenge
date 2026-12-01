@@ -1,0 +1,345 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper2-en-microgalvanic.pdf",
+  "terms": [
+    {
+      "en": "BCC",
+      "zh": "体心立方（BCC）",
+      "type": "缩写",
+      "count": 30,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "EHEA",
+      "zh": "共晶高熵合金",
+      "type": "缩写",
+      "count": 16,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "FCC",
+      "zh": "面心立方（FCC）",
+      "type": "缩写",
+      "count": 16,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "TEM",
+      "zh": "透射电子显微镜",
+      "type": "缩写",
+      "count": 7,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "NP",
+      "zh": "",
+      "type": "缩写",
+      "count": 6,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "AlCoCrFeNi2",
+      "zh": "",
+      "type": "化学式",
+      "count": 5,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "EBSD",
+      "zh": "电子背散射衍射",
+      "type": "缩写",
+      "count": 5,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "EDS",
+      "zh": "能量色散谱",
+      "type": "缩写",
+      "count": 4,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "FFT",
+      "zh": "",
+      "type": "缩写",
+      "count": 4,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "galvanic corrosion",
+      "zh": "电偶腐蚀",
+      "type": "术语",
+      "count": 4,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "microstructure",
+      "zh": "显微组织",
+      "type": "术语",
+      "count": 4,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "XRD",
+      "zh": "X射线衍射",
+      "type": "缩写",
+      "count": 4,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "corrosion behavior",
+      "zh": "腐蚀行为",
+      "type": "术语",
+      "count": 3,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "corrosion resistance",
+      "zh": "耐腐蚀性",
+      "type": "术语",
+      "count": 3,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "H2SO4",
+      "zh": "",
+      "type": "化学式",
+      "count": 3,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "NaCl",
+      "zh": "",
+      "type": "化学式",
+      "count": 3,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "SEM",
+      "zh": "扫描电子显微镜",
+      "type": "缩写",
+      "count": 3,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "XPS",
+      "zh": "X射线光电子能谱",
+      "type": "缩写",
+      "count": 3,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "AFM",
+      "zh": "原子力显微镜",
+      "type": "缩写",
+      "count": 2,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "BF",
+      "zh": "明场像",
+      "type": "缩写",
+      "count": 2,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "CoCrFeNi",
+      "zh": "",
+      "type": "化学式",
+      "count": 2,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "Corrosion Science",
+      "zh": "",
+      "type": "短语",
+      "count": 2,
+      "context": "Corrosion Science 206 (2022) 110525",
+      "note": ""
+    },
+    {
+      "en": "high-entropy alloy",
+      "zh": "高熵合金",
+      "type": "术语",
+      "count": 2,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "HRTEM",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "IFFT",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "INFO",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "lamellar",
+      "zh": "片层",
+      "type": "术语",
+      "count": 2,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "passive film",
+      "zh": "钝化膜",
+      "type": "术语",
+      "count": 2,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "respectively",
+      "zh": "分别",
+      "type": "术语",
+      "count": 2,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "ss",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "X-ray photoelectron spectroscopy",
+      "zh": "X射线光电子能谱",
+      "type": "短语",
+      "count": 2,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "electrochemical impedance spectroscopy",
+      "zh": "电化学阻抗谱",
+      "type": "术语",
+      "count": 1,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "electron backscattered diffraction",
+      "zh": "电子背散射衍射",
+      "type": "术语",
+      "count": 1,
+      "context": "The phase constitution of EHEA was analyzed by X-ray diffraction (XRD) and electron backscattered diffraction (EBSD). XRD analysis was conducted on a Bruker D8 Advance X-ray diffractometer using Cu Kα radiation with the ",
+      "note": ""
+    },
+    {
+      "en": "eutectic high-entropy alloy",
+      "zh": "共晶高熵合金",
+      "type": "术语",
+      "count": 1,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "Furthermore",
+      "zh": "此外",
+      "type": "术语",
+      "count": 1,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "High entropy alloy",
+      "zh": "高熵合金",
+      "type": "术语",
+      "count": 1,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "However",
+      "zh": "然而",
+      "type": "术语",
+      "count": 1,
+      "context": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. H",
+      "note": ""
+    },
+    {
+      "en": "In this work",
+      "zh": "本文",
+      "type": "术语",
+      "count": 1,
+      "context": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been i",
+      "note": ""
+    },
+    {
+      "en": "passivation",
+      "zh": "钝化",
+      "type": "术语",
+      "count": 1,
+      "context": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut",
+      "note": ""
+    },
+    {
+      "en": "precipitate",
+      "zh": "析出相",
+      "type": "术语",
+      "count": 1,
+      "context": "Table 1 Compositions of EHEA as well as the FCC phase, BCC phase and nano-precipitate (wt%). Al Co Cr Fe Ni EHEA 8.52 18.61 16.40 17.60 38.80 FCC 3.19 22.90 23.28 24.80 25.82 BCC 22.65 12.98 4.66 11.18 48.52 NPs 3.16 3.9",
+      "note": ""
+    },
+    {
+      "en": "scanning electron microscope",
+      "zh": "扫描电子显微镜",
+      "type": "术语",
+      "count": 1,
+      "context": "The phase constitution of EHEA was analyzed by X-ray diffraction (XRD) and electron backscattered diffraction (EBSD). XRD analysis was conducted on a Bruker D8 Advance X-ray diffractometer using Cu Kα radiation with the ",
+      "note": ""
+    },
+    {
+      "en": "X-ray diffraction",
+      "zh": "X射线衍射",
+      "type": "术语",
+      "count": 1,
+      "context": "The phase constitution of EHEA was analyzed by X-ray diffraction (XRD) and electron backscattered diffraction (EBSD). XRD analysis was conducted on a Bruker D8 Advance X-ray diffractometer using Cu Kα radiation with the ",
+      "note": ""
+    }
+  ],
+  "stats": {
+    "total": 42,
+    "seeded": 31
+  }
+}

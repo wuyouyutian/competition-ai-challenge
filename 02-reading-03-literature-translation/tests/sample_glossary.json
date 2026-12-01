@@ -1,0 +1,369 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper-en-corrosion.pdf",
+  "terms": [
+    {
+      "en": "LDED",
+      "zh": "激光定向能量沉积",
+      "type": "缩写",
+      "count": 8,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "AlCoCrFeNi2",
+      "zh": "",
+      "type": "化学式",
+      "count": 5,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "am",
+      "zh": "增材制造",
+      "type": "缩写",
+      "count": 5,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "FCC",
+      "zh": "面心立方（FCC）",
+      "type": "缩写",
+      "count": 5,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "Corrosion resistance",
+      "zh": "耐腐蚀性",
+      "type": "术语",
+      "count": 4,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "Residual stress",
+      "zh": "残余应力",
+      "type": "术语",
+      "count": 4,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "rs",
+      "zh": "残余应力",
+      "type": "缩写",
+      "count": 4,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "VED",
+      "zh": "体积能量密度",
+      "type": "缩写",
+      "count": 4,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "BCC",
+      "zh": "体心立方（BCC）",
+      "type": "缩写",
+      "count": 3,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "EHEA",
+      "zh": "共晶高熵合金",
+      "type": "缩写",
+      "count": 3,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "microstructure",
+      "zh": "显微组织",
+      "type": "术语",
+      "count": 3,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "Additive manufacturing",
+      "zh": "增材制造",
+      "type": "短语",
+      "count": 2,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "corrosion behavior",
+      "zh": "腐蚀行为",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "Eutectic high-entropy alloy",
+      "zh": "共晶高熵合金",
+      "type": "术语",
+      "count": 2,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "high-entropy alloy",
+      "zh": "高熵合金",
+      "type": "术语",
+      "count": 2,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "However",
+      "zh": "然而",
+      "type": "术语",
+      "count": 2,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "In this study",
+      "zh": "本研究",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "INFO",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "laser directed energy deposition",
+      "zh": "激光定向能量沉积",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "LPBF",
+      "zh": "激光粉末床熔融",
+      "type": "缩写",
+      "count": 2,
+      "context": "fusion (LPBF) parameters can refine the microstructure and decrease the porosity of Al–Mg alloys, effectively suppressing pitting corrosion. In contrast, Sander et al. [28] found that the RS generated during selective la",
+      "note": ""
+    },
+    {
+      "en": "microstructural evolution",
+      "zh": "显微组织演变",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "NaCl",
+      "zh": "",
+      "type": "化学式",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "passive film",
+      "zh": "钝化膜",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "SLM",
+      "zh": "",
+      "type": "缩写",
+      "count": 2,
+      "context": "fusion (LPBF) parameters can refine the microstructure and decrease the porosity of Al–Mg alloys, effectively suppressing pitting corrosion. In contrast, Sander et al. [28] found that the RS generated during selective la",
+      "note": ""
+    },
+    {
+      "en": "thereby",
+      "zh": "从而",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "via",
+      "zh": "通过",
+      "type": "术语",
+      "count": 2,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "Volumetric energy density",
+      "zh": "体积能量密度",
+      "type": "术语",
+      "count": 2,
+      "context": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "note": ""
+    },
+    {
+      "en": "carrier concentration",
+      "zh": "载流子浓度",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "compressive residual stress",
+      "zh": "压缩残余应力",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "corrosion current density",
+      "zh": "腐蚀电流密度",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "homogenization",
+      "zh": "均匀化",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "lamellae",
+      "zh": "片层",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "micro galvanic",
+      "zh": "微电偶",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "Mott-Schottky",
+      "zh": "Mott-Schottky（莫特-肖特基）",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "near-net-shape",
+      "zh": "近净成形",
+      "type": "术语",
+      "count": 1,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "Notably",
+      "zh": "值得注意的是",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "passive potential range",
+      "zh": "钝化电位区间",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "phase fraction",
+      "zh": "相分数",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "rapid solidification",
+      "zh": "快速凝固",
+      "type": "术语",
+      "count": 1,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "results revealed that",
+      "zh": "结果表明",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    },
+    {
+      "en": "scanning speed",
+      "zh": "扫描速度",
+      "type": "术语",
+      "count": 1,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "segregation",
+      "zh": "偏析",
+      "type": "术语",
+      "count": 1,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "solidification",
+      "zh": "凝固",
+      "type": "术语",
+      "count": 1,
+      "context": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sl",
+      "note": ""
+    },
+    {
+      "en": "whereas",
+      "zh": "而",
+      "type": "术语",
+      "count": 1,
+      "context": "fusion (LPBF) parameters can refine the microstructure and decrease the porosity of Al–Mg alloys, effectively suppressing pitting corrosion. In contrast, Sander et al. [28] found that the RS generated during selective la",
+      "note": ""
+    },
+    {
+      "en": "X-ray photoelectron spectroscopy",
+      "zh": "X射线光电子能谱",
+      "type": "术语",
+      "count": 1,
+      "context": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on cor",
+      "note": ""
+    }
+  ],
+  "stats": {
+    "total": 45,
+    "seeded": 41
+  }
+}

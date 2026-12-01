@@ -1,0 +1,62 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper-en-corrosion.pdf",
+  "title": "Improved corrosion resistance of laser directed energy deposited",
+  "chunks": [
+    {
+      "id": "c000",
+      "section": "Yanming Zhang",
+      "block_ids": [
+        "b005",
+        "b006",
+        "b007"
+      ],
+      "context": "",
+      "text": "School of Materials Science and Engineering, Harbin Institute of Technology, Harbin 150001, China ARTICLE INFO Keywords: Eutectic high-entropy alloy Volumetric energy density Residual stress Corrosion resistance ABSTRACT",
+      "char_count": 218
+    },
+    {
+      "id": "c001",
+      "section": "Yanming Zhang",
+      "block_ids": [
+        "b008"
+      ],
+      "context": "",
+      "text": "In this study, AlCoCrFeNi2.1 eutectic high-entropy alloys (EHEAs) were fabricated via laser directed energy deposition (LDED) to investigate the synergistic effects of microstructural evolution and residual stress on corrosion behavior in 0.6 M NaCl solution. The results revealed that LDED process significantly refined the eutectic lamellae and redistributed alloying elements, leading to a more homogeneous dual-phase (FCC + BCC) microstructure compared with the cast sample. Increasing the volumetric energy density (VED) promoted a higher FCC phase fraction. Notably, the compressive residual stress initially increased and then decreased, reaching a peak magnitude of 101.86 MPa at a VED of 218 J⋅mm− 3. Electrochemical measurements demon strated that the VED 218 sample exhibited the lowest corrosion current density (1.35 × 10− 7 A⋅cm− 2) and the widest passive potential range (469.56 mV). X-ray photoelectron spectroscopy analysis confirmed that, compared to the cast sample, the LDED-fabricated samples possessed a Cr-enriched passive film with a higher Crox 3+ fraction. Mott-Schottky results further indicated a lower carrier concentration for the LDED-fabricated samples, suggesting the formation of a denser and more stable passive film. The improved corrosion resistance was attributed to two synergistic mechanisms: (i) microstructural refinement and compositional homogenization reduced micro galvanic potential differences, and (ii) the tailored compressive residual stress suppressed point-defect genera tion, thereby stabilizing the passive film. Overall, LDED processing provides an effective strategy for tailoring the microstructure and residual stress of EHEAs to achieve enhanced corrosion resistance in chloride-containing environments.",
+      "char_count": 1763
+    },
+    {
+      "id": "c002",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b010"
+      ],
+      "context": "",
+      "text": "High entropy alloys (HEAs) have exhibited outstanding properties like high hardness/strength, excellent corrosion and wear resistance [1–6] owing to their unique four core effects, i.e., the high-entropy effect [7,8], sluggish diffusion effect [9,10], lattice distortion effect [11,12], and “cocktail” effect [13,14]. Among them, AlCoCrFeNi2.1 eutectic high entropy alloy (EHEA) is a promising candidate for structural compo nents exposed to marine and chloride-rich environments owing to its excellent combination of strength, ductility [15,16], and intrinsic corrosion resistance [17,18]. However, conventional preparation methods [19–21] for HEAs remain constrained by limitations such as restricted component size, severe elemental segregation, coarse micro structures, and low production efficiency, which significantly hinder their large-scale industrial applications. Additive manufacturing (AM) is an advanced layer-by-layer fabri cation technique based on computer-aided design models, capable of producing near-net-shape components with high efficiency, minimal material waste, and exceptional geometric flexibility. The inherent rapid solidification rate and cyclic thermal profiles of AM can manipulate the microstructure [22,23] and residual stress (RS) distribution [24,25] of printed samples, thereby influencing their corrosion resistance. Several studies have investigated the corrosion behavior of alloys fabricated by AM. Praharaj et al. [26] reported that a higher laser scanning speed leads to finer grain structures and a reduced fraction of secondary phases, thereby enhancing the corrosion resistance of IN625 bulk sam ples produced by laser directed energy deposition (LDED). Similarly, Ahuir-Torres et al. [27] demonstrated that optimizing laser powder bed",
+      "char_count": 1782
+    },
+    {
+      "id": "c003",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b011"
+      ],
+      "context": "",
+      "text": "fusion (LPBF) parameters can refine the microstructure and decrease the porosity of Al–Mg alloys, effectively suppressing pitting corrosion. In contrast, Sander et al. [28] found that the RS generated during selective laser melting (SLM) had a negligible influence on the pitting resistance of 316 L stainless steel, whereas Xiong et al. [29] reported that high tensile RS induced by LPBF promoted pit growth and crack propagation, leading to deteriorated corrosion resistance. However, the synergistic influence of microstructural evolution and RS introduced by AM on the formation and stability of passive films remains insufficiently clarified. In this study, AlCoCrFeNi2.1 EHEA was fabricated via LDED with varied volumetric energy densities (VEDs) to finely tailor its microstructure and internal residual stress. The electrochemical behavior in 0.6 M NaCl solution was systematically investigated using a multi-scale analytical framework, revealing the interrelationship among microstructure, re sidual stress, passive film characteristics, and corrosion performance.",
+      "char_count": 1073
+    },
+    {
+      "id": "c004",
+      "section": "2.1. Materials preparation",
+      "block_ids": [
+        "b014"
+      ],
+      "context": "",
+      "text": "Gas-atomized AlCoCrFeNi2.1 EHEA powders were used as the mate rial for the LDED process. As shown in Fig. 1(a), the powders exhibited high sphericity with minimal satellite particles. The particle size distri bution of the AlCoCrFeNi2.1 powders was determined using a laser",
+      "char_count": 273
+    }
+  ],
+  "stats": {
+    "chunks": 5,
+    "characters": 5109
+  }
+}

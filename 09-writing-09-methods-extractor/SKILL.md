@@ -130,7 +130,7 @@ python scripts/methods_extract.py 论文.pdf -o out/
 python scripts/methods_extract.py 论文.pdf --section "实验设备与实验方法" -o out/
 python scripts/methods_extract.py --text-file section.txt -o out/
 python scripts/methods_extract.py --text-file section.txt \
-  --material config.json --material run.log -o out/     # 带材料做一致性核对
+  --material config.json --material run_log.txt -o out/     # 带材料做一致性核对
 ```
 
 最小调用示例（**示意输出，不是正式测评结果**）：
@@ -141,7 +141,7 @@ python scripts/methods_extract.py --text-file section.txt \
 示意：methods.csv 9 行参数；六要素覆盖 5 有 1 缺（复现与限制）；
       change_report.md 第 3 节写"草稿 8 个数字，原文找不到 0 个"；
       result.json 的 run_status.state=partial（有缺项，需人工确认）。
-      若同目录另有 config.json / run.log，会额外产出 param_alignment.md 与 repro_checklist.md。
+      若同目录另有 config.json / run_log.txt，会额外产出 param_alignment.md 与 repro_checklist.md。
 ```
 
 ## 五、方法
@@ -197,11 +197,11 @@ python scripts/methods_extract.py --text-file section.txt \
 | 用例 | 结果 |
 |---|---|
 | `python selftest.py` | **27/27**（原 14 项 + 材料解析 / 冲突判定 / 等价值 / 复现清单 / 无材料不假装核对 / 冲突降级 6 项 + 类目归一 / 叶键判定 / 区间拆分 / 真冲突不被吞 / 字符串不判冲突 / 区间尺寸对上 / passes 不误报 7 项） |
-| 合成案例（章节 + `config.json` + `run.log` + `train.py`） | 3 个材料文件解析出 19 个键；对齐 **6 一致 / 1 冲突 / 7 正文漏写**；复现清单 7 项，4 项有来源 |
+| 合成案例（章节 + `config.json` + `run_log.txt` + `train.py`） | 3 个材料文件解析出 19 个键；对齐 **6 一致 / 1 冲突 / 7 正文漏写**；复现清单 7 项，4 项有来源 |
 | 冲突用例：配置 `feed_rate: 6`、正文 `5 mm/h` | 判**冲突**，`run_status` 降 `partial`，`uncertainty` 记 `param_conflict` |
 | 等价值：配置 `2.5e-3`、正文 `2.5×10-3 Pa` | 判**一致**（上标丢失不误报） |
 | 无材料（只给章节文本） | `param_alignment.available=false`，报告写明"只做正文内部核对"，不输出空表 |
-| `--case examples/case.json`（含 `process_config.json` + `run.log`） | **7 一致 / 1 冲突 / 3 漏写**；冲突项 `chamber_pressure_pa 5e-4` vs 正文 `10−3 Pa` |
+| `--case examples/case.json`（含 `process_config.json` + `run_log.txt`） | **7 一致 / 1 冲突 / 3 漏写**；冲突项 `chamber_pressure_pa 5e-4` vs 正文 `10−3 Pa` |
 
 本轮修掉的三处误判（都是在示例上跑出来的，不是自检里想出来的）：
 
@@ -257,7 +257,7 @@ methods-extractor/
     └── input/
         ├── section.txt             # 合成方法章节
         ├── process_config.json     # 合成工艺配置（与正文留了一处真空度冲突）
-        └── run.log                 # 合成运行日志（真空、速率、道次）
+        └── run_log.txt             # 合成运行日志（真空、速率、道次；用 .txt 是因为平台不收 .log）
 ```
 
 > `examples/` 里的输出是**示意/回归样例**，不是平台正式测评答案；平台给定案例请用同样命令现场运行。

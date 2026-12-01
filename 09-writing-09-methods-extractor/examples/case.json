@@ -8,7 +8,7 @@
   "materials": {
     "text_file": "input/section.txt",
     "config_file": "input/process_config.json",
-    "log_file": "input/run.log"
+    "log_file": "input/run_log.txt"
   },
   "note": "示例 manifest（合成文本，非平台正式案例）；输出为示意，不是测评答案。配置与日志故意留了一处与正文不一致（真空度），用来演示冲突判定。"
 }

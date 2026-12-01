@@ -1,6 +1,7 @@
 ---
 name: literature-translation
 description: 学术文献翻译 Skill，把英文论文 PDF/Markdown/TXT 翻译为准确、术语统一的中英对照文档（英译中为主，兼顾中译英），自动保留数值、单位、引文标注与公式编号，并生成术语表和译文质检报告。当用户要求翻译论文、文献、摘要、技术报告，或需要中英对照译文与术语表时使用本 Skill。
+agent_created: true
 ---
 
 # 文献翻译（Literature Translation）
@@ -25,7 +26,7 @@ description: 学术文献翻译 Skill，把英文论文 PDF/Markdown/TXT 翻译�
 python scripts/doc_extract.py INPUT.pdf -o work/blocks.json
 ```
 
-输出 `blocks.json` 含 `id / type / section / text`，类型包括 heading、paragraph、table、caption、formula。PDF 提取优先使用 `pdftotext`，其次 `workbuddy-pdf` CLI、`pypdf`；若平台暴露 `pdf-text-tool` / `ocr-tool`，优先用之。检查 `stats.blocks` 与正文比例；若提取内容过少，改用 `-f md-plain` 或页面渲染核对扫描件。
+输出 `blocks.json` 含 `id / type / section / text`，类型包括 heading、paragraph、table、caption、formula。PDF 提取优先使用 workbuddy-pdf CLI，其次 pdftotext / pypdf。检查 `stats.blocks` 与正文比例；若提取内容过少，改用 `-f md-plain` 或页面渲染核对扫描件。
 
 ### 第 2 步：按章节切分
 
@@ -56,8 +57,6 @@ python scripts/make_glossary.py work/chunks.json -o work/glossary.json
 要求：
 - 忠实保留数值、单位、公式编号、图表编号、引文标注 `[1–6]`、缩写与化学式。
 - 修复提取造成的断词（`compo nents` → `components`）后再翻译。
-- 跨页/跨栏被页眉或分栏切断的段落先合并为一段再译，不得漏译或重译。
-- 公式或表格以图片呈现时不猜测内容：标注 `image_formula` / `image_table` 并列入 `uncertainty`。
 - 中译英时保持学术时态：背景用现在时，本文实验与结果用过去时。
 - 每个 `chunk_id` 必须有非空译文；单元较多时分批写入并合并，避免遗漏。
 
@@ -113,9 +112,9 @@ python qa_translation.py --source work/chunks.json \
 ### 运行必需资源与版本
 
 - Python 3.9+，**仅用标准库**；无第三方 Python 包依赖。
-- PDF 文字提取按序尝试：`pdftotext -layout` → `workbuddy-pdf` CLI → 可选 `pypdf`；平台暴露 `pdf-text-tool` / `ocr-tool` 时优先用之；任一可用即可，MD/TXT 输入无需外部工具。
+- PDF 文字提取按序尝试：`workbuddy-pdf` CLI → `pdftotext -layout` → 可选 `pypdf`；任一可用即可，MD/TXT 输入无需外部工具。
 - LaTeX 编译为可选项：本机有 `xelatex`/`pdflatex`/`tectonic` 时才实际编译，无引擎时输出明确指引。
-- 所有脚本、模板、词表与规范均随本包提供（`scripts/`、`references/`、`examples/`），路径相对 Skill 根目录，不依赖作者个人文件或手工操作。
+- 所有脚本、模板、词表与规范均随本包提供（`scripts/`、`references/`、`tests/`、`examples/`），路径相对 Skill 根目录，不依赖作者个人文件或手工操作。
 
 ### 异常处理
 

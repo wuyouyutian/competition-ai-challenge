@@ -7,7 +7,7 @@
 |---|---|
 | `input/section.txt` | 合成的三小节方法章节（5N 纯度、200 g、5 mm/h、10⁻³ Pa、三次重复），只用于演示接口 |
 | `input/process_config.json` | 合成的工艺配置（炉型、区熔长度、进料速率、真空度、道次、种子、commit） |
-| `input/run.log` | 合成的运行日志（抽真空过程、三道次起止、降温、成品质量） |
+| `input/run_log.txt` | 合成的运行日志（抽真空过程、三道次起止、降温、成品质量） |
 | `case.json` | 示例 manifest，演示 `case_id` / `output_contract` / 三类材料路径 |
 
 ```bash

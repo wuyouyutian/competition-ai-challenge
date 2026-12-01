@@ -161,6 +161,10 @@ KINDS = {
 
 def classify(msg: str, context: str) -> tuple[str, dict]:
     """Return (kind, extra) for one error message. `extra` may carry package/env hints."""
+    # -file-line-error 模式下引擎会把致命错误写成
+    # `./main.tex:96:  ==> Fatal error occurred, no output PDF file produced!`
+    # 这里的 `==>` 是提示符不是内容，先剥掉再判断，否则「派生」判定会漏。
+    msg = re.sub(r"^==>\s*", "", msg.strip())
     low = msg.lower()
     extra: dict = {}
     if DERIVED.match(msg):

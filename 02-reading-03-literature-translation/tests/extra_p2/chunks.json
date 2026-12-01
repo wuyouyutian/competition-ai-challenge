@@ -1,0 +1,108 @@
+{
+  "source": "C:\\Users\\33579\\WorkBuddy\\2026-11-26-20-58-47\\test-inputs\\paper2-en-microgalvanic.pdf",
+  "title": "Corrosion mechanism of eutectic high-entropy alloy induced by",
+  "chunks": [
+    {
+      "id": "c000",
+      "section": "Front matter",
+      "block_ids": [
+        "b001"
+      ],
+      "context": "",
+      "text": "Corrosion Science 206 (2022) 110525",
+      "char_count": 35
+    },
+    {
+      "id": "c001",
+      "section": "Liang Wei",
+      "block_ids": [
+        "b005"
+      ],
+      "context": "",
+      "text": "a,b,",
+      "char_count": 4
+    },
+    {
+      "id": "c002",
+      "section": ", Weimin Qin",
+      "block_ids": [
+        "b007",
+        "b008",
+        "b009",
+        "b010",
+        "b011"
+      ],
+      "context": "",
+      "text": "a a State Key Laboratory of Advanced Special Steels & Shanghai Key Laboratory of Advanced Ferrometallurgy, School of Materials Science and Engineering, Shanghai University, 200444 Shanghai, PR China b Max-Planck Institut für Eisenforschung, Max-Planck Str. 1, D-40237 Düsseldorf, Germany ARTICLE INFO Keywords: A. High entropy alloy B. AFM B. TEM B. XPS C. Acid corrosion ABSTRACT The corrosion behavior of AlCoCrFeNi2.1 eutectic high-entropy alloy (EHEA) in aerated 0.5 M H2SO4 solution was investigated. The initial and long-term corrosion of EHEA were respectively controlled by the micro-galvanic corrosion cells established between Cr-rich FCC (cathode) and Al-rich/Cr-depleted BCC (anode) phases and between the lamellar (anode) and irregular (cathode) regions. Correspondingly, the main corrosion type of EHEA transformed from the preferential dissolution of BCC phase to the predominant localized corrosion of the whole lamellar region. EHEA exhibited electrochemical passivation property comparable to 304 L stainless steel and superior corrosion resistance relative to most Al-containing dual-phase HEAs.",
+      "char_count": 1110
+    },
+    {
+      "id": "c003",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b013"
+      ],
+      "context": "",
+      "text": "The metal engineering structural materials are widely used in human production and life. Their mechanical properties and resistance to environmental attack are the two most important properties in actual service [1,2]. High-entropy alloys (HEAs), as a novel class of advanced structural materials due to their unique atomic structure and well comprehensive properties, have attracted much more attention since 2004 [3–9]. Among these HEAs, eutectic HEAs (EHEAs) with well strength-ductility combination in a wide temperature as well as good liquidity and castability [10–14] are promising candidates for substituting the conventional engineering structural materials in some industrial applications, in which they are normally exposed to Cl- -containing and acidic environment. Unfortunately, although their excellent mechanical properties have been widely reported [15–17], there is very limiting understanding of their service performance. To date, the corrosion behavior of some types of HEAs has been explored. Like the conventional corrosion resistance alloys such as stainless steel (SS) [18,19], the element Cr promotes the formation of Cr-rich passive films, which as a barrier protects HEAs from the attack of aggressive species (especially for Cl-and H+) [20,21]. Normally, the single-phase CoCrFeNi HEA exhibits better corrosion resistance than stainless steels in 3.5 wt% NaCl [22] as well as 0.1 [23] or 0.5 M H2SO4 [24] because of its higher Cr content (23.06 wt%). However, the alloy elements that added into CoCrFeNi-based HEAs for the improvement of mechanical properties usually deteriorate the quality of passive films. Kao et al. [24] and Shi et al. [25,26] reported respectively that Al element resulted in thicker and dispersive passive films with more porous Al-oxide, harmful to the corrosion resistance of AlxCoCrFeNi HEAs in sulfuric acid and 3.5 wt% NaCl. They found that the (Al, Ni)-rich BCC phase was preferentially corroded compared with the Cr-rich FCC phase. Similar phenomena were also observed for other HEAs [27–29]. This suggests that the corrosion resistance of EHEAs obviously depend on the protective properties of passive films, while their microstructures and compositions evolution still need to be further studied. In addition, the recent research demonstrated BCC phase in AlCoCrFeNi2.1 EHEA was preferentially dissolved selectively in NaCl solution under the action of micro-galvanic corrosion between BCC (anode, Al and Ni enriched) and FCC (cathode, Cr and Co enriched) phases [30]. This micro-galvanic corrosion cell is considered to exist commonly during corrosion of multi-phase HEAs in Cl- -containing or acidic solutions [31–34]. Different elemental compositions between micro-anode and micro-cathode break the uniformity of passive film, subsequently increase the pitting or localized sensitivity of multi-phase HEAs [26]. Furthermore, the high concentration of H+ in the acidic",
+      "char_count": 2932
+    },
+    {
+      "id": "c004",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b014"
+      ],
+      "context": "Furthermore, the high concentration of H+ in the acidic",
+      "text": "Corrosion Science 206 (2022) 110525",
+      "char_count": 35
+    },
+    {
+      "id": "c005",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b015"
+      ],
+      "context": "",
+      "text": "2 solution could accelerate the dissolution of the whole passive film on HEAs, reducing their general corrosion resistance [35,36]. Although the corrosion behavior of some single-phase HEAs in acidic solutions has been investigated [37,38], the fundamental understanding on the corrosion mechanism of dual-phase EHEA is remain unclear. In partic ular, the micro-galvanic corrosion behavior as well as its influence on the corrosion mechanism of EHEAs in acidic solution has yet to be clarified. In this work, we investigated the corrosion behavior of the as-cast AlCoCrFeNi2.1 EHEA in aerated 0.5 M H2SO4 solution by combining macro-electrochemical, micro-electrochemical scanning vibrating elec trode technique (SVET) and surface characterization techniques. The electrochemical property, morphology and composition evolution of the surface film on EHEA were analyzed by electrochemical impedance spectroscopy (EIS), transmission electron microscope (TEM) and X-ray photoelectron spectroscopy (XPS). Particularly, the micro-galvanic Fig. 1. Microstructure and composition of the as-cast AlCoCrFeNi2.1 EHEA: (a) XRD spectra; (b) EBSD phase image (FCC-blue color; BCC-red color); (c) SEM image (inset is the magnified island-like BCC phase) and (d) the corresponding EDS map; (e) bright field TEM (BF-TEM) image of the lamellar BCC phase marked by yellow dot in (c), and (f) the corresponding EDS map of Cr element; (g) High-resolution TEM (HRTEM) image of the NP and BCC phase (upper left and upper right insets are respective the electron-diffraction pattern of BCC phase and NP from fast Fourier transform (FFT); low left inset is the inverse FFT (IFFT) of the BCC/NP interface).",
+      "char_count": 1681
+    },
+    {
+      "id": "c006",
+      "section": "1. Introduction",
+      "block_ids": [
+        "b016",
+        "b017",
+        "b018",
+        "b019",
+        "b020"
+      ],
+      "context": "",
+      "text": "Table 1 Compositions of EHEA as well as the FCC phase, BCC phase and nano-precipitate (wt%). Al Co Cr Fe Ni EHEA 8.52 18.61 16.40 17.60 38.80 FCC 3.19 22.90 23.28 24.80 25.82 BCC 22.65 12.98 4.66 11.18 48.52 NPs 3.16 3.91 80.18 10.02 2.75 L. Wei and W. Qin Corrosion Science 206 (2022) 110525 3 corrosion effect of this dual-phase EHEA during corrosion was studied by atomic force microscopy (AFM). On the basis, the corrosion mecha nism of EHEA induced by micro-galvanic corrosion effect in sulfuric acid solution was discussed.",
+      "char_count": 525
+    },
+    {
+      "id": "c007",
+      "section": "2.1. Materials preparation",
+      "block_ids": [
+        "b023"
+      ],
+      "context": "",
+      "text": "The as-cast AlCoCrFeNi2.1 EHEA was prepared in a vacuum arc melting furnace using Al, Co, Cr, Fe and Ni metals with a purity of 99.99 wt% as raw materials. To ensure the microstructure and chemical homogeneity, the alloy ingots were remelted at least 5 times in a hemispherical water-cooled Cu mold. Samples with dimension of 10 × 10 × 3 mm3 were cut from the alloy ingot and ground sequentially from 800 to 3000 grit SiC paper, polished by 1 µm diamond suspension. Then, they were cleaned with deionized water, alcohol, and dried with cold air. The electrochemical samples were connected by a copper wire to the back side and sealed in epoxy resin, leaving only one exposed face with a size of 10 × 10 mm2.",
+      "char_count": 707
+    },
+    {
+      "id": "c008",
+      "section": "2.2. Microstructural characterization",
+      "block_ids": [
+        "b025"
+      ],
+      "context": "",
+      "text": "The phase constitution of EHEA was analyzed by X-ray diffraction (XRD) and electron backscattered diffraction (EBSD). XRD analysis was conducted on a Bruker D8 Advance X-ray diffractometer using Cu Kα radiation with the scanning rate of 4◦/min and 2θ scanning range of 30–100◦. EBSD observation was carried out in a Carl Zeiss GeminiSEM 300 field-emission scanning electron microscope (SEM) with the Oxford Instruments HKLNordlysMax3 EBSD detector. The sample for EBSD was mechanically polished by 1 µm diamond suspension and then vibra tionally polished by 0.04 µm silica suspension. The microstructure and elemental distribution of EHEA were observed by a field-emission scanning electron microscope (SEM, Sigma 500, Zeiss) equipped with the Oxford energy dispersive X-ray spectrometer (EDS) and a TEM (JEMS F200, JEOL) operated at 200 kV. The TEM sample was prepar",
+      "char_count": 867
+    }
+  ],
+  "stats": {
+    "chunks": 9,
+    "characters": 7896
+  }
+}

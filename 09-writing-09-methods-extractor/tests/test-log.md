@@ -136,7 +136,7 @@ python selftest.py
 
 ### 8.4 合成案例对齐结果
 
-材料：`config.json`（13 键）+ `run.log`（3 键）+ `train.py`（3 键）；正文为 `examples/input/section.txt`。
+材料：`config.json`（13 键）+ `run_log.txt`（3 键）+ `train.py`（3 键）；正文为 `examples/input/section.txt`。
 
 | 判定 | 数量 | 例子 |
 |---|---:|---|
@@ -154,7 +154,7 @@ python selftest.py
 
 ## 9. 2026-12-01 第二轮：示例上跑出来的三处对齐误判
 
-给 `examples/` 补了 `process_config.json` 与 `run.log` 两个合成材料（正文 `10−3 Pa`，
+给 `examples/` 补了 `process_config.json` 与 `run_log.txt` 两个合成材料（正文 `10−3 Pa`，
 配置故意写 `5e-4`），跑 `--case` 之后对齐结果不对，逐条查下去是三处独立缺陷。
 
 ### 9.1 修掉的 bug

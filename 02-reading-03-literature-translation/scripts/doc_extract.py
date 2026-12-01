@@ -5,13 +5,11 @@ Usage:
     python doc_extract.py INPUT [-o blocks.json] [--max-chars 0] [--quiet]
 
 PDF text extraction uses the first available backend:
-    1) pdftotext -layout  (usually present; also what the platform pdf-text-tool wraps)
-    2) workbuddy-pdf CLI  (md format, when present)
+    1) workbuddy-pdf CLI (md format)
+    2) pdftotext -layout
     3) pypdf, if installed
 
-If the platform exposes pdf-text-tool / ocr-tool as harness tools, prefer them for
-extraction / scanned pages before running this script. No third-party package is
-required when a CLI backend is present.
+No third-party package is required when a CLI backend is present.
 """
 
 from __future__ import annotations
@@ -49,12 +47,6 @@ def run_cmd(cmd: list[str]) -> str:
 
 
 def pdf_to_text(pdf: Path) -> str:
-    pdftotext = shutil.which("pdftotext")
-    if pdftotext:
-        with tempfile.TemporaryDirectory() as td:
-            out = Path(td) / "doc.txt"
-            run_cmd([pdftotext, "-layout", str(pdf), str(out)])
-            return out.read_text(encoding="utf-8", errors="replace")
     pdf_cli = shutil.which("workbuddy-pdf")
     if pdf_cli:
         for prefix in ([pdf_cli], ["sh", pdf_cli]):
@@ -65,11 +57,17 @@ def pdf_to_text(pdf: Path) -> str:
                     return out.read_text(encoding="utf-8", errors="replace")
             except Exception:
                 continue
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "doc.txt"
+            run_cmd([pdftotext, "-layout", str(pdf), str(out)])
+            return out.read_text(encoding="utf-8", errors="replace")
     try:
         from pypdf import PdfReader  # type: ignore
     except ImportError:
         raise SystemExit(
-            "PDF backend unavailable. Install one of: pdftotext, workbuddy-pdf CLI, pypdf."
+            "PDF backend unavailable. Install one of: workbuddy-pdf CLI, pdftotext, pypdf."
         )
     reader = PdfReader(str(pdf))
     return "\n\n".join(page.extract_text() or "" for page in reader.pages)

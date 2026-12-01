@@ -85,8 +85,20 @@ KV_RE = re.compile(r"^\s*([A-Za-z_][\w.\-]{0,60})\s*[:=]\s*(.+?)\s*$")
 NUM_RE = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
 
+# 平台预检不收 `.log`（`unsupported Skill resource`），所以运行日志常以 `.txt` 交付。
+# 这时靠文件名里的 run/log/trace 之类词判断它是日志，而不是论文正文。
+LOG_NAME = re.compile(r"(?:^|[_.\-])(run|train|train(?:ing)?|log|trace|stdout|stderr|"
+                      r"output|console|record)(?:[_.\-]|$)", re.I)
+
+
 def kind_of(path: str) -> str | None:
-    return KIND_BY_EXT.get(os.path.splitext(path)[1].lower())
+    ext = os.path.splitext(path)[1].lower()
+    kind = KIND_BY_EXT.get(ext)
+    if kind:
+        return kind
+    if ext == ".txt" and LOG_NAME.search(os.path.basename(path)):
+        return "log"
+    return None
 
 
 def _coerce(raw: str):

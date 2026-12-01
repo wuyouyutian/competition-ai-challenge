@@ -1,0 +1,42 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2023.6.1)  1 DEC 2026 13:45
+entering extended mode
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+(./main.aux)
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+
+./main.tex:42: Undefined control sequence.
+l.42 \toprule
+             
+The control sequence at the end of the top line
+of your error message was never \def'ed.
+
+./main.tex:47: Undefined control sequence.
+l.47 \midrule
+             
+The control sequence at the end of the top line
+of your error message was never \def'ed.
+
+./main.tex:52: Undefined control sequence.
+l.52 \bottomrule
+             
+The control sequence at the end of the top line
+of your error message was never \def'ed.
+
+./main.tex:60: LaTeX Error: \multirow undefined.
+
+./main.tex:71: LaTeX Error: Environment tabularx undefined.
+
+l.71 \begin{tabularx}{\textwidth}{lX}
+                                  
+Your command was ignored.
+
+./main.tex:88: Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\newline' on input line 88.
+
+Overfull \hbox (12.0pt too wide) in paragraph at lines 42--45
+[] 
+
+./main.tex:96:  ==> Fatal error occurred, no output PDF file produced!
