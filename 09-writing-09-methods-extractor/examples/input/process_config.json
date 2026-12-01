@@ -1,0 +1,20 @@
+{
+  "furnace": {
+    "model": "MTI-1200",
+    "zone_length_mm": 15,
+    "passes": 3
+  },
+  "process": {
+    "feed_rate_mm_h": 5,
+    "chamber_pressure_pa": 5e-4,
+    "hold_time_min": 30
+  },
+  "charge": {
+    "material": "Te",
+    "purity": "5N",
+    "mass_g": 200,
+    "atmosphere": "Ar 99.999%"
+  },
+  "seed": 20240501,
+  "commit": "e3b0c442"
+}

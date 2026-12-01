@@ -53,6 +53,57 @@ def main():
         cr = open(os.path.join(outdir2, "change_report.md"), encoding="utf-8").read()
         checks.append(("修改记录含六要素与数字可追溯性",
                        "六要素覆盖" in cr and "数字可追溯性" in cr))
+
+        # ---- 材料一致性核对 / 复现清单 ----
+        cfg = os.path.join(tmp, "config.json")
+        with open(cfg, "w", encoding="utf-8") as f:
+            f.write('{"process": {"feed_rate": 4, "vacuum_pa": 2.5e-3},'
+                    ' "seed": 42, "commit": "abc123", "python": "3.11.9"}')
+        payload3, outdir3 = M.run(text_file=tf, outdir=os.path.join(tmp, "out3"),
+                                  materials=[cfg])
+        al = payload3["alignment"]
+        checks.append(("材料解析：嵌套键拍平为 process.feed_rate",
+                       bool(al.get("available")) and
+                       any(i["key"] == "process.feed_rate" for i in al["items"])))
+        checks.append(("对齐：配置 feed_rate=4 与正文 5 kg/h 判冲突",
+                       any(i["status"] == "conflict" and "feed_rate" in i["key"] for i in al["items"])))
+        checks.append(("对齐：配置 2.5e-3 与正文 2.5×10-3 Pa 判一致",
+                       any(i["status"] == "consistent" and "vacuum" in i["key"] for i in al["items"])))
+        rep = {r["item"]: r["status"] for r in payload3["repro"]}
+        checks.append(("复现清单：seed 已获取、数据版本标缺失",
+                       rep.get("seed") == "found" and rep.get("数据版本") == "missing"))
+        checks.append(("无材料时明确标不可用，不假装核对",
+                       payload["alignment"]["available"] is False))
+        env3 = json.load(open(os.path.join(outdir3, "result.json"), encoding="utf-8"))
+        checks.append(("冲突时状态降为 partial 并写入 uncertainty",
+                       env3["run_status"]["state"] == "partial"
+                       and any(i["kind"] == "param_conflict"
+                               for i in env3["uncertainty"]["items"])))
+        # ---- 三处误判的回归（曾把真冲突吞成「漏写」、把字符串判成「冲突」） ----
+        import material_align as A
+        checks.append(("类别判定只看叶键：charge.material 不被父键 charge 带偏",
+                       A.categorize("charge.material") is None
+                       and A.categorize("process.pressure_pa") == "压力"))
+        checks.append(("正文类目名归一：压力/真空 与材料侧 压力 同类",
+                       A.norm_category("压力/真空") == "压力"))
+        checks.append(("区间/乘积拆分：50×590 拆成 50 与 590，10−3 不拆",
+                       A.text_values("50×590") == [50.0, 590.0]
+                       and A.text_values("10−3") == [0.001]))
+        cfg2 = os.path.join(tmp, "process_config.json")
+        with open(cfg2, "w", encoding="utf-8") as f:
+            f.write('{"chamber": {"vacuum_pa": 5e-4}, "furnace": {"length_mm": 590, "passes": 3},'
+                    ' "charge": {"material": "W"}}')
+        payload4, _ = M.run(text_file=tf, outdir=os.path.join(tmp, "out4"), materials=[cfg2])
+        it4 = {i["key"]: i for i in payload4["alignment"]["items"]}
+        checks.append(("真冲突没被吞：配置 5e-4 与正文 2.5×10-3 Pa 判冲突",
+                       it4.get("chamber.vacuum_pa", {}).get("status") == "conflict"))
+        checks.append(("字符串材质不判冲突，只提示人工确认",
+                       it4.get("charge.material", {}).get("status") == "text_missing"
+                       and "人工确认" in it4["charge.material"]["detail"]))
+        checks.append(("区间型尺寸 590 与正文 50×590 mm 判一致",
+                       it4.get("furnace.length_mm", {}).get("status") == "consistent"))
+        checks.append(("passes=3 与正文「3 个样品」判一致，不误报漏写",
+                       it4.get("furnace.passes", {}).get("status") == "consistent"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

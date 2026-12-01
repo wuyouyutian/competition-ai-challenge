@@ -17,6 +17,9 @@ methods_extract.py —— 从论文里定位"方法与实验"章节，抽参数�
 import sys, os, re, json, csv, argparse, datetime
 from collections import OrderedDict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import material_align  # 参数与配置/日志/代码的一致性核对 + 复现清单
+
 try:
     import pymupdf
 except ImportError:
@@ -42,15 +45,15 @@ ITEM = re.compile(r"^\s*(（\d+）|\(\d+\)|\d+[\.、])")
 
 # 按单位抽参数：先速率、再时间/质量，避免把 mm h−1、kg/h 拆成尺寸/质量
 PARAM_PATTERNS = [
-    ("速率", r"([0-9]+(?:\.[0-9]+)?(?:\s*[，,、]\s*[0-9]+(?:\.[0-9]+)?)*(?:\s*[~～\-–—]\s*[0-9]+(?:\.[0-9]+)?)?)\s*(mm\s*(?:h|min|s)\s*[−\-]?\s*1|kg\s*/\s*h|mm\s*/\s*min|(?:°C|℃)\s*(?:cm|mm)\s*[−\-]?\s*1|mL\s*/\s*min|L\s*/\s*h)"),
+    ("速率", r"([0-9]+(?:\.[0-9]+)?(?:\s*[，,、]\s*[0-9]+(?:\.[0-9]+)?)*(?:\s*[~～\-–—]\s*[0-9]+(?:\.[0-9]+)?)?)\s*(mm\s*(?:h|min|s)\s*[−\-]\s*1|mm\s*/\s*(?:h|min|s)|cm\s*/\s*(?:h|min|s)|kg\s*/\s*h|kg\s*/\s*min|mL\s*/\s*min|L\s*/\s*h|m\s*/\s*s|(?:°C|℃)\s*(?:cm|mm)\s*[−\-]?\s*1)"),
     ("频率", r"([0-9]+(?:\.[0-9]+)?)\s*(kHz|MHz|Hz)"),
     ("功率", r"([0-9]+(?:\.[0-9]+)?)\s*(kW|MW)"),
     ("电压/电流", r"([0-9]+(?:\.[0-9]+)?(?:\s*[~～\-–—]\s*[0-9]+(?:\.[0-9]+)?)?)\s+(kV|mA|A)(?![A-Za-z])"),
-    ("压力/真空", r"((?:10\s*[−\-]\s*[0-9]+\s*[~～\-–—]\s*10\s*[−\-]\s*[0-9]+|[0-9]+(?:\.[0-9]+)?(?:\s*×\s*10\s*[−\-]?\s*[0-9]+)?))\s*(Pa|kPa|MPa|Torr|mbar|atm)"),
+    ("压力/真空", r"((?:10\s*[−\-]\s*[0-9]+(?:\s*[~～\-–—]\s*10\s*[−\-]\s*[0-9]+)?|[0-9]+(?:\.[0-9]+)?(?:\s*×\s*10\s*[−\-]?\s*[0-9]+)?))\s*(Pa|kPa|MPa|Torr|mbar|atm)"),
     ("温度", r"([0-9]+(?:\.[0-9]+)?(?:\s*[~～\-–—]\s*[0-9]+(?:\.[0-9]+)?)?)\s*(°C|℃|K)(?![A-Za-z])(?!\s*(?:cm|mm)\s*[−\-]?\s*1)"),
     ("时间", r"([0-9]+(?:\.[0-9]+)?(?:\s*[~～\-–—]\s*[0-9]+(?:\.[0-9]+)?)?)\s*(分钟|小时|秒|天|s|min|h|d)(?!\s*[−\-/])"),
     ("质量", r"([0-9]+(?:\.[0-9]+)?)\s*(kg|mg|g)(?![A-Za-z])(?!\s*[−\-/])"),
-    ("尺寸", r"([0-9]+(?:\.[0-9]+)?(?:\s*×\s*[0-9]+(?:\.[0-9]+)?)*)\s*(mm|cm|μm|µm|nm|Å)(?![A-Za-z])(?!\s*(?:h|min|s)\s*[−\-])"),
+    ("尺寸", r"([0-9]+(?:\.[0-9]+)?(?:\s*×\s*[0-9]+(?:\.[0-9]+)?)*)\s*(mm|cm|μm|µm|nm|Å)(?![A-Za-z])(?!\s*(?:/\s*(?:h|min|s)|(?:h|min|s)\s*[−\-]))"),
     ("纯度", r"([0-9]+(?:\.[0-9]+)?)\s*(N)(?![A-Za-z])"),
 ]
 ATM_RE = re.compile(r"(高纯氢|氢气|H2|H₂|氩气|Ar|氮气|N2|真空|hydrogen|argon|nitrogen)")
@@ -540,6 +543,9 @@ def load_case(case_path):
                 disc.setdefault("text_file", path)
             elif low.endswith(".json"):
                 disc.setdefault("config", path)
+                disc.setdefault("materials", []).append(path)
+            elif material_align.kind_of(path):
+                disc.setdefault("materials", []).append(path)
             if key_hint in ("out", "output_dir"):
                 disc["out"] = path
 
@@ -555,6 +561,18 @@ def load_case(case_path):
             disc.setdefault("pdf", path)
         elif key in ("text_file", "manuscript"):
             disc.setdefault("text_file", path)
+    # 案例目录里没被 manifest 列出的配置/日志/代码/数据，一并纳入材料核对
+    seen = {os.path.abspath(p) for p in disc.get("materials", [])}
+    seen.add(os.path.abspath(case_path))
+    for base in (base, "/input"):
+        if not base or not os.path.isdir(base):
+            continue
+        for name in sorted(os.listdir(base))[:60]:
+            cand = os.path.join(base, name)
+            if (os.path.isfile(cand) and os.path.abspath(cand) not in seen
+                    and material_align.kind_of(cand)):
+                disc.setdefault("materials", []).append(cand)
+                seen.add(os.path.abspath(cand))
     return case_id, contract, {}, disc
 
 
@@ -576,18 +594,28 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
         blocks = payload.get("blocks", [])
         coverage = payload.get("coverage") or []
         ground = payload.get("grounding") or {}
+        alignment = payload.get("alignment") or {}
+        a_counts = alignment.get("counts") or {}
+        repro = payload.get("repro") or []
+        repro_missing = [r["item"] for r in repro if r.get("status") == "missing"]
         pages = sorted({r.get("page") for r in rows if r.get("page")})
         coverage_summary = {c["element"]: c["status"] for c in coverage}
         lacking = [c["element"] for c in coverage if c["status"] != "covered"]
         if not rows:
             legacy = "partial"
             reason = "章节已定位，但没有抽到参数行。"
+        elif a_counts.get("conflict"):
+            legacy = "partial"
+            reason = ("材料里有 %d 个参数值与正文对不上（见 param_alignment.md），"
+                      "正文数值必须改回材料值或说明理由。" % a_counts["conflict"])
         elif miss or lacking or not ground.get("ok", True):
             legacy = "partial"
             reason = "参数表已生成，但有 %d 项缺项、%d 类要素不全，需人工确认。" % (len(miss), len(lacking))
         else:
             legacy = "success"
             reason = "章节定位、参数抽取与数字回溯均完成。"
+            if alignment.get("available"):
+                reason += "；已与 %d 个材料文件核对参数" % len(alignment.get("materials") or [])
         main = {
             "section": payload.get("section"),
             "range": payload.get("range"),
@@ -598,13 +626,27 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
             "coverage": coverage_summary,
             "grounding": {"draft_numbers": ground.get("draft_numbers", 0),
                           "unmatched": ground.get("unmatched", [])},
+            "materials": payload.get("materials") or [],
+            "param_alignment": {"available": bool(alignment.get("available")),
+                                "consistent": a_counts.get("consistent", 0),
+                                "conflict": a_counts.get("conflict", 0),
+                                "text_missing": a_counts.get("text_missing", 0)},
+            "repro": {"items": len(repro), "missing": repro_missing},
             "methods_json": "methods.json", "methods_csv": "methods.csv",
             "draft": "methods_draft.md", "report": "report.txt",
             "change_report": "change_report.md",
+            "param_alignment_report": "param_alignment.md",
+            "repro_checklist": "repro_checklist.md",
         }
         items = [{"kind": "missing_field", "detail": m} for m in miss]
         items += [{"kind": "coverage_gap", "detail": "%s：%s" % (c["element"], c["detail"])}
                   for c in coverage if c["status"] != "covered"]
+        items += [{"kind": "param_conflict",
+                   "detail": "%s：%s（来源 %s）" % (i["key"], i["detail"], i["source"])}
+                  for i in (alignment.get("items") or []) if i.get("status") == "conflict"]
+        if repro_missing:
+            items.append({"kind": "repro_gap",
+                          "detail": "复现清单缺项：%s" % "、".join(repro_missing)})
         if ground.get("unmatched"):
             items.append({"kind": "ungrounded_number",
                           "detail": "草稿中原文找不到的数字：%s" % "、".join(ground["unmatched"])})
@@ -637,7 +679,7 @@ def write_case_result(outdir, input_id, source, payload=None, error=None,
 
 
 def run(pdf=None, text_file=None, section=None, outdir=None, input_id=None,
-        case_id=None, contract=None, contract_values=None):
+        case_id=None, contract=None, contract_values=None, materials=None):
     if pdf:
         pages = read_pages(pdf)
         freq = line_freq(pages)
@@ -696,10 +738,22 @@ def run(pdf=None, text_file=None, section=None, outdir=None, input_id=None,
     os.makedirs(outdir, exist_ok=True)
     draft_text = make_draft(meta, blocks, rows, sentences, miss)
     ground = ground_numbers(draft_text, source_text)
+    # 材料一致性：正文参数 vs 配置文件/日志/代码；案例没给材料时只记不可用
+    material_items = material_align.collect_materials(materials or [])
+    alignment = material_align.align(rows, material_items, full_text=source_text)
+    repro = material_align.repro_checklist(material_items, rows)
+    # 重复次数可能写成「three times / 三次」，不是数字参数，用正文表述补判
+    repeat_hit = next((b["text"] for b in blocks if b.get("type") == "para"
+                       and REPEAT_RE.search(b.get("text") or "")), None)
+    for item in repro:
+        if item["item"] == "重复次数" and repeat_hit:
+            item.update(status="found", value=REPEAT_RE.search(repeat_hit).group(0), source="正文")
     payload = {"file": os.path.basename(meta["source"]), "section": meta["section"],
                "range": meta["range"], "pages": meta["pages"], "blocks": blocks,
                "params": rows, "sentences": sentences, "missing": miss,
-               "coverage": coverage, "grounding": ground}
+               "coverage": coverage, "grounding": ground,
+               "materials": alignment.get("materials") or [],
+               "alignment": alignment, "repro": repro}
     with open(os.path.join(outdir, "methods.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     with open(os.path.join(outdir, "methods.csv"), "w", encoding="utf-8-sig", newline="") as f:
@@ -720,6 +774,10 @@ def run(pdf=None, text_file=None, section=None, outdir=None, input_id=None,
         f.write("缺项: " + ("；".join(miss) if miss else "无") + "\n")
 
     change = write_change_report(outdir, meta, rows, coverage, miss, ground)
+    with open(os.path.join(outdir, "param_alignment.md"), "w", encoding="utf-8") as f:
+        f.write(material_align.render_alignment(alignment))
+    with open(os.path.join(outdir, "repro_checklist.md"), "w", encoding="utf-8") as f:
+        f.write(material_align.render_checklist(repro))
 
     # 契约字段回填：条数/要素/章节这类值审计完成后再填
     contract_values = dict(contract_values or {})
@@ -742,16 +800,27 @@ def run(pdf=None, text_file=None, section=None, outdir=None, input_id=None,
     write_case_result(outdir, input_id, src, payload=payload, case_id=case_id,
                       contract=contract, contract_values=contract_values,
                       artifacts_extra=["methods.json", "methods.csv", "methods_draft.md",
-                                       "report.txt", change])
+                                       "report.txt", "param_alignment.md", "repro_checklist.md",
+                                       change])
 
     print("[methods] %s（%s）段落 %d，参数行 %d，缺项 %d，要素不全 %d" %
           (meta["section"], meta["range"], n_para, len(rows), len(miss),
            sum(1 for c in coverage if c["status"] != "covered")))
+    if alignment.get("available"):
+        c = alignment["counts"]
+        print("[methods] 材料对齐: 一致 %d，冲突 %d，正文漏写 %d（材料 %d 个文件）" %
+              (c.get("consistent", 0), c.get("conflict", 0), c.get("text_missing", 0),
+               len(material_items)))
+    else:
+        print("[methods] 材料对齐: 案例未提供配置文件/日志/代码")
+    n_miss = sum(1 for r in repro if r["status"] == "missing")
+    print("[methods] 复现清单: %d 项，缺 %d 项" % (len(repro), n_miss))
     print("[methods] 数字回溯: 草稿 %d 个数字，原文找不到 %d 个" %
           (ground["draft_numbers"], len(ground["unmatched"])))
     print("[methods] 输出目录: %s" % outdir)
-    for p in ("methods.json", "methods.csv", "methods_draft.md", "report.txt", change, "result.json"):
-        print("  %-16s %s" % (p, os.path.join(outdir, p)))
+    for p in ("methods.json", "methods.csv", "methods_draft.md", "report.txt",
+              "param_alignment.md", "repro_checklist.md", change, "result.json"):
+        print("  %-20s %s" % (p, os.path.join(outdir, p)))
     return payload, outdir
 
 
@@ -763,8 +832,11 @@ def main():
     ap.add_argument("--input-id", default=None, help="平台案例标识；默认用文件名")
     ap.add_argument("-o", "--out", default=None)
     ap.add_argument("--case", default=None, help="平台 case.json；给出后读 case_id 与 output_contract")
+    ap.add_argument("--material", action="append", default=[],
+                    help="配置文件/日志/代码/数据（可多次传入），用于参数一致性与复现核对")
     args = ap.parse_args()
     case_id, contract, contract_values, disc = None, {}, {}, {}
+    mat_paths = list(args.material or [])
     if args.case:
         try:
             case_id, contract, contract_values, disc = load_case(args.case)
@@ -777,6 +849,7 @@ def main():
         args.pdf = args.pdf or disc.get("pdf")
         args.text_file = args.text_file or disc.get("text_file")
         args.out = args.out or disc.get("out")
+        mat_paths += [p for p in (disc.get("materials") or []) if p not in mat_paths]
     if not args.pdf and not args.text_file:
         ap.error("需要 PDF 或 --text-file")
     source = args.pdf or args.text_file
@@ -791,7 +864,7 @@ def main():
     try:
         run(pdf=args.pdf, text_file=args.text_file, section=args.section,
             outdir=outdir, input_id=args.input_id, case_id=case_id,
-            contract=contract, contract_values=contract_values)
+            contract=contract, contract_values=contract_values, materials=mat_paths)
     except Exception as e:
         print("[methods] 错误: %s" % e, file=sys.stderr)
         write_case_result(outdir, args.input_id or os.path.splitext(os.path.basename(source))[0],
