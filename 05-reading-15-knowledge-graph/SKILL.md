@@ -29,7 +29,29 @@ description: 从单篇或多篇学术论文中抽取实体与关系，构建可�
 
 脚本位于 `scripts/`。先读 `references/schema.md`（类型与 JSON 格式）与 `references/extraction_guide.md`（判定规则与跨篇合并规则）。
 
-### 第 0 步：识别输入与问题边界
+### 第 0 步：一条命令跑完（推荐）
+
+```bash
+python scripts/run_case.py --case /input/case.json --out /app/output --work /app/work
+```
+
+它把第 1–6 步串起来：摄取 → 候选 → **自动构图** → 构图 → 校验 → 查询 → 渲染 → 写 `result.json`。
+
+关键在「自动构图」这一步（`scripts/auto_graph.py`）。原来这条链条要求执行模型先手写 `graph_input.json` 才能往下走，没有模型介入时脚本只能停在候选阶段，平台上跑一次什么也拿不到。现在脚本先把**能机械判定的部分**做掉：
+
+| 判定 | 做法 |
+|---|---|
+| 关系类型 | 谓词按正则映射到 schema 的 14 类（`fabricated via`→使用、`reduced`→降低、`attributed to`→导致…） |
+| 实体类型 | 按形态与词表：真化学式（校验元素表）→材料；EBSD/XPS→方法；density/应力→指标；判不准 → 概念 |
+| 主宾清洗 | 剥掉尾部 be 动词、冠词、`by 53%` 这类量；代词 it/them 直接丢弃 |
+| 别名 | 从原文抽「全称 (缩写)」双向配对，写进 `aliases`，让 `LDED` 能查到全称节点 |
+| 跨篇 | **不合并**：同名实体按 `source_id` 各自成节点（skill 的硬规矩） |
+
+判不准的一律丢弃而不是补造：谓词不在映射表、主宾残缺、跨篇关系未确认，都记进
+`graph_input.build.dropped`，每条带原因与原句，等人复核。所以图里每一条边都是「脚本敢背书的」，
+每条都带 `source_id` / `paragraph_id` / `quote`。
+
+### 第 0.5 步：识别输入与问题边界（手工路径）
 
 读 `/input/case.json` 与 `/input/task.md`，定位上述语料文件（`environment/resources.yaml` 或 `/input/`）。从 `corpus-manifest.json` 确定每篇的 `source_id` 与元数据；确认哪篇是 primary、哪篇是 secondary。
 
@@ -51,7 +73,10 @@ python scripts/extract_candidates.py work/chunks.json -o work/candidates.json
 
 候选含实体、关系、数值。**不要直接当图谱**：回原文确认端点、方向与语义。
 
-### 第 3 步：语义抽取（模型完成）
+### 第 3 步：语义抽取（模型完成，可选增强）
+
+> 只跑脚本时这一步由 `auto_graph.py` 代做，产出 `extraction: "pattern"` 的初稿图；
+> 模型可以在初稿上补漏、改类型、合并跨篇同义术语，但**不得删掉已有的 `source_id`/`paragraph_id`/`quote`**。
 
 按 `references/schema.md` 与 `references/extraction_guide.md` 写出 `work/graph_input.json`。每个实体/关系必须带 `source_id`、`paragraph_id`、`quote`；跨篇合并写 `merged_from` + `merge_basis`；不得合并的对象写 `conflicts`。
 
@@ -118,6 +143,8 @@ python scripts/make_result.py --skill literature-knowledge-graph --input corpus-
 - `scripts/doc_extract.py`：PDF/MD/TXT → 文本块（JSON 语料的备用通道）。
 - `scripts/chunk_text.py`：文本块 → 分块。
 - `scripts/extract_candidates.py`：分块 → 实体/关系/数值候选。
+- `scripts/auto_graph.py`：**候选 → graph_input**（谓词映射 + 形态规则 + 别名配对 + 丢弃记录），没有模型也能出图。
+- `scripts/run_case.py`：**平台入口**，读 `case.json` 一条命令跑完七步并写 `result.json`。
 - `scripts/build_graph.py`：确认后的实体关系 → 归一化图谱 JSON。
 - `scripts/validate_graph.py`：图谱 → 校验报告。
 - `scripts/query_graph.py`：图谱 → 查询子图 + 证据。
@@ -130,9 +157,44 @@ python scripts/make_result.py --skill literature-knowledge-graph --input corpus-
 
 `output/` 下包含 `graph.json`、`知识图谱.html`、`知识图谱.svg`、`图谱校验报告.md`、`queries.json`、`result.json`。汇报时给出节点数、关系数、社区数、合并依据条数、查询命中数与关键枢纽。
 
+## 实际测试
+
+一条命令：
+
+```bash
+bash tests/run_test.sh
+```
+
+| 环节 | 实测结果 |
+|---|---|
+| 分步链路（摄取→候选→自动构图→构图→校验→查询→渲染） | 节点 6 / 边 2 / 校验 **0 FAIL** / 查询命中 2/3 |
+| 一键入口 `run_case.py` | `case_id` 回填、契约 6 项全部回填、证据 8 条带 locator、状态 `partial` |
+| `tests/check_graph.py`（红线测试） | **17/17** |
+| 重复运行（同一 work 目录跑两次） | 节点/边/状态完全一致 |
+| 产物 | `graph.json`、`图谱校验报告.md`、`知识图谱.html`、`知识图谱.svg`、`queries.json`、`result.json` |
+
+红线测试断言的是「不能出错的地方」：
+
+| 红线 | 断言 |
+|---|---|
+| 谓词映射 | `fabricated via`→使用、`reduced`→降低；映射表外的谓词不产边 |
+| 主宾清洗 | 尾部 be 动词、冠词、`by 53%` 被剥掉；主语是 `it` 时整条丢弃 |
+| 类型判定 | `AlCoCrFeNi2.1` 判材料（校验元素表）、`VED` 不误判为化学式、全大写缩写不硬猜成方法 |
+| 跨篇 | 同名实体按 `source_id` 各自成节点，不自动合并 |
+| 别名 | 全称节点带缩写别名（`LDED` ↔ `laser directed energy deposition`） |
+| 证据 | 每条边都有 `source_id` + `paragraph_id` + `quote` |
+
+示例案例的 3 条查询命中 2 条：`LDED` 与 `指标` 类都命中，`LDED → 腐蚀电流密度` 未命中——
+因为示例图里的实体名是英文 `corrosion current density`，而查询词是中文。这条不命中是**如实报告**的
+（写进 `query_miss`），不是悄悄给个空结果。
+
 ## 边界与限制
 
 - 候选为规则启发式，召回有限；语义抽取依赖模型，必须保留证据可追溯。
+- **自动构图是「能机械判定的先做掉」，不代替语义判断**：谓词映射只覆盖 schema 列出的 14 类关系与常见英文/中文说法，谓词不在表里就不产边（记进 `dropped`）；断言句里的隐含因果（"A is promising because B"）抽不出来。
+- 实体类型按形态与词表判，判不准落到「概念」而不是硬猜；全大写缩写本身不说明类型（LDED 是方法、VED 是指标）。
+- 查询是**名称精确匹配**（含 aliases），不做模糊或跨语言匹配：查「 corrosion current density 」，而图里存的是中文「腐蚀电流密度」时查不到，会在 `query_graph` 里报未命中，不会给假结果。
+- 跨篇同名术语不自动合并（同一 `FCC` 在两篇里各自成节点）；要合并必须由模型给出 `merged_from` + `merge_basis`。
 - 力导向布局为演示用途；大图（>500 节点）建议类型过滤或分层。
 - 不提供图像像素、补充附件、底层临床/实验数据时，不推断其中数值；未报告与源内冲突写入 `uncertainty`。
 

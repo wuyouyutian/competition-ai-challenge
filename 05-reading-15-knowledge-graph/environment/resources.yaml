@@ -1,0 +1,122 @@
+version: 1
+entrypoint: ../scripts/run_case.py
+name: literature-knowledge-graph
+runtime:
+  language: python
+  python: ">=3.9"
+  timeout_seconds: 900
+  network: false
+  note: 全部脚本只用标准库，无 pip 安装步骤，运行期不访问网络。
+
+# 本赛题的输入是 JSON 语料（两篇论文的 JATS 段落），不依赖 PDF 工具链；
+# 下面几项是为「用户拿 PDF/MD/TXT 来用」的备用通道准备的，缺了不影响固定案例。
+system_tools:
+  - name: pdftotext
+    required: false
+    role: PDF 文字提取（doc_extract.py 的备用通道）
+    install: apt-get install poppler-utils / brew install poppler
+  - name: workbuddy-pdf
+    required: false
+    role: 首选 PDF→Markdown CLI（有则优先于 pdftotext）
+    install: 平台自带时可用；没有则自动回退 pdftotext
+
+dependencies:
+  - name: pypdf
+    required: false
+    role: 无 pdftotext 时的 PDF 文本兜底
+    install: pip install pypdf
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-manifest
+    required: true
+  - path: ../scripts/run_case.py
+    role: entry-script              # case.json -> 七步链路 -> result.json
+    required: true
+  - path: ../scripts/ingest_corpus.py
+    role: ingest                    # JSON 语料 -> 分块（带 source_id/paragraph_id）
+    required: true
+  - path: ../scripts/extract_candidates.py
+    role: candidates                # 分块 -> 实体/关系/数值候选
+    required: true
+  - path: ../scripts/auto_graph.py
+    role: auto-graph                # 候选 -> graph_input（谓词映射/形态规则/别名/丢弃记录）
+    required: true                  # run_case 依赖它；缺了只能出候选，出不了图
+  - path: ../scripts/build_graph.py
+    role: build                     # graph_input -> graph.json（归一化/去重/社区）
+    required: true
+  - path: ../scripts/validate_graph.py
+    role: validate                  # 结构、证据、跨篇合并校验
+    required: true
+  - path: ../scripts/query_graph.py
+    role: query                     # 邻域/类型/路径查询，带证据
+    required: true
+  - path: ../scripts/render_graph.py
+    role: render                    # 交互 HTML + 静态 SVG
+    required: true
+  - path: ../scripts/make_result.py
+    role: result-envelope           # 组装 result.json（含 case_id 与契约回填）
+    required: true
+  - path: ../scripts/doc_extract.py
+    role: pdf-fallback              # PDF/MD/TXT -> 文本块（备用通道）
+    required: false
+  - path: ../scripts/chunk_text.py
+    role: chunk-fallback            # 文本块 -> 分块（备用通道）
+    required: false
+  - path: ../references/schema.md
+    role: reference                 # 节点/关系类型、graph_input 格式、合并规则
+    required: true
+  - path: ../references/extraction_guide.md
+    role: reference                 # 抽取与跨篇合并的判定规则
+    required: true
+  - path: ../references/result_schema.md
+    role: reference                 # 结果信封口径
+    required: false
+  - path: ../examples/case.json
+    role: example                   # 示意案例清单（含 output_contract）
+    required: false
+  - path: ../examples/corpus-manifest.json
+    role: example
+    required: false
+  - path: ../examples/primary-material.json
+    role: example
+    required: false
+  - path: ../examples/secondary-material.json
+    role: example
+    required: false
+  - path: ../examples/queries_spec.json
+    role: example
+    required: false
+  - path: ../tests/run_test.sh
+    role: self-check                # 一条命令跑全链路
+    required: false
+  - path: ../tests/check_graph.py
+    role: test                      # 红线测试：谓词映射/丢弃规则/跨篇不合并/别名/证据
+    required: false
+  - path: ../tests/test-log.md
+    role: test-evidence
+    required: false
+
+io:
+  input: /input/case.json (+ task.md 与语料 JSON)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - graph.json
+    - 图谱校验报告.md
+    - 知识图谱.html
+    - 知识图谱.svg
+    - queries.json
+
+notes: >
+  run_case.py 的链路是 ingest → candidates → auto_graph → build → validate → query → render。
+  auto_graph 用「谓词映射 + 形态规则」先把能机械判定的部分填上（关系类型、实体类型、主宾清洗、
+  别名配对），每条边都带 source_id / paragraph_id / quote；谓词不在映射表、主宾残缺、跨篇关系未确认
+  的候选一律丢弃并记进 graph_input.build.dropped，不补造。跨篇同名术语不合并。
+  状态口径：图建成 + 校验 0 FAIL + 查询全命中 + 两篇都有实体 = success；否则 partial；
+  语料缺失或摄取失败 = undetermined。
+
+limits_note: >
+  随包文件 25 个、合计约 210 KB、最大单文件 scripts/render_graph.py 约 11 KB，
+  均低于 50 个 / 500 KB / 2 MB 的上限；无软链接、无二进制、无第三方依赖。

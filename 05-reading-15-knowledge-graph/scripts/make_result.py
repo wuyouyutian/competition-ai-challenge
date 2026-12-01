@@ -105,6 +105,10 @@ def main() -> int:
     ap.add_argument("--reason", default="", help="Why the status is not success")
     ap.add_argument("--unreported", action="append", default=[], help="Item that could not be reported (repeatable)")
     ap.add_argument("--artifact", action="append", default=[], help="Produced artifact path (repeatable)")
+    ap.add_argument("--case", type=Path,
+                    help="case.json：从中取 case_id 与 output_contract（平台要求回填）")
+    ap.add_argument("--contract-values", type=Path,
+                    help="JSON：契约字段 -> 实际产出值，逐项回填到顶层同名键")
     ap.add_argument("--output", required=True, type=Path, help="Where to write result.json")
     args = ap.parse_args()
 
@@ -147,8 +151,34 @@ def main() -> int:
     uncertainty = dict(uncertainty)
     uncertainty["unreported"] = sorted(set(unrep))
 
+    # 平台信封：case_id 与 output_contract 必须原样出现，契约字段逐个回填
+    case_obj = {}
+    if args.case and args.case.exists():
+        try:
+            case_obj = json.loads(args.case.read_text(encoding="utf-8"))
+        except Exception:
+            case_obj = {}
+    case_id = case_obj.get("case_id") or case_obj.get("id") or case_obj.get("name")
+    contract = case_obj.get("output_contract") or {}
+    if isinstance(contract, list):
+        contract = {k: None for k in contract}
+    values = {}
+    if args.contract_values and args.contract_values.exists():
+        try:
+            values = json.loads(args.contract_values.read_text(encoding="utf-8"))
+        except Exception:
+            values = {}
+    missing = [k for k in contract if values.get(k) is None]
+    if missing:
+        uncertainty = dict(uncertainty)
+        uncertainty["unreported"] = sorted(set(list(uncertainty.get("unreported") or []) + 
+                                              [f"output_contract 字段未产出：{k}" for k in missing]))
+
     envelope = {
         "schema_version": "1.0",
+        "case_id": case_id,
+        "output_contract": contract,
+        **{k: values.get(k) for k in contract},
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "skill": args.skill,
         "input": file_identity(args.input),

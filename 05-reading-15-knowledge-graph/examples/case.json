@@ -1,0 +1,18 @@
+{
+  "case_id": "example-kg-01",
+  "materials": {
+    "manifest": "corpus-manifest.json",
+    "primary": "primary-material.json",
+    "secondary": "secondary-material.json",
+    "queries": "queries_spec.json"
+  },
+  "output_contract": {
+    "graph": "图谱 JSON 路径",
+    "nodes": "节点数",
+    "edges": "边数",
+    "validation": "校验报告路径",
+    "queries": "查询结果路径",
+    "html": "交互式图谱 HTML 路径"
+  },
+  "note": "示例 manifest：指向同目录的两篇合成论文语料，演示 run_case.py 的接口；不是平台正式案例，输出为示意。"
+}

@@ -35,6 +35,7 @@ def main() -> None:
     ap.add_argument("input", type=Path)
     ap.add_argument("-o", "--output", type=Path, required=True)
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--json", type=Path, help="同时写一份机器可读的校验摘要")
     args = ap.parse_args()
     graph = json.loads(args.input.read_text(encoding="utf-8"))
     nodes, edges = graph.get("nodes", []), graph.get("edges", [])
@@ -124,6 +125,14 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(lines), encoding="utf-8")
     print(f"Validation -> {args.output} ({counts.get('FAIL',0)} FAIL / {counts.get('WARN',0)} WARN)")
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps({
+            "nodes": len(nodes), "edges": len(edges),
+            "fail": counts.get("FAIL", 0), "warn": counts.get("WARN", 0),
+            "findings": [{"severity": sev, "check": chk, "detail": det}
+                         for sev, chk, det in findings],
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.strict and counts.get("FAIL", 0):
         raise SystemExit(1)
 
