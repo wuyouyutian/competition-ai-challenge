@@ -186,3 +186,17 @@ python selftest.py
 - 物质名/型号只能按同一写法匹配：正文 `Tellurium powder` vs 材料 `Te` 报"待确认"，不替人判定。
 - 区间拆分只处理 `×`、`~`、`-` 分隔的并列数字；"3–5 道次取第 2 道"这类带语义的区间不推断。
 - 拆数字会让集合变大，理论上可能放宽匹配；已用上标保护挡住 `10−3` 拆成 10 与 3 这条最危险的路径。
+
+## 10. 2026-12-01 晚：提交预检失败后的一处适配
+
+平台预检拒收 `.log` 扩展名（`unsupported Skill resource: run.log`），本次提交因此未进入沙箱、不扣次数。适配如下：
+
+| 位置 | 改动 | 说明 |
+|---|---|---|
+| `examples/input/run.log` | 改名 `run_log.txt` | `.txt` 在平台接受范围内；`examples/input/section.txt` 一直是 `.txt`，此前提交正常 |
+| `examples/case.json` | `log_file` 指向 `run_log.txt` | |
+| `scripts/material_align.py` | 新增 `LOG_NAME` 规则：扩展名是 `.txt` 且文件名含 run/train/log/trace 等词时按**日志**解析 | 否则 `run_log.txt` 会被当成章节正文，材料核对直接失效 |
+| `scripts/methods_extract.py` | `load_case()` 的 `.txt` 分支：命中上述规则或 `log_file` 键时进材料列表，不占用 `text_file` | |
+| `selftest.py` | 新增 1 项：`run_log.txt` 判为日志、`section.txt` 判为非日志 | 27 → **28/28** |
+
+复测：`python selftest.py` 28/28；`--case examples/case.json` 仍为 9 行参数、材料对齐 7 一致 / 1 冲突 / 3 漏写（材料文件数 2）。
