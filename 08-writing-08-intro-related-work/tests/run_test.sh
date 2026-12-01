@@ -80,6 +80,42 @@ assert any("四要素" in f["message"] for f in v["findings"]), v["findings"]
 print("four-part negative case caught:", v["fail"], "FAIL")
 PYCHK4
 
+# ---- 4c. 计划审计：分组 / 空白推导 / 贡献对齐 ----
+python "$ROOT/scripts/plan_audit.py" "$ROOT/tests/sample_plan_grouped.json" \
+    --chunks "$ROOT/tests/sample_chunks.json" "$ROOT/tests/sample_source_wang.json" \
+    -o "$OUT/audit_ok.md" --json "$OUT/audit_ok.json" >/dev/null
+python - <<PYAUD
+import json
+from pathlib import Path
+a = json.loads((Path(r"$OUT") / "audit_ok.json").read_text(encoding="utf-8"))["stats"]
+assert a["fail"] == 0, f"分组齐全的计划不该 FAIL：{a}"
+assert a["groups"] >= 2, f"应识别出至少两个技术路线：{a}"
+assert a["contributions"] >= 1, a
+print("plan audit ok:", a["fail"], "FAIL /", a["warn"], "WARN; groups =", a["groups"],
+      "contributions =", a["contributions"])
+PYAUD
+
+# ---- 4d. 负例：贡献既无引用也无锚点、且数字编造 -> 必须 FAIL ----
+python - <<PYBAD
+import json
+from pathlib import Path
+plan = json.loads(Path(r"$ROOT/tests/sample_plan_grouped.json").read_text(encoding="utf-8"))
+plan["contributions"] = [{"text": "使腐蚀速率下降 87%"}]
+Path(r"$OUT/plan_bad_contrib.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+PYBAD
+python "$ROOT/scripts/plan_audit.py" "$OUT/plan_bad_contrib.json" \
+    --chunks "$ROOT/tests/sample_chunks.json" "$ROOT/tests/sample_source_wang.json" \
+    -o "$OUT/audit_bad.md" --json "$OUT/audit_bad.json" >/dev/null || true
+python - <<PYCHKBAD
+import json
+from pathlib import Path
+a = json.loads((Path(r"$OUT") / "audit_bad.json").read_text(encoding="utf-8"))
+assert a["stats"]["fail"] >= 1, f"无依据的贡献没有被判 FAIL：{a['stats']}"
+msgs = " ".join(f["message"] for f in a["findings"])
+assert "没有" in msgs or "锚点" in msgs, msgs
+print("contribution negative case caught:", a["stats"]["fail"], "FAIL")
+PYCHKBAD
+
 # ---- 5. 案例入口：case.json -> result.json ----
 CASE="$OUT/case"
 mkdir -p "$CASE"
@@ -118,6 +154,12 @@ assert res["run_status"]["state"] in {"success", "partial"}, res["run_status"]
 contract = res["output_contract"]
 assert contract and all(res.get(k) is not None for k in contract), contract
 assert res["evidence"]["count"] >= 3, res["evidence"]["count"]
+assert res["main_result"].get("plan_audit") is not None, "缺 plan_audit 统计"
+assert (Path(r"$OUT/case/out") / "plan_audit.md").exists(), "缺少计划审计报告"
+draft_text = (Path(r"$OUT/case/out") / "draft.md").read_text(encoding="utf-8")
+paras = [p for p in draft_text.split("\n\n")
+         if p.strip() and not p.lstrip().startswith("#")]
+assert len(paras) < 9, f"草稿应合并成段而不是一句一段：{len(paras)} 段"
 assert (Path(r"$OUT/case/out") / "change_report.md").exists(), "缺少修改记录"
 assert "改了什么" in (Path(r"$OUT/case/out") / "change_report.md").read_text(encoding="utf-8")
 print("case_runner: case_id=selftest-case state=%s contract=%d evidence=%d"

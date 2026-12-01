@@ -1,5 +1,24 @@
 {
   "topic": "Nb 微合金化对 AlCoCrFeNi2.1 微电偶腐蚀机制的影响",
+  "language": "zh",
+  "research_question": "Nb 微合金化能否抑制 AlCoCrFeNi2.1 在硫酸介质中的微电偶腐蚀？",
+  "contribution": "把微电偶腐蚀的相间电位差与 Nb 改性后的钝化行为对应起来",
+  "contributions": [
+    {
+      "text": "给出 AlCoCrFeNi2.1 在硫酸介质中微电偶腐蚀的相间选择性溶解路径",
+      "evidence": ["ref2"],
+      "anchor": "Fig.4"
+    },
+    {
+      "text": "量化 Nb 微合金化对腐蚀电流密度的影响",
+      "evidence": ["ref1"],
+      "anchor": "Fig.6b"
+    }
+  ],
+  "references": [
+    {"key": "ref1", "text": "Eutectic high-entropy alloys with strength-ductility synergy, 2021"},
+    {"key": "ref2", "text": "Micro-galvanic corrosion of AlCoCrFeNi2.1 in sulfuric acid, 2022"}
+  ],
   "claims": [
     {
       "id": "s1",
@@ -16,6 +35,7 @@
       "id": "s2",
       "move": "M2_gap",
       "claim": "AlCoCrFeNi2.1 的硫酸腐蚀机制仍不清楚",
+      "gap_from": ["ref2"],
       "evidence": [
         {
           "key": "ref2",
@@ -32,11 +52,26 @@
     {
       "id": "s4",
       "move": "M0_related_work",
+      "group": "成分—相组成路线",
+      "compare": "相组成与电位差",
       "claim": "已有工作报道了硫酸介质中的微电偶腐蚀，但未涉及 Nb 微合金化的影响",
       "evidence": [
         {
           "key": "ref2",
           "text": "Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "move": "M0_related_work",
+      "group": "组织调控路线",
+      "compare": "软硬相匹配",
+      "claim": "共晶组织通过软硬相协同同时提高强度与塑性",
+      "evidence": [
+        {
+          "key": "ref1",
+          "text": "Eutectic high-entropy alloys show promising strength-ductility synergy [1]."
         }
       ]
     }

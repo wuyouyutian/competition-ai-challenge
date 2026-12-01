@@ -18,7 +18,8 @@ from collections import Counter
 from pathlib import Path
 
 CITE_RE = re.compile(r"\[@([A-Za-z0-9_-]+)\]")
-SENT_SPLIT = re.compile(r"(?<=[.!?。；;])\s+")
+# 中文标点后直接切；英文标点只在后接空白或中文时切（避免 0.25 / e.g. 这类点被误切）
+SENT_SPLIT = re.compile(r"(?<=[。！？；])|(?<=[!?;])(?=\s)|(?<=\.)(?=\s)|(?<=\.)(?=[\u4e00-\u9fff])")
 
 
 def load_keys(path: Path | None) -> set[str]:
@@ -37,6 +38,8 @@ def load_keys(path: Path | None) -> set[str]:
 
 
 def sentences(text: str) -> list[str]:
+    # 标题行先剥掉，否则首个「句子」会把 ## 标题和正文首句粘在一起，被误判为长句
+    text = re.sub(r"^\s{0,3}#{1,6}\s+.*$", "", text, flags=re.M)
     text = re.sub(r"\s+", " ", text)
     return [s.strip() for s in SENT_SPLIT.split(text) if len(s.strip()) > 15]
 
@@ -70,14 +73,20 @@ def main() -> None:
     plan = None
     if args.plan:
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
-        claims = [str(b.get("claim", "")).strip() for b in plan.get("blocks", []) if b.get("claim")]
+        # 兼容 blocks[] 与 claims[] 两种写法；缺 section 的 M0 视为相关工作
+        raw_blocks = [b for b in (plan.get("blocks") or plan.get("claims") or [])
+                      if isinstance(b, dict)]
+        for b in raw_blocks:
+            if not b.get("section") and b.get("move") == "M0_related_work":
+                b["section"] = "Related Work"
+        claims = [str(b.get("claim", "")).strip() for b in raw_blocks if b.get("claim")]
         missing = [c[:50] for c in claims if c not in draft]
         if missing:
             add("FAIL", "完整性", f"计划中的声明未出现在草稿：{missing[:5]}")
         # 四要素：研究背景 / 相关工作 / 研究空白 / 贡献
-        moves = {str(b.get("move", "")) for b in plan.get("blocks", [])}
+        moves = {str(b.get("move", "")) for b in raw_blocks}
         has_rw_section = any((b.get("section") or "").lower().startswith(("related work", "相关工作"))
-                             for b in plan.get("blocks", []))
+                             for b in raw_blocks)
         missing_parts = []
         if not moves & {"M1_territory"}:
             missing_parts.append("研究背景（M1_territory）")
@@ -145,7 +154,10 @@ def main() -> None:
     for sec in sections:
         name = sec.splitlines()[0].lower()
         if "related work" in name or "相关工作" in name:
-            for para in [p for p in sec.split("\n\n") if p.strip()][1:]:
+            # 分组小标题（### xxx）单独成块，不算正文段落
+            paras = [p for p in sec.split("\n\n")
+                     if p.strip() and not p.lstrip().startswith("#")]
+            for para in paras[1:]:
                 if "[@" not in para:
                     add("WARN", "引用", f"相关工作段落缺少引用：{para.strip()[:50]}")
 

@@ -110,7 +110,7 @@ def keys_from_case(case_obj: dict, case_dir: Path) -> tuple[Path | None, list]:
 def empty_ctx() -> dict:
     return {"issues": [], "steps": [], "chunks": None, "moves": None, "plan": None,
             "outline": None, "draft": None, "grounding": None, "validation": None,
-            "change_report": None, "papers": []}
+            "plan_audit": None, "change_report": None, "papers": []}
 
 
 def main() -> int:
@@ -208,6 +208,15 @@ def main() -> int:
             run_script("validate_draft.py", argv)
             ctx["validation"] = work / "validation.json"
             ctx["steps"].append("validate_draft")
+            # 3b) 计划审计：相关工作分组、空白推导链、贡献对齐、引用元数据
+            argv = [str(ctx["plan"]), "-o", str(work / "plan_audit.md"),
+                    "--json", str(work / "plan_audit.json")]
+            if ctx["chunks"]:
+                argv += ["--chunks", str(ctx["chunks"])]
+            run_script("plan_audit.py", argv)
+            if (work / "plan_audit.json").exists():
+                ctx["plan_audit"] = work / "plan_audit.json"
+                ctx["steps"].append("plan_audit")
         else:
             ctx["issues"].append("plan.json 无法生成草稿：" + log.strip()[-200:])
 
@@ -227,8 +236,11 @@ def main() -> int:
     # 5) 状态
     validation = load_json(work / "validation.json", None) or {}
     grounding = load_json(ctx["grounding"], None) or {}
+    audit = load_json(ctx.get("plan_audit"), None) or {}
     v_fail = validation.get("fail", 0) if validation else None
     g_fail = (grounding.get("stats") or {}).get("fail", 0)
+    a_fail = (audit.get("stats") or {}).get("fail", 0)
+    a_warn = (audit.get("stats") or {}).get("warn", 0)
     if not papers:
         status, reason = "undetermined", "没有可用的论文材料，未生成草稿"
     elif not ctx["draft"]:
@@ -239,15 +251,20 @@ def main() -> int:
         status, reason = "partial", f"校验有 {v_fail} 项 FAIL，需修复后交付"
     elif g_fail:
         status, reason = "partial", f"事实性核对有 {g_fail} 条声明无法在原文定位"
+    elif a_fail:
+        status, reason = "partial", f"计划审计有 {a_fail} 项 FAIL（贡献缺证据/数字无出处），需修复"
     else:
         status = "success"
         reason = "草稿已生成，校验 0 FAIL，引用声明均可在原文定位"
         if (grounding.get("stats") or {}).get("weak"):
             reason += f"；另有 {grounding['stats']['weak']} 条弱支撑需人工确认"
+        if a_warn:
+            reason += f"；计划审计 {a_warn} 项提示（分组/空白推导/元数据）见 plan_audit.md"
 
     # 6) 产物落盘
     for path in (ctx["draft"], ctx["outline"], ctx["chunks"], ctx["moves"],
-                 work / "grounding.md", work / "validation.md", work / "change_report.md"):
+                 work / "grounding.md", work / "validation.md", work / "plan_audit.md",
+                 work / "change_report.md"):
         if path and Path(path).exists():
             shutil.copyfile(path, out / Path(path).name)
 
@@ -260,6 +277,7 @@ def main() -> int:
         "plan_blocks": len((load_json(ctx["plan"], {}) or {}).get("blocks", [])),
         "grounding": grounding.get("stats"),
         "validation": {k: validation.get(k) for k in ("fail", "warn")} if validation else None,
+        "plan_audit": audit.get("stats"),
         "citations": validation.get("citations") if isinstance(validation, dict) else None,
         "change_report": "change_report.md" if ctx["change_report"] else None,
         "papers": ctx["papers"],
@@ -309,7 +327,7 @@ def main() -> int:
         argv += ["--case", str(case_path)]
     argv += ["--input", str(papers[0]["path"]) if papers else str(args.case)]
     for name in ("draft.md", "outline.md", "chunks.json", "moves.json",
-                 "grounding.md", "validation.md", "change_report.md"):
+                 "grounding.md", "validation.md", "plan_audit.md", "change_report.md"):
         if (out / name).exists():
             argv += ["--artifact", name]
     rc, log = run_script("make_result.py", argv)

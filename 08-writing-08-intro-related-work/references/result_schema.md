@@ -38,7 +38,7 @@
 | literature-translation | `units[]`（每单元 `chunk_id`、`section`、`source`、`translation`）、`glossary`、`checks`（数值/引文计数与 FAIL/WARN） |
 | literature-knowledge-graph | `nodes[]`、`edges[]`（每条带 `evidence`+`source_chunk`）、`stats`、`validation` |
 | academic-language-polish | `polished_text`、`edits[]`、`before`/`after` 指标、`recheck` |
-| intro-related-work-writing | `outline`、`draft`、`claims[]`（声明—证据）、`validation` |
+| intro-related-work-writing | `outline`、`draft`、`claims[]`（声明—证据）、`validation`、`plan_audit`（分组数/空白链/贡献对齐/元数据） |
 | latex-writing-compilation | `tex_path`、`bib_path`、`lint`（FAIL/WARN）、`compile`（状态与命令，不得伪造 PDF） |
 
 ## 生成方式
@@ -66,4 +66,14 @@ python scripts/make_result.py --skill NAME --input CASE \
 - `WEAK`：重合 0.25–0.45，或材料与草稿语言不同（只核数字），需人工确认；
 - `FAIL`：原文没有该数字，或重合 <0.25 —— 该声明不得留在稿子里。
 
-`run_status.state` 只在 `validation.fail == 0` 且 `grounding.fail == 0` 时为 `success`。
+`run_status.state` 只在 `validation.fail == 0`、`grounding.fail == 0` 且 `plan_audit.fail == 0` 时为 `success`。
+
+## 计划审计（本 Skill 特有）
+
+`main_result.plan_audit` 给出 `{fail, warn, info, blocks, groups, gap_claims, contributions, references}`，
+明细见 `plan_audit.md`：
+
+- `分组`：相关工作是否按技术路线（`group`）分组、组内是否给出比较维度（`compare`）；
+- `空白`：研究空白是否由已引工作推出（`gap_from`），推导链逐条列在报告里；
+- `贡献`：每条 `contributions[]` 是否有本文证据或图表锚点；数字能否回到材料 —— 缺失判 **FAIL**；
+- `元数据`：`references` 的 DOI 是否真的出现在该文献原文中，不一致判 WARN。

@@ -12,7 +12,7 @@ Micro-galvanic corrosion in sulfuric acid was reported for AlCoCrFeNi2.1 [2].
 However, the effect of Nb micro-alloying on this corrosion mechanism remains unclear.
 ```
 
-`plan.json` 已在同目录给出（9 条声明的简化版，每条带证据键）。
+`plan.json` 已在同目录给出（5 条声明的简化版，每条带证据键，并示范 `group`/`compare`/`gap_from`/`contributions` 四个字段）。
 
 ## 一条命令走完全流程
 
@@ -67,3 +67,35 @@ python $SK/scripts/make_result.py --skill intro-related-work-writing --input cas
 ```
 
 启发式抽取只给候选，最终论断由作者确认；无文献支撑的声明不得写进草稿，应列入 `uncertainty`。
+
+## 成稿效果自查（分组 + 对照）
+
+跑到上面第 3 步后，先看计划有没有可审计的问题，再量化成稿：
+
+```bash
+# 计划审计：分组 / 空白推导 / 贡献对齐 / 元数据
+python $SK/scripts/plan_audit.py examples/plan.json --chunks work/chunks.json \
+  -o output/计划审计.md --json work/plan_audit.json
+
+# 对照：同一把尺子量「基线草稿」与「Skill 草稿」
+python $SK/scripts/compare_draft.py --baseline examples/baseline_demo.md \
+  --skill work/draft.md --plan examples/plan.json --chunks work/chunks.json \
+  -o output/对照.md
+```
+
+`examples/baseline_demo.md` 是**格式示意用的弱草稿**（注释里已注明非平台对照结果），
+只用来演示对照工具怎么读输入、怎么算四要素/引用密度/分组数；真实对照请用实际草稿对跑。
+
+示意的分组草稿（Related Work 按技术路线分小标题，组内成段）：
+
+```markdown
+## Related Work
+
+### 成分—相组成路线
+
+已有工作报道了硫酸介质中的微电偶腐蚀，但未涉及 Nb 微合金化的影响 [@ref2]。
+
+### 组织调控路线
+
+共晶组织通过软硬相协同同时提高强度与塑性 [@ref1]。
+```
