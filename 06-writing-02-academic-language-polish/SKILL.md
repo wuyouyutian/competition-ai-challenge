@@ -32,7 +32,28 @@ description: 学术语言润色 Skill，对英文/中文论文草稿做可审计
 
 脚本位于 `scripts/`。润色前按语言读 `references/style_guide_en.md` 或 `references/style_guide_zh.md`。
 
-### 第 1 步：取得纯文本
+### 第 0 步：一条命令跑完（推荐）
+
+```bash
+python scripts/case_runner.py --case /input/case.json --out /app/output --work /app/work
+```
+
+它串起第 1–7 步。关键在第 4 步：原来这里必须由模型逐条写 `edits.json`，
+没有模型时链路就断在问题清单上。`auto_edits.py` 补上了**能确定性判定的最小编辑**：
+
+| 规则 | 例子 |
+|---|---|
+| 拆名词化结构 | 「本文对 X 的 Y 进行了研究」→「本文研究了 X 的 Y」 |
+| 删重复因果标记 | 「由于 A 的作用，因此」→「由于 A，」 |
+| 删空引导语 | 「可以看出，」「it can be seen that」→ 直接给事实 |
+| 口语词换学术表述 | 「非常有效地」→「显著」（**强度档位不变**） |
+| 英文学术语域 | 「in order to」→「to」、「was carried out」→「was performed」 |
+
+每条候选编辑落地前都会比对一次受保护项计数（数值/单位、引文、图表指向、限定词、否定、程度强度），
+**任何一类变了就丢弃**并记进 `edits.json.meta.json` 的 `skipped`。所以产出的 edits.json 交给守卫一定是 PASS 的。
+改不动的就不改——宁可交一份改动很少的稿，也不交一份读起来漂亮但动了事实的稿。
+
+### 第 1 步：取得纯文本（手工路径）
 
 ```bash
 python scripts/doc_extract.py draft.docx -o work/blocks.json
@@ -57,7 +78,10 @@ python scripts/analyze_style.py work/draft.txt -o work/before.json --lang auto -
 
 检测项：英文长句（>40 词）、缩写与口语化句首、冗词短语、被动比例、实词重复、缩写未定义、术语写法与术语表不一致、标点空格与数值单位间距；中文长句（>90 字）、口语词、冗余名词化、**因果连词重复（由于……因此）**、空引导句（可以看出、众所周知）、程度副词、连续「的」、中英标点混用。每条问题带 `id / original / category / severity / suggestion / explanation`。
 
-### 第 4 步：制定修改清单（模型完成）
+### 第 4 步：制定修改清单（模型完成，可选增强）
+
+> 只跑脚本时这一步由 `auto_edits.py` 代做，产出 `extraction: "rule"` 的编辑；
+> 模型可以在其基础上补语义改写（重组长句、调整论证顺序），但**不得动受保护项**。
 
 读 `before.json`、`glossary.json` 与对应风格指南，逐条判断；误报忽略。格式：
 
@@ -123,17 +147,47 @@ python scripts/make_result.py --skill academic-language-polish \
 
 - `scripts/doc_extract.py`：PDF/DOCX/MD/TXT → 文本块。
 - `scripts/build_glossary.py`：草稿 → 术语表（缩写/连字符/大小写/中英对照）。
-- `scripts/analyze_style.py`：文本 → 风格问题 JSON（可注入术语表）。
+- `scripts/analyze_style.py`：文本 → 风格问题 JSON（可注入术语表；每条带 `offset` 定位）。
+- `scripts/auto_edits.py`：**问题清单 → 最小编辑**。只做确定性替换，每条候选在落地前比对受保护项计数，变了一律丢弃。
+- `scripts/case_runner.py`：**平台入口**，读 `case.json` 一条命令跑完整链路并写 `result.json`。
 - `scripts/apply_polish.py`：原文 + 修改清单 → 润色稿 + 变更日志（类型、位置、上下文）。
-- `scripts/guard_edits.py`：修改清单 → 语义保全校验（数值/单位/引文/图表指向/限定强度/否定）。
+- `scripts/guard_edits.py`：修改清单 → 语义保全校验（数值/单位、引文、图表指向、限定词、否定、**程度强度**）。
 - `scripts/build_report.py`：前后检测 + 变更日志 → Markdown/HTML 报告。
 - `scripts/make_result.py`：组装 `result.json`（含 `case_id` 与 `output_contract`）。
 - `references/style_guide_en.md` / `style_guide_zh.md`：语言规则、因果强度分层、限定词保留清单。
 - `references/result_schema.md`：结构化结果字段与 locator 约定。
+- `tests/check_guard.py`：守卫红线测试（该拦的 9 类必须拦住、不该拦的 4 类不能误报）。
+- `tests/run_test.sh`：一条命令跑全链路（含数值保全与手工路径回归）。
+- `environment/resources.yaml`：资源清单、入口、依赖与产物声明。
 
 ## 交付格式建议
 
 `output/` 下含 `润色稿.txt`、`润色报告.md`、`润色报告.html`、`result.json`；`work/` 保留 `glossary.json`、`before.json`、`edits.json`、`changelog.json`、`guard.json`。汇报时给出：修改条数与类型分布、问题数变化、守卫 FAIL/WARN 数、术语统一条数。
+
+## 实际测试
+
+```bash
+bash tests/run_test.sh
+```
+
+| 环节 | 实测 |
+|---|---|
+| `tests/check_guard.py` | **15/15**——9 类该拦的（数值/单位/删数值/引文/图表/强度升/强度降/限定词/否定）全部拦住；4 类不该拦的（名词化拆解、删空引导语、同档强度替换、同义动词）零误报 |
+| 一键入口 | 编辑 4 条、守卫 0 FAIL、契约 4 项全填、证据 4 条、状态 `success` |
+| 数值保全 | 原文数值集合与润色稿逐一相同 |
+| 手工路径回归 | 示例 `edits_example.json` 仍能应用，守卫 0 FAIL |
+| 重复运行 | 两次编辑数与状态一致 |
+
+示例摘要的实际改动：
+
+| 原文 | 润色后 |
+|---|---|
+| 本文对 AlCoCrFeNi2.1 高熵合金的腐蚀行为进行了研究 | 本文研究了 AlCoCrFeNi2.1 高熵合金的腐蚀行为 |
+| 由于微电偶腐蚀的作用，因此导致局部溶解…… | 由于微电偶腐蚀，导致局部溶解…… |
+| 可以看出，Nb 微合金化是非常有效地降低了腐蚀电流密度 | Nb 微合金化是显著降低了腐蚀电流密度 |
+
+三处「跑出来才发现」的问题（已修）：`apply_polish` 要求 edits.json 是纯数组（auto_edits 原来输出了带元数据的对象）；
+`build_report` 的 `--before/--after` 要的是 analyze_style 的 JSON 而非纯文本；守卫原先漏了程度副词这一类。
 
 ## 边界与限制
 

@@ -1,0 +1,109 @@
+version: 1
+entrypoint: ../scripts/case_runner.py
+name: academic-language-polish
+runtime:
+  language: python
+  python: ">=3.9"
+  timeout_seconds: 600
+  network: false
+  note: 全部脚本只用标准库，无 pip 安装步骤，运行期不访问网络。
+
+system_tools:
+  - name: pandoc
+    required: false
+    role: DOCX 输入转文本（doc_extract.py 的备用通道）
+    install: apt-get install pandoc / brew install pandoc
+
+dependencies:
+  - name: python-docx
+    required: false
+    role: 无 pandoc 时读取 DOCX
+    install: pip install python-docx
+  - name: pypdf
+    required: false
+    role: 无 pdftotext 时读取 PDF
+    install: pip install pypdf
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-manifest
+    required: true
+  - path: ../scripts/case_runner.py
+    role: entry-script              # case.json -> 全链路 -> result.json
+    required: true
+  - path: ../scripts/analyze_style.py
+    role: analyze                   # 草稿 -> 风格问题清单（含 offset 定位）
+    required: true
+  - path: ../scripts/auto_edits.py
+    role: auto-edits                # 问题清单 -> 最小编辑（落地前做受保护项预检）
+    required: true                  # case_runner 依赖它；缺了只能出问题清单，出不了润色稿
+  - path: ../scripts/apply_polish.py
+    role: apply                     # 应用编辑，产出润色稿与逐条改动记录
+    required: true
+  - path: ../scripts/guard_edits.py
+    role: guard                     # 语义守卫：数值/单位/引文/图表/限定词/否定/程度强度
+    required: true
+  - path: ../scripts/build_report.py
+    role: report                    # 前后对比报告（问题数、句长、改动清单）
+    required: true
+  - path: ../scripts/build_glossary.py
+    role: glossary                  # 术语一致性检查（可选）
+    required: false
+  - path: ../scripts/doc_extract.py
+    role: extract                   # DOCX/PDF -> 文本
+    required: false
+  - path: ../scripts/make_result.py
+    role: result-envelope           # 组装 result.json（case_id / 契约回填 / guard 联动）
+    required: true
+  - path: ../references/style_guide_zh.md
+    role: reference
+    required: true
+  - path: ../references/style_guide_en.md
+    role: reference
+    required: true
+  - path: ../references/result_schema.md
+    role: reference
+    required: true
+  - path: ../examples/case.json
+    role: example                   # 示意案例清单（含 output_contract）
+    required: false
+  - path: ../examples/case.txt
+    role: example
+    required: false
+  - path: ../examples/edits_example.json
+    role: example                   # 手工路径的编辑清单样例
+    required: false
+  - path: ../examples/smoke_test.sh
+    role: example
+    required: false
+  - path: ../tests/run_test.sh
+    role: self-check                # 一条命令跑全链路
+    required: false
+  - path: ../tests/check_guard.py
+    role: test                      # 红线：该拦的拦住、不该拦的不拦
+    required: false
+  - path: ../tests/test-log.md
+    role: test-evidence
+    required: false
+
+io:
+  input: /input/case.json (+ 待润色草稿 txt/md/docx/pdf)
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - 润色稿.txt
+    - 润色报告.md
+
+notes: >
+  链路：analyze_style（找问题，带 offset）→ auto_edits（规则式最小编辑）→ apply_polish（应用）
+  → guard_edits（语义保全核验）→ build_report（前后对比）→ make_result（信封）。
+  auto_edits 只做确定性替换，且每条候选编辑在落地前先比对受保护项（数值/单位、引文、
+  图表指向、限定词、否定词、程度强度）计数，任何一类变化就丢弃并记原因——所以产出的
+  edits.json 交给 guard 一定 PASS。改不动的就不改，宁可交一份改动很少的稿。
+  状态口径：守卫 0 FAIL 且至少落地一条编辑 = success；守卫有 FAIL 或零编辑（no-change）= partial；
+  材料读不出 = undetermined。
+
+limits_note: >
+  随包文件 22 个、合计约 140 KB、最大单文件 scripts/guard_edits.py 约 13 KB，
+  均低于 50 个 / 500 KB / 2 MB 的上限；无软链接、无二进制、无第三方依赖。

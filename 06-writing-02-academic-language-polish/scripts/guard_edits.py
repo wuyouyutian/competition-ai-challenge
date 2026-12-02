@@ -9,6 +9,7 @@ Protected classes
   xref   figure/table/equation references   e.g. Fig. 3, Table 2, \\ref{fig3}, 图3
   hedge  epistemic hedges / strength words  e.g. may, suggest, indicate, 可能, 往往
   neg    negation and scope words           e.g. not, only, never, 不, 仅
+  degree claim-strength adverbs             e.g. significantly, slightly, 显著, 略微
 
 Rules
   - a hedge or negation present in `old` but missing in `new`  -> FAIL (claim strengthened)
@@ -50,6 +51,17 @@ HEDGE_ZH = [
     "可能", "或许", "也许", "大概", "大致", "左右", "初步", "似乎", "倾向于",
     "往往", "通常", "多数情况", "在一定程度上", "有望", "推测", "估计",
 ]
+# 程度/强度副词：significantly -> slightly 这类改动不动数字，却把结论强度改了，
+# 数值与限定词检查都抓不到，单独成一类。
+DEGREE_STRONG = ["significantly", "substantially", "markedly", "dramatically", "considerably",
+                 "greatly", "remarkably", "notably", "strongly", "highly", "extremely",
+                 "显著", "明显", "大幅", "极大", "强烈", "高度", "有效地", "明显下降"]
+DEGREE_MODERATE = ["moderately", "reasonably", "fairly", "relatively", "comparatively",
+                   "一定", "相对", "较为", "中等"]
+DEGREE_WEAK = ["slightly", "marginally", "modestly", "somewhat", "mildly", "subtly",
+               "略微", "稍有", "轻微", "稍许"]
+DEGREE_LEVELS = [("strong", DEGREE_STRONG), ("moderate", DEGREE_MODERATE), ("weak", DEGREE_WEAK)]
+
 NEG_EN = ["not", "no", "never", "none", "neither", "nor", "only", "solely", "exclusively", "without"]
 NEG_ZH = ["不能", "未能", "尚未", "无法", "并非", "未发现", "不具有", "不足以", "不再", "不存在"]
 
@@ -110,6 +122,22 @@ def measurements(text: str) -> Counter:
         else:
             out[v] += 1
     return out
+
+
+def degree_signature(text: str) -> Counter:
+    """强度副词按 strong/moderate/weak 三档计数。
+
+    分档而不是数词：`非常有效地` -> `显著` 是同档替换（都是 strong），不算改动；
+    `significantly` -> `slightly` 是 strong -> weak，必须 FAIL。
+    """
+    low = (text or "").lower()
+    sig: Counter = Counter()
+    for level, words in DEGREE_LEVELS:
+        for w in words:
+            n = low.count(w.lower())
+            if n:
+                sig[level] += n
+    return sig
 
 
 def citations(text: str) -> Counter:
@@ -194,6 +222,12 @@ def check_edit(edit: dict) -> dict:
             add("FAIL", "neg", f"否定/范围词被删除：{dropped[:8]}")
         if added:
             add("FAIL", "neg", f"新增否定/范围词（可能反转语义）：{added[:8]}")
+
+    # 4b. 程度/强度副词：档位一变，结论强弱就变了（significantly -> slightly）
+    d_old, d_new = degree_signature(old), degree_signature(new)
+    if d_old != d_new:
+        add("FAIL", "degree",
+            f"程度/强度词被改动（{dict(d_old)} -> {dict(d_new)}），可能改变结论强度")
 
     return {"id": edit.get("id", ""), "old": old, "new": new,
             "allow_change": sorted(allow), "findings": findings}

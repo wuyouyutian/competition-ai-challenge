@@ -1,5 +1,20 @@
 # 学术语言润色 Skill（Academic Language Polish）
 
+## 一条命令跑完
+
+```bash
+python scripts/case_runner.py --case /input/case.json --out /app/output --work /app/work
+```
+
+链路：`analyze_style`（找问题）→ `auto_edits`（规则式最小编辑，落地前做受保护项预检）→
+`apply_polish`（应用）→ `guard_edits`（语义保全核验）→ `build_report`（前后对比）→ `make_result`（信封）。
+
+没有模型介入也能出润色稿：`auto_edits.py` 只做确定性替换，每条候选在落地前比对
+数值/单位、引文、图表指向、限定词、否定、程度强度六类计数，任何一类变化就丢弃并记原因。
+改不动的就不改——宁可交一份改动很少的稿，也不交一份读起来漂亮但动了事实的稿。
+
+自检：`bash tests/run_test.sh`（守卫红线 15/15 + 全链路 + 数值保全 + 手工路径回归）。
+
 ## 解决了什么问题
 
 人工润色有两个常见失败：遗漏问题改不干净，以及**改过头**——顺手删掉限定词、抹平引文、把 `suggest` 写成 `show`，结论被悄悄加强却无人发现。本 Skill 把流程拆成四段：脚本做确定性检测，模型逐条确认并标注修改类型，脚本按偏移安全应用，**守卫逐条比对受保护语义**，最后生成可核验的前后对比报告。

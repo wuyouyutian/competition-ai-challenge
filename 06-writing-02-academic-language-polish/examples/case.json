@@ -1,0 +1,11 @@
+{
+  "case_id": "example-polish-01",
+  "material": "case.txt",
+  "output_contract": {
+    "polished_text": "润色稿路径",
+    "edits": "逐条修改清单路径",
+    "report": "前后对比报告路径",
+    "count": "实际应用的编辑条数"
+  },
+  "note": "示例清单：指向同目录的合成中文摘要，用于演示 case_runner.py 的接口；不是平台正式案例，输出为示意。"
+}
