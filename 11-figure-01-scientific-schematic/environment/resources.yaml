@@ -53,6 +53,9 @@ bundled:
   - path: ../examples/chart_data.csv
     role: example
     required: false
+  - path: ../examples/chart_current.csv
+    role: example
+    required: false
   - path: ../examples/case.json
     role: example
     required: false

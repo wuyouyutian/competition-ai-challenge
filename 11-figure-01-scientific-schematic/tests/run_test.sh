@@ -9,7 +9,7 @@ echo "== 1. 红线负例 =="
 python "$ROOT/tests/check_spec.py" || { echo "红线测试未通过"; exit 1; }
 
 echo "== 2. 三种材料出图 =="
-for name in workorder_relation caption_figure3 chart_data; do
+for name in workorder_relation caption_figure3 chart_data chart_current; do
   ext=$(ls "$ROOT/examples/$name".* 2>/dev/null | head -1)
   [ -z "$ext" ] && { echo "缺示例 $name"; exit 1; }
   mkdir -p "$TMP/$name/in"

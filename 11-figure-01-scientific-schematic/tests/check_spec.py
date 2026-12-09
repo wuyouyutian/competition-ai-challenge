@@ -121,7 +121,24 @@ def main() -> int:
         r = verify(tmp, base, export_obj=exp)
         checks.append(("PNG 尺寸与 dpi 不符被报 FAIL", bool(fails_in(r)), str(fails_in(r)[:1])))
 
-        # 7. layer removed
+        # 7. chart loses axis titles
+        spec = json.loads(base["spec"].read_text(encoding="utf-8"))
+        spec["figure_type"] = "chart"
+        spec["entities"], spec["relations"] = [], []
+        spec["categories"] = ["0 h", "6 h"]
+        spec["series"] = [{"name": "A", "values": [1.0, 2.0]}]
+        spec["legend_by_category"] = {"0 h": "#4C78A8", "6 h": "#F58518"}
+        spec["axis"] = {}
+        r = verify(tmp, base, spec_obj=spec)
+        checks.append(("图表缺轴标题被报 WARN", "| WARN | 标注 |" in r, ""))
+
+        # 8. caption removed
+        spec = json.loads(base["spec"].read_text(encoding="utf-8"))
+        spec["caption"] = ""
+        r = verify(tmp, base, spec_obj=spec)
+        checks.append(("缺图注 caption 被报 WARN", "| WARN | 标注 |" in r, ""))
+
+        # 9. layer removed
         svg = base["svg"].read_text(encoding="utf-8")
         no_legend = svg.replace('id="layer-legend"', 'id="layer-extra"')
         r = verify(tmp, base, svg_text=no_legend)

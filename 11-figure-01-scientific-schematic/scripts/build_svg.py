@@ -248,10 +248,24 @@ def build_schematic(spec: dict, W: float, H: float) -> tuple[list[str], list[str
     return ent_layer, rel_layer, lab_layer, [], legend_h
 
 
+def vtext(x: float, y: float, s: str, size: float = 9, fill=INK, src="canvas") -> str:
+    """Vertical label, one character per line.
+
+    Written as stacked <text> rather than a rotated group so that every renderer —
+    including the Pillow fallback — draws it the same way.
+    """
+    out = []
+    for i, ch in enumerate(s):
+        out.append(text(x, y + i * size * 1.15, ch, size=size, fill=fill,
+                        extra=f'data-source="{src}"'))
+    return "".join(out)
+
+
 def build_chart(spec: dict, W: float, H: float) -> tuple[list[str], list[str], list[str], list[str], float]:
     cats, series = spec["categories"], spec["series"]
     colors = [PALETTE[i % len(PALETTE)] for i in range(len(series))]
-    left, right, top, bottom = 90.0, 30.0, 56.0, 70.0
+    is_line = bool(series) and series[0].get("chart_kind") == "line"
+    left, right, top, bottom = 96.0, 34.0, 56.0, 96.0
     pw, ph = W - left - right, H - top - bottom
 
     vals = [v for s in series for v in s["values"] if v is not None]
@@ -273,14 +287,52 @@ def build_chart(spec: dict, W: float, H: float) -> tuple[list[str], list[str], l
         lab.append(text(left - 6, y + 3, f"{v:.2f}".rstrip("0").rstrip("."), size=7,
                         anchor="end", fill=MUTED, extra='data-source="canvas"'))
 
+    axis = spec.get("axis", {}) or {}
+    x_title = axis.get("x_title", "")
+    y_title = axis.get("y_title", "")
+    if y_title:
+        lab.append(vtext(left - 52, top + ph / 2 - len(y_title) * 4.6, y_title, size=9))
+    if x_title:
+        lab.append(text(left + pw / 2, top + ph + 30, x_title, size=9,
+                        extra='data-source="canvas"'))
+    caption = spec.get("caption", "")
+    if caption:
+        for k, ln in enumerate(wrap(caption, 8.5, W - 60)):
+            lab.append(text(W / 2, H - 22 + k * 12, ln, size=8.5, fill=MUTED,
+                            extra='data-source="canvas"'))
+
+    if is_line and len(series) == 1 and y_title:
+        series = [{**series[0], "name": y_title}]
     nb = len(series)
     gw = pw / max(len(cats), 1)
     bw = gw * 0.7 / max(nb, 1)
     base = ypos(max(vmin, 0.0))
+
+    if is_line:
+        s0 = series[0]
+        pts = []
+        for ci, cat in enumerate(cats):
+            v = s0["values"][ci] if ci < len(s0["values"]) else None
+            if v is None:
+                continue
+            x = left + gw * (ci + 0.5)
+            y = ypos(v)
+            if pts:
+                ent.append(line(pts[-1][0], pts[-1][1], x, y, stroke=colors[0], sw=1.4,
+                                extra='data-source="table"'))
+            pts.append((x, y))
+            ent.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="{colors[0]}" '
+                       f'stroke="#FFFFFF" stroke-width="1" data-source="table" '
+                       f'data-category="{escape(str(cat))}"/>')
+            lab.append(text(x, y - 9, f"{v:g}", size=7, fill=MUTED, extra='data-source="table"'))
     for ci, cat in enumerate(cats):
         cx = left + gw * ci + gw * 0.15
         lab.append(text(left + gw * (ci + 0.5), top + ph + 18, str(cat), size=8,
                         extra='data-source="canvas"'))
+        if is_line:
+            lab.append(text(left + gw * (ci + 0.5), top + ph + 18, str(cat), size=8,
+                            extra='data-source="canvas"'))
+            continue
         for si, s in enumerate(series):
             v = s["values"][ci] if ci < len(s["values"]) else None
             if v is None:
@@ -296,7 +348,7 @@ def build_chart(spec: dict, W: float, H: float) -> tuple[list[str], list[str], l
                             extra=f'data-source="{s.get("source", "table")}"'))
 
     # legend (by series)
-    lx, ly = left, H - 26
+    lx, ly = left, H - 58
     for si, s in enumerate(series):
         ent.append(rect(lx, ly - 8, 10, 10, fill=colors[si], stroke="none", sw=0, rx=1,
                         extra=f'data-source="canvas" data-legend-series="{escape(s["name"])}"'))

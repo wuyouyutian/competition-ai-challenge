@@ -326,6 +326,89 @@ def extract_metrics(lines: list[str]) -> list[dict]:
     return out
 
 
+UNIT_TOKENS = ["wt%", "at%", "uA_cm2", "mA_cm2", "A_cm2", "μA_cm2", "mA_cm-2",
+               "mV", "V", "MPa", "GPa", "kPa", "nm", "um", "mm", "cm", "h", "min",
+               "s", "d", "%", "K", "M", "mM", "uM", "nM", "FPKM", "TPM", "rpm"]
+UNIT_TAIL = re.compile(
+    r"(?:\((?P<u>[^()]{1,18})\)|_(?P<u2>" + "|".join(re.escape(t) for t in UNIT_TOKENS) + r"))$")
+QTY_WORDS = [
+    ("电流密度", r"current[_ ]?density|电流密度"),
+    ("电位", r"potential|电位"),
+    ("硬度", r"hardness|硬度"),
+    ("强度", r"strength|强度"),
+    ("温度", r"temperature|温度"),
+    ("浓度", r"concentration|浓度|content"),
+    ("表达量", r"expression|表达量|fpkm|tpm"),
+    ("速率", r"rate|速率"),
+    ("尺寸", r"size|尺寸"),
+]
+
+
+def axis_from_header(header: list[str]) -> dict:
+    """Work out axis titles from a table header.
+
+    A header cell like ``current_density_uA_cm2`` or ``电流密度 (μA cm⁻²)`` carries both
+    the quantity and the unit. When it carries neither, the axis still gets a title — a
+    chart without one is not publishable — but the title says what is actually known, and
+    the gap is recorded in ``missing`` rather than filled with an invented unit.
+    """
+    axis = {"x_title": "", "y_title": "", "y_unit": "", "unit_missing": False}
+    data_cols = header[1:] if len(header) > 1 else []
+
+    # x axis: a column of time/condition labels
+    if data_cols and all(re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*(?:h|min|s|d|%)?\s*", c) for c in data_cols):
+        unit = ""
+        for c in data_cols:
+            m = re.search(r"(h|min|s|d|%)", c)
+            if m:
+                unit = m.group(1)
+                break
+        axis["x_title"] = f"时间 ({unit})" if unit else "时间"
+    first = header[0].strip() if header else ""
+    if first:
+        low = first.lower()
+        m = re.match(r"(time|时间|t)_?(h|min|s|d)?$", low)
+        if m:
+            axis["x_title"] = f"时间 ({m.group(2)})" if m.group(2) else "时间"
+        elif re.fullmatch(r"\s*(treatment|group|condition|sample|处理|组别)\s*", low):
+            axis["x_title"] = "处理组"
+        else:
+            axis["x_title"] = first.replace("_", " ")
+    # x axis: a row of numeric/time labels
+    if data_cols and all(re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*(?:h|min|s|d|%)?\s*", c) for c in data_cols):
+        unit = ""
+        for c in data_cols:
+            mm = re.search(r"(h|min|s|d|%)", c)
+            if mm:
+                unit = mm.group(1)
+                break
+        axis["x_title"] = f"时间 ({unit})" if unit else "时间"
+
+    # y axis: quantity name + unit from the header's own name, if it has one
+    label = ""
+    for name, pat in QTY_WORDS:
+        for cell in data_cols + [first]:
+            if re.search(pat, cell, re.I):
+                label = name
+                break
+        if label:
+            break
+    unit = ""
+    for cell in data_cols:
+        m = UNIT_TAIL.search(cell)
+        if m:
+            unit = (m.group("u") or m.group("u2") or "").replace("_", " ").strip()
+            unit = unit.replace("uA", "μA").replace("um", "μm").replace("uM", "μM")
+            break
+    if label:
+        axis["y_title"] = f"{label} ({unit})" if unit else label
+        axis["y_unit"] = unit
+    else:
+        axis["y_title"] = "测量值"
+        axis["unit_missing"] = True
+    return axis
+
+
 def parse_table(path: Path) -> tuple[list[str], list[dict], list[list[str]]]:
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     dialect = "\t" if path.suffix.lower() == ".tsv" else ","
@@ -334,6 +417,22 @@ def parse_table(path: Path) -> tuple[list[str], list[dict], list[list[str]]]:
     if len(rows) < 2:
         return [], [], rows
     header = [c.strip() for c in rows[0]]
+
+    # Two columns means x-value pairs, not a group x category matrix: that is a line
+    # chart over a continuous axis, and drawing it as grouped bars would be wrong.
+    if len(header) == 2:
+        xs, ys = [], []
+        for row in rows[1:]:
+            if len(row) < 2:
+                continue
+            try:
+                ys.append(float(row[1]))
+                xs.append(row[0].strip())
+            except ValueError:
+                continue
+        if xs and len(xs) == len(ys):
+            return xs, [{"name": header[1], "values": ys, "chart_kind": "line"}], rows
+
     categories = header[1:]
     series = []
     for row in rows[1:]:
@@ -369,6 +468,8 @@ def build_spec(path: Path, width_mm: float, dpi: int) -> dict:
         "series": [],
         "legend_by_category": {},
         "legend_by_series": {},
+        "axis": {},
+        "caption": "",
         "missing": [],
         "notes": [],
     }
@@ -383,7 +484,18 @@ def build_spec(path: Path, width_mm: float, dpi: int) -> dict:
         spec["legend_by_category"] = {c: PALETTE[i % len(PALETTE)] for i, c in enumerate(categories)}
         spec["legend_by_series"] = {s["name"]: PALETTE[i % len(PALETTE)] for i, s in enumerate(series)}
         header = rows[0] if rows else []
-        spec["title"] = path.stem.replace("_", " ")
+        spec["axis"] = axis_from_header(header)
+        spec["title"] = spec["axis"].get("y_title") or path.stem.replace("_", " ")
+        if spec["axis"].get("unit_missing"):
+            spec["missing"].append("表头未给出 Y 轴量名与单位，轴标题只能写中性的「测量值」")
+        n = len(categories)
+        src = path.name
+        if series and series[0].get("chart_kind") == "line":
+            spec["caption"] = (f"图 1  {spec['axis']['y_title']} 随 "
+                               f"{spec['axis']['x_title']} 的变化（{n} 个时间点，数据来源：{src}）")
+        else:
+            spec["caption"] = (f"图 1  {spec['axis']['y_title']} 在 {n} 个处理组间的分布"
+                               f"（数据来源：{src}）")
         spec["notes"].append(f"表头：{', '.join(header)}")
         return spec
 
@@ -409,6 +521,20 @@ def build_spec(path: Path, width_mm: float, dpi: int) -> dict:
     spec["entities"] = entities
     spec["relations"] = relations
     spec["metrics"] = metrics
+
+    # Caption states what the figure shows and which lines it came from. It repeats no
+    # numbers that are not already in the spec, so it cannot drift from the drawing.
+    if relations:
+        used = []
+        for r in relations:
+            src = r.get("source", "")
+            if src.startswith("L") and src not in used:
+                used.append(src)
+        span = f"{used[0]}–{used[-1]}" if len(used) > 1 else (used[0] if used else "")
+        chain = " / ".join(e["label"] for e in entities[:4])
+        spec["caption"] = f"图 1  {chain} 等 {len(entities)} 个实体的关系示意（依据：{path.name} {span}）"
+    else:
+        spec["caption"] = f"图 1  {len(entities)} 个实体的关系示意（依据：{path.name}）"
 
     low = [r for r in relations if r.get("confidence") == "low"]
     if low:

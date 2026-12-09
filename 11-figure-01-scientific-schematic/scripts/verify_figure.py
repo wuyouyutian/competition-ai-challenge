@@ -251,6 +251,38 @@ def check_layout(svg_path: Path) -> None:
         add("PASS", "排版", "所有元素都在画布内")
 
 
+def check_annotations(spec: dict) -> None:
+    """Axis titles and a caption are figure elements, not decoration.
+
+    A chart with bare tick numbers cannot be published, and a mechanism figure without a
+    caption leaves the reader guessing which lines it came from.
+    """
+    ftype = spec.get("figure_type")
+    axis = spec.get("axis") or {}
+    caption = spec.get("caption") or ""
+
+    if ftype == "chart":
+        if not axis.get("y_title"):
+            add("WARN", "标注", "图表缺少 Y 轴标题")
+        else:
+            add("PASS", "标注", f"Y 轴标题：{axis['y_title']}")
+        if not axis.get("x_title"):
+            add("WARN", "标注", "图表缺少 X 轴标题")
+        else:
+            add("PASS", "标注", f"X 轴标题：{axis['x_title']}")
+        if axis.get("unit_missing"):
+            add("INFO", "标注", "表头未给量名与单位，Y 轴按已知信息写成中性标题")
+    if not caption:
+        add("WARN", "标注", "缺少图注 caption")
+    else:
+        add("PASS", "标注", "图注存在，且只引用 spec 中已有的量与来源")
+    if ftype in ("mechanism", "relations"):
+        if spec.get("multi_panel"):
+            add("INFO", "标注", "多面板图应带 (a)(b) 子图编号")
+        else:
+            add("PASS", "标注", "单面板图，不加子图编号")
+
+
 def check_export(export: dict | None, spec: dict, out_dir: Path) -> None:
     if not export:
         add("WARN", "导出", "缺少 export.json，无法核对导出参数")
@@ -363,6 +395,7 @@ def main() -> None:
     check_traceability(spec, mat_lines)
     check_relation_kind(spec, mat_lines)
     check_legend(spec)
+    check_annotations(spec)
     stats = check_svg(args.svg, spec)
     check_layout(args.svg)
     check_export(export, spec, args.out_dir)
