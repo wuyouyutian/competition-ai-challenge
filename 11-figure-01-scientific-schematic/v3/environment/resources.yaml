@@ -1,0 +1,72 @@
+# 运行时资源清单
+# 本技能只依赖 Python 3.9+ 标准库与下列可选渲染依赖；未安装时自动退化。
+version: 0.1.0
+
+resources:
+  - name: editable-figure-forge-scripts
+    kind: bundled
+    path: ../scripts
+    description: 材料解析、SVG 构建、导出与核验四个脚本
+    entry: case_runner.py
+    python: ">=3.9"
+    files:
+      - case_runner.py
+      - parse_material.py
+      - build_svg.py
+      - export_assets.py
+      - verify_figure.py
+
+  - name: editable-figure-forge-references
+    kind: bundled
+    path: ../references
+    description: spec 字段定义与样式/导出规范
+    files:
+      - figure_spec.md
+      - style_guide.md
+
+  - name: editable-figure-forge-examples
+    kind: bundled
+    path: ../examples
+    description: 三份最小调用示例（工作单、图注、数据表）
+    files:
+      - case.json
+      - case_caption.json
+      - case_chart.json
+      - workorder_relation.txt
+      - caption_figure3.txt
+      - chart_data.csv
+
+dependencies:
+  required: []
+  optional:
+    - name: cairosvg
+      version: ">=2.7"
+      purpose: SVG → PNG/PDF；缺失时使用内置渲染器，PDF 变为位图嵌入
+    - name: pillow
+      version: ">=9.0"
+      purpose: PNG 尺寸校验与内置渲染器
+    - name: lxml
+      version: ">=4.9"
+      purpose: SVG 结构校验
+  fonts:
+    - "Noto Sans CJK SC"
+    - "Source Han Sans SC"
+    - "DejaVu Sans"
+
+tools_referenced_in_task:
+  - scientific-python
+  - pdf-text-tool
+  - pdf-render-tool
+  - font-discovery
+
+runtime:
+  input: /input/case.json
+  work_dir: /app/work
+  output_dir: /app/output
+  entry: python scripts/case_runner.py --case /input/case.json --out /app/output --work /app/work
+  default_dpi: 300
+  artifact_limit:
+    files: 50
+    per_file_bytes: 512000
+    total_bytes: 2097152
+    symlinks: false
