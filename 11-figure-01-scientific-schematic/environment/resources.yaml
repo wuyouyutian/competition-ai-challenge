@@ -1,0 +1,88 @@
+version: 1
+entrypoint: ../scripts/case_runner.py
+name: scientific-schematic
+runtime:
+  language: python
+  python: ">=3.9"
+  timeout_seconds: 600
+  network: false
+  note: 除 Pillow 外只用标准库；无网络访问。
+
+dependencies:
+  - name: Pillow
+    required: true
+    role: PNG/PDF 位图渲染（无 cairosvg 时的降级路径）
+    install: pip install Pillow
+
+optional:
+  - name: cairosvg
+    role: 矢量 PDF 输出；缺失时 PDF 退化为位图并写入 pdf_mode=raster
+    install: pip install cairosvg
+
+bundled:
+  - path: ../SKILL.md
+    role: skill-manifest
+    required: true
+  - path: ../scripts/case_runner.py
+    role: entry
+    required: true
+  - path: ../scripts/parse_material.py
+    role: parse
+    required: true
+  - path: ../scripts/build_svg.py
+    role: render
+    required: true
+  - path: ../scripts/export_assets.py
+    role: export
+    required: true
+  - path: ../scripts/verify_figure.py
+    role: verify
+    required: true
+  - path: ../references/figure_spec.md
+    role: reference
+    required: true
+  - path: ../references/style_guide.md
+    role: reference
+    required: true
+  - path: ../examples/workorder_relation.txt
+    role: example
+    required: false
+  - path: ../examples/caption_figure3.txt
+    role: example
+    required: false
+  - path: ../examples/chart_data.csv
+    role: example
+    required: false
+  - path: ../examples/case.json
+    role: example
+    required: false
+  - path: ../tests/run_test.sh
+    role: self-check
+    required: false
+  - path: ../tests/check_spec.py
+    role: test
+    required: false
+
+io:
+  input: /input/case.json + 材料文件
+  work: /app/work
+  output: /app/output
+  final_result: /app/output/result.json
+  artifacts:
+    - figure.svg
+    - figure.png
+    - figure.pdf
+    - verify_report.md
+
+notes: >
+  链路：parse_material（材料 → spec.json）→ build_svg（分层 SVG）→ export_assets（PNG/PDF）
+  → verify_figure（溯源/图例/可编辑/排版/导出五项核验）→ result.json。
+  数值只存在于 spec.json，SVG 不硬编码；改数据重跑即重绘。
+  内容图元挂行号溯源，结构图元挂 canvas——坐标轴和图例色块没有对应正文行，硬挂行号等于伪造溯源。
+  低置信关系（出自多从句句子的）画成虚线并在图例中标注「待确认」，报告里 confidence 列为 low。
+
+limits: >
+  PDF 是否矢量取决于 cairosvg 是否存在；缺失时写 pdf_mode=raster 并在报告里说明，
+  不宣称是矢量。实体切分与方向判定是启发式的，复杂句可能连错方向，故有虚线标记与
+  低置信提示；本技能保证「每个图元有出处、图例与数据一致、导出合规」，不保证
+  「图背后的科学结论一定正确」。

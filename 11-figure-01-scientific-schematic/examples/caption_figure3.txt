@@ -1,0 +1,7 @@
+Figure 3. Wnt/beta-catenin signalling in intestinal stem cells.
+
+Wnt ligands bind Frizzled receptors and LRP5/6 co-receptors at the cell surface.
+This binding stabilises beta-catenin by inhibiting the destruction complex composed of APC, Axin and GSK3beta.
+Accumulated beta-catenin translocates to the nucleus and activates TCF/LEF transcription factors.
+TCF/LEF drives expression of c-Myc and Cyclin D1, which promotes proliferation.
+R-spondin enhances Wnt signalling by suppressing ZNRF3-mediated Frizzled degradation.
