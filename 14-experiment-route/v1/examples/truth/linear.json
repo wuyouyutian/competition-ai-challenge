@@ -1,0 +1,7 @@
+{"steps":[{"id":"S1","order":1,"number":"①","kind":"normal","text_contains":"称取"},
+{"id":"S2","order":2,"number":"②","kind":"normal","text_contains":"去离子水"},
+{"id":"S3","order":3,"number":"③","kind":"normal","text_contains":"pH"},
+{"id":"S4","order":4,"number":"④","kind":"normal","text_contains":"反应釜"},
+{"id":"S5","order":5,"number":"⑤","kind":"normal","text_contains":"干燥"}],
+"edges":[["S1","S2","next"],["S2","S3","next"],["S3","S4","next"],["S4","S5","next"]],
+"missing_fields":[]}

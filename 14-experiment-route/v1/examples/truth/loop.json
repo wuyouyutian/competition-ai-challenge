@@ -1,0 +1,8 @@
+{"steps":[{"id":"S1","order":1,"number":"①","kind":"normal","text_contains":"装入"},
+{"id":"S2","order":2,"number":"②","kind":"normal","text_contains":"升温"},
+{"id":"S3","order":3,"number":"③","kind":"normal","text_contains":"保温"},
+{"id":"S4","order":4,"number":"④","kind":"loop","text_contains":"重复 3 次"},
+{"id":"S5","order":5,"number":"⑤","kind":"loop","text_contains":"直至"},
+{"id":"S6","order":6,"number":"⑥","kind":"terminal","text_contains":"结束"}],
+"edges":[["S1","S2","next"],["S2","S3","next"],["S3","S4","next"],["S4","S5","next"],["S5","S6","terminate"],["S4","S2","loop_back"]],
+"missing_fields":["loop_count:S5"]}
