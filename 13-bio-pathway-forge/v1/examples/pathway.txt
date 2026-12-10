@@ -1,0 +1,11 @@
+图 1 EGFR–PI3K–AKT 通路
+膜外 EGF 结合 EGFR
+膜上 EGFR 磷酸化 PI3K
+胞内 PI3K 激活 AKT
+AKT 磷酸化 GSK3β
+AKT 抑制 GSK3β
+GSK3β 抑制 β-catenin
+核内 β-catenin 激活 MYC
+MYC 激活 EGFR
+可能 AKT 激活 mTOR
+显著 EGFR 激活 STAT3

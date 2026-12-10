@@ -1,0 +1,9 @@
+图 2 命名与修饰
+别名 p53=TP53
+膜外 hEGF 结合 hEGFR
+膜上 mEgfr 磷酸化 mGrb2
+胞内 TP53 激活 MDM2
+MDM2 泛素化 TP53
+p53 抑制 MDM2
+BRCA1/BRCA2 结合 RAD51
+可能 BRCA1/BRCA2 募集 RAD51
