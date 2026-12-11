@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""论文材料 → paper.json：贡献句、章节、图/表编号与标题、带单位数值。"""
+from __future__ import annotations
+import json, re, sys
+
+FIG_RE = re.compile(r"^\s*(?:图|Figure|Fig\.?)\s*(\d+)\s*[：:.\-]?\s*(.+)$")
+TAB_RE = re.compile(r"^\s*(?:表|Table)\s*(\d+)\s*[：:.\-]?\s*(.+)$")
+HEAD_RE = re.compile(r"^\s*#{1,4}\s*(.+)$")
+NUM_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(%|％|μmol/L|mmol/L|mg/kg|mg/L|μg/mL|倍|℃|个月|h|min|天)")
+CONTRIB_WORDS = ("提出", "旨在", "我们", "本文", "限制", "亟需", "we ", "We ", "propose")
+METHOD_WORDS = ("采用", "构建", "通过", "方法", "合成", "制备", "粒径")
+RESULT_WORDS = ("结果", "显示", "提高", "降低", "表明", "达到", "延长", "减少", "提示", "生存")
+
+
+def sentences(line: str):
+    # 英文句点只在后接空白时切句，避免把 68.4% 拆成 68. / 4%
+    return [s.strip() for s in re.split(r"(?<=[。；;!?])\s*|(?<=\.)\s+", line) if s.strip()]
+
+
+def parse(text: str, case_id: str = "case") -> dict:
+    lines = text.splitlines()
+    title = next((ln.lstrip("# ").strip() for ln in lines if ln.startswith("#")), "")
+    sections, figures, tables, claims, values = [], [], [], [], []
+    cur = None
+    for i, raw in enumerate(lines, 1):
+        h = HEAD_RE.match(raw)
+        if h:
+            cur = h.group(1).strip()
+            sections.append({"title": cur, "line": i})
+            continue
+        f = FIG_RE.match(raw)
+        if f:
+            figures.append({"id": int(f.group(1)), "caption": f.group(2).strip(), "line": i,
+                            "section": cur})
+            continue
+        t = TAB_RE.match(raw)
+        if t:
+            tables.append({"id": int(t.group(1)), "caption": t.group(2).strip(), "line": i,
+                           "section": cur})
+            continue
+        for s in sentences(raw):
+            for m in NUM_RE.finditer(s):
+                values.append({"raw": m.group(0), "value": float(m.group(1)),
+                               "unit": m.group(2), "line": i, "quote": s})
+            if any(w in s for w in CONTRIB_WORDS) or any(w in s for w in METHOD_WORDS) or \
+               any(w in s for w in RESULT_WORDS):
+                claims.append({"sentence": s, "line": i, "section": cur})
+    return {"case_id": case_id, "title": title, "sections": sections,
+            "figures": figures, "tables": tables, "claims": claims,
+            "values": values, "chars": len(text), "lines": len(lines)}
+
+
+def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("paper")
+    ap.add_argument("--out", default="paper.json")
+    ap.add_argument("--case-id", default="case")
+    a = ap.parse_args()
+    spec = parse(open(a.paper, encoding="utf-8").read(), a.case_id)
+    json.dump(spec, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    print(json.dumps({"sections": len(spec["sections"]), "figures": len(spec["figures"]),
+                      "tables": len(spec["tables"]), "claims": len(spec["claims"]),
+                      "values": len(spec["values"])}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
