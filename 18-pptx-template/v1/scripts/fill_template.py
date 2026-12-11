@@ -72,7 +72,8 @@ def slide_xml(phs: list[dict], title: str, body: list[str], font: str) -> tuple[
                 f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>'
                 f'<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="zh-CN"/></a:p></p:txBody></p:sp>')
             unused.append({"type": ph["type"], "idx": ph["idx"],
-                           "geom": {"x": x, "y": y, "cx": cx, "cy": cy}})
+                           "geom": {"x": x, "y": y, "cx": cx, "cy": cy},
+                           "reason": "chart placeholder content supplied upstream"})
             continue
         if ph["type"] in TITLE_TYPES:
             paras = [_para(title, ph["font_pt"], ph["color"], font)]

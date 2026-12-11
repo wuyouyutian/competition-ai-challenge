@@ -36,4 +36,6 @@ python tests/e2e.py
 ## 已知限制
 - pic / tbl / chart 占位符只保留几何与类型，不填图片、表格或图表内容，空位记 `unused`；
 - 只支持单 master，多 master 模板未覆盖；
-- `created_ratio` 按 shape 统计，不是按页统计。
+- `created_ratio` 按 shape 统计，不是按页统计；
+- 单 master 假设：多 master 模板只取第一个 master，其余 master 的 layout 不参与解析；
+- L2 回退取"第一个含同 type 的版式"，不按 master 声明顺序取最近版式，重复版式名或 idx 冲突时可能选错。

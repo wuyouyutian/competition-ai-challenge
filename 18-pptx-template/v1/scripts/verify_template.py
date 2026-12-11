@@ -82,6 +82,29 @@ def check(deck: bytes, template: bytes, pdf_pages: int | None = None) -> list[di
     add("placeholder_types", not missing_types,
         f"模板占位符类型全部保留；缺失 {missing_types or '无'}")
 
+    # 4c 空占位符几何：x/y/cx 容差 0，cy 允许偏差但记录
+    tgeom = {l["part"]: {(p["type"], p["idx"]): p["geom"] for p in l["placeholders"]}
+             for l in tspec["layouts"]}
+    hard, cy_dev = [], []
+    for sl in spec["slides"]:
+        ref = tgeom.get(sl["layout_part"], {})
+        for sh in sl["shapes"]:
+            ph = sh.get("ph")
+            if not ph or ph["type"] in ("title", "ctrTitle", "body", "subTitle", "obj"):
+                continue
+            exp = ref.get((ph["type"], ph["idx"]))
+            act = sh.get("geom") or {}
+            if not exp:
+                continue
+            for k in ("x", "y", "cx"):
+                if act.get(k) != exp.get(k):
+                    hard.append((sl["page"], ph["idx"], k, exp.get(k), act.get(k)))
+            dy = act.get("cy", 0) - exp.get("cy", 0)
+            if dy:
+                cy_dev.append((sl["page"], ph["idx"], dy))
+    add("placeholder_geometry", not hard,
+        f"x/y/cx 偏差 {hard or '无'}；cy 偏差记录 {cy_dev or '无'}（允许）")
+
     # 5 整册一致
     def ys(kind):
         vals = []

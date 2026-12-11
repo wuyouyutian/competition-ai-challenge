@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """三份模板材料：新建六页、缺占位符、旧 deck 改造。"""
 from __future__ import annotations
-import os, re, shutil, subprocess, sys, tempfile, zipfile, io
+import io, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -13,7 +13,10 @@ from fill_template import adapt_deck, build_deck, parts_of, zip_parts  # noqa: E
 from parse_paper import parse as paper_parse  # noqa: E402
 from verify_template import check, report  # noqa: E402
 
-TPL = os.path.join(ROOT, "examples", "template.pptx")
+TPL = os.path.join(tempfile.mkdtemp(prefix="tplsrc-"), "template.pptx")
+sys.path.insert(0, os.path.join(ROOT, "examples"))
+import make_template  # noqa: E402
+make_template.main(TPL)
 
 
 def title_only(tpl: bytes) -> bytes:
@@ -65,6 +68,21 @@ def main() -> int:
     res = check(deck, tpl, pdf_count(p))
     fails = sum(1 for c in res if c["status"] == "fail"); total_fail += fails
     rows.append(("A 新建六页", len(res) - fails, fails, len(fb), f"unused {len(info['unused'])}"))
+
+    # A 负控：移动一个 pic 占位符，几何检查应失败
+    import zipfile, io
+    bad = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(deck)) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    x = parts["ppt/slides/slide2.xml"].decode("utf-8")
+    x = x.replace('<a:off x="838200" y="4600000"/>', '<a:off x="848200" y="4600000"/>', 1)
+    parts["ppt/slides/slide2.xml"] = x.encode("utf-8")
+    with zipfile.ZipFile(bad, "w") as z:
+        for n in sorted(parts):
+            z.writestr(n, parts[n])
+    res_neg = check(bad.getvalue(), tpl, None)
+    neg = next(c for c in res_neg if c["id"] == "placeholder_geometry")
+    rows.append(("A 负控（挪框 10000 EMU）", "-", "FAIL" if neg["status"] == "fail" else "PASS", "-", neg["detail"][:60]))
 
     # B 缺占位符
     deck_b, info_b = build_deck(title_only(tpl), pages)
