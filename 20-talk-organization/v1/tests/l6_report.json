@@ -1,0 +1,172 @@
+{
+ "cases": [
+  {
+   "case_id": "lab_10min",
+   "status": "partial",
+   "pages": 8,
+   "pdf_pages": 8,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ]
+   ],
+   "budget": {
+    "available_seconds": 450,
+    "qna_seconds": 120,
+    "slack_seconds": 0,
+    "total_seconds": 450,
+    "transition_seconds": 30
+   },
+   "critical_omissions": 4,
+   "page3": {
+    "claim": "第一批实验中，抗 IL-6R 组第 14 天肿瘤体积为 420±85 mm³，IgG 组为 680±120 mm³，p=0.012。",
+    "unit": "u:a5e759c0c2",
+    "score": 0.758333,
+    "unit_locator": "sec:2:p1:s0",
+    "unit_strength": "inferential",
+    "unit_type": "result",
+    "ledger_decision": "on_stage",
+    "ledger_reason": null,
+    "criticality": "core",
+    "why": "unit u:a5e759c0c2 score=0.758333，ledger=on_stage/None，criticality=core，locator=sec:2:p1:s0"
+   }
+  },
+  {
+   "case_id": "defense_15min",
+   "status": "partial",
+   "pages": 12,
+   "pdf_pages": 12,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ]
+   ],
+   "budget": {
+    "available_seconds": 630,
+    "qna_seconds": 240,
+    "slack_seconds": 0,
+    "total_seconds": 630,
+    "transition_seconds": 30
+   },
+   "critical_omissions": 3,
+   "page3": {
+    "claim": "我们结合人源样本、小鼠模型和体外共培养，发现 GPR81 高表达 TAM 与患者预后不良相关。",
+    "unit": "u:a7e288ce15",
+    "score": 0.591667,
+    "unit_locator": "sec:0:p0:s2",
+    "unit_strength": "inferential",
+    "unit_type": "claim",
+    "ledger_decision": "on_stage",
+    "ledger_reason": null,
+    "criticality": "core",
+    "why": "unit u:a7e288ce15 score=0.591667，ledger=on_stage/None，criticality=core，locator=sec:0:p0:s2"
+   }
+  },
+  {
+   "case_id": "review_8min",
+   "status": "partial",
+   "pages": 6,
+   "pdf_pages": 6,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ]
+   ],
+   "budget": {
+    "available_seconds": 330,
+    "qna_seconds": 120,
+    "slack_seconds": 2,
+    "total_seconds": 328,
+    "transition_seconds": 30
+   },
+   "critical_omissions": 1,
+   "page3": {
+    "claim": "多因素分析校正分期后 HR=1.9（95% CI 1.05–3.4）。",
+    "unit": "u:bacbf8bdc9",
+    "score": 0.758333,
+    "unit_locator": "sec:1:p0:s2",
+    "unit_strength": "inferential",
+    "unit_type": "result",
+    "ledger_decision": "on_stage",
+    "ledger_reason": null,
+    "criticality": "core",
+    "why": "unit u:bacbf8bdc9 score=0.758333，ledger=on_stage/None，criticality=core，locator=sec:1:p0:s2"
+   }
+  }
+ ]
+}

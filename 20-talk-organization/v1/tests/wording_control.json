@@ -1,0 +1,346 @@
+[
+ {
+  "unit": "descriptive",
+  "strength": "descriptive",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [
+   {
+    "rule": "significant_requires_inferential",
+    "expected": ">=inferential",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "descriptive",
+  "strength": "descriptive",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "causal_requires_causal",
+    "expected": "causal|mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "descriptive",
+  "strength": "descriptive",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "descriptive",
+  "strength": "descriptive",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [
+   {
+    "rule": "proof_requires_two_independent_or_randomized_dose",
+    "expected": "proof_allowed=true",
+    "actual": "false"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "inferential",
+  "strength": "inferential",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "inferential",
+  "strength": "inferential",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "causal_requires_causal",
+    "expected": "causal|mechanistic",
+    "actual": "inferential"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "inferential",
+  "strength": "inferential",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "inferential"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "inferential",
+  "strength": "inferential",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [
+   {
+    "rule": "proof_requires_two_independent_or_randomized_dose",
+    "expected": "proof_allowed=true",
+    "actual": "false"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "causal",
+  "strength": "causal",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "causal",
+  "strength": "causal",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "causal",
+  "strength": "causal",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "causal"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "causal",
+  "strength": "causal",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [
+   {
+    "rule": "proof_requires_two_independent_or_randomized_dose",
+    "expected": "proof_allowed=true",
+    "actual": "false"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "mechanistic",
+  "strength": "mechanistic",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "mechanistic",
+  "strength": "mechanistic",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "mechanistic",
+  "strength": "mechanistic",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "mechanistic",
+  "strength": "mechanistic",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [
+   {
+    "rule": "proof_requires_two_independent_or_randomized_dose",
+    "expected": "proof_allowed=true",
+    "actual": "false"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_multi",
+  "strength": "descriptive",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [
+   {
+    "rule": "significant_requires_inferential",
+    "expected": ">=inferential",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_multi",
+  "strength": "descriptive",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "causal_requires_causal",
+    "expected": "causal|mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_multi",
+  "strength": "descriptive",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_multi",
+  "strength": "descriptive",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "proof_random_dose",
+  "strength": "descriptive",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [
+   {
+    "rule": "significant_requires_inferential",
+    "expected": ">=inferential",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_random_dose",
+  "strength": "descriptive",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "causal_requires_causal",
+    "expected": "causal|mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_random_dose",
+  "strength": "descriptive",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_random_dose",
+  "strength": "descriptive",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [],
+  "blocked": false
+ },
+ {
+  "unit": "proof_hedge",
+  "strength": "descriptive",
+  "sentence_kind": "significant",
+  "sentence": "该药显著改善肿瘤生长。",
+  "violations": [
+   {
+    "rule": "significant_requires_inferential",
+    "expected": ">=inferential",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_hedge",
+  "strength": "descriptive",
+  "sentence_kind": "causal",
+  "sentence": "该药导致肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "causal_requires_causal",
+    "expected": "causal|mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_hedge",
+  "strength": "descriptive",
+  "sentence_kind": "mechanism",
+  "sentence": "该药通过抑制髓系细胞介导肿瘤缩小。",
+  "violations": [
+   {
+    "rule": "mechanism_requires_mechanistic",
+    "expected": "mechanistic",
+    "actual": "descriptive"
+   }
+  ],
+  "blocked": true
+ },
+ {
+  "unit": "proof_hedge",
+  "strength": "descriptive",
+  "sentence_kind": "proof",
+  "sentence": "该研究证明该药有效。",
+  "violations": [
+   {
+    "rule": "proof_requires_two_independent_or_randomized_dose",
+    "expected": "proof_allowed=true",
+    "actual": "false"
+   }
+  ],
+  "blocked": true
+ }
+]
