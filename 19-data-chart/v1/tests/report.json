@@ -1,0 +1,47 @@
+[
+ {
+  "case": "A",
+  "elements": 10,
+  "coverage": {
+   "a": 0.833
+  },
+  "unbound": 0,
+  "missing": 2,
+  "fails": [],
+  "axes": [
+   "ax_a"
+  ]
+ },
+ {
+  "case": "B",
+  "elements": 6,
+  "coverage": {
+   "a": 1.0
+  },
+  "unbound": 0,
+  "missing": 0,
+  "fails": [],
+  "axes": [
+   "ax_a"
+  ]
+ },
+ {
+  "case": "C",
+  "elements": 24,
+  "coverage": {
+   "a": 1.0,
+   "b": 1.0,
+   "c": 1.0,
+   "d": 1.0
+  },
+  "unbound": 2,
+  "missing": 0,
+  "fails": [],
+  "axes": [
+   "ax_a",
+   "ax_b",
+   "ax_c",
+   "ax_d"
+  ]
+ }
+]

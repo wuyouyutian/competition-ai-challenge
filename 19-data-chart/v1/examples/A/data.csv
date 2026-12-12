@@ -1,0 +1,7 @@
+group,treatment,value,sd
+G1,control,0.684,0.050
+G1,drug,0.712,0.060
+G2,control,0.550,0.040
+G2,drug,NA,0.050
+G3,control,0.610,0.030
+G3,drug,0.660,0.040

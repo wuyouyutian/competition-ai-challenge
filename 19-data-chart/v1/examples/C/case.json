@@ -1,0 +1,380 @@
+{
+ "case_id": "C",
+ "dataset_path": "dataset.json",
+ "dataset_version": "source-C-v1",
+ "tables": [
+  {
+   "name": "bars",
+   "path": "bars.csv",
+   "columns": [
+    {
+     "name": "time",
+     "role": "category"
+    },
+    {
+     "name": "group",
+     "role": "series"
+    },
+    {
+     "name": "value",
+     "role": "value",
+     "raw_unit": "%",
+     "plot_unit": "%",
+     "factor": 1
+    }
+   ]
+  },
+  {
+   "name": "heat",
+   "path": "heat.csv",
+   "columns": [
+    {
+     "name": "row",
+     "role": "category"
+    },
+    {
+     "name": "col",
+     "role": "category"
+    },
+    {
+     "name": "value",
+     "role": "value",
+     "raw_unit": "log2FC",
+     "plot_unit": "log2FC",
+     "factor": 1
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "figure_id": "C-multipanel",
+  "canvas": {
+   "width_px": 1200,
+   "height_px": 900
+  },
+  "panels": [
+   {
+    "pane_id": "a",
+    "label": "a",
+    "rect_px": [
+     70,
+     80,
+     480,
+     300
+    ],
+    "axis_id": "ax_a",
+    "share": {
+     "x": null,
+     "y": null,
+     "clim": null
+    },
+    "zorder": 0
+   },
+   {
+    "pane_id": "b",
+    "label": "b",
+    "rect_px": [
+     640,
+     80,
+     480,
+     300
+    ],
+    "axis_id": "ax_b",
+    "share": {
+     "x": "a",
+     "y": null,
+     "clim": null
+    },
+    "zorder": 0
+   },
+   {
+    "pane_id": "c",
+    "label": "c",
+    "rect_px": [
+     70,
+     470,
+     480,
+     340
+    ],
+    "axis_id": "ax_c",
+    "share": {
+     "x": null,
+     "y": null,
+     "clim": "cbar_shared"
+    },
+    "zorder": 0
+   },
+   {
+    "pane_id": "d",
+    "label": "d",
+    "rect_px": [
+     640,
+     470,
+     480,
+     340
+    ],
+    "axis_id": "ax_d",
+    "share": {
+     "x": null,
+     "y": null,
+     "clim": "cbar_shared"
+    },
+    "zorder": 0
+   }
+  ],
+  "axes": [
+   {
+    "axis_id": "ax_a",
+    "pane_id": "a",
+    "table": "bars",
+    "x": {
+     "field": "time",
+     "kind": "category",
+     "unit": "h",
+     "scale": "linear"
+    },
+    "y": {
+     "field": "value",
+     "kind": "numeric",
+     "scale": "linear",
+     "limits": [
+      0,
+      100
+     ],
+     "unit": "%",
+     "baseline": 0
+    }
+   },
+   {
+    "axis_id": "ax_b",
+    "pane_id": "b",
+    "table": "bars",
+    "inherits_from": {
+     "x": "ax_a"
+    },
+    "x": {
+     "field": "time",
+     "kind": "category",
+     "unit": "h",
+     "scale": "linear",
+     "inherits_from": "ax_a"
+    },
+    "y": {
+     "field": "value",
+     "kind": "numeric",
+     "scale": "linear",
+     "limits": [
+      0,
+      50
+     ],
+     "unit": "%",
+     "baseline": 0
+    }
+   },
+   {
+    "axis_id": "ax_c",
+    "pane_id": "c",
+    "table": "heat",
+    "x": {
+     "field": "col",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "y": {
+     "field": "row",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "clim": {
+     "field": "value",
+     "min": 0,
+     "max": 10,
+     "colormap": "viridis",
+     "norm": "linear",
+     "legend_id": "cbar_shared"
+    }
+   },
+   {
+    "axis_id": "ax_d",
+    "pane_id": "d",
+    "table": "heat",
+    "x": {
+     "field": "col",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "y": {
+     "field": "row",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "clim": {
+     "field": "value",
+     "min": 0,
+     "max": 20,
+     "colormap": "viridis",
+     "norm": "linear",
+     "legend_id": "cbar_shared"
+    }
+   }
+  ],
+  "series": [
+   {
+    "series_id": "s_a1",
+    "label": "ctrl",
+    "field": "group",
+    "value": "ctrl",
+    "pane_id": "a",
+    "color": "#1F4E79",
+    "order": 0,
+    "legend_id": "lg_a"
+   },
+   {
+    "series_id": "s_a2",
+    "label": "drug",
+    "field": "group",
+    "value": "drug",
+    "pane_id": "a",
+    "color": "#B45309",
+    "order": 1,
+    "legend_id": "lg_a"
+   },
+   {
+    "series_id": "s_b1",
+    "label": "ctrl",
+    "field": "group",
+    "value": "ctrl",
+    "pane_id": "b",
+    "color": "#1F4E79",
+    "order": 0,
+    "legend_id": "lg_b"
+   },
+   {
+    "series_id": "s_b2",
+    "label": "drug",
+    "field": "group",
+    "value": "drug",
+    "pane_id": "b",
+    "color": "#B45309",
+    "order": 1,
+    "legend_id": "lg_b"
+   },
+   {
+    "series_id": "s_hm",
+    "label": "log2FC",
+    "field": "value",
+    "value": "",
+    "pane_id": "c",
+    "color": "",
+    "order": 0,
+    "legend_id": "cbar_shared"
+   }
+  ],
+  "legends": [
+   {
+    "legend_id": "lg_a",
+    "pane_id": "a",
+    "entries": [
+     {
+      "series_id": "s_a1",
+      "label": "ctrl",
+      "order": 0
+     },
+     {
+      "series_id": "s_a2",
+      "label": "drug",
+      "order": 1
+     }
+    ]
+   },
+   {
+    "legend_id": "lg_b",
+    "pane_id": "b",
+    "entries": [
+     {
+      "series_id": "s_b1",
+      "label": "ctrl",
+      "order": 0
+     },
+     {
+      "series_id": "s_b2",
+      "label": "drug",
+      "order": 1
+     }
+    ]
+   },
+   {
+    "legend_id": "cbar_shared",
+    "pane_id": "c",
+    "entries": [
+     {
+      "series_id": "s_hm",
+      "label": "log2FC",
+      "order": 0
+     }
+    ]
+   }
+  ],
+  "marks": [
+   {
+    "pane_id": "a",
+    "axis_id": "ax_a",
+    "table": "bars",
+    "mark": "bar",
+    "x_field": "time",
+    "y_field": "value",
+    "series_field": "group",
+    "stack": false
+   },
+   {
+    "pane_id": "b",
+    "axis_id": "ax_b",
+    "table": "bars",
+    "mark": "bar",
+    "x_field": "time",
+    "y_field": "value",
+    "series_field": "group",
+    "stack": false
+   },
+   {
+    "pane_id": "c",
+    "axis_id": "ax_c",
+    "table": "heat",
+    "mark": "heatmap_cell",
+    "col_field": "col",
+    "row_field": "row",
+    "value_field": "value",
+    "series_id": "s_hm"
+   },
+   {
+    "pane_id": "d",
+    "axis_id": "ax_d",
+    "table": "heat",
+    "mark": "heatmap_cell",
+    "col_field": "col",
+    "row_field": "row",
+    "value_field": "value",
+    "series_id": "s_hm"
+   }
+  ],
+  "decorations": [
+   {
+    "pane_id": "a",
+    "element_id": "a:decoration:baseline",
+    "reason": "decoration",
+    "note": "面板基线"
+   },
+   {
+    "pane_id": "b",
+    "element_id": "b:fit_line:trend",
+    "reason": "fit_line",
+    "note": "趋势线不绑源行"
+   }
+  ]
+ },
+ "caption": "Representative panels; replicate number not stated in the source caption."
+}

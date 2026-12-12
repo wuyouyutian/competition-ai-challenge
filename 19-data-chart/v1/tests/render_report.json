@@ -1,0 +1,32 @@
+[
+ {
+  "case": "A",
+  "same": true,
+  "sha": "ed375a892ba25aca",
+  "bytes": 5774,
+  "stack_max_err": 0,
+  "n_found": 1,
+  "n_undetermined": 0,
+  "font": "Noto Sans CJK SC"
+ },
+ {
+  "case": "B",
+  "same": true,
+  "sha": "43b161b5c850497b",
+  "bytes": 4174,
+  "stack_max_err": 4.3e-05,
+  "n_found": 1,
+  "n_undetermined": 0,
+  "font": "Noto Sans CJK SC"
+ },
+ {
+  "case": "C",
+  "same": true,
+  "sha": "a4c30a9f98db5e44",
+  "bytes": 12869,
+  "stack_max_err": 0,
+  "n_found": 0,
+  "n_undetermined": 1,
+  "font": "Noto Sans CJK SC"
+ }
+]

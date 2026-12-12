@@ -1,0 +1,131 @@
+{
+ "case_id": "B",
+ "dataset_path": "dataset.json",
+ "dataset_version": "source-B-v1",
+ "tables": [
+  {
+   "name": "data",
+   "path": "data.csv",
+   "columns": [
+    {
+     "name": "category",
+     "role": "category"
+    },
+    {
+     "name": "segment",
+     "role": "series"
+    },
+    {
+     "name": "value",
+     "role": "value",
+     "raw_unit": "a.u.",
+     "plot_unit": "a.u.",
+     "factor": 1
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "figure_id": "B-stacked-log",
+  "canvas": {
+   "width_px": 1200,
+   "height_px": 800
+  },
+  "panels": [
+   {
+    "pane_id": "a",
+    "label": "a",
+    "rect_px": [
+     90,
+     90,
+     1020,
+     600
+    ],
+    "axis_id": "ax_a",
+    "share": {
+     "x": null,
+     "y": null,
+     "clim": null
+    },
+    "zorder": 0
+   }
+  ],
+  "axes": [
+   {
+    "axis_id": "ax_a",
+    "pane_id": "a",
+    "table": "data",
+    "x": {
+     "field": "category",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "y": {
+     "field": "value",
+     "kind": "numeric",
+     "scale": "log10",
+     "limits": [
+      1,
+      100
+     ],
+     "unit": "a.u.",
+     "baseline": 1
+    }
+   }
+  ],
+  "series": [
+   {
+    "series_id": "s1",
+    "label": "A",
+    "field": "segment",
+    "value": "A",
+    "pane_id": "a",
+    "color": "#1F4E79",
+    "order": 0,
+    "legend_id": "lg_a"
+   },
+   {
+    "series_id": "s2",
+    "label": "B",
+    "field": "segment",
+    "value": "B",
+    "pane_id": "a",
+    "color": "#2F6DB3",
+    "order": 1,
+    "legend_id": "lg_a"
+   }
+  ],
+  "legends": [
+   {
+    "legend_id": "lg_a",
+    "pane_id": "a",
+    "entries": [
+     {
+      "series_id": "s1",
+      "label": "A",
+      "order": 0
+     },
+     {
+      "series_id": "s2",
+      "label": "B",
+      "order": 1
+     }
+    ]
+   }
+  ],
+  "marks": [
+   {
+    "pane_id": "a",
+    "axis_id": "ax_a",
+    "table": "data",
+    "mark": "bar",
+    "x_field": "category",
+    "y_field": "value",
+    "series_field": "segment",
+    "stack": true
+   }
+  ]
+ },
+ "caption": "Stacked bars from three independent experiments (n = 3)."
+}

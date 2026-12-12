@@ -1,0 +1,7 @@
+time,group,value
+0h,ctrl,80
+0h,drug,78
+24h,ctrl,62
+24h,drug,40
+48h,ctrl,45
+48h,drug,18

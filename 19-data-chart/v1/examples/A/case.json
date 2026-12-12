@@ -1,0 +1,141 @@
+{
+ "case_id": "A",
+ "dataset_path": "dataset.json",
+ "dataset_version": "source-A-v1",
+ "tables": [
+  {
+   "name": "data",
+   "path": "data.csv",
+   "columns": [
+    {
+     "name": "group",
+     "role": "category"
+    },
+    {
+     "name": "treatment",
+     "role": "series"
+    },
+    {
+     "name": "value",
+     "role": "value",
+     "raw_unit": "fraction",
+     "plot_unit": "%",
+     "factor": 100
+    },
+    {
+     "name": "sd",
+     "role": "error",
+     "raw_unit": "fraction",
+     "plot_unit": "%",
+     "factor": 100
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "figure_id": "A-grouped-bar",
+  "canvas": {
+   "width_px": 1200,
+   "height_px": 800
+  },
+  "panels": [
+   {
+    "pane_id": "a",
+    "label": "a",
+    "rect_px": [
+     90,
+     90,
+     1020,
+     600
+    ],
+    "axis_id": "ax_a",
+    "share": {
+     "x": null,
+     "y": null,
+     "clim": null
+    },
+    "zorder": 0
+   }
+  ],
+  "axes": [
+   {
+    "axis_id": "ax_a",
+    "pane_id": "a",
+    "table": "data",
+    "x": {
+     "field": "group",
+     "kind": "category",
+     "unit": "",
+     "scale": "linear"
+    },
+    "y": {
+     "field": "value",
+     "kind": "numeric",
+     "scale": "linear",
+     "limits": [
+      0,
+      100
+     ],
+     "unit": "%",
+     "baseline": 0
+    }
+   }
+  ],
+  "series": [
+   {
+    "series_id": "s1",
+    "label": "Control",
+    "field": "treatment",
+    "value": "control",
+    "pane_id": "a",
+    "color": "#1F4E79",
+    "order": 0,
+    "legend_id": "lg_a"
+   },
+   {
+    "series_id": "s2",
+    "label": "Drug",
+    "field": "treatment",
+    "value": "drug",
+    "pane_id": "a",
+    "color": "#B45309",
+    "order": 1,
+    "legend_id": "lg_a"
+   }
+  ],
+  "legends": [
+   {
+    "legend_id": "lg_a",
+    "pane_id": "a",
+    "entries": [
+     {
+      "series_id": "s1",
+      "label": "Control",
+      "order": 0
+     },
+     {
+      "series_id": "s2",
+      "label": "Drug",
+      "order": 1
+     }
+    ]
+   }
+  ],
+  "marks": [
+   {
+    "pane_id": "a",
+    "axis_id": "ax_a",
+    "table": "data",
+    "mark": "bar",
+    "x_field": "group",
+    "y_field": "value",
+    "series_field": "treatment",
+    "error_field": "sd",
+    "error_stat": "SD",
+    "n": 6,
+    "stack": false
+   }
+  ]
+ },
+ "caption": "Values are mean ± SD (n = 6 mice per group); source data in data.csv."
+}

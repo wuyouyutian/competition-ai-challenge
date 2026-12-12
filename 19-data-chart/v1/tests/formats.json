@@ -1,0 +1,71 @@
+[
+ {
+  "case": "CSV",
+  "probe": {
+   "format": "csv",
+   "magic": "text",
+   "ext": ".csv",
+   "first_line": "group,value,sd"
+  },
+  "status": "ok",
+  "rows": 3,
+  "columns": 3,
+  "missing": 0,
+  "merged": null,
+  "sheet": null,
+  "reason": null
+ },
+ {
+  "case": "XLSX",
+  "probe": {
+   "format": "xlsx",
+   "magic": "application/zip",
+   "ext": ".xlsx",
+   "first_line": ""
+  },
+  "status": "ok",
+  "rows": 3,
+  "columns": 3,
+  "missing": 0,
+  "merged": [
+   {
+    "range": "A2:A3",
+    "top_left": "G1"
+   }
+  ],
+  "sheet": "Data",
+  "reason": null
+ },
+ {
+  "case": "PDF",
+  "probe": {
+   "format": "pdf",
+   "magic": "application/pdf",
+   "ext": ".pdf",
+   "first_line": ""
+  },
+  "status": "ok",
+  "rows": 3,
+  "columns": 3,
+  "missing": 0,
+  "merged": null,
+  "sheet": null,
+  "reason": null
+ },
+ {
+  "case": "PNG",
+  "probe": {
+   "format": "image",
+   "magic": "image/png",
+   "ext": ".png",
+   "first_line": ""
+  },
+  "status": "partial",
+  "rows": 0,
+  "columns": 0,
+  "missing": 1,
+  "merged": null,
+  "sheet": null,
+  "reason": "图像源需人工读数；OCR 已禁用（错值比缺失严重）"
+ }
+]
