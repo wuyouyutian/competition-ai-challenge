@@ -1,0 +1,4716 @@
+{
+ "schema": "template-v2-e2e/v2",
+ "groups": [
+  {
+   "id": "baseline",
+   "ok": true,
+   "cases": [
+    "lab-7min",
+    "defense-12min",
+    "review-5min"
+   ]
+  },
+  {
+   "id": "no_pic",
+   "ok": true
+  },
+  {
+   "id": "long_title",
+   "ok": true
+  },
+  {
+   "id": "adapted",
+   "ok": true
+  },
+  {
+   "id": "layout",
+   "ok": true,
+   "official_style": true,
+   "multi_master": true
+  },
+  {
+   "id": "native_table",
+   "ok": true
+  },
+  {
+   "id": "chart_png",
+   "ok": true
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "lab-7min",
+   "no_pic": false,
+   "long_title": false,
+   "page_count": 6,
+   "asset_count_requested": 2,
+   "picture_pages": [
+    3,
+    4
+   ],
+   "picture_status": "used",
+   "table_pages": [],
+   "rendered_asset_pages": [],
+   "native_table_count": 0,
+   "native_chart": 0,
+   "rendered_asset_count": 0,
+   "chart_sources": [],
+   "asset_not_supplied": [],
+   "fit": [
+    {
+     "page": 1,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 2,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 3,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 4,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 5,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 6,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 3,
+      "asset_id": "fig1",
+      "source_locator": "line:10",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     },
+     {
+      "page": 4,
+      "asset_id": "fig2",
+      "source_locator": "line:11",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     }
+    ],
+    "unassigned": []
+   },
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 6,
+      "deck_pages": 6
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 2,
+      "pdf_images": 4,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 6,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "bb77ce11bb888df70d599472def328455b32b5663b116c289047b56160465427"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "12 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 6 页 / deck 6 页；非空 6"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 2；PDF 图像对象 4；期望资产 2"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 6 页 / deck 6 页"
+    }
+   ],
+   "notes_pages": 6,
+   "assets": [
+    {
+     "page": 1,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 2,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "kind": "image",
+     "status": "used",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": "pic",
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 4,
+     "asset_id": "fig2",
+     "kind": "image",
+     "status": "used",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": "pic",
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 5,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 6,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    }
+   ],
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜IL-6 在肿瘤微环境中",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜终点取肿瘤和脾脏，流式检",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜流式结果显示，阻断组肿瘤",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "fig1",
+     "asset_kind": "image",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜终点肿瘤重量在阻断组降低",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "fig2",
+     "asset_kind": "image",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "title": "边界｜单中心、单一肿瘤模型，结",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:17",
+     "evidence_refs": [
+      "S17"
+     ]
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "title": "结论｜该结果支持进一步评估 I",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-base",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-base/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-base/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-base/render/png"
+   },
+   "ok": true
+  },
+  {
+   "case_id": "defense-12min",
+   "no_pic": false,
+   "long_title": false,
+   "page_count": 9,
+   "asset_count_requested": 1,
+   "picture_pages": [
+    4
+   ],
+   "picture_status": "used",
+   "table_pages": [],
+   "rendered_asset_pages": [],
+   "native_table_count": 0,
+   "native_chart": 0,
+   "rendered_asset_count": 0,
+   "chart_sources": [],
+   "asset_not_supplied": [],
+   "fit": [
+    {
+     "page": 1,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 2,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 3,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 4,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 5,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 6,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 7,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 8,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 9,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 4,
+      "asset_id": "fig1",
+      "source_locator": "line:10",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     }
+    ],
+    "unassigned": []
+   },
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 9,
+      "deck_pages": 9
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 9,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "53c76c54bbc466aa56257a1b715d1504d658c4f55d072ae63a92e810cb76765e"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "18 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 9 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl']), (7, ['chart', 'pic', 'tbl']), (8, ['chart', 'pic', 'tbl']), (9, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 9 页 / deck 9 页；非空 9"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 1；PDF 图像对象 2；期望资产 1"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 9 页 / deck 9 页"
+    }
+   ],
+   "notes_pages": 9,
+   "assets": [
+    {
+     "page": 1,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 2,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 3,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 4,
+     "asset_id": "fig1",
+     "kind": "image",
+     "status": "used",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": "pic",
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 5,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 6,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 7,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 8,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 9,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    }
+   ],
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜GPR81 是乳酸受体，",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜收集 42 例接受抗 P",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "method",
+     "title": "方法｜构建 B16-OVA 和",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜高表达组中位无进展生存期",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "fig1",
+     "asset_kind": "image",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "result",
+     "title": "关键结果｜多因素分析校正分期后，G",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 6,
+     "role": "result",
+     "title": "关键结果｜高表达组客观缓解率为 2",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 7,
+     "role": "result",
+     "title": "关键结果｜在 B16-OVA 模型",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:16",
+     "evidence_refs": [
+      "S16",
+      "F1"
+     ]
+    },
+    {
+     "page": 8,
+     "role": "boundary",
+     "title": "边界｜临床样本为单中心、回顾性",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:22",
+     "evidence_refs": [
+      "S22"
+     ]
+    },
+    {
+     "page": 9,
+     "role": "conclusion",
+     "title": "结论｜该工作为 TAM 代谢干",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-base",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-base/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-base/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-base/render/png"
+   },
+   "ok": true
+  },
+  {
+   "case_id": "review-5min",
+   "no_pic": false,
+   "long_title": false,
+   "page_count": 5,
+   "asset_count_requested": 1,
+   "picture_pages": [
+    3
+   ],
+   "picture_status": "used",
+   "table_pages": [],
+   "rendered_asset_pages": [],
+   "native_table_count": 0,
+   "native_chart": 0,
+   "rendered_asset_count": 0,
+   "chart_sources": [],
+   "asset_not_supplied": [],
+   "fit": [
+    {
+     "page": 1,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 2,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 3,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 4,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 2,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    },
+    {
+     "page": 5,
+     "title": {
+      "font_pt": 32.0,
+      "lines": 1,
+      "capacity": 2,
+      "degraded": false,
+      "overflow": false
+     },
+     "body": {
+      "font_pt": 20.0,
+      "lines": 3,
+      "capacity": 8,
+      "degraded": false,
+      "overflow": false
+     },
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content"
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 3,
+      "asset_id": "fig1",
+      "source_locator": "line:10",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     }
+    ],
+    "unassigned": []
+   },
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 5,
+      "deck_pages": 5
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 5,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "b35ce7d33031fce0cb16564803f15f1d186b04c73f063448fc8f6faf5ea0f1d2"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "10 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 5 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 5 页 / deck 5 页；非空 5"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 1；PDF 图像对象 2；期望资产 1"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 5 页 / deck 5 页"
+    }
+   ],
+   "notes_pages": 5,
+   "assets": [
+    {
+     "page": 1,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 2,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "kind": "image",
+     "status": "used",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": "pic",
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 4,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    },
+    {
+     "page": 5,
+     "asset_id": null,
+     "kind": "image",
+     "status": "none",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "placeholder": null,
+     "chart_source": null,
+     "layout_warn": ""
+    }
+   ],
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜试验设计需解决生物标志物",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜主要终点为 6 个月无进",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜42 例回顾性队列显示，",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "fig1",
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "boundary",
+     "title": "边界｜回顾性队列的 42 例样",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "conclusion",
+     "title": "结论｜拟开展 II 期随机、双",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-base",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-base/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-base/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-base/render/png"
+   },
+   "ok": true
+  }
+ ],
+ "no_pic": {
+  "case_id": "review-5min",
+  "no_pic": true,
+  "long_title": false,
+  "page_count": 5,
+  "asset_count_requested": 1,
+  "picture_pages": [],
+  "picture_status": "picture_not_available",
+  "table_pages": [],
+  "rendered_asset_pages": [],
+  "native_table_count": 0,
+  "native_chart": 0,
+  "rendered_asset_count": 0,
+  "chart_sources": [],
+  "asset_not_supplied": [
+   {
+    "page": 3,
+    "asset_id": "fig1",
+    "kind": "image",
+    "status": "asset_not_supplied",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 5,
+     "deck_pages": 5
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "not_applicable": true,
+     "reason": "picture_not_available; deck has no picture placeholder",
+     "pptx_pictures": 0,
+     "pdf_images": 0
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 5,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "fbea814da89f8e5e3d72005c3af1ce65ada33a1b0e3957914713b8a18c98bcaa"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "10 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 5 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'tbl']), (2, ['chart', 'tbl']), (3, ['chart', 'tbl']), (4, ['chart', 'tbl']), (5, ['chart', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 5 页 / deck 5 页；非空 5"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 0；PDF 图像对象 0；期望资产 0"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 5 页 / deck 5 页"
+   }
+  ],
+  "notes_pages": 5,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": "fig1",
+    "kind": "image",
+    "status": "asset_not_supplied",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜试验设计需解决生物标志物",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "方法｜主要终点为 6 个月无进",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "result",
+    "title": "关键结果｜42 例回顾性队列显示，",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig1",
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "boundary",
+    "title": "边界｜回顾性队列的 42 例样",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:14",
+    "evidence_refs": [
+     "S14"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "conclusion",
+    "title": "结论｜拟开展 II 期随机、双",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-no-pic",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-no-pic/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-no-pic/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/review-5min-no-pic/render/png"
+  },
+  "ok": true
+ },
+ "long_title": {
+  "case_id": "defense-12min",
+  "no_pic": false,
+  "long_title": true,
+  "page_count": 9,
+  "asset_count_requested": 1,
+  "picture_pages": [
+   4
+  ],
+  "picture_status": "used",
+  "table_pages": [],
+  "rendered_asset_pages": [],
+  "native_table_count": 0,
+  "native_chart": 0,
+  "rendered_asset_count": 0,
+  "chart_sources": [],
+  "asset_not_supplied": [],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 24,
+     "lines": 3,
+     "capacity": 3,
+     "degraded": true,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 6,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 7,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 8,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 9,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 4,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 9,
+     "deck_pages": 9
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 1,
+     "pdf_images": 2,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 9,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "c22c47fa68a884e32e2993f2b3628a0a009e25febaf19d76dad68772903fda4e"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "18 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 9 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl']), (7, ['chart', 'pic', 'tbl']), (8, ['chart', 'pic', 'tbl']), (9, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 9 页 / deck 9 页；非空 9"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 1；PDF 图像对象 2；期望资产 1"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 9 页 / deck 9 页"
+   }
+  ],
+  "notes_pages": 9,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": "fig1",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 6,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 7,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 8,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 9,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜GPR81 是乳酸受体，",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "这是一个非常长的学术汇报标题用来验证模板字号阶梯是否会自动降级并且不会越出版心边界同时还要保留完整的论文主线和证据定位不能为了塞进标题而丢掉关键限定词与数字",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:10",
+    "evidence_refs": [
+     "S10"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "method",
+    "title": "方法｜构建 B16-OVA 和",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:10",
+    "evidence_refs": [
+     "S10"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "result",
+    "title": "关键结果｜高表达组中位无进展生存期",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig1",
+    "asset_kind": "image",
+    "source_locator": "line:14",
+    "evidence_refs": [
+     "S14",
+     "F1"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "result",
+    "title": "关键结果｜多因素分析校正分期后，G",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:14",
+    "evidence_refs": [
+     "S14",
+     "F1"
+    ]
+   },
+   {
+    "page": 6,
+    "role": "result",
+    "title": "关键结果｜高表达组客观缓解率为 2",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:14",
+    "evidence_refs": [
+     "S14",
+     "F1"
+    ]
+   },
+   {
+    "page": 7,
+    "role": "result",
+    "title": "关键结果｜在 B16-OVA 模型",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:16",
+    "evidence_refs": [
+     "S16",
+     "F1"
+    ]
+   },
+   {
+    "page": 8,
+    "role": "boundary",
+    "title": "边界｜临床样本为单中心、回顾性",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:22",
+    "evidence_refs": [
+     "S22"
+    ]
+   },
+   {
+    "page": 9,
+    "role": "conclusion",
+    "title": "结论｜该工作为 TAM 代谢干",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-long",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-long/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-long/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/defense-12min-long/render/png"
+  },
+  "title_degraded": true,
+  "ok": true
+ },
+ "adapted": {
+  "summary": {
+   "pages": 6,
+   "notes": 6,
+   "assets": 2,
+   "dropped": []
+  },
+  "meta": {
+   "picture_pages": [
+    3,
+    4
+   ],
+   "old_pages": 6,
+   "old_assets": 2,
+   "old_notes": 6,
+   "dropped_content": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 2,
+     "pdf_images": 4,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "e7afe68b2c14de634ed6bb2164301d4d45db4d3d263e6f6ebbca5b5cdeb46455"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "12 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 6 页 / deck 6 页；非空 6"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 2；PDF 图像对象 4；期望资产 2"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 6 页 / deck 6 页"
+   }
+  ],
+  "ok": true
+ },
+ "official_style": {
+  "case_id": "lab-7min",
+  "no_pic": false,
+  "long_title": false,
+  "page_count": 6,
+  "asset_count_requested": 2,
+  "picture_pages": [
+   3,
+   4
+  ],
+  "picture_status": "used",
+  "table_pages": [],
+  "rendered_asset_pages": [],
+  "native_table_count": 0,
+  "native_chart": 0,
+  "rendered_asset_count": 0,
+  "chart_sources": [],
+  "asset_not_supplied": [],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   },
+   {
+    "page": 6,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    },
+    {
+     "page": 4,
+     "asset_id": "fig2",
+     "source_locator": "line:11",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 2,
+     "pdf_images": 4,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "bb77ce11bb888df70d599472def328455b32b5663b116c289047b56160465427"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "12 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 6 页 / deck 6 页；非空 6"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 2；PDF 图像对象 4；期望资产 2"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 6 页 / deck 6 页"
+   }
+  ],
+  "notes_pages": 6,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": "fig1",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": "fig2",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 6,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜IL-6 在肿瘤微环境中",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "方法｜终点取肿瘤和脾脏，流式检",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "result",
+    "title": "关键结果｜流式结果显示，阻断组肿瘤",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": "fig1",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "result",
+    "title": "关键结果｜终点肿瘤重量在阻断组降低",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": "fig2",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "boundary",
+    "title": "边界｜单中心、单一肿瘤模型，结",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:17",
+    "evidence_refs": [
+     "S17"
+    ]
+   },
+   {
+    "page": 6,
+    "role": "conclusion",
+    "title": "结论｜该结果支持进一步评估 I",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Title and Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-official",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-official/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-official/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-official/render/png"
+  },
+  "layout_name": "Title and Content",
+  "body_placeholder": true,
+  "no_subtitle_on_content": true,
+  "naive_layout": "ppt/slideLayouts/slideLayout1.xml",
+  "negative_control_differs": true,
+  "ok": true
+ },
+ "multi_master": {
+  "case_id": "lab-7min",
+  "no_pic": false,
+  "long_title": false,
+  "page_count": 6,
+  "asset_count_requested": 2,
+  "picture_pages": [
+   3,
+   4
+  ],
+  "picture_status": "used",
+  "table_pages": [],
+  "rendered_asset_pages": [],
+  "native_table_count": 0,
+  "native_chart": 0,
+  "rendered_asset_count": 0,
+  "chart_sources": [],
+  "asset_not_supplied": [],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 6,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    },
+    {
+     "page": 4,
+     "asset_id": "fig2",
+     "source_locator": "line:11",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 2,
+     "pdf_images": 4,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "bb77ce11bb888df70d599472def328455b32b5663b116c289047b56160465427"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "12 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 6 页 / deck 6 页；非空 6"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 2；PDF 图像对象 4；期望资产 2"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 6 页 / deck 6 页"
+   }
+  ],
+  "notes_pages": 6,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": "fig1",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": "fig2",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 6,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜IL-6 在肿瘤微环境中",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "方法｜终点取肿瘤和脾脏，流式检",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "result",
+    "title": "关键结果｜流式结果显示，阻断组肿瘤",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig1",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "result",
+    "title": "关键结果｜终点肿瘤重量在阻断组降低",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig2",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "boundary",
+    "title": "边界｜单中心、单一肿瘤模型，结",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:17",
+    "evidence_refs": [
+     "S17"
+    ]
+   },
+   {
+    "page": 6,
+    "role": "conclusion",
+    "title": "结论｜该结果支持进一步评估 I",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-multi",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-multi/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-multi/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-multi/render/png"
+  },
+  "masters": 2,
+  "layouts": 3,
+  "layout_master": [
+   [
+    "Title Slide",
+    1
+   ],
+   [
+    "Content",
+    1
+   ],
+   [
+    "Content",
+    2
+   ]
+  ],
+  "chosen_layout": "ppt/slideLayouts/slideLayout2.xml",
+  "chosen_master": 1,
+  "negative_control_part": "ppt/slideLayouts/slideLayout3.xml",
+  "negative_control_differs": true,
+  "body_placeholder": true,
+  "ok": true
+ },
+ "table": {
+  "case_id": "lab-7min",
+  "no_pic": false,
+  "long_title": false,
+  "page_count": 6,
+  "asset_count_requested": 2,
+  "picture_pages": [
+   4
+  ],
+  "picture_status": "used",
+  "table_pages": [
+   3
+  ],
+  "rendered_asset_pages": [],
+  "native_table_count": 1,
+  "native_chart": 0,
+  "rendered_asset_count": 0,
+  "chart_sources": [],
+  "asset_not_supplied": [],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 6,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    },
+    {
+     "page": 4,
+     "asset_id": "fig2",
+     "source_locator": "line:11",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      },
+      {
+       "name": "/CAAAAA+NotoSansCJKsc-Bold",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 1,
+     "pdf_images": 2,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "0e3c5d4572d5f7f2da021d32b9b401aea43478c322cbefcaf74320aeb8f7f1d6"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "13 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=1；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 6 页 / deck 6 页；非空 6"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 1；PDF 图像对象 2；期望资产 1"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 6 页 / deck 6 页"
+   }
+  ],
+  "notes_pages": 6,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": "table1",
+    "kind": "table",
+    "status": "used_native_table",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "tbl",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": "fig2",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 6,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜IL-6 在肿瘤微环境中",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "方法｜终点取肿瘤和脾脏，流式检",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "result",
+    "title": "关键结果｜流式结果显示，阻断组肿瘤",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "table1",
+    "asset_kind": "table",
+    "source_locator": "table:fig1",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "result",
+    "title": "关键结果｜终点肿瘤重量在阻断组降低",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig2",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "boundary",
+    "title": "边界｜单中心、单一肿瘤模型，结",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:17",
+    "evidence_refs": [
+     "S17"
+    ]
+   },
+   {
+    "page": 6,
+    "role": "conclusion",
+    "title": "结论｜该结果支持进一步评估 I",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-table",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-table/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-table/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-table/render/png"
+  },
+  "tbl_xml_count": 1,
+  "pdf_cells": {
+   "CD11b+Gr-1+": true,
+   "28.4%": true,
+   "17.1%": true,
+   "0.008": true
+  },
+  "ok": true
+ },
+ "chart": {
+  "case_id": "lab-7min",
+  "no_pic": false,
+  "long_title": false,
+  "page_count": 6,
+  "asset_count_requested": 2,
+  "picture_pages": [
+   4
+  ],
+  "picture_status": "used",
+  "table_pages": [],
+  "rendered_asset_pages": [
+   3
+  ],
+  "native_table_count": 0,
+  "native_chart": 0,
+  "rendered_asset_count": 1,
+  "chart_sources": [
+   {
+    "page": 3,
+    "source": "page.chart"
+   }
+  ],
+  "asset_not_supplied": [],
+  "fit": [
+   {
+    "page": 1,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 2,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 3,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 4,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 5,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   },
+   {
+    "page": 6,
+    "title": {
+     "font_pt": 32.0,
+     "lines": 1,
+     "capacity": 2,
+     "degraded": false,
+     "overflow": false
+    },
+    "body": {
+     "font_pt": 20.0,
+     "lines": 2,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content"
+   }
+  ],
+  "bindings": {
+   "bindings": [
+    {
+     "page": 3,
+     "asset_id": "fig1",
+     "source_locator": "line:10",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    },
+    {
+     "page": 4,
+     "asset_id": "fig2",
+     "source_locator": "line:11",
+     "kind": "image",
+     "exists": true,
+     "columns": [],
+     "row_count": null
+    }
+   ],
+   "unassigned": []
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 2,
+     "pdf_images": 4,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "bc266c135f419af1a15764409100e0435256eaac5467d1545230519c07dc6d67"
+  },
+  "template_checks": [
+   {
+    "id": "inheritance_chain",
+    "status": "pass",
+    "detail": "12 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+   },
+   {
+    "id": "theme_colors",
+    "status": "pass",
+    "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+   },
+   {
+    "id": "master_intact",
+    "status": "pass",
+    "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+   },
+   {
+    "id": "layout_refs",
+    "status": "pass",
+    "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+   },
+   {
+    "id": "placeholder_types",
+    "status": "pass",
+    "detail": "必填 title/body 缺失 无；可选类型缺失（asset_not_supplied）[(1, ['chart', 'pic', 'tbl']), (2, ['chart', 'pic', 'tbl']), (3, ['chart', 'pic', 'tbl']), (4, ['chart', 'pic', 'tbl']), (5, ['chart', 'pic', 'tbl']), (6, ['chart', 'pic', 'tbl'])]；native_table=0；native_chart=0"
+   },
+   {
+    "id": "placeholder_geometry",
+    "status": "pass",
+    "detail": "x/y/cx 偏差 无；cy 偏差记录 无（允许）"
+   },
+   {
+    "id": "book_consistency",
+    "status": "pass",
+    "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+   },
+   {
+    "id": "notes_present",
+    "status": "pass",
+    "detail": "notes 6 页 / deck 6 页；非空 6"
+   },
+   {
+    "id": "text_fit",
+    "status": "pass",
+    "detail": "PDF 文字边界越界页 无"
+   },
+   {
+    "id": "title_body_overlap",
+    "status": "pass",
+    "detail": "PDF bbox 交叠 无"
+   },
+   {
+    "id": "image_objects",
+    "status": "pass",
+    "detail": "PPTX p:pic 2；PDF 图像对象 4；期望资产 2"
+   },
+   {
+    "id": "pdf_pages",
+    "status": "pass",
+    "detail": "PDF 6 页 / deck 6 页"
+   }
+  ],
+  "notes_pages": 6,
+  "assets": [
+   {
+    "page": 1,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 2,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 3,
+    "asset_id": "fig1",
+    "kind": "chart",
+    "status": "rendered_asset",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": "page.chart",
+    "layout_warn": ""
+   },
+   {
+    "page": 4,
+    "asset_id": "fig2",
+    "kind": "image",
+    "status": "used",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": "pic",
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 5,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   },
+   {
+    "page": 6,
+    "asset_id": null,
+    "kind": "image",
+    "status": "none",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "placeholder": null,
+    "chart_source": null,
+    "layout_warn": ""
+   }
+  ],
+  "page_map": [
+   {
+    "page": 1,
+    "role": "question",
+    "title": "问题｜IL-6 在肿瘤微环境中",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   },
+   {
+    "page": 2,
+    "role": "method",
+    "title": "方法｜终点取肿瘤和脾脏，流式检",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:7",
+    "evidence_refs": [
+     "S7"
+    ]
+   },
+   {
+    "page": 3,
+    "role": "result",
+    "title": "关键结果｜流式结果显示，阻断组肿瘤",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig1",
+    "asset_kind": "chart",
+    "source_locator": "line:21",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 4,
+    "role": "result",
+    "title": "关键结果｜终点肿瘤重量在阻断组降低",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": "fig2",
+    "asset_kind": "image",
+    "source_locator": "line:11",
+    "evidence_refs": [
+     "S11",
+     "F1"
+    ]
+   },
+   {
+    "page": 5,
+    "role": "boundary",
+    "title": "边界｜单中心、单一肿瘤模型，结",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:17",
+    "evidence_refs": [
+     "S17"
+    ]
+   },
+   {
+    "page": 6,
+    "role": "conclusion",
+    "title": "结论｜该结果支持进一步评估 I",
+    "layout": "ppt/slideLayouts/slideLayout2.xml",
+    "layout_name": "Content",
+    "asset_id": null,
+    "asset_kind": "image",
+    "source_locator": "line:4",
+    "evidence_refs": [
+     "S4"
+    ]
+   }
+  ],
+  "artifacts": {
+   "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-chart",
+   "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-chart/deck.pptx",
+   "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-chart/render/deck.pdf",
+   "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v2-runtime/lab-7min-chart/render/png"
+  },
+  "chart_xml_count": 0,
+  "pic_count": 2,
+  "ok": true
+ },
+ "ok": true
+}
