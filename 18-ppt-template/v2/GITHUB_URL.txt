@@ -1,2 +1,2 @@
-https://github.com/wuyouyutian/competition-ai-challenge/tree/main/18-pptx-template/v2
+https://github.com/wuyouyutian/competition-ai-challenge/tree/main/18-ppt-template/v2
 SKILL.md
