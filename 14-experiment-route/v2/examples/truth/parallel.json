@@ -1,0 +1,50 @@
+{
+ "steps": [
+  {
+   "id": "S1",
+   "order": 1,
+   "number": "①",
+   "kind": "parallel",
+   "text_contains": "同时开启"
+  },
+  {
+   "id": "S2",
+   "order": 2,
+   "number": "②",
+   "kind": "parallel",
+   "text_contains": "分别进入"
+  },
+  {
+   "id": "S3",
+   "order": 3,
+   "number": "③",
+   "kind": "normal",
+   "text_contains": "汇合"
+  },
+  {
+   "id": "S4",
+   "order": 4,
+   "number": "④",
+   "kind": "normal",
+   "text_contains": "分层"
+  }
+ ],
+ "edges": [
+  [
+   "S1",
+   "S3",
+   "parallel"
+  ],
+  [
+   "S2",
+   "S3",
+   "parallel"
+  ],
+  [
+   "S3",
+   "S4",
+   "next"
+  ]
+ ],
+ "missing_fields": []
+}
