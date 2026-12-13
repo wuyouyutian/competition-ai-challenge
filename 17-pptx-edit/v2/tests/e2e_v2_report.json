@@ -1,0 +1,1461 @@
+{
+ "schema": "pptx-v2-e2e/v1",
+ "cases": [
+  {
+   "case_id": "lab-7min",
+   "audience": "lab",
+   "notes_slides": 6,
+   "constraints": {
+    "minutes": 7,
+    "slide_limit": 6,
+    "qna_minutes": 1,
+    "language": "zh"
+   },
+   "page_count": 6,
+   "budget_seconds": 330,
+   "planned_seconds": 330,
+   "pages": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜IL-6 在肿瘤微环境中",
+     "claim": "IL-6 在肿瘤微环境中促进髓系抑制细胞聚集。",
+     "locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ],
+     "seconds": 49
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜终点取肿瘤和脾脏，流式检",
+     "claim": "终点取肿瘤和脾脏，流式检测 CD11b+Gr-1+ 细胞和 CD8+ T 细胞比例。",
+     "locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ],
+     "seconds": 59
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜流式结果显示，阻断组肿瘤",
+     "claim": "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+     "locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ],
+     "seconds": 68
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜终点肿瘤重量在阻断组降低",
+     "claim": "终点肿瘤重量在阻断组降低约 32%，p=0.021。",
+     "locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ],
+     "seconds": 68
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "title": "边界｜单中心、单一肿瘤模型，结",
+     "claim": "单中心、单一肿瘤模型，结果不能直接外推到其他瘤种。",
+     "locator": "line:17",
+     "evidence_refs": [
+      "S17"
+     ],
+     "seconds": 44
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "title": "结论｜该结果支持进一步评估 I",
+     "claim": "该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照。",
+     "locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ],
+     "seconds": 42
+    }
+   ],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 6,
+      "deck_pages": 6
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 6,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "4924dba53afe4bbbf93ff7e0f912d05787fca933b8535ff4f27d1864a2b61de8"
+   },
+   "template_chain": {
+    "status": "PASS",
+    "conflicts": [],
+    "slides": [
+     {
+      "slide": 1,
+      "layout": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 2,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 3,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": true
+     },
+     {
+      "slide": 4,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 5,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 6,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     }
+    ],
+    "slide_count": 6
+   },
+   "determinism": {
+    "deck_bytes": true,
+    "pdf_bytes": true,
+    "png_bytes": true,
+    "all": true,
+    "deck_sha": "b14f789084286f3fc6a26706d830369330dd1b370be511b075dcbb09577f6004",
+    "pdf_sha": "4924dba53afe4bbbf93ff7e0f912d05787fca933b8535ff4f27d1864a2b61de8",
+    "png_sha": {
+     "page-1.png": "f67fde1e8b4ff105cd115aa74c8e99e638392a47a289a57787be755935920967",
+     "page-2.png": "34c946a36d1bb50e45e9506eca8cc0a614deb58688a4b292e1e3cc5bd481e7df",
+     "page-3.png": "483cd2db8755220eb1bfe8f2dd3c9058f32cb6d4f2233aee175fac3b4df0a14f",
+     "page-4.png": "4fff4948ef31c0e083f75aa4ba4018e5f429e7bcb52e164435a193a616c9cbc9",
+     "page-5.png": "bf166cd9d9b430046abfb49007a69632c65a32244ebf3db721e401fe884c7544",
+     "page-6.png": "9f339c71c5cd64f704b55c87f9ffaa10d99e9747fe08b59a76ccb91cfdef37ff"
+    }
+   },
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/lab-7min",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/lab-7min/deck_a.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/lab-7min/render_a/deck_a.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/lab-7min/render_a/png"
+   },
+   "ok": true
+  },
+  {
+   "case_id": "defense-12min",
+   "audience": "defense",
+   "notes_slides": 9,
+   "constraints": {
+    "minutes": 12,
+    "slide_limit": 9,
+    "qna_minutes": 3,
+    "language": "zh"
+   },
+   "page_count": 9,
+   "budget_seconds": 510,
+   "planned_seconds": 510,
+   "pages": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜GPR81 是乳酸受体，",
+     "claim": "GPR81 是乳酸受体，在多种免疫细胞中表达，但其在 TAM 中的作用尚未被系统研究。",
+     "locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ],
+     "seconds": 47
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜收集 42 例接受抗 P",
+     "claim": "收集 42 例接受抗 PD-1 治疗的黑色素瘤患者治疗前样本，记录疗效与随访。",
+     "locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ],
+     "seconds": 57
+    },
+    {
+     "page": 3,
+     "role": "method",
+     "title": "方法｜构建 B16-OVA 和",
+     "claim": "构建 B16-OVA 和 MC38 皮下瘤模型，使用 GPR81 敲除小鼠与野生型对照。",
+     "locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ],
+     "seconds": 57
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜高表达组中位无进展生存期",
+     "claim": "高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008。",
+     "locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ],
+     "seconds": 66
+    },
+    {
+     "page": 5,
+     "role": "result",
+     "title": "关键结果｜多因素分析校正分期后，G",
+     "claim": "多因素分析校正分期后，GPR81 高表达仍与不良预后相关，HR=1.9（95% CI 1.05–3.4）。",
+     "locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ],
+     "seconds": 66
+    },
+    {
+     "page": 6,
+     "role": "result",
+     "title": "关键结果｜高表达组客观缓解率为 2",
+     "claim": "高表达组客观缓解率为 22.2%，低表达组为 45.8%，p=0.041。",
+     "locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ],
+     "seconds": 66
+    },
+    {
+     "page": 7,
+     "role": "result",
+     "title": "关键结果｜在 B16-OVA 模型",
+     "claim": "在 B16-OVA 模型中，GPR81 敲除小鼠肿瘤生长慢于野生型，第 18 天体积分别为 310±70 mm³ 和 560±110 mm³，p=0.003。",
+     "locator": "line:16",
+     "evidence_refs": [
+      "S16",
+      "F1"
+     ],
+     "seconds": 66
+    },
+    {
+     "page": 8,
+     "role": "boundary",
+     "title": "边界｜临床样本为单中心、回顾性",
+     "claim": "临床样本为单中心、回顾性队列，42 例，可能存在选择偏倚。",
+     "locator": "line:22",
+     "evidence_refs": [
+      "S22"
+     ],
+     "seconds": 42
+    },
+    {
+     "page": 9,
+     "role": "conclusion",
+     "title": "结论｜该工作为 TAM 代谢干",
+     "claim": "该工作为 TAM 代谢干预提供了新靶点，但临床样本量有限，机制证据主要来自体外。",
+     "locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ],
+     "seconds": 43
+    }
+   ],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 9,
+      "deck_pages": 9
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 9,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "f11bd2684299318594b8829c9669e61520219e8fe5087823faf810974bc7a8a1"
+   },
+   "template_chain": {
+    "status": "PASS",
+    "conflicts": [],
+    "slides": [
+     {
+      "slide": 1,
+      "layout": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 2,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 3,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 4,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": true
+     },
+     {
+      "slide": 5,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 6,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 7,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 8,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 9,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     }
+    ],
+    "slide_count": 9
+   },
+   "determinism": {
+    "deck_bytes": true,
+    "pdf_bytes": true,
+    "png_bytes": true,
+    "all": true,
+    "deck_sha": "be8f4baf3383c695b11de444c045e490e2b68243eb45da8ddbadb63a765d5132",
+    "pdf_sha": "f11bd2684299318594b8829c9669e61520219e8fe5087823faf810974bc7a8a1",
+    "png_sha": {
+     "page-1.png": "943478f86ed3bfefaf73b6f1cb7996c90e4e658bac8df7b44fc3378e39fd066f",
+     "page-2.png": "05419dc2c6c5b53d2353c6bc5098058ca268f222f1f208c900640c844c0897cb",
+     "page-3.png": "67991ad1f95d8032319d8efe3ad010d4b1bece97a695e9abd9455a0ae43c351b",
+     "page-4.png": "544253bbd63168c38d7d1368844cff102cf721ebbab093e1b471d57ca6f36213",
+     "page-5.png": "52bfee50f5572827adefb8a23400ccff4b68ed6e48694ba0bef5c1c52646bf84",
+     "page-6.png": "5dc9d651e791d7345b00b334b56cd7d65658bcfc52da4cc744d0fb3d23b9a026",
+     "page-7.png": "a8d6842683349f5b532c519ebc0049d8b5c112c2ceaf4c8597937bb6a27802e1",
+     "page-8.png": "d19b50676c61c9220c1ed35fe90377693e1a5efd30c58e6e627933ebd3a1cd04",
+     "page-9.png": "463a1a76fa01faad257eba91c1c4dac851d6e6e447afd88e8c1fffa58f3f5cfa"
+    }
+   },
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/defense-12min",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/defense-12min/deck_a.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/defense-12min/render_a/deck_a.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/defense-12min/render_a/png"
+   },
+   "ok": true
+  },
+  {
+   "case_id": "review-5min",
+   "audience": "review",
+   "notes_slides": 5,
+   "constraints": {
+    "minutes": 5,
+    "slide_limit": 5,
+    "qna_minutes": 1,
+    "language": "zh"
+   },
+   "page_count": 5,
+   "budget_seconds": 210,
+   "planned_seconds": 210,
+   "pages": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜试验设计需解决生物标志物",
+     "claim": "试验设计需解决生物标志物切点、联合用药安全性和入组速度三个问题。",
+     "locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ],
+     "seconds": 39
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜主要终点为 6 个月无进",
+     "claim": "主要终点为 6 个月无进展生存率，假设对照组 45%，试验组 65%，α=0.05，把握度 80%，计算样本量约 120 例。",
+     "locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ],
+     "seconds": 47
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜42 例回顾性队列显示，",
+     "claim": "42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041。",
+     "locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ],
+     "seconds": 55
+    },
+    {
+     "page": 4,
+     "role": "boundary",
+     "title": "边界｜回顾性队列的 42 例样",
+     "claim": "回顾性队列的 42 例样本不能支持因果结论，GPR81 切点未外部验证。",
+     "locator": "line:14",
+     "evidence_refs": [
+      "S14"
+     ],
+     "seconds": 35
+    },
+    {
+     "page": 5,
+     "role": "conclusion",
+     "title": "结论｜拟开展 II 期随机、双",
+     "claim": "拟开展 II 期随机、双盲、安慰剂对照试验，评估 GPR81 拮抗剂联合抗 PD-1 在黑色素瘤中的疗效。",
+     "locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ],
+     "seconds": 34
+    }
+   ],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 5,
+      "deck_pages": 5
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 5,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "a610d745858cfa079c95abca4eeb0cc896f45dec49ef365c9601364963c45bb7"
+   },
+   "template_chain": {
+    "status": "PASS",
+    "conflicts": [],
+    "slides": [
+     {
+      "slide": 1,
+      "layout": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 2,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 3,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": true
+     },
+     {
+      "slide": 4,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 5,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     }
+    ],
+    "slide_count": 5
+   },
+   "determinism": {
+    "deck_bytes": true,
+    "pdf_bytes": true,
+    "png_bytes": true,
+    "all": true,
+    "deck_sha": "b9b04dccbdf3b22862997b92f8824465d7c4165ebfe0cecbf6a01bcd4041b8f3",
+    "pdf_sha": "a610d745858cfa079c95abca4eeb0cc896f45dec49ef365c9601364963c45bb7",
+    "png_sha": {
+     "page-1.png": "48060d1310e4f9058b807b483c9e7da1db5d79b21a126bd8cf95d054f9550182",
+     "page-2.png": "05ad9ecd5acb1d98322070148d7d13772b988feb37e0aef6da070f1684632429",
+     "page-3.png": "b45958d84791ebfe099b6cf26c9d8e06efd6eb1cc34e12b4792565d8cc7a7d23",
+     "page-4.png": "feeefcadf72d695a46de541125280c231b2dd8f70e3f88d37567829b784455cb",
+     "page-5.png": "841f7b6d7a972fa1268851ef21179d181ae4be704298544a791d02c74b5ff5dd"
+    }
+   },
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/review-5min",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/review-5min/deck_a.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/review-5min/render_a/deck_a.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v2-runtime/review-5min/render_a/png"
+   },
+   "ok": true
+  }
+ ],
+ "template_conflict": {
+  "status": "PASS",
+  "output": "PASS template_conflict: Content layout missing title/body placeholder"
+ },
+ "picture_optional": {
+  "status": "PASS",
+  "output": "{\"status\": \"PASS\", \"positive\": {\"picture_status\": \"used\", \"picture_page\": 3, \"six\": \"PASS\", \"image_crop\": \"PASS\"}, \"negative\": {\"picture_status\": \"picture_not_available\", \"picture_page\": null, \"six\": \"PASS\", \"image_crop\": {\"status\": \"PASS\", \"not_applicable\": true, \"reason\": \"picture_not_available; deck has no picture placeholder\", \"pptx_pictures\": 0, \"pdf_images\": 0}}}"
+ },
+ "version_layer": {
+  "status": "PASS",
+  "output": "{\"status\": \"PASS\", \"checks\": [{\"step\": \"compress_page3\", \"ok\": true}, {\"step\": \"split_page2\", \"ok\": true}, {\"step\": \"rollback_v2\", \"ok\": true}, {\"step\": \"master_intact\", \"ok\": true}, {\"step\": \"delivery_unique\", \"ok\": true}, {\"step\": \"declared_only\", \"ok\": true}, {\"step\": \"master_intact\", \"ok\": true}, {\"step\": \"declared_only\", \"ok\": true}, {\"step\": \"master_intact\", \"ok\": true}]}"
+ },
+ "ok": true
+}

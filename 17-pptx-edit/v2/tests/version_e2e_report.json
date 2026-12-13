@@ -1,0 +1,181 @@
+{
+ "status": "PASS",
+ "workdir": "/tmp/v2-version-exdsw1nk",
+ "versions": [
+  1,
+  2,
+  3
+ ],
+ "checks": [
+  {
+   "step": "compress_page3",
+   "changed_pages": [
+    3
+   ],
+   "undeclared": [],
+   "master_changed": [],
+   "ok": true
+  },
+  {
+   "step": "split_page2",
+   "changed_pages": [
+    2
+   ],
+   "undeclared": [],
+   "master_changed": [],
+   "ok": true
+  },
+  {
+   "step": "rollback_v2",
+   "ok": true,
+   "sha": "46749724b1eb1c33",
+   "expected": "46749724b1eb1c33",
+   "detail": "v2 期望 sha 46749724b1eb1c33…，实际 46749724b1eb1c33…"
+  },
+  {
+   "step": "master_intact",
+   "ok": true,
+   "parts": [
+    "ppt/slideLayouts/slideLayout1.xml",
+    "ppt/slideLayouts/slideLayout2.xml",
+    "ppt/slideMasters/slideMaster1.xml",
+    "ppt/theme/theme1.xml"
+   ],
+   "before": {
+    "ppt/slideLayouts/slideLayout1.xml": "66331343fb",
+    "ppt/slideLayouts/slideLayout2.xml": "163b55df4a",
+    "ppt/slideMasters/slideMaster1.xml": "4bab33ba21",
+    "ppt/theme/theme1.xml": "d4053d6cc1"
+   },
+   "after": {
+    "ppt/slideLayouts/slideLayout1.xml": "66331343fb",
+    "ppt/slideLayouts/slideLayout2.xml": "163b55df4a",
+    "ppt/slideMasters/slideMaster1.xml": "4bab33ba21",
+    "ppt/theme/theme1.xml": "d4053d6cc1"
+   }
+  },
+  {
+   "step": "delivery_unique",
+   "ok": true,
+   "detail": "manifest.delivery=2；标记为交付版的版本 [2]"
+  },
+  {
+   "step": "declared_only",
+   "ok": true,
+   "detail": "变更页 [3]；声明页 [3]；未声明变更 无"
+  },
+  {
+   "step": "master_intact",
+   "ok": true,
+   "detail": "母版/版式/主题 sha 对比：ppt/slideLayouts/slideLayout1.xml: 66331343fb→66331343fb；ppt/slideLayouts/slideLayout2.xml: 163b55df4a→163b55df4a；ppt/slideMasters/slideMaster1.xml: 4bab33ba21→4bab33ba21"
+  },
+  {
+   "step": "declared_only",
+   "ok": true,
+   "detail": "变更页 [2]；声明页 [2]；未声明变更 无"
+  },
+  {
+   "step": "master_intact",
+   "ok": true,
+   "detail": "母版/版式/主题 sha 对比：ppt/slideLayouts/slideLayout1.xml: 66331343fb→66331343fb；ppt/slideLayouts/slideLayout2.xml: 163b55df4a→163b55df4a；ppt/slideMasters/slideMaster1.xml: 4bab33ba21→4bab33ba21"
+  }
+ ],
+ "manifest": {
+  "delivery": 2,
+  "latest": 2,
+  "versions": [
+   {
+    "declared_pages": [],
+    "intent": "建立基线",
+    "is_delivery": false,
+    "masters": {
+     "ppt/slideLayouts/slideLayout1.xml": "66331343fb4c782905672d6942b9248e3b32d00302771bf113b4302b3ff12b6a",
+     "ppt/slideLayouts/slideLayout2.xml": "163b55df4ab40f87a4a24bb1861e6ce29e3b2294a465d15822669caee166684b",
+     "ppt/slideMasters/slideMaster1.xml": "4bab33ba21146b74cf08d4c0db582ccf330b7a22a263fdd8ed76789e7f22247f",
+     "ppt/theme/theme1.xml": "d4053d6cc13fd8711400c6ccbf0c78d5bfded9d624a0d3c909428c0451650a54"
+    },
+    "operation": "初始 deck",
+    "sha": "b14f789084286f3fc6a26706d830369330dd1b370be511b075dcbb09577f6004",
+    "slides": {
+     "ppt/slides/slide1.xml": "fb01dc27e9581b898058eda0057b08a734f66cdeecc52da890a260b9509d97c8",
+     "ppt/slides/slide2.xml": "17976a05a9d4b0dd87b145c725cf2aa7ccc6cca7c7325063257b8d1f6bf40113",
+     "ppt/slides/slide3.xml": "680de53d9ba368e08972621ef8630c8dae73f3ba033e8ea7be87ea4add6c1e08",
+     "ppt/slides/slide4.xml": "f2d4c2635165d2a7d292a11d23ceeeac30fb92b02e2d89a9dc4b35b647edb516",
+     "ppt/slides/slide5.xml": "d85ab8793e8d3a678568658be5e88d63f01625844a8a536e214433ca2fd53e32",
+     "ppt/slides/slide6.xml": "fa0a2bc345aadad3ec4eb8c2bce657eb5b9ddb03f07e17254e3ceabb4e8acc7d"
+    },
+    "version": 1
+   },
+   {
+    "declared_pages": [
+     3
+    ],
+    "intent": "控制信息密度",
+    "is_delivery": true,
+    "masters": {
+     "ppt/slideLayouts/slideLayout1.xml": "66331343fb4c782905672d6942b9248e3b32d00302771bf113b4302b3ff12b6a",
+     "ppt/slideLayouts/slideLayout2.xml": "163b55df4ab40f87a4a24bb1861e6ce29e3b2294a465d15822669caee166684b",
+     "ppt/slideMasters/slideMaster1.xml": "4bab33ba21146b74cf08d4c0db582ccf330b7a22a263fdd8ed76789e7f22247f",
+     "ppt/theme/theme1.xml": "d4053d6cc13fd8711400c6ccbf0c78d5bfded9d624a0d3c909428c0451650a54"
+    },
+    "operation": "压缩要点",
+    "sha": "46749724b1eb1c33a8be97f899ff400412f4c51e4c249b87f80a4a7923531659",
+    "slides": {
+     "ppt/slides/slide1.xml": "fb01dc27e9581b898058eda0057b08a734f66cdeecc52da890a260b9509d97c8",
+     "ppt/slides/slide2.xml": "17976a05a9d4b0dd87b145c725cf2aa7ccc6cca7c7325063257b8d1f6bf40113",
+     "ppt/slides/slide3.xml": "11c09c3f583965376a58e69da0a6eb28762e6c34c01813c478f3779d262520f9",
+     "ppt/slides/slide4.xml": "f2d4c2635165d2a7d292a11d23ceeeac30fb92b02e2d89a9dc4b35b647edb516",
+     "ppt/slides/slide5.xml": "d85ab8793e8d3a678568658be5e88d63f01625844a8a536e214433ca2fd53e32",
+     "ppt/slides/slide6.xml": "fa0a2bc345aadad3ec4eb8c2bce657eb5b9ddb03f07e17254e3ceabb4e8acc7d"
+    },
+    "version": 2
+   },
+   {
+    "declared_pages": [
+     2
+    ],
+    "intent": "方法页压到 2 条",
+    "is_delivery": false,
+    "masters": {
+     "ppt/slideLayouts/slideLayout1.xml": "66331343fb4c782905672d6942b9248e3b32d00302771bf113b4302b3ff12b6a",
+     "ppt/slideLayouts/slideLayout2.xml": "163b55df4ab40f87a4a24bb1861e6ce29e3b2294a465d15822669caee166684b",
+     "ppt/slideMasters/slideMaster1.xml": "4bab33ba21146b74cf08d4c0db582ccf330b7a22a263fdd8ed76789e7f22247f",
+     "ppt/theme/theme1.xml": "d4053d6cc13fd8711400c6ccbf0c78d5bfded9d624a0d3c909428c0451650a54"
+    },
+    "operation": "拆条",
+    "sha": "474a7fdae258360b8489925308fbf535714ca6e780325df1d1fd1c639a4abd6f",
+    "slides": {
+     "ppt/slides/slide1.xml": "fb01dc27e9581b898058eda0057b08a734f66cdeecc52da890a260b9509d97c8",
+     "ppt/slides/slide2.xml": "d1c803c8e18dbc7b89533c4c4d08d230db7612ed646387330d465a4f753aa1d7",
+     "ppt/slides/slide3.xml": "11c09c3f583965376a58e69da0a6eb28762e6c34c01813c478f3779d262520f9",
+     "ppt/slides/slide4.xml": "f2d4c2635165d2a7d292a11d23ceeeac30fb92b02e2d89a9dc4b35b647edb516",
+     "ppt/slides/slide5.xml": "d85ab8793e8d3a678568658be5e88d63f01625844a8a536e214433ca2fd53e32",
+     "ppt/slides/slide6.xml": "fa0a2bc345aadad3ec4eb8c2bce657eb5b9ddb03f07e17254e3ceabb4e8acc7d"
+    },
+    "version": 3
+   },
+   {
+    "declared_pages": [],
+    "intent": "回到 v2",
+    "is_delivery": false,
+    "masters": {
+     "ppt/slideLayouts/slideLayout1.xml": "66331343fb4c782905672d6942b9248e3b32d00302771bf113b4302b3ff12b6a",
+     "ppt/slideLayouts/slideLayout2.xml": "163b55df4ab40f87a4a24bb1861e6ce29e3b2294a465d15822669caee166684b",
+     "ppt/slideMasters/slideMaster1.xml": "4bab33ba21146b74cf08d4c0db582ccf330b7a22a263fdd8ed76789e7f22247f",
+     "ppt/theme/theme1.xml": "d4053d6cc13fd8711400c6ccbf0c78d5bfded9d624a0d3c909428c0451650a54"
+    },
+    "operation": "rollback v2",
+    "sha": "46749724b1eb1c33a8be97f899ff400412f4c51e4c249b87f80a4a7923531659",
+    "slides": {
+     "ppt/slides/slide1.xml": "fb01dc27e9581b898058eda0057b08a734f66cdeecc52da890a260b9509d97c8",
+     "ppt/slides/slide2.xml": "17976a05a9d4b0dd87b145c725cf2aa7ccc6cca7c7325063257b8d1f6bf40113",
+     "ppt/slides/slide3.xml": "11c09c3f583965376a58e69da0a6eb28762e6c34c01813c478f3779d262520f9",
+     "ppt/slides/slide4.xml": "f2d4c2635165d2a7d292a11d23ceeeac30fb92b02e2d89a9dc4b35b647edb516",
+     "ppt/slides/slide5.xml": "d85ab8793e8d3a678568658be5e88d63f01625844a8a536e214433ca2fd53e32",
+     "ppt/slides/slide6.xml": "fa0a2bc345aadad3ec4eb8c2bce657eb5b9ddb03f07e17254e3ceabb4e8acc7d"
+    },
+    "version": 4
+   }
+  ]
+ }
+}
