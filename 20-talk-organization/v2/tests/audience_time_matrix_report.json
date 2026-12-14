@@ -1,0 +1,882 @@
+{
+ "fixture_note": "三个原文末尾临时追加两条明确术语定义句，仅用于验证术语解释维度；原文/正式示例未改。",
+ "rows": [
+  {
+   "case": "lab_10min",
+   "audience": "mentor",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "method",
+    "result",
+    "result",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "lab_10min",
+   "audience": "mentor",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "method",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "limitation",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "lab_10min",
+   "audience": "reviewer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "result",
+    "definition",
+    "definition",
+    "method",
+    "claim",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "lab_10min",
+   "audience": "reviewer",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "result",
+    "definition",
+    "definition",
+    "method",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "claim",
+    "limitation",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "lab_10min",
+   "audience": "peer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "method",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "lab_10min",
+   "audience": "peer",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "method",
+    "limitation",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "mentor",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "method",
+    "result",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "mentor",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "method",
+    "method",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "reviewer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "claim",
+    "definition",
+    "definition",
+    "method",
+    "result",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "reviewer",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "claim",
+    "definition",
+    "definition",
+    "method",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "claim",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "peer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "method",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "defense_15min",
+   "audience": "peer",
+   "minutes": 15,
+   "page_count": 15,
+   "appendix_page_count": 2,
+   "total_page_count": 17,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "method",
+    "method",
+    "limitation",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 17,
+    "include_rows": 17,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "mentor",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "method",
+    "result",
+    "result",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "mentor",
+   "minutes": 15,
+   "page_count": 13,
+   "appendix_page_count": 2,
+   "total_page_count": 15,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "mentor",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "claim",
+    "claim",
+    "method",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 15,
+    "include_rows": 15,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "reviewer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "result",
+    "definition",
+    "definition",
+    "method",
+    "claim",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "reviewer",
+   "minutes": 15,
+   "page_count": 14,
+   "appendix_page_count": 2,
+   "total_page_count": 16,
+   "target_pages": 15,
+   "background_pages": 2,
+   "terminology_explained": 2,
+   "terminology_target": 2,
+   "role_kind": "reviewer",
+   "prior_level": "low",
+   "page_types": [
+    "result",
+    "definition",
+    "definition",
+    "method",
+    "result",
+    "result",
+    "result",
+    "claim",
+    "result",
+    "claim",
+    "claim",
+    "claim",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 16,
+    "include_rows": 16,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "peer",
+   "minutes": 5,
+   "page_count": 6,
+   "appendix_page_count": 2,
+   "total_page_count": 8,
+   "target_pages": 6,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "method",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 8,
+    "include_rows": 8,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  },
+  {
+   "case": "review_8min",
+   "audience": "peer",
+   "minutes": 15,
+   "page_count": 13,
+   "appendix_page_count": 2,
+   "total_page_count": 15,
+   "target_pages": 15,
+   "background_pages": 1,
+   "terminology_explained": 0,
+   "terminology_target": 0,
+   "role_kind": "peer",
+   "prior_level": "high",
+   "page_types": [
+    "claim",
+    "claim",
+    "claim",
+    "claim",
+    "claim",
+    "result",
+    "result",
+    "result",
+    "result",
+    "result",
+    "method",
+    "limitation",
+    "limitation"
+   ],
+   "include_consistency": {
+    "selected_pages": 15,
+    "include_rows": 15,
+    "page_not_include": [],
+    "include_not_page": [],
+    "duplicate_pages": false,
+    "ok": true
+   },
+   "qna_count": 3
+  }
+ ],
+ "checks": [
+  {
+   "check": "5_vs_15_pages",
+   "case": "lab_10min",
+   "audience": "mentor",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "lab_10min",
+   "audience": "mentor",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "lab_10min",
+   "audience": "reviewer",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "lab_10min",
+   "audience": "reviewer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "lab_10min",
+   "audience": "peer",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "lab_10min",
+   "audience": "peer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "lab_10min",
+   "minutes": 5,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "lab_10min",
+   "minutes": 5,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "lab_10min",
+   "minutes": 15,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "lab_10min",
+   "minutes": 15,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "defense_15min",
+   "audience": "mentor",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "defense_15min",
+   "audience": "mentor",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "defense_15min",
+   "audience": "reviewer",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "defense_15min",
+   "audience": "reviewer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "defense_15min",
+   "audience": "peer",
+   "pages_5": 6,
+   "pages_15": 15,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "defense_15min",
+   "audience": "peer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "defense_15min",
+   "minutes": 5,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "defense_15min",
+   "minutes": 5,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "defense_15min",
+   "minutes": 15,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "defense_15min",
+   "minutes": 15,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "review_8min",
+   "audience": "mentor",
+   "pages_5": 6,
+   "pages_15": 13,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "review_8min",
+   "audience": "mentor",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "review_8min",
+   "audience": "reviewer",
+   "pages_5": 6,
+   "pages_15": 14,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "review_8min",
+   "audience": "reviewer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "5_vs_15_pages",
+   "case": "review_8min",
+   "audience": "peer",
+   "pages_5": 6,
+   "pages_15": 13,
+   "ok": true
+  },
+  {
+   "check": "appendix_pages",
+   "case": "review_8min",
+   "audience": "peer",
+   "appendix_5": 2,
+   "appendix_15": 2,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "review_8min",
+   "minutes": 5,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "review_8min",
+   "minutes": 5,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  },
+  {
+   "check": "mentor_vs_reviewer_background",
+   "case": "review_8min",
+   "minutes": 15,
+   "mentor_background": 1,
+   "reviewer_background": 2,
+   "ok": true
+  },
+  {
+   "check": "reviewer_vs_peer_terminology",
+   "case": "review_8min",
+   "minutes": 15,
+   "reviewer_term_pages": 2,
+   "peer_term_pages": 0,
+   "ok": true
+  }
+ ],
+ "pass": true
+}

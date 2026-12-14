@@ -1,0 +1,226 @@
+{
+ "cases": [
+  {
+   "case_id": "lab_10min",
+   "status": "partial",
+   "main_pages": 12,
+   "appendix_pages": 2,
+   "pages": 14,
+   "pdf_pages": 14,
+   "budget": {
+    "available_seconds": 450,
+    "max_pages": 15,
+    "min_page_seconds": 5,
+    "min_pages": 8,
+    "page_rate": 1.25,
+    "pages_by_time_floor": 90,
+    "qna_seconds": 120,
+    "slack_seconds": 0,
+    "slide_limit_declared": 8,
+    "strict_slide_limit": false,
+    "target_pages": 12,
+    "target_pages_raw": 12,
+    "total_seconds": 450,
+    "transition_seconds": 30,
+    "trimmed_by_time_floor": 0
+   },
+   "qna_count": 3,
+   "critical_omissions": 1,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "appendix_pages",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "ledger_page_consistency",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ],
+    [
+     "notes_overlap",
+     "pass"
+    ],
+    [
+     "qna_page_refs",
+     "pass"
+    ]
+   ],
+   "notes_detail": "notes/页面字符集 Jaccard 阈值 0.35；max=0.286 mean=0.232"
+  },
+  {
+   "case_id": "defense_15min",
+   "status": "ok",
+   "main_pages": 15,
+   "appendix_pages": 2,
+   "pages": 17,
+   "pdf_pages": 17,
+   "budget": {
+    "available_seconds": 630,
+    "max_pages": 15,
+    "min_page_seconds": 5,
+    "min_pages": 12,
+    "page_rate": 1.25,
+    "pages_by_time_floor": 126,
+    "qna_seconds": 240,
+    "slack_seconds": 0,
+    "slide_limit_declared": 12,
+    "strict_slide_limit": false,
+    "target_pages": 15,
+    "target_pages_raw": 19,
+    "total_seconds": 630,
+    "transition_seconds": 30,
+    "trimmed_by_time_floor": 0
+   },
+   "qna_count": 3,
+   "critical_omissions": 0,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "appendix_pages",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "ledger_page_consistency",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ],
+    [
+     "notes_overlap",
+     "pass"
+    ],
+    [
+     "qna_page_refs",
+     "pass"
+    ]
+   ],
+   "notes_detail": "notes/页面字符集 Jaccard 阈值 0.35；max=0.289 mean=0.212"
+  },
+  {
+   "case_id": "review_8min",
+   "status": "ok",
+   "main_pages": 10,
+   "appendix_pages": 2,
+   "pages": 12,
+   "pdf_pages": 12,
+   "budget": {
+    "available_seconds": 330,
+    "max_pages": 15,
+    "min_page_seconds": 5,
+    "min_pages": 6,
+    "page_rate": 1.25,
+    "pages_by_time_floor": 66,
+    "qna_seconds": 120,
+    "slack_seconds": 1,
+    "slide_limit_declared": 6,
+    "strict_slide_limit": false,
+    "target_pages": 10,
+    "target_pages_raw": 10,
+    "total_seconds": 329,
+    "transition_seconds": 30,
+    "trimmed_by_time_floor": 0
+   },
+   "qna_count": 3,
+   "critical_omissions": 0,
+   "checks": [
+    [
+     "page_count",
+     "pass"
+    ],
+    [
+     "appendix_pages",
+     "pass"
+    ],
+    [
+     "page_fields",
+     "pass"
+    ],
+    [
+     "budget",
+     "pass"
+    ],
+    [
+     "ledger_coverage",
+     "pass"
+    ],
+    [
+     "ledger_page_consistency",
+     "pass"
+    ],
+    [
+     "wording_permissions",
+     "pass"
+    ],
+    [
+     "deck_claim_consistency",
+     "pass"
+    ],
+    [
+     "deck_pdf_pages",
+     "pass"
+    ],
+    [
+     "notes_overlap",
+     "pass"
+    ],
+    [
+     "qna_page_refs",
+     "pass"
+    ]
+   ],
+   "notes_detail": "notes/页面字符集 Jaccard 阈值 0.35；max=0.256 mean=0.211"
+  }
+ ]
+}

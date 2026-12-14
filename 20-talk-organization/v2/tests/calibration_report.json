@@ -1,0 +1,22 @@
+{
+ "gold_units": 6,
+ "rule_units": 6,
+ "matches": 6,
+ "missing": [],
+ "extra": [],
+ "known_divergences_before_fix": [
+  {
+   "where": "方法段",
+   "rule": "3 units（收集 / 随机 / 流式各一）",
+   "gold": "2 units（设计一步 + 检测一步）",
+   "resolution": "把“收集/纳入”后接“随机/分组”的相邻句合并为同一 design step"
+  },
+  {
+   "where": "讨论段",
+   "rule": "1 unit（整句被 limitation 吞掉）",
+   "gold": "2 units（claim + limitation）",
+   "resolution": "在“但/然而/不过”且右侧含 limitation cue 时拆成左右两 unit"
+  }
+ ],
+ "final_match": true
+}

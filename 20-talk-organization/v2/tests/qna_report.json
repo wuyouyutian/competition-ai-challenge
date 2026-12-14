@@ -1,0 +1,83 @@
+{
+ "case": "lab_10min",
+ "appendix_count": 2,
+ "appendix_pages": [
+  {
+   "slide_id": "s13",
+   "title": "备用｜结果显示，阻断组肿瘤体积小于对照，但差异在…",
+   "unit": "u:ad07be3156",
+   "claim": "结果显示，阻断组肿瘤体积小于对照，但差异在第二批实验中减弱。"
+  },
+  {
+   "slide_id": "s14",
+   "title": "备用｜我们在 B16-OVA 皮下瘤模型中测试了…",
+   "unit": "u:ca29c46e0d",
+   "claim": "我们在 B16-OVA 皮下瘤模型中测试了 IL-6 受体阻断抗体对肿瘤生长和免疫浸润的影响。"
+  }
+ ],
+ "qna": [
+  {
+   "answer_points": [
+    "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+    "结果显示，阻断组肿瘤体积小于对照，但差异在第二批实验中减弱。"
+   ],
+   "appendix_refs": [
+    "s13"
+   ],
+   "page_refs": [
+    "s03",
+    "s13"
+   ],
+   "question": "与上次组会相比，这批数据新增了什么、哪条结论变了？",
+   "question_index": 0,
+   "source_ref": "case:audience.questions[0]"
+  },
+  {
+   "answer_points": [
+    "这些结果提示 IL-6 阻断可能通过降低肿瘤内髓系抑制细胞、增加 CD8+ T 细胞浸润来延缓肿瘤生长。",
+    "我们在 B16-OVA 皮下瘤模型中测试了 IL-6 受体阻断抗体对肿瘤生长和免疫浸润的影响。"
+   ],
+   "appendix_refs": [
+    "s14"
+   ],
+   "page_refs": [
+    "s01",
+    "s14"
+   ],
+   "question": "对照够不够，IL-6 阻断是否真的作用在肿瘤微环境而不是全身毒性？",
+   "question_index": 1,
+   "source_ref": "case:audience.questions[1]"
+  },
+  {
+   "answer_points": [
+    "该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照。"
+   ],
+   "appendix_refs": [],
+   "page_refs": [
+    "s02"
+   ],
+   "question": "下一步联合用药先做哪个组合，卡点是什么？",
+   "question_index": 2,
+   "source_ref": "case:audience.questions[2]"
+  }
+ ],
+ "positive": {
+  "qna_count": 3,
+  "issues": [],
+  "ok": true
+ },
+ "negative": {
+  "mutation": "qna[0].page_refs=['s999']",
+  "result": {
+   "qna_count": 3,
+   "issues": [
+    "question_0:missing_pages=['s999']",
+    "question_0:point_not_in_page",
+    "question_0:point_not_in_page"
+   ],
+   "ok": false
+  },
+  "failed_as_expected": true
+ },
+ "pass": true
+}
