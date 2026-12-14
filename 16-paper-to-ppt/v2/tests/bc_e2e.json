@@ -1,0 +1,1055 @@
+{
+ "fixtures": [
+  {
+   "name": "short",
+   "fixture": "examples/cases/short.md",
+   "shape": "one result evidence, no discussion, limitation folded into conclusion",
+   "page_count": 6,
+   "components": {
+    "title": true,
+    "problem": true,
+    "approach": true,
+    "method": true,
+    "evidence_count": 1,
+    "discussion": false,
+    "limitation": "folded",
+    "conclusion": true
+   },
+   "page_kinds": [
+    "title",
+    "problem",
+    "approach",
+    "method",
+    "evidence",
+    "conclusion"
+   ],
+   "page_titles": [
+    "标题与贡献",
+    "研究问题",
+    "方法路线",
+    "核心方法",
+    "标准曲线与检出限",
+    "结论"
+   ],
+   "evidence_pages": 1,
+   "limitation_policy": "folded",
+   "folded_limitation_pages": [
+    6
+   ],
+   "limitation_bullets": 0,
+   "ref_count": 9,
+   "evidence_bad": [],
+   "missing": [],
+   "story": {
+    "case_id": "short",
+    "title": "一种一步比色法用于现场快速筛查",
+    "pages": [
+     {
+      "page": 1,
+      "kind": "title",
+      "title": "标题与贡献",
+      "claim": "现场筛查需要低成本方法，我们提出一种一步比色检测，旨在提高检出速度。",
+      "claim_line": 3,
+      "claim_section": "摘要",
+      "bullets": [
+       "现场筛查需要低成本方法，我们提出一种一步比色检测，旨在提高检出速度。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "开场先给全局路线，本页只讲“标题与贡献”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "title",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 2,
+      "kind": "problem",
+      "title": "研究问题",
+      "claim": "现有实验室检测依赖大型仪器，现场应用受到限制。",
+      "claim_line": 8,
+      "claim_section": "1 引言",
+      "bullets": [
+       "现有实验室检测依赖大型仪器，现场应用受到限制。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S7",
+        "line": 7,
+        "quote": "1 引言"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“标题与贡献”，本页只讲“研究问题”这一判断，证据落点为 S7；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "problem",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 3,
+      "kind": "approach",
+      "title": "方法路线",
+      "claim": "采用纸基反应构建检测条，并通过手机成像读取信号。",
+      "claim_line": 4,
+      "claim_section": "摘要",
+      "bullets": [
+       "采用纸基反应构建检测条，并通过手机成像读取信号。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“研究问题”，本页只讲“方法路线”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "approach",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 4,
+      "kind": "method",
+      "title": "核心方法",
+      "claim": "检测条由纸基材料制备，反应体积控制在 20 μL。",
+      "claim_line": 13,
+      "claim_section": "2 方法",
+      "bullets": [
+       "检测条由纸基材料制备，反应体积控制在 20 μL。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F1",
+        "line": 11,
+        "quote": "检测条结构与反应流程"
+       },
+       {
+        "type": "table",
+        "id": "T1",
+        "line": 12,
+        "quote": "试剂配方与反应条件"
+       },
+       {
+        "type": "section",
+        "id": "S10",
+        "line": 10,
+        "quote": "2 方法"
+       }
+      ],
+      "values": [
+       {
+        "raw": "20 μL",
+        "value": 20.0,
+        "unit": "μL",
+        "line": 13,
+        "quote": "检测条由纸基材料制备，反应体积控制在 20 μL。"
+       }
+      ],
+      "notes": "承接上一页“方法路线”，本页只讲“核心方法”这一判断，证据落点为 F1、T1、S10；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "method",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 5,
+      "kind": "evidence",
+      "title": "标准曲线与检出限",
+      "claim": "比色结果显示检出限达到 0.5 μmol/L，检测时间缩短至 10 min。",
+      "claim_line": 16,
+      "claim_section": "3 结果",
+      "bullets": [
+       "比色结果显示检出限达到 0.5 μmol/L，检测时间缩短至 10 min。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F2",
+        "line": 15,
+        "quote": "标准曲线与检出限"
+       },
+       {
+        "type": "section",
+        "id": "S14",
+        "line": 14,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "0.5 μmol/L",
+        "value": 0.5,
+        "unit": "μmol/L",
+        "line": 16,
+        "quote": "比色结果显示检出限达到 0.5 μmol/L，检测时间缩短至 10 min。"
+       },
+       {
+        "raw": "10 min",
+        "value": 10.0,
+        "unit": "min",
+        "line": 16,
+        "quote": "比色结果显示检出限达到 0.5 μmol/L，检测时间缩短至 10 min。"
+       }
+      ],
+      "notes": "承接上一页“核心方法”，本页只讲“标准曲线与检出限”这一判断，证据落点为 F2、S14；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 2.5
+     },
+     {
+      "page": 6,
+      "kind": "conclusion",
+      "title": "结论",
+      "claim": "一步比色法在现场筛查中显示速度优势，具备推广价值。",
+      "claim_line": 18,
+      "claim_section": "4 结论",
+      "bullets": [
+       "一步比色法在现场筛查中显示速度优势，具备推广价值。",
+       "该方法目前仅适用于血清样本，仍需临床样本验证。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S17",
+        "line": 17,
+        "quote": "4 结论"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“标准曲线与检出限”，本页只讲“结论”这一判断，证据落点为 S17；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "conclusion",
+      "contribution_score": 0.0,
+      "folded_limitation": "该方法目前仅适用于血清样本，仍需临床样本验证。",
+      "limitation_policy": "folded"
+     }
+    ],
+    "missing": [],
+    "page_count": 6,
+    "components": {
+     "title": true,
+     "problem": true,
+     "approach": true,
+     "method": true,
+     "evidence_count": 1,
+     "discussion": false,
+     "limitation": "folded",
+     "conclusion": true
+    },
+    "limitation_policy": "folded"
+   },
+   "deck_check": {
+    "slides": 10,
+    "fail_ids": [],
+    "slide_count": 6,
+    "degrade_count": 0
+   }
+  },
+  {
+   "name": "multi",
+   "fixture": "examples/cases/multi.md",
+   "shape": "five result evidence items, discussion, no limitation",
+   "page_count": 11,
+   "components": {
+    "title": true,
+    "problem": true,
+    "approach": true,
+    "method": true,
+    "evidence_count": 5,
+    "discussion": true,
+    "limitation": "none",
+    "conclusion": true
+   },
+   "page_kinds": [
+    "title",
+    "problem",
+    "approach",
+    "method",
+    "evidence",
+    "evidence",
+    "evidence",
+    "evidence",
+    "evidence",
+    "discussion",
+    "conclusion"
+   ],
+   "page_titles": [
+    "标题与贡献",
+    "研究问题",
+    "方法路线",
+    "核心方法",
+    "细胞活力抑制曲线",
+    "多因素回归分析",
+    "细胞凋亡流式分析",
+    "生存期与体重变化",
+    "体内肿瘤抑制",
+    "机制与讨论",
+    "结论"
+   ],
+   "evidence_pages": 5,
+   "limitation_policy": "none",
+   "folded_limitation_pages": [],
+   "limitation_bullets": 0,
+   "ref_count": 18,
+   "evidence_bad": [],
+   "missing": [],
+   "story": {
+    "case_id": "multi",
+    "title": "一种联合调控策略用于多环节肿瘤治疗",
+    "pages": [
+     {
+      "page": 1,
+      "kind": "title",
+      "title": "标题与贡献",
+      "claim": "肿瘤治疗受限于单一环节干预，我们提出一种联合调控策略，旨在同时改善递送与效应。",
+      "claim_line": 3,
+      "claim_section": "摘要",
+      "bullets": [
+       "肿瘤治疗受限于单一环节干预，我们提出一种联合调控策略，旨在同时改善递送与效应。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "开场先给全局路线，本页只讲“标题与贡献”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "title",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 2,
+      "kind": "problem",
+      "title": "研究问题",
+      "claim": "现有单一疗法难以覆盖肿瘤进展的多个环节，临床获益受限。",
+      "claim_line": 7,
+      "claim_section": "1 引言",
+      "bullets": [
+       "现有单一疗法难以覆盖肿瘤进展的多个环节，临床获益受限。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S6",
+        "line": 6,
+        "quote": "1 引言"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“标题与贡献”，本页只讲“研究问题”这一判断，证据落点为 S6；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "problem",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 3,
+      "kind": "approach",
+      "title": "方法路线",
+      "claim": "采用纳米组装与序贯给药构建联合方案，并通过多组实验验证。",
+      "claim_line": 4,
+      "claim_section": "摘要",
+      "bullets": [
+       "采用纳米组装与序贯给药构建联合方案，并通过多组实验验证。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“研究问题”，本页只讲“方法路线”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "approach",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 4,
+      "kind": "method",
+      "title": "核心方法",
+      "claim": "联合载体由两步组装制备，粒径控制在 95 nm 左右。",
+      "claim_line": 12,
+      "claim_section": "2 方法",
+      "bullets": [
+       "联合载体由两步组装制备，粒径控制在 95 nm 左右。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F1",
+        "line": 10,
+        "quote": "联合组装流程与材料表征"
+       },
+       {
+        "type": "table",
+        "id": "T1",
+        "line": 11,
+        "quote": "各组配方与给药方案"
+       },
+       {
+        "type": "section",
+        "id": "S9",
+        "line": 9,
+        "quote": "2 方法"
+       }
+      ],
+      "values": [
+       {
+        "raw": "95 nm",
+        "value": 95.0,
+        "unit": "nm",
+        "line": 12,
+        "quote": "联合载体由两步组装制备，粒径控制在 95 nm 左右。"
+       }
+      ],
+      "notes": "承接上一页“方法路线”，本页只讲“核心方法”这一判断，证据落点为 F1、T1、S9；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "method",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 5,
+      "kind": "evidence",
+      "title": "细胞活力抑制曲线",
+      "claim": "处理组细胞活力抑制率提高 72.0%，IC50 降至 0.35 μmol/L。",
+      "claim_line": 15,
+      "claim_section": "3 结果",
+      "bullets": [
+       "处理组细胞活力抑制率提高 72.0%，IC50 降至 0.35 μmol/L。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F2",
+        "line": 14,
+        "quote": "细胞活力抑制曲线"
+       },
+       {
+        "type": "section",
+        "id": "S13",
+        "line": 13,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "72.0%",
+        "value": 72.0,
+        "unit": "%",
+        "line": 15,
+        "quote": "处理组细胞活力抑制率提高 72.0%，IC50 降至 0.35 μmol/L。"
+       },
+       {
+        "raw": "0.35 μmol/L",
+        "value": 0.35,
+        "unit": "μmol/L",
+        "line": 15,
+        "quote": "处理组细胞活力抑制率提高 72.0%，IC50 降至 0.35 μmol/L。"
+       }
+      ],
+      "notes": "承接上一页“核心方法”，本页只讲“细胞活力抑制曲线”这一判断，证据落点为 F2、S13；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 5.5
+     },
+     {
+      "page": 6,
+      "kind": "evidence",
+      "title": "多因素回归分析",
+      "claim": "多因素回归显示联合方案与生存改善独立相关，风险比降至 0.48。",
+      "claim_line": 23,
+      "claim_section": "3 结果",
+      "bullets": [
+       "多因素回归显示联合方案与生存改善独立相关，风险比降至 0.48。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "table",
+        "id": "T2",
+        "line": 22,
+        "quote": "多因素回归分析"
+       },
+       {
+        "type": "section",
+        "id": "S13",
+        "line": 13,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“细胞活力抑制曲线”，本页只讲“多因素回归分析”这一判断，证据落点为 T2、S13；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 4.5
+     },
+     {
+      "page": 7,
+      "kind": "evidence",
+      "title": "细胞凋亡流式分析",
+      "claim": "流式结果显示凋亡率提高 28.6%，存活细胞比例下降。",
+      "claim_line": 17,
+      "claim_section": "3 结果",
+      "bullets": [
+       "流式结果显示凋亡率提高 28.6%，存活细胞比例下降。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F3",
+        "line": 16,
+        "quote": "细胞凋亡流式分析"
+       },
+       {
+        "type": "section",
+        "id": "S13",
+        "line": 13,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "28.6%",
+        "value": 28.6,
+        "unit": "%",
+        "line": 17,
+        "quote": "流式结果显示凋亡率提高 28.6%，存活细胞比例下降。"
+       }
+      ],
+      "notes": "承接上一页“多因素回归分析”，本页只讲“细胞凋亡流式分析”这一判断，证据落点为 F3、S13；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 3.5
+     },
+     {
+      "page": 8,
+      "kind": "evidence",
+      "title": "生存期与体重变化",
+      "claim": "治疗组中位生存期延长 6.4 个月，体重保持稳定。",
+      "claim_line": 21,
+      "claim_section": "3 结果",
+      "bullets": [
+       "治疗组中位生存期延长 6.4 个月，体重保持稳定。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F5",
+        "line": 20,
+        "quote": "生存期与体重变化"
+       },
+       {
+        "type": "section",
+        "id": "S13",
+        "line": 13,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "6.4 个月",
+        "value": 6.4,
+        "unit": "个月",
+        "line": 21,
+        "quote": "治疗组中位生存期延长 6.4 个月，体重保持稳定。"
+       }
+      ],
+      "notes": "承接上一页“细胞凋亡流式分析”，本页只讲“生存期与体重变化”这一判断，证据落点为 F5、S13；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 3.5
+     },
+     {
+      "page": 9,
+      "kind": "evidence",
+      "title": "体内肿瘤抑制",
+      "claim": "体内实验显示肿瘤体积缩小 61.4%，抑瘤率提高 68.2%。",
+      "claim_line": 19,
+      "claim_section": "3 结果",
+      "bullets": [
+       "体内实验显示肿瘤体积缩小 61.4%，抑瘤率提高 68.2%。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F4",
+        "line": 18,
+        "quote": "体内肿瘤抑制"
+       },
+       {
+        "type": "section",
+        "id": "S13",
+        "line": 13,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "61.4%",
+        "value": 61.4,
+        "unit": "%",
+        "line": 19,
+        "quote": "体内实验显示肿瘤体积缩小 61.4%，抑瘤率提高 68.2%。"
+       },
+       {
+        "raw": "68.2%",
+        "value": 68.2,
+        "unit": "%",
+        "line": 19,
+        "quote": "体内实验显示肿瘤体积缩小 61.4%，抑瘤率提高 68.2%。"
+       }
+      ],
+      "notes": "承接上一页“生存期与体重变化”，本页只讲“体内肿瘤抑制”这一判断，证据落点为 F4、S13；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 2.5
+     },
+     {
+      "page": 10,
+      "kind": "discussion",
+      "title": "机制与讨论",
+      "claim": "递送改善与凋亡增强共同解释了协同效应，提示该策略可推广到其他瘤种。",
+      "claim_line": 25,
+      "claim_section": "4 讨论",
+      "bullets": [
+       "递送改善与凋亡增强共同解释了协同效应，提示该策略可推广到其他瘤种。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S24",
+        "line": 24,
+        "quote": "4 讨论"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“体内肿瘤抑制”，本页只讲“机制与讨论”这一判断，证据落点为 S24；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "discussion",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 11,
+      "kind": "conclusion",
+      "title": "结论",
+      "claim": "联合调控在多个疗效终点显示一致优势，具备进一步开发价值。",
+      "claim_line": 27,
+      "claim_section": "5 结论",
+      "bullets": [
+       "联合调控在多个疗效终点显示一致优势，具备进一步开发价值。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S26",
+        "line": 26,
+        "quote": "5 结论"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“机制与讨论”，本页只讲“结论”这一判断，证据落点为 S26；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "conclusion",
+      "contribution_score": 0.0
+     }
+    ],
+    "missing": [],
+    "page_count": 11,
+    "components": {
+     "title": true,
+     "problem": true,
+     "approach": true,
+     "method": true,
+     "evidence_count": 5,
+     "discussion": true,
+     "limitation": "none",
+     "conclusion": true
+    },
+    "limitation_policy": "none"
+   },
+   "deck_check": {
+    "slides": 10,
+    "fail_ids": [],
+    "slide_count": 11,
+    "degrade_count": 0
+   }
+  },
+  {
+   "name": "limited",
+   "fixture": "examples/cases/limited.md",
+   "shape": "two result evidence items, discussion, three limitation sentences on standalone page",
+   "page_count": 9,
+   "components": {
+    "title": true,
+    "problem": true,
+    "approach": true,
+    "method": true,
+    "evidence_count": 2,
+    "discussion": true,
+    "limitation": "standalone",
+    "conclusion": true
+   },
+   "page_kinds": [
+    "title",
+    "problem",
+    "approach",
+    "method",
+    "evidence",
+    "evidence",
+    "discussion",
+    "limitation",
+    "conclusion"
+   ],
+   "page_titles": [
+    "标题与贡献",
+    "研究问题",
+    "方法路线",
+    "核心方法",
+    "风险分层与并发症曲线",
+    "亚组一致性分析",
+    "机制与讨论",
+    "局限与边界",
+    "结论"
+   ],
+   "evidence_pages": 2,
+   "limitation_policy": "standalone",
+   "folded_limitation_pages": [],
+   "limitation_bullets": 3,
+   "ref_count": 13,
+   "evidence_bad": [],
+   "missing": [],
+   "story": {
+    "case_id": "limited",
+    "title": "一种院内快速评分用于术后风险分层",
+    "pages": [
+     {
+      "page": 1,
+      "kind": "title",
+      "title": "标题与贡献",
+      "claim": "术后风险分层依赖经验判断，我们提出一种院内快速评分，旨在提高分层一致性。",
+      "claim_line": 3,
+      "claim_section": "摘要",
+      "bullets": [
+       "术后风险分层依赖经验判断，我们提出一种院内快速评分，旨在提高分层一致性。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "开场先给全局路线，本页只讲“标题与贡献”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "title",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 2,
+      "kind": "problem",
+      "title": "研究问题",
+      "claim": "亟需可在床旁完成的标准化评分工具。",
+      "claim_line": 9,
+      "claim_section": "1 引言",
+      "bullets": [
+       "亟需可在床旁完成的标准化评分工具。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S7",
+        "line": 7,
+        "quote": "1 引言"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“标题与贡献”，本页只讲“研究问题”这一判断，证据落点为 S7；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "problem",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 3,
+      "kind": "approach",
+      "title": "方法路线",
+      "claim": "采用常规临床指标构建评分，并通过回顾性队列验证。",
+      "claim_line": 4,
+      "claim_section": "摘要",
+      "bullets": [
+       "采用常规临床指标构建评分，并通过回顾性队列验证。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S2",
+        "line": 2,
+        "quote": "摘要"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“研究问题”，本页只讲“方法路线”这一判断，证据落点为 S2；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "approach",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 4,
+      "kind": "method",
+      "title": "核心方法",
+      "claim": "评分由常规指标构建，并在两个队列中验证。",
+      "claim_line": 13,
+      "claim_section": "2 方法",
+      "bullets": [
+       "评分由常规指标构建，并在两个队列中验证。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "table",
+        "id": "T1",
+        "line": 12,
+        "quote": "建模队列与验证队列"
+       },
+       {
+        "type": "figure",
+        "id": "F1",
+        "line": 11,
+        "quote": "评分条目与计算流程"
+       },
+       {
+        "type": "section",
+        "id": "S10",
+        "line": 10,
+        "quote": "2 方法"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“方法路线”，本页只讲“核心方法”这一判断，证据落点为 T1、F1、S10；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "method",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 5,
+      "kind": "evidence",
+      "title": "风险分层与并发症曲线",
+      "claim": "高风险组并发症率提高 1.8 倍，评分一致性达到 0.82。",
+      "claim_line": 16,
+      "claim_section": "3 结果",
+      "bullets": [
+       "高风险组并发症率提高 1.8 倍，评分一致性达到 0.82。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F2",
+        "line": 15,
+        "quote": "风险分层与并发症曲线"
+       },
+       {
+        "type": "section",
+        "id": "S14",
+        "line": 14,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [
+       {
+        "raw": "1.8 倍",
+        "value": 1.8,
+        "unit": "倍",
+        "line": 16,
+        "quote": "高风险组并发症率提高 1.8 倍，评分一致性达到 0.82。"
+       }
+      ],
+      "notes": "承接上一页“核心方法”，本页只讲“风险分层与并发症曲线”这一判断，证据落点为 F2、S14；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 3.5
+     },
+     {
+      "page": 6,
+      "kind": "evidence",
+      "title": "亚组一致性分析",
+      "claim": "亚组分析显示评分在多个亚组中保持一致。",
+      "claim_line": 18,
+      "claim_section": "3 结果",
+      "bullets": [
+       "亚组分析显示评分在多个亚组中保持一致。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "figure",
+        "id": "F3",
+        "line": 17,
+        "quote": "亚组一致性分析"
+       },
+       {
+        "type": "section",
+        "id": "S14",
+        "line": 14,
+        "quote": "3 结果"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“风险分层与并发症曲线”，本页只讲“亚组一致性分析”这一判断，证据落点为 F3、S14；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "evidence",
+      "contribution_score": 3.5
+     },
+     {
+      "page": 7,
+      "kind": "discussion",
+      "title": "机制与讨论",
+      "claim": "评分减少了主观判断差异，提示该工具可推广到普通病房。",
+      "claim_line": 20,
+      "claim_section": "4 讨论",
+      "bullets": [
+       "评分减少了主观判断差异，提示该工具可推广到普通病房。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S19",
+        "line": 19,
+        "quote": "4 讨论"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“亚组一致性分析”，本页只讲“机制与讨论”这一判断，证据落点为 S19；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "discussion",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 8,
+      "kind": "limitation",
+      "title": "局限与边界",
+      "claim": "本研究仅为单中心小样本，随访时间不足 6 个月，不能证明长期获益。",
+      "claim_line": 22,
+      "claim_section": "5 局限与展望",
+      "bullets": [
+       "现有术后评估依赖主观判断，风险识别仍然不足。",
+       "本研究仅为单中心小样本，随访时间不足 6 个月，不能证明长期获益。",
+       "当前模型未包含老年患者，外部有效性仍需多中心验证。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S21",
+        "line": 21,
+        "quote": "5 局限与展望"
+       }
+      ],
+      "values": [
+       {
+        "raw": "6 个月",
+        "value": 6.0,
+        "unit": "个月",
+        "line": 22,
+        "quote": "本研究仅为单中心小样本，随访时间不足 6 个月，不能证明长期获益。"
+       }
+      ],
+      "notes": "承接上一页“机制与讨论”，本页只讲“局限与边界”这一判断，证据落点为 S21；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "limitation",
+      "contribution_score": 0.0
+     },
+     {
+      "page": 9,
+      "kind": "conclusion",
+      "title": "结论",
+      "claim": "院内快速评分在术后早期分层中显示一致性优势，具备推广价值。",
+      "claim_line": 26,
+      "claim_section": "6 结论",
+      "bullets": [
+       "院内快速评分在术后早期分层中显示一致性优势，具备推广价值。"
+      ],
+      "evidence_refs": [
+       {
+        "type": "section",
+        "id": "S25",
+        "line": 25,
+        "quote": "6 结论"
+       }
+      ],
+      "values": [],
+      "notes": "承接上一页“局限与边界”，本页只讲“结论”这一判断，证据落点为 S25；被问到出处时按编号回查原文，不口头补数据。",
+      "component": "conclusion",
+      "contribution_score": 0.0
+     }
+    ],
+    "missing": [],
+    "page_count": 9,
+    "components": {
+     "title": true,
+     "problem": true,
+     "approach": true,
+     "method": true,
+     "evidence_count": 2,
+     "discussion": true,
+     "limitation": "standalone",
+     "conclusion": true
+    },
+    "limitation_policy": "standalone"
+   },
+   "deck_check": {
+    "slides": 10,
+    "fail_ids": [],
+    "slide_count": 9,
+    "degrade_count": 0
+   }
+  }
+ ],
+ "page_counts": [
+  6,
+  11,
+  9
+ ],
+ "distinct_page_counts": true,
+ "range_6_12": true,
+ "all_evidence_supported": true,
+ "all_fixture_decks_pass": true,
+ "c_negative_nonexistent": {
+  "mutated": "page 3 evidence_refs[0] = figure F999 (line 999, nonexistent)",
+  "status": "FAIL",
+  "fail_ids": [
+   "refs_exist",
+   "refs_support_claim"
+  ],
+  "report": "结论：pass 8 / fail 2\n\n| 检查 | 分组 | 结果 | 说明 |\n|---|---|---|---|\n| zip_ok | 包 | PASS | 71 part，CRC 正常 |\n| xml_parsable | 包 | PASS | 全部 XML 可解析 |\n| slide_count | 结构 | PASS | 8 页 / 预期 8 页 |\n| page_count_range | 结构 | PASS | 8 页（要求 6–12） |\n| refs_exist | 引用 | FAIL | 不存在的引用 ['p3:F999'] |\n| refs_support_claim | 引用 | FAIL | 引用错位或无支持 ['p3:F999(missing,score=0)'] |\n| claim_verbatim | 引用 | PASS | 主张逐字可查 |\n| notes_present | 备注 | PASS | 8 份备注 / 8 页 |\n| notes_not_duplicate | 备注 | PASS | 备注未复述正文，Jaccard ≤0.6 |\n| template_placeholders | 模板 | PASS | 幻灯片均保留模板占位符 |"
+ },
+ "c_negative_wrong_existing": {
+  "mutated": "first evidence page: ref -> existing but unrelated T2 (药代动力学参数)",
+  "status": "FAIL",
+  "fail_ids": [
+   "refs_support_claim"
+  ]
+ },
+ "a_regression_export": {
+  "status": "PASS",
+  "checks": {
+   "pdf_pages": true,
+   "font_embedded": true,
+   "text_extractable": true,
+   "bbox_inside": true,
+   "page_size": true
+  },
+  "pdf_pages": 8,
+  "page_size_pt": [
+   960.009,
+   540.0
+  ],
+  "producer": "LibreOffice 24.2",
+  "fonts": [
+   {
+    "name": "BAAAAA+NotoSansCJKsc-Regular",
+    "type": "Type 1 Builtin",
+    "embedded": true,
+    "subset": true,
+    "unicode": true
+   },
+   {
+    "name": "CAAAAA+ArialMT",
+    "type": "TrueType WinAnsi",
+    "embedded": true,
+    "subset": true,
+    "unicode": true
+   }
+  ],
+  "text_chars": 518,
+  "bbox_words": 83,
+  "bbox_bad": [],
+  "errors": {}
+ }
+}
