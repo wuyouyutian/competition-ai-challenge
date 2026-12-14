@@ -1,0 +1,1093 @@
+{
+ "schema": "assets-probe-e2e/v1",
+ "cases": {
+  "csv_only": {
+   "name": "csv_only",
+   "input": {
+    "csv": true,
+    "png": false
+   },
+   "assets_json": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/assets.json",
+   "asset_kinds": [
+    "chart_data",
+    "table"
+   ],
+   "asset_count": 2,
+   "assets": [
+    {
+     "asset_id": "measure-table",
+     "kind": "table",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/input/measure.csv",
+     "columns": [
+      "组别",
+      "测量值",
+      "备注"
+     ],
+     "labels": null,
+     "values": null,
+     "confidence": 0.94,
+     "basis": [
+      "extension",
+      "header+rows",
+      "2-D shape"
+     ]
+    },
+    {
+     "asset_id": "measure-chart",
+     "kind": "chart_data",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/input/measure.csv",
+     "columns": [
+      "组别",
+      "测量值",
+      "备注"
+     ],
+     "labels": [
+      "Control",
+      "阻断组"
+     ],
+     "values": [
+      28.4,
+      17.1
+     ],
+     "confidence": 0.88,
+     "basis": [
+      "column-type probe",
+      "categorical+numeric",
+      ">=2 data rows"
+     ]
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 3,
+      "asset_id": "measure-table",
+      "source_locator": "file:measure.csv",
+      "kind": "table",
+      "exists": true,
+      "columns": [
+       "组别",
+       "测量值",
+       "备注"
+      ],
+      "row_count": 2
+     },
+     {
+      "page": 4,
+      "asset_id": "measure-chart",
+      "source_locator": "file:measure.csv",
+      "kind": "chart_data",
+      "exists": true,
+      "columns": [
+       "组别",
+       "测量值",
+       "备注"
+      ],
+      "row_count": 2
+     }
+    ],
+    "unassigned": []
+   },
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜IL-6 在肿瘤微环境中",
+     "layout": "ppt/slideLayouts/slideLayout1.xml",
+     "layout_name": "Title Slide",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜终点取肿瘤和脾脏，流式检",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜流式结果显示，阻断组肿瘤",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "measure-table",
+     "asset_kind": "table",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜终点肿瘤重量在阻断组降低",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "measure-chart",
+     "asset_kind": "chart",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "title": "边界｜单中心、单一肿瘤模型，结",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:17",
+     "evidence_refs": [
+      "S17"
+     ]
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "title": "结论｜该结果支持进一步评估 I",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "table_pages": [
+    3
+   ],
+   "rendered_asset_pages": [
+    4
+   ],
+   "picture_pages": [],
+   "native_table_count": 1,
+   "rendered_asset_count": 1,
+   "chart_sources": [
+    {
+     "page": 4,
+     "source": "page.chart"
+    }
+   ],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 6,
+      "deck_pages": 6
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       },
+       {
+        "name": "/CAAAAA+NotoSansCJKsc-Bold",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 2,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 6,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "bc21bd38e32dc41614edf2caafbc14f9c4f44632256105d124405487a5869d26"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "27 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "模板占位符类型缺失 无；native_table=1；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "几何偏差 无；p:pic fit 记录 [(4, 6, (838200, 4600000, 5200000, 1600000), (1838200, 4600000, 3200000, 1600000))]"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 6 页 / deck 6 页；非空 6"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF 全部 6 页 bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 5；PDF 图像对象 2；期望资产 1"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 6 页 / deck 6 页"
+    }
+   ],
+   "expected_assets": 1,
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_only/render/png"
+   },
+   "ok": true
+  },
+  "png_only": {
+   "name": "png_only",
+   "input": {
+    "csv": false,
+    "png": true
+   },
+   "assets_json": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only/assets.json",
+   "asset_kinds": [
+    "image"
+   ],
+   "asset_count": 1,
+   "assets": [
+    {
+     "asset_id": "figure-image",
+     "kind": "image",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only/input/figure.png",
+     "columns": null,
+     "labels": null,
+     "values": null,
+     "confidence": 0.98,
+     "basis": [
+      "extension",
+      "magic:image",
+      "PIL.decode"
+     ]
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 3,
+      "asset_id": "figure-image",
+      "source_locator": "file:figure.png",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     }
+    ],
+    "unassigned": []
+   },
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜IL-6 在肿瘤微环境中",
+     "layout": "ppt/slideLayouts/slideLayout1.xml",
+     "layout_name": "Title Slide",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜终点取肿瘤和脾脏，流式检",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "title": "关键结果｜流式结果显示，阻断组肿瘤",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "figure-image",
+     "asset_kind": "image",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜终点肿瘤重量在阻断组降低",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:11",
+     "evidence_refs": [
+      "S11",
+      "F1"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "title": "边界｜单中心、单一肿瘤模型，结",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:17",
+     "evidence_refs": [
+      "S17"
+     ]
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "title": "结论｜该结果支持进一步评估 I",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "table_pages": [],
+   "rendered_asset_pages": [],
+   "picture_pages": [
+    3
+   ],
+   "native_table_count": 0,
+   "rendered_asset_count": 0,
+   "chart_sources": [],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 6,
+      "deck_pages": 6
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 1,
+      "pdf_images": 1,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 6,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "a219f041c0112acc1aa285cfd7a42377a8fdb57300d9eca6815b3d1aa7dc9b38"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "27 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 6 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "模板占位符类型缺失 无；native_table=0；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "几何偏差 无；p:pic fit 记录 [(3, 6, (838200, 4600000, 5200000, 1600000), (2015978, 4600000, 2844444, 1600000))]"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 6 页 / deck 6 页；非空 6"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF 全部 6 页 bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 5；PDF 图像对象 1；期望资产 1"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 6 页 / deck 6 页"
+    }
+   ],
+   "expected_assets": 1,
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/png_only/render/png"
+   },
+   "ok": true
+  },
+  "csv_png": {
+   "name": "csv_png",
+   "input": {
+    "csv": true,
+    "png": true
+   },
+   "assets_json": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/assets.json",
+   "asset_kinds": [
+    "chart_data",
+    "image",
+    "table"
+   ],
+   "asset_count": 3,
+   "assets": [
+    {
+     "asset_id": "figure-image",
+     "kind": "image",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/input/figure.png",
+     "columns": null,
+     "labels": null,
+     "values": null,
+     "confidence": 0.98,
+     "basis": [
+      "extension",
+      "magic:image",
+      "PIL.decode"
+     ]
+    },
+    {
+     "asset_id": "measure-table",
+     "kind": "table",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/input/measure.csv",
+     "columns": [
+      "组别",
+      "测量值",
+      "备注"
+     ],
+     "labels": null,
+     "values": null,
+     "confidence": 0.94,
+     "basis": [
+      "extension",
+      "header+rows",
+      "2-D shape"
+     ]
+    },
+    {
+     "asset_id": "measure-chart",
+     "kind": "chart_data",
+     "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/input/measure.csv",
+     "columns": [
+      "组别",
+      "测量值",
+      "备注"
+     ],
+     "labels": [
+      "Control",
+      "阻断组"
+     ],
+     "values": [
+      28.4,
+      17.1
+     ],
+     "confidence": 0.88,
+     "basis": [
+      "column-type probe",
+      "categorical+numeric",
+      ">=2 data rows"
+     ]
+    }
+   ],
+   "bindings": {
+    "bindings": [
+     {
+      "page": 4,
+      "asset_id": "figure-image",
+      "source_locator": "file:figure.png",
+      "kind": "image",
+      "exists": true,
+      "columns": [],
+      "row_count": null
+     },
+     {
+      "page": 5,
+      "asset_id": "measure-table",
+      "source_locator": "file:measure.csv",
+      "kind": "table",
+      "exists": true,
+      "columns": [
+       "组别",
+       "测量值",
+       "备注"
+      ],
+      "row_count": 2
+     },
+     {
+      "page": 6,
+      "asset_id": "measure-chart",
+      "source_locator": "file:measure.csv",
+      "kind": "chart_data",
+      "exists": true,
+      "columns": [
+       "组别",
+       "测量值",
+       "备注"
+      ],
+      "row_count": 2
+     }
+    ],
+    "unassigned": []
+   },
+   "page_map": [
+    {
+     "page": 1,
+     "role": "question",
+     "title": "问题｜GPR81 是乳酸受体，",
+     "layout": "ppt/slideLayouts/slideLayout1.xml",
+     "layout_name": "Title Slide",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:7",
+     "evidence_refs": [
+      "S7"
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "title": "方法｜收集 42 例接受抗 P",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ]
+    },
+    {
+     "page": 3,
+     "role": "method",
+     "title": "方法｜构建 B16-OVA 和",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:10",
+     "evidence_refs": [
+      "S10"
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "title": "关键结果｜高表达组中位无进展生存期",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "figure-image",
+     "asset_kind": "image",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 5,
+     "role": "result",
+     "title": "关键结果｜多因素分析校正分期后，G",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "measure-table",
+     "asset_kind": "table",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 6,
+     "role": "result",
+     "title": "关键结果｜高表达组客观缓解率为 2",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": "measure-chart",
+     "asset_kind": "chart",
+     "source_locator": "line:14",
+     "evidence_refs": [
+      "S14",
+      "F1"
+     ]
+    },
+    {
+     "page": 7,
+     "role": "result",
+     "title": "关键结果｜在 B16-OVA 模型",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:16",
+     "evidence_refs": [
+      "S16",
+      "F1"
+     ]
+    },
+    {
+     "page": 8,
+     "role": "boundary",
+     "title": "边界｜临床样本为单中心、回顾性",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:22",
+     "evidence_refs": [
+      "S22"
+     ]
+    },
+    {
+     "page": 9,
+     "role": "conclusion",
+     "title": "结论｜该工作为 TAM 代谢干",
+     "layout": "ppt/slideLayouts/slideLayout2.xml",
+     "layout_name": "Content",
+     "asset_id": null,
+     "asset_kind": "image",
+     "source_locator": "line:4",
+     "evidence_refs": [
+      "S4"
+     ]
+    }
+   ],
+   "table_pages": [
+    5
+   ],
+   "rendered_asset_pages": [
+    6
+   ],
+   "picture_pages": [
+    4
+   ],
+   "native_table_count": 1,
+   "rendered_asset_count": 1,
+   "chart_sources": [
+    {
+     "page": 6,
+     "source": "page.chart"
+    }
+   ],
+   "export": {
+    "status": "PASS",
+    "checks": {
+     "pages": {
+      "status": "PASS",
+      "pdf_pages": 9,
+      "deck_pages": 9
+     },
+     "fonts": {
+      "status": "PASS",
+      "fonts": [
+       {
+        "name": "/BAAAAA+NotoSansCJKsc-Regular",
+        "embedded": true
+       },
+       {
+        "name": "/CAAAAA+NotoSansCJKsc-Bold",
+        "embedded": true
+       }
+      ],
+      "all_embedded": true
+     },
+     "page_size": {
+      "status": "PASS",
+      "expected": [
+       960.0,
+       540.0
+      ],
+      "pages": [
+       {
+        "page": 1,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 2,
+        "width": 960.009449,
+        "height": 540.0
+       },
+       {
+        "page": 3,
+        "width": 960.009449,
+        "height": 540.0
+       }
+      ]
+     },
+     "text_overflow": {
+      "status": "PASS",
+      "overflow_words": 0,
+      "examples": []
+     },
+     "image_crop": {
+      "status": "PASS",
+      "pptx_pictures": 2,
+      "pdf_images": 3,
+      "out_of_bounds": 0,
+      "aspect_mismatch": 0,
+      "examples": []
+     },
+     "png_dpi": {
+      "status": "PASS",
+      "count": 9,
+      "pages": [
+       {
+        "name": "page-1.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-2.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       },
+       {
+        "name": "page-3.png",
+        "size": [
+         4001,
+         2250
+        ],
+        "mode": "RGB",
+        "dpi": [
+         300.0,
+         300.0
+        ]
+       }
+      ]
+     }
+    },
+    "canonical_pdf_sha256": "bc5b830b6a53a62680b95cf7d959ba770c6342cb3ff6f48330008c95fc209a2d"
+   },
+   "template_checks": [
+    {
+     "id": "inheritance_chain",
+     "status": "pass",
+     "detail": "42 个带 ph 形状（含 table/chart 容器）均有 ph；无 ph 文字形状 无"
+    },
+    {
+     "id": "theme_colors",
+     "status": "pass",
+     "detail": "硬编码 srgbClr 白名单外 无（页脚/页码/日期已豁免）"
+    },
+    {
+     "id": "master_intact",
+     "status": "pass",
+     "detail": "母版/版式/主题变动 无；theme1.xml:d4053d6c=d4053d6c"
+    },
+    {
+     "id": "layout_refs",
+     "status": "pass",
+     "detail": "全部 9 页指向模板版式；旧模板残留页 0"
+    },
+    {
+     "id": "placeholder_types",
+     "status": "pass",
+     "detail": "模板占位符类型缺失 无；native_table=1；native_chart=0"
+    },
+    {
+     "id": "placeholder_geometry",
+     "status": "pass",
+     "detail": "几何偏差 无；p:pic fit 记录 [(4, 6, (838200, 4600000, 5200000, 1600000), (2015978, 4600000, 2844444, 1600000)), (6, 6, (838200, 4600000, 5200000, 1600000), (1838200, 4600000, 3200000, 1600000))]"
+    },
+    {
+     "id": "book_consistency",
+     "status": "pass",
+     "detail": "标题 y 集合 [365125]；正文 y 集合 [1825625]（Title Slide 与 Content 允许两种正文基线）"
+    },
+    {
+     "id": "notes_present",
+     "status": "pass",
+     "detail": "notes 9 页 / deck 9 页；非空 9"
+    },
+    {
+     "id": "text_fit",
+     "status": "pass",
+     "detail": "PDF 文字边界越界页 无"
+    },
+    {
+     "id": "title_body_overlap",
+     "status": "pass",
+     "detail": "PDF 全部 9 页 bbox 交叠 无"
+    },
+    {
+     "id": "image_objects",
+     "status": "pass",
+     "detail": "PPTX p:pic 8；PDF 图像对象 3；期望资产 2"
+    },
+    {
+     "id": "pdf_pages",
+     "status": "pass",
+     "detail": "PDF 9 页 / deck 9 页"
+    }
+   ],
+   "expected_assets": 2,
+   "artifacts": {
+    "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png",
+    "deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/deck.pptx",
+    "pdf": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/render/deck.pdf",
+    "png_dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/probe/csv_png/render/png"
+   },
+   "ok": true
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,116 @@
+{
+ "schema": "template-v3-repro/v1",
+ "method": "two clean directories; separate python processes per build/export; same input bytes",
+ "run1": {
+  "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/repro/run1",
+  "pdf_sha256": "2d95399284e36545acb675a86a5e94907c97fe040e3df6b89f584a05c6473a6c",
+  "png_sha256": {
+   "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+   "page-2.png": "a01c3f331ed0d8ef9a03357699784df59406f3b253b5340c25359a28267bb275",
+   "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+   "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+   "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+   "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+  },
+  "pdf_pages": 6
+ },
+ "run2": {
+  "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/18-ppt-template/v3-runtime/repro/run2",
+  "pdf_sha256": "2d95399284e36545acb675a86a5e94907c97fe040e3df6b89f584a05c6473a6c",
+  "png_sha256": {
+   "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+   "page-2.png": "a01c3f331ed0d8ef9a03357699784df59406f3b253b5340c25359a28267bb275",
+   "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+   "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+   "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+   "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+  },
+  "pdf_pages": 6
+ },
+ "same_canonical_pdf": true,
+ "same_png_hashes": true,
+ "comparison": {
+  "status": "PASS",
+  "checks": {
+   "pdf": {
+    "status": "PASS",
+    "run1": "2d95399284e36545acb675a86a5e94907c97fe040e3df6b89f584a05c6473a6c",
+    "run2": "2d95399284e36545acb675a86a5e94907c97fe040e3df6b89f584a05c6473a6c"
+   },
+   "png": {
+    "status": "PASS",
+    "run1": {
+     "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+     "page-2.png": "a01c3f331ed0d8ef9a03357699784df59406f3b253b5340c25359a28267bb275",
+     "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+     "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+     "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+     "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+    },
+    "run2": {
+     "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+     "page-2.png": "a01c3f331ed0d8ef9a03357699784df59406f3b253b5340c25359a28267bb275",
+     "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+     "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+     "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+     "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+    }
+   },
+   "pages": {
+    "status": "PASS",
+    "run1": [
+     6,
+     6
+    ],
+    "run2": [
+     6,
+     6
+    ]
+   }
+  }
+ },
+ "negative_mismatch": {
+  "status": "PASS_CAUGHT",
+  "comparison": {
+   "status": "FAIL",
+   "checks": {
+    "pdf": {
+     "status": "FAIL",
+     "run1": "2d95399284e36545acb675a86a5e94907c97fe040e3df6b89f584a05c6473a6c",
+     "run2": "b43f709e3840db8443e144ad8f46339c9e4d52f8a8db74031acf48ac5a6054e4"
+    },
+    "png": {
+     "status": "FAIL",
+     "run1": {
+      "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+      "page-2.png": "a01c3f331ed0d8ef9a03357699784df59406f3b253b5340c25359a28267bb275",
+      "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+      "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+      "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+      "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+     },
+     "run2": {
+      "page-1.png": "23a10838e893b19b03ec52f4ee61635a8bea0ff056538aadfbff651a3585bdda",
+      "page-2.png": "7308b3233e57f10c78de26890845250e02a56c004ff2e0a62b36bcae0a0bc171",
+      "page-3.png": "96ed71a05a54e5d0f2b26e52b62aa4c95406d7605365afab406e383bb27565f8",
+      "page-4.png": "b126d02775ea2dc20d6e27cd599b579b9d4581292e62e5fe2b3efb08b844550c",
+      "page-5.png": "2d97728b1fd87d57c40ca8710158472b69030e847b7778d910bfbccce2c351dd",
+      "page-6.png": "1b67d0077c93328dbdb099eaf19480b2ccab6c0ef2cd24b4d7b7689e54c9ed11"
+     }
+    },
+    "pages": {
+     "status": "PASS",
+     "run1": [
+      6,
+      6
+     ],
+     "run2": [
+      6,
+      6
+     ]
+    }
+   }
+  }
+ },
+ "ok": true
+}
