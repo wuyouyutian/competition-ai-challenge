@@ -1,0 +1,129 @@
+{
+ "case": "lab-7min",
+ "page": 3,
+ "before_v2": {
+  "claim": "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+  "body": [
+   "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+   "证据：S11；F1"
+  ],
+  "notes": "关键结果页。先给判断，再指向证据落点；被追问时按 line:11 回查，不口头补数字。",
+  "source_locator": "line:11"
+ },
+ "after_v3": {
+  "mentor": {
+   "claim": "方法与数据：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；终点肿瘤重量在阻断组降低约 32%，p=0.021",
+   "retained": [
+    {
+     "text": "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+     "kind": "result",
+     "source_locator": "line:11"
+    },
+    {
+     "text": "终点肿瘤重量在阻断组降低约 32%，p=0.021。",
+     "kind": "result",
+     "source_locator": "line:11"
+    }
+   ],
+   "removed": [
+    {
+     "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+     "kind": "method",
+     "source_locator": "line:7",
+     "reason": "导师要方法细节与数据；泛化动机和空泛结论让位给可复核的方法、样本和数值。 本页保留数值、效应量、对照和重复性；第P3条（方法细节）移入备注：该点判断价值低于本页保留的两条证据。"
+    }
+   ],
+   "notes": "关键结果页；受众=导师。先给判断，再指向证据落点；被追问时按 11 行回查，不口头补数字。\n删去：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。 [line:7]\n删去原因：导师要方法细节与数据；泛化动机和空泛结论让位给可复核的方法、样本和数值。 本页保留数值、效应量、对照和重复性；第P3条（方法细节）移入备注：该点判断价值低于本页保留的两条证据。",
+   "body": [
+    "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+    "终点肿瘤重量在阻断组降低约 32%，p=0.021。",
+    "证据：S11；F1"
+   ]
+  },
+  "reviewer": {
+   "claim": "结论与证据：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著",
+   "retained": [
+    {
+     "text": "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+     "kind": "result",
+     "source_locator": "line:11"
+    },
+    {
+     "text": "样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著。",
+     "kind": "boundary",
+     "source_locator": "line:17"
+    }
+   ],
+   "removed": [
+    {
+     "text": "这些结果提示 IL-6 阻断可能通过降低肿瘤内髓系抑制细胞、增加 CD8+ T 细胞浸润来延缓肿瘤生长。",
+     "kind": "conclusion",
+     "source_locator": "line:14",
+     "reason": "评审要结论先行、创新点和证据强度；方法实现细节让位给结论、效应量和限制。 本页保留效应量、临床/统计意义；第P3条（泛化结论）移入备注：该点不改变结论或证据强度判断。"
+    }
+   ],
+   "notes": "关键结果页；受众=评审。先给判断，再指向证据落点；被追问时按 11 行回查，不口头补数字。\n删去：这些结果提示 IL-6 阻断可能通过降低肿瘤内髓系抑制细胞、增加 CD8+ T 细胞浸润来延缓肿瘤生长。 [line:14]\n删去原因：评审要结论先行、创新点和证据强度；方法实现细节让位给结论、效应量和限制。 本页保留效应量、临床/统计意义；第P3条（泛化结论）移入备注：该点不改变结论或证据强度判断。",
+   "body": [
+    "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+    "样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著。",
+    "证据：S11；F1；S17"
+   ]
+  },
+  "peer": {
+   "claim": "机制与复现：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；IL-6 在肿瘤微环境中促进髓系抑制细胞聚集",
+   "retained": [
+    {
+     "text": "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+     "kind": "result",
+     "source_locator": "line:11"
+    },
+    {
+     "text": "IL-6 在肿瘤微环境中促进髓系抑制细胞聚集。",
+     "kind": "mechanism",
+     "source_locator": "line:4"
+    }
+   ],
+   "removed": [
+    {
+     "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+     "kind": "method",
+     "source_locator": "line:7",
+     "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+    }
+   ],
+   "notes": "关键结果页；受众=同行。先给判断，再指向证据落点；被追问时按 11 行回查，不口头补数字。\n删去：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。 [line:7]\n删去原因：同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。",
+   "body": [
+    "流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；",
+    "IL-6 在肿瘤微环境中促进髓系抑制细胞聚集。",
+    "证据：S11；F1；S4"
+   ]
+  }
+ },
+ "checks": {
+  "mentor": {
+   "retained_are_full_source_sentences": true,
+   "removed_is_full_source_sentence": true,
+   "removed_has_locator": true,
+   "removed_in_notes": true,
+   "two_retained": true,
+   "one_removed": true
+  },
+  "reviewer": {
+   "retained_are_full_source_sentences": true,
+   "removed_is_full_source_sentence": true,
+   "removed_has_locator": true,
+   "removed_in_notes": true,
+   "two_retained": true,
+   "one_removed": true
+  },
+  "peer": {
+   "retained_are_full_source_sentences": true,
+   "removed_is_full_source_sentence": true,
+   "removed_has_locator": true,
+   "removed_in_notes": true,
+   "two_retained": true,
+   "one_removed": true
+  }
+ },
+ "status": "PASS"
+}

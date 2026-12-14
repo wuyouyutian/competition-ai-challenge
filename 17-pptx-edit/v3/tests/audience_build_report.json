@@ -1,0 +1,507 @@
+{
+ "schema": "pptx-v3-audience-build/v1",
+ "decks": [
+  {
+   "case_id": "lab_7min",
+   "profile": "mentor",
+   "pages": 6,
+   "profile_label": "导师",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "lab_7min",
+   "profile": "reviewer",
+   "pages": 6,
+   "profile_label": "评审",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "lab_7min",
+   "profile": "peer",
+   "pages": 6,
+   "profile_label": "同行",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "defense_12min",
+   "profile": "mentor",
+   "pages": 9,
+   "profile_label": "导师",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "defense_12min",
+   "profile": "reviewer",
+   "pages": 9,
+   "profile_label": "评审",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "defense_12min",
+   "profile": "peer",
+   "pages": 9,
+   "profile_label": "同行",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "review_5min",
+   "profile": "mentor",
+   "pages": 5,
+   "profile_label": "导师",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "review_5min",
+   "profile": "reviewer",
+   "pages": 5,
+   "profile_label": "评审",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  },
+  {
+   "case_id": "review_5min",
+   "profile": "peer",
+   "pages": 5,
+   "profile_label": "同行",
+   "template": "PASS",
+   "body_fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 5,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ]
+  }
+ ],
+ "status": "PASS"
+}

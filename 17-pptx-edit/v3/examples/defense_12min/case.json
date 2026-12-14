@@ -1,0 +1,7 @@
+{
+ "case_id": "defense-12min",
+ "title": "答辩：TAM 代谢重编程与免疫治疗抵抗（合成示例）",
+ "source": "source.md",
+ "audience": {"profile": "defense", "role": "学位论文答辩委员会（肿瘤免疫、代谢、临床肿瘤）", "decision": "判断创新点与证据链是否支撑学位论文结论"},
+ "constraints": {"minutes": 12, "slide_limit": 9, "qna_minutes": 3, "language": "zh"}
+}

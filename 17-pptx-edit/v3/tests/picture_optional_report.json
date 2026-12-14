@@ -1,0 +1,1396 @@
+{
+ "status": "PASS",
+ "positive": {
+  "status": "PASS",
+  "meta": {
+   "layout": "Content",
+   "title_layout": "Title Slide",
+   "placeholder_title": {
+    "type": "title",
+    "idx": 0,
+    "geom": [
+     838200,
+     365125,
+     10515600,
+     1325563
+    ],
+    "font_pt": 32.0,
+    "color": "tx1"
+   },
+   "placeholder_body": {
+    "type": "body",
+    "idx": 1,
+    "geom": [
+     838200,
+     1825625,
+     10515600,
+     2600000
+    ],
+    "font_pt": 20.0,
+    "color": "tx1"
+   },
+   "placeholder_picture": {
+    "type": "pic",
+    "idx": 6,
+    "geom": [
+     838200,
+     4600000,
+     5200000,
+     1600000
+    ],
+    "font_pt": 10.0,
+    "color": "tx1"
+   },
+   "picture_status": "used",
+   "picture_not_available": false,
+   "fallback": [],
+   "unused": [
+    {
+     "page": 2,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 2,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 3,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 3,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 4,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 4,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 5,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 5,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 6,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 6,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    }
+   ],
+   "fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ],
+   "notes": 6,
+   "picture_page": 3,
+   "profile": "peer",
+   "selection": [
+    {
+     "page": 1,
+     "role": "question",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      },
+      {
+       "point_id": "P2",
+       "kind": "question",
+       "source_locator": "line:14"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "我们在 B16-OVA 皮下瘤模型中测试了 IL-6 受体阻断抗体对肿瘤生长和免疫浸润的影响。",
+       "source_locator": "line:4",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制缺口和可检验假设；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "method",
+       "source_locator": "line:7"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留模型、对照、参数和复现步骤；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "result",
+       "source_locator": "line:11"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "result",
+       "source_locator": "line:11"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "boundary",
+       "source_locator": "line:17"
+      },
+      {
+       "point_id": "P2",
+       "kind": "method",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "boundary",
+       "text": "样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著。",
+       "source_locator": "line:17",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制边界、对照缺口和失败模式；第P3条（边界讨论）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "conclusion",
+       "source_locator": "line:4"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "conclusion",
+       "text": "单细胞测序提示髓系细胞比例下降。",
+       "source_locator": "line:4",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制结论和可复现实验；第P3条（泛化结论）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    }
+   ],
+   "template_chain": {
+    "status": "PASS",
+    "conflicts": [],
+    "slides": [
+     {
+      "slide": 1,
+      "layout": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 2,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 3,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": true
+     },
+     {
+      "slide": 4,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 5,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 6,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "pic",
+        "idx": 6
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     }
+    ],
+    "slide_count": 6
+   }
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "pptx_pictures": 1,
+     "pdf_images": 2,
+     "out_of_bounds": 0,
+     "aspect_mismatch": 0,
+     "examples": []
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "78b9ab2b34c7dcd61a70ffdc229a4dab5128c6aa41cec10b9d466c7e5453dd1f"
+  }
+ },
+ "negative": {
+  "status": "PASS",
+  "meta": {
+   "layout": "Content",
+   "title_layout": "Title Slide",
+   "placeholder_title": {
+    "type": "title",
+    "idx": 0,
+    "geom": [
+     838200,
+     365125,
+     10515600,
+     1325563
+    ],
+    "font_pt": 32.0,
+    "color": "tx1"
+   },
+   "placeholder_body": {
+    "type": "body",
+    "idx": 1,
+    "geom": [
+     838200,
+     1825625,
+     10515600,
+     2600000
+    ],
+    "font_pt": 20.0,
+    "color": "tx1"
+   },
+   "placeholder_picture": null,
+   "picture_status": "picture_not_available",
+   "picture_not_available": true,
+   "fallback": [],
+   "unused": [
+    {
+     "page": 2,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 2,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 3,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 3,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 4,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 4,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 5,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 5,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 6,
+     "type": "tbl",
+     "idx": 7,
+     "geom": {
+      "x": 6300000,
+      "y": 4600000,
+      "cx": 5000000,
+      "cy": 1600000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    },
+    {
+     "page": 6,
+     "type": "chart",
+     "idx": 8,
+     "geom": {
+      "x": 838200,
+      "y": 6200000,
+      "cx": 3000000,
+      "cy": 500000
+     },
+     "reason": "no content supplied; empty placeholder omitted (not a new text box)"
+    }
+   ],
+   "fit": [
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 4,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    },
+    {
+     "font_pt": 20.0,
+     "lines": 3,
+     "capacity": 8,
+     "degraded": false,
+     "overflow": false
+    }
+   ],
+   "notes": 6,
+   "picture_page": null,
+   "profile": "peer",
+   "selection": [
+    {
+     "page": 1,
+     "role": "question",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      },
+      {
+       "point_id": "P2",
+       "kind": "question",
+       "source_locator": "line:14"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "我们在 B16-OVA 皮下瘤模型中测试了 IL-6 受体阻断抗体对肿瘤生长和免疫浸润的影响。",
+       "source_locator": "line:4",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制缺口和可检验假设；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "role": "method",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "method",
+       "source_locator": "line:7"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留模型、对照、参数和复现步骤；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "role": "result",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "result",
+       "source_locator": "line:11"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "role": "result",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "result",
+       "source_locator": "line:11"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "method",
+       "text": "当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次。",
+       "source_locator": "line:7",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制读数和重复实验；第P3条（方法细节）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "role": "boundary",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "boundary",
+       "source_locator": "line:17"
+      },
+      {
+       "point_id": "P2",
+       "kind": "method",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "boundary",
+       "text": "样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著。",
+       "source_locator": "line:17",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制边界、对照缺口和失败模式；第P3条（边界讨论）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    },
+    {
+     "page": 6,
+     "role": "conclusion",
+     "profile": "peer",
+     "keep": [
+      {
+       "point_id": "P1",
+       "kind": "conclusion",
+       "source_locator": "line:4"
+      },
+      {
+       "point_id": "P2",
+       "kind": "mechanism",
+       "source_locator": "line:4"
+      }
+     ],
+     "drop": [
+      {
+       "point_id": "P3",
+       "kind": "conclusion",
+       "text": "单细胞测序提示髓系细胞比例下降。",
+       "source_locator": "line:4",
+       "reason": "同行要机制与可复现；临床推广、资助意义和空泛结论让位给机制、对照和参数。 本页保留机制结论和可复现实验；第P3条（泛化结论）移入备注：该点不服务于机制/复现判断。"
+      }
+     ]
+    }
+   ],
+   "template_chain": {
+    "status": "PASS",
+    "conflicts": [],
+    "slides": [
+     {
+      "slide": 1,
+      "layout": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "subTitle",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 2,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 3,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 4,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 5,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     },
+     {
+      "slide": 6,
+      "layout": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "ppt/slideMasters/slideMaster1.xml",
+      "layout_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       },
+       {
+        "type": "tbl",
+        "idx": 7
+       },
+       {
+        "type": "chart",
+        "idx": 8
+       }
+      ],
+      "slide_placeholders": [
+       {
+        "type": "title",
+        "idx": 0
+       },
+       {
+        "type": "body",
+        "idx": 1
+       }
+      ],
+      "title_used": true,
+      "body_used": true,
+      "picture_used": false
+     }
+    ],
+    "slide_count": 6
+   }
+  },
+  "export": {
+   "status": "PASS",
+   "checks": {
+    "pages": {
+     "status": "PASS",
+     "pdf_pages": 6,
+     "deck_pages": 6
+    },
+    "fonts": {
+     "status": "PASS",
+     "fonts": [
+      {
+       "name": "/BAAAAA+NotoSansCJKsc-Regular",
+       "embedded": true
+      }
+     ],
+     "all_embedded": true
+    },
+    "page_size": {
+     "status": "PASS",
+     "expected": [
+      960.0,
+      540.0
+     ],
+     "pages": [
+      {
+       "page": 1,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 2,
+       "width": 960.009449,
+       "height": 540.0
+      },
+      {
+       "page": 3,
+       "width": 960.009449,
+       "height": 540.0
+      }
+     ]
+    },
+    "text_overflow": {
+     "status": "PASS",
+     "overflow_words": 0,
+     "examples": []
+    },
+    "image_crop": {
+     "status": "PASS",
+     "not_applicable": true,
+     "reason": "picture_not_available; deck has no picture placeholder",
+     "pptx_pictures": 0,
+     "pdf_images": 0
+    },
+    "png_dpi": {
+     "status": "PASS",
+     "count": 6,
+     "pages": [
+      {
+       "name": "page-1.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-2.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      },
+      {
+       "name": "page-3.png",
+       "size": [
+        4001,
+        2250
+       ],
+       "mode": "RGB",
+       "dpi": [
+        300.0,
+        300.0
+       ]
+      }
+     ]
+    }
+   },
+   "canonical_pdf_sha256": "318996e48850961caa1a7ceb0a17eca95f9578437430c6cc49d8e6ef0550a3b5"
+  }
+ },
+ "artifacts": {
+  "dir": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v3-runtime/picture-optional",
+  "positive_deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v3-runtime/picture-optional/deck_pic.pptx",
+  "negative_deck": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/bohrium/17-pptx-edit/v3-runtime/picture-optional/deck_no_pic.pptx"
+ }
+}
