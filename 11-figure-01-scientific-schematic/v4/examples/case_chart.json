@@ -1,0 +1,5 @@
+{
+  "case_id": "demo-data-table",
+  "material_path": "chart_data.csv",
+  "chart_hint": "bar"
+}
