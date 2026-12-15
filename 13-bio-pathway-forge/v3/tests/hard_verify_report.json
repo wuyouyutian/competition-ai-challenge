@@ -1,0 +1,162 @@
+{
+ "schema": "bio-v3-hard-verify/v1",
+ "cross_process": {
+  "cases": [
+   {
+    "case": "pathway",
+    "hashes": {
+     "figure.svg": {
+      "same": true,
+      "sha256_a": "bf236ebd5e1d5adb9eff2f0df89d0f19d2f85da7204ebca769d2d20531fb7cda",
+      "sha256_b": "bf236ebd5e1d5adb9eff2f0df89d0f19d2f85da7204ebca769d2d20531fb7cda"
+     },
+     "figure.png": {
+      "same": true,
+      "sha256_a": "485b17b4a24914250085bc0e1de18bd6b5e7e9d830c70b7e0a7222378d45ad57",
+      "sha256_b": "485b17b4a24914250085bc0e1de18bd6b5e7e9d830c70b7e0a7222378d45ad57"
+     },
+     "figure.pdf": {
+      "same": true,
+      "sha256_a": "86a3670293746c77ae39f8b2a608226bde3eea817a0d294868011155d439a9fb",
+      "sha256_b": "86a3670293746c77ae39f8b2a608226bde3eea817a0d294868011155d439a9fb"
+     }
+    },
+    "status": "partial",
+    "checks": {
+     "pass": 30,
+     "fail": 0,
+     "skipped": 0
+    }
+   },
+   {
+    "case": "naming",
+    "hashes": {
+     "figure.svg": {
+      "same": true,
+      "sha256_a": "96f57e09f44653dbff3e2fbf34106546050fd6b1bf7f06cd96c51f7f2e307ba4",
+      "sha256_b": "96f57e09f44653dbff3e2fbf34106546050fd6b1bf7f06cd96c51f7f2e307ba4"
+     },
+     "figure.png": {
+      "same": true,
+      "sha256_a": "a1eb9b42042fa4860a3f563a6407a16e37bd495f082c4d5c2a220644c762c0fe",
+      "sha256_b": "a1eb9b42042fa4860a3f563a6407a16e37bd495f082c4d5c2a220644c762c0fe"
+     },
+     "figure.pdf": {
+      "same": true,
+      "sha256_a": "21195d32120106c45c581e153243ba036b94f6b21bf698c1601bb43e8065ca5b",
+      "sha256_b": "21195d32120106c45c581e153243ba036b94f6b21bf698c1601bb43e8065ca5b"
+     }
+    },
+    "status": "success",
+    "checks": {
+     "pass": 30,
+     "fail": 0,
+     "skipped": 0
+    }
+   },
+   {
+    "case": "encoded",
+    "hashes": {
+     "figure.svg": {
+      "same": true,
+      "sha256_a": "5212e516d5c6e6fe2eebd3759901e97b050e5d9c4c7dace95e9da6dc4d718d2d",
+      "sha256_b": "5212e516d5c6e6fe2eebd3759901e97b050e5d9c4c7dace95e9da6dc4d718d2d"
+     },
+     "figure.png": {
+      "same": true,
+      "sha256_a": "262559f912adfd704a86367af17c425ae60b56ce34c61cbb3565e199413095b9",
+      "sha256_b": "262559f912adfd704a86367af17c425ae60b56ce34c61cbb3565e199413095b9"
+     },
+     "figure.pdf": {
+      "same": true,
+      "sha256_a": "85793a893b93bc1de62f3a25143069b8d2693661b389fae26bd22f3b0d91d596",
+      "sha256_b": "85793a893b93bc1de62f3a25143069b8d2693661b389fae26bd22f3b0d91d596"
+     }
+    },
+    "status": "success",
+    "checks": {
+     "pass": 28,
+     "fail": 0,
+     "skipped": 2
+    }
+   },
+   {
+    "case": "full",
+    "hashes": {
+     "figure.svg": {
+      "same": true,
+      "sha256_a": "4631746965cd40e38460a7a4163ec318cda7d3bf7c4d4f209201082af4fabc20",
+      "sha256_b": "4631746965cd40e38460a7a4163ec318cda7d3bf7c4d4f209201082af4fabc20"
+     },
+     "figure.png": {
+      "same": true,
+      "sha256_a": "5002a3531531e40ab5f4f5d822c024ddecba0a7b40dc35ec1ecfcc9b208edae6",
+      "sha256_b": "5002a3531531e40ab5f4f5d822c024ddecba0a7b40dc35ec1ecfcc9b208edae6"
+     },
+     "figure.pdf": {
+      "same": true,
+      "sha256_a": "5d137e722b913c59c8969ca99d2a9a393fce189d52c5c714f785be1ad4f07efa",
+      "sha256_b": "5d137e722b913c59c8969ca99d2a9a393fce189d52c5c714f785be1ad4f07efa"
+     }
+    },
+    "status": "partial",
+    "checks": {
+     "pass": 28,
+     "fail": 0,
+     "skipped": 2
+    }
+   }
+  ],
+  "comparisons": 12,
+  "mismatches": [],
+  "status": "PASS"
+ },
+ "edit_reexport": {
+  "case": "pathway",
+  "edited_label": {
+   "old": "EGF",
+   "new": "EGF_X"
+  },
+  "svg_contains_new": true,
+  "svg_changed": true,
+  "pdf_text_contains_new": true,
+  "pdf_text_changed": true,
+  "png_pixel_changed": true,
+  "png_size_same": true,
+  "png_diff_bbox": [
+   93,
+   10,
+   2069,
+   1783
+  ],
+  "png_diff_bbox_threshold20": [
+   259,
+   258,
+   401,
+   303
+  ],
+  "png_diff_pixels_threshold20": 2073,
+  "status": "PASS"
+ },
+ "size_encoding": {
+  "decision": "implemented",
+  "entity_scales_sample": [
+   "0.890",
+   "1.000",
+   "0.780",
+   "0.922",
+   "0.890",
+   "0.890"
+  ],
+  "unique_entity_scales": [
+   "0.780",
+   "0.890",
+   "0.922",
+   "1.000"
+  ],
+  "legend_size_samples": 3,
+  "legend_size_keys": 3,
+  "status": "PASS"
+ },
+ "status": "PASS"
+}

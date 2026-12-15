@@ -1,0 +1,82 @@
+{
+ "cases": {
+  "wrong_line": {
+   "expected": [
+    "source_verbatim"
+   ],
+   "actual_fail_ids": [
+    "source_verbatim",
+    "svg_source_match"
+   ],
+   "pass": true,
+   "detail": "source.line +1, quote still in another line"
+  },
+  "quote_not_in_line": {
+   "expected": [
+    "source_verbatim"
+   ],
+   "actual_fail_ids": [
+    "source_verbatim"
+   ],
+   "pass": true,
+   "detail": "quote from another line (图 1 EGFR–PI3K–AKT 通路...)"
+  },
+  "missing_attributes": {
+   "expected": [
+    "compartment_render_match",
+    "edge_style_match"
+   ],
+   "actual_fail_ids": [
+    "compartment_render_match",
+    "edge_style_match"
+   ],
+   "pass": true,
+   "detail": "removed one data-compartment and one edge stroke-width"
+  },
+  "legend_reported_bbox": {
+   "expected": [
+    "legend_in_canvas",
+    "legend_bbox_match"
+   ],
+   "actual_fail_ids": [
+    "legend_in_canvas",
+    "legend_bbox_match",
+    "pdf_text_complete"
+   ],
+   "pass": true,
+   "detail": "reported bbox=(70,678,249.5,988), actual text width > canvas"
+  },
+  "encoding_value_mismatch": {
+   "expected": [
+    "encoding_color_match"
+   ],
+   "actual_fail_ids": [
+    "encoding_color_match"
+   ],
+   "pass": true,
+   "detail": "color map[EGFR] changed; SVG fill unchanged"
+  },
+  "export_failure": {
+   "expected": [
+    "png_pixels",
+    "png_dpi",
+    "pdf_opens",
+    "pdf_pages",
+    "pdf_fonts_embedded",
+    "pdf_text_complete"
+   ],
+   "actual_fail_ids": [
+    "png_pixels",
+    "png_dpi",
+    "pdf_opens",
+    "pdf_pages",
+    "pdf_fonts_embedded",
+    "pdf_text_complete"
+   ],
+   "pass": true,
+   "detail": "PNG/PDF paths do not exist"
+  }
+ },
+ "pass": true,
+ "fail_count": 0
+}

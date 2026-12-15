@@ -1,0 +1,10 @@
+图 3 表达量编码
+编码：颜色=表达量；大小=表达量；线宽=证据强度
+表达量 EGFR=8.2
+表达量 AKT=3.1
+表达量 MYC=6.4
+膜外 EGF 结合 EGFR
+胞内 EGFR 激活 AKT
+核内 AKT 磷酸化 MYC
+可能 EGFR 激活 STAT3
+显著 AKT 激活 FOXO1
