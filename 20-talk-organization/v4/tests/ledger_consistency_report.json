@@ -1,0 +1,26 @@
+{
+ "case": "lab_10min",
+ "positive": {
+  "selected_pages": 8,
+  "include_rows": 8,
+  "page_not_include": [],
+  "include_not_page": [],
+  "duplicate_pages": false,
+  "ok": true
+ },
+ "negative": {
+  "mutation": "remove page s08 (unit u:6e4e615a6f) from storyboard, keep ledger include",
+  "consistency": {
+   "selected_pages": 7,
+   "include_rows": 8,
+   "page_not_include": [],
+   "include_not_page": [
+    "u:6e4e615a6f"
+   ],
+   "duplicate_pages": false,
+   "ok": false
+  },
+  "failed_as_expected": true
+ },
+ "pass": true
+}

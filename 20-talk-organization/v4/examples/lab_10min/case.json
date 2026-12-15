@@ -1,0 +1,18 @@
+{
+ "case_id": "lab-10min",
+ "title": "组会：IL-6 阻断对小鼠肿瘤生长的影响（合成示例）",
+ "source": "source.md",
+ "language": "zh",
+ "audience": {
+  "role": {"value": "课题组组会成员（同一实验室，做肿瘤免疫）", "source_ref": "case:audience.role"},
+  "prior_knowledge": {"value": "熟悉 IL-6 通路、常用小鼠肿瘤模型与流式；不需要从免疫学基础讲起", "source_ref": "case:audience.prior_knowledge"},
+  "decision": {"value": "判断这批数据是否支持进入下一轮体内联合用药，并确定本周要补的实验", "source_ref": "case:audience.decision"},
+  "questions": [
+   {"text": "与上次组会相比，这批数据新增了什么、哪条结论变了？", "source_ref": "case:audience.questions[0]", "match_terms": ["新增", "变化", "上次", "重复", "批"]},
+   {"text": "对照够不够，IL-6 阻断是否真的作用在肿瘤微环境而不是全身毒性？", "source_ref": "case:audience.questions[1]", "match_terms": ["对照", "微环境", "毒性", "阻断", "特异性"]},
+   {"text": "下一步联合用药先做哪个组合，卡点是什么？", "source_ref": "case:audience.questions[2]", "match_terms": ["下一步", "联合", "卡点", "计划"]}
+  ],
+  "terminology_tolerance": {"value": "高；通路缩写和模型名称可直接用，但需区分 in vitro 与 in vivo", "source_ref": "case:audience.terminology"}
+ },
+ "constraints": {"minutes": 10, "slide_limit": 8, "qna_minutes": 2, "language": "zh"}
+}

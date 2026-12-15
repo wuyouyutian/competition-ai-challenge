@@ -1,0 +1,18 @@
+{
+ "case_id": "defense-15min",
+ "title": "答辩：肿瘤相关巨噬细胞代谢重编程与免疫治疗抵抗（合成示例）",
+ "source": "source.md",
+ "language": "zh",
+ "audience": {
+  "role": {"value": "学位论文答辩委员会（肿瘤免疫、代谢、临床肿瘤方向）", "source_ref": "case:audience.role"},
+  "prior_knowledge": {"value": "具备肿瘤免疫与代谢基础，但不熟悉本课题的具体模型与示踪方法", "source_ref": "case:audience.prior_knowledge"},
+  "decision": {"value": "判断创新点是否成立、证据链是否足以支撑学位论文结论，并给出修改意见", "source_ref": "case:audience.decision"},
+  "questions": [
+   {"text": "与已有 TAM 代谢研究相比，本工作的真正新意在哪里？", "source_ref": "case:audience.questions[0]", "match_terms": ["新意", "创新", "已有", "区别", "首次"]},
+   {"text": "关键结论是否有足够的对照和样本量，是否存在混杂？", "source_ref": "case:audience.questions[1]", "match_terms": ["对照", "样本", "混杂", "证据", "统计"]},
+   {"text": "代谢干预是通过什么机制影响 T 细胞，能否 rescue？", "source_ref": "case:audience.questions[2]", "match_terms": ["机制", "通路", "rescue", "回补", "介导"]}
+  ],
+  "terminology_tolerance": {"value": "中高；可使用专业术语，但首次出现需给定义，避免只用缩写", "source_ref": "case:audience.terminology"}
+ },
+ "constraints": {"minutes": 15, "slide_limit": 12, "qna_minutes": 4, "language": "zh"}
+}

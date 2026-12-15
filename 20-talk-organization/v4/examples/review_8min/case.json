@@ -1,0 +1,18 @@
+{
+ "case_id": "review-8min",
+ "title": "评审：一项 TAM 代谢干预临床试验的预评审（合成示例）",
+ "source": "source.md",
+ "language": "zh",
+ "audience": {
+  "role": {"value": "基金评审组（临床肿瘤、统计学、转化医学）", "source_ref": "case:audience.role"},
+  "prior_knowledge": {"value": "熟悉免疫治疗与试验设计，不熟悉本团队前期基础数据", "source_ref": "case:audience.prior_knowledge"},
+  "decision": {"value": "判断是否资助这项 II 期试验，重点看结论强度、证据缺口与可行性", "source_ref": "case:audience.decision"},
+  "questions": [
+   {"text": "主要终点是否有足够效应量和统计把握度？", "source_ref": "case:audience.questions[0]", "match_terms": ["终点", "效应量", "把握度", "样本", "统计"]},
+   {"text": "前期证据能否支持进入临床，是否存在混杂或外推风险？", "source_ref": "case:audience.questions[1]", "match_terms": ["前期", "证据", "混杂", "外推", "临床"]},
+   {"text": "如果资助，最大的执行风险是什么？", "source_ref": "case:audience.questions[2]", "match_terms": ["风险", "执行", "可行性", "入组"]}
+  ],
+  "terminology_tolerance": {"value": "高；可直接使用统计学与试验设计术语，但需给关键数字", "source_ref": "case:audience.terminology"}
+ },
+ "constraints": {"minutes": 8, "slide_limit": 6, "qna_minutes": 2, "language": "zh"}
+}
