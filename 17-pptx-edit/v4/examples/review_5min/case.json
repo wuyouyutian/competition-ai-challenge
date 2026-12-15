@@ -1,0 +1,7 @@
+{
+ "case_id": "review-5min",
+ "title": "评审：TAM 代谢干预临床试验预评审（合成示例）",
+ "source": "source.md",
+ "audience": {"profile": "review", "role": "基金评审组（临床肿瘤、统计学、转化医学）", "decision": "判断是否资助 II 期试验，重点看结论强度、证据缺口与可行性"},
+ "constraints": {"minutes": 5, "slide_limit": 5, "qna_minutes": 1, "language": "zh"}
+}

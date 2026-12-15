@@ -1,0 +1,7 @@
+{
+ "case_id": "lab-7min",
+ "title": "组会：IL-6 阻断与小鼠肿瘤生长（合成示例）",
+ "source": "source.md",
+ "audience": {"profile": "lab", "role": "同实验室肿瘤免疫组会成员", "decision": "判断是否进入下一轮体内联合用药，并确定本周补实验"},
+ "constraints": {"minutes": 7, "slide_limit": 6, "qna_minutes": 1, "language": "zh"}
+}

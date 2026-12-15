@@ -1,0 +1,139 @@
+{
+ "schema": "pptx-v4-language-terms/v1",
+ "language": "en",
+ "decks": 3,
+ "rows": [
+  {
+   "audience": "mentor",
+   "language": "en",
+   "language_status": "translated_source",
+   "claim": "Method feasibility: We tested an anti-IL-6 receptor blocking antibody in a B16-OVA subcutaneous tumor model. Next, verify samples, controls and effect sizes before the next experiment.",
+   "body_first": "Evidence 1: We tested an anti-IL-6 receptor blocking antibody in a B16-OVA subcutaneous tumor model.",
+   "term_lock": {
+    "status": "PASS",
+    "checked_terms": [
+     "IL-6",
+     "B16-OVA",
+     "IgG",
+     "IL-6R",
+     "CD11b+Gr-1+",
+     "CD8+",
+     "p=0.008",
+     "p=0.012",
+     "PD-1"
+    ],
+    "missing": [],
+    "checked_count": 9
+   },
+   "source_terms": [
+    "IL-6",
+    "B16-OVA",
+    "PD-1",
+    "IgG",
+    "IL-6R",
+    "CD11b+Gr-1+",
+    "CD8+",
+    "p=0.012",
+    "p=0.021",
+    "p=0.18"
+   ]
+  },
+  {
+   "audience": "reviewer",
+   "language": "en",
+   "language_status": "translated_source",
+   "claim": "Evidence strength: Single-cell sequencing suggested a decrease in myeloid cell proportion. Conclusion strength depends on evidence gaps, statistical significance and feasibility.",
+   "body_first": "Evidence 1: Single-cell sequencing suggested a decrease in myeloid cell proportion.",
+   "term_lock": {
+    "status": "PASS",
+    "checked_terms": [
+     "IL-6",
+     "CD11b+Gr-1+",
+     "CD8+",
+     "PD-1",
+     "IL-6R",
+     "IgG",
+     "p=0.012"
+    ],
+    "missing": [],
+    "checked_count": 7
+   },
+   "source_terms": [
+    "IL-6",
+    "B16-OVA",
+    "PD-1",
+    "IgG",
+    "IL-6R",
+    "CD11b+Gr-1+",
+    "CD8+",
+    "p=0.012",
+    "p=0.021",
+    "p=0.18"
+   ]
+  },
+  {
+   "audience": "peer",
+   "language": "en",
+   "language_status": "translated_source",
+   "claim": "Mechanism and reproducibility: The blocking group showed smaller tumor volume than controls, but the difference weakened in the second batch. The mechanism needs validation against pathway controls and repeated experiments.",
+   "body_first": "Evidence 1: The blocking group showed smaller tumor volume than controls, but the difference weakened in the second batch.",
+   "term_lock": {
+    "status": "PASS",
+    "checked_terms": [
+     "IL-6",
+     "B16-OVA",
+     "IgG",
+     "IL-6R",
+     "p=0.021",
+     "PD-1"
+    ],
+    "missing": [],
+    "checked_count": 6
+   },
+   "source_terms": [
+    "IL-6",
+    "B16-OVA",
+    "PD-1",
+    "IgG",
+    "IL-6R",
+    "CD11b+Gr-1+",
+    "CD8+",
+    "p=0.012",
+    "p=0.021",
+    "p=0.18"
+   ]
+  }
+ ],
+ "term_negative": {
+  "status": "FAIL",
+  "missing": [
+   {
+    "page": 1,
+    "term": "IL-6",
+    "point": "We tested an anti-IL-6 receptor blocking antibody in a B16-OVA subcutaneous tumo"
+   },
+   {
+    "page": 1,
+    "term": "IL-6R",
+    "point": "When tumor volume reached 80–100 mm³, mice were randomized to IgG control or ant"
+   },
+   {
+    "page": 2,
+    "term": "IL-6R",
+    "point": "When tumor volume reached 80–100 mm³, mice were randomized to IgG control or ant"
+   },
+   {
+    "page": 3,
+    "term": "IL-6R",
+    "point": "In the first batch, day-14 tumor volume was 420±85 mm³ in the anti-IL-6R group a"
+   },
+   {
+    "page": 3,
+    "term": "IL-6R",
+    "point": "When tumor volume reached 80–100 mm³, mice were randomized to IgG control or ant"
+   }
+  ]
+ },
+ "failures": [],
+ "status": "PASS"
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "pptx-v4-negative/v1",
+ "rows": [
+  {
+   "name": "delete_support_source_sentence",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": "RuntimeError: source_binding_failed: [{\"page\": 2, \"locator\": \"line:11\", \"text\": \"终点肿瘤重量在阻断组降低约 32%，p=0.021。\"}, {\"page\": 3, \"locator\": \"line:11\", \"text\": \"终点肿瘤重量在阻断组降低约 32%，p=0.021。\"}, {\"page\": 4",
+   "support_sentence": "终点肿瘤重量在阻断组降低约 32%，p=0.021。"
+  },
+  {
+   "name": "three_audience_decks_identical",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": {
+    "status": "FAIL",
+    "failures": [
+     "png_diff:mentor-reviewer:0/6",
+     "pdf_text_diff:mentor-reviewer:0/6",
+     "pdf_bytes_same:mentor-reviewer",
+     "png_diff:mentor-peer:0/6",
+     "pdf_text_diff:mentor-peer:0/6"
+    ],
+    "png_changed_pages": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "v2_page_order_mismatch",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": {
+    "status": "FAIL",
+    "expected": [
+     "question",
+     "method",
+     "method",
+     "result",
+     "result",
+     "result",
+     "result",
+     "boundary",
+     "conclusion"
+    ],
+    "actual": [
+     "question",
+     "method",
+     "result",
+     "result",
+     "result",
+     "result",
+     "result",
+     "boundary",
+     "conclusion"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "caught": 3,
+  "total": 3
+ },
+ "status": "PASS"
+}
