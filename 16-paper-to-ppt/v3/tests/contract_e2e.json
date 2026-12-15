@@ -1,0 +1,92 @@
+{
+ "case_json_contract": {
+  "required": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainty",
+   "missing"
+  ],
+  "present": [
+   "case_id",
+   "status",
+   "sources",
+   "uncertainty",
+   "missing"
+  ],
+  "count": "5/5",
+  "all_present": true,
+  "status": "ok",
+  "case_id": "ppt-v3-contract-1",
+  "has_output_contract": true,
+  "export_status": "PASS",
+  "export_text_coverage": 1.0,
+  "files_expected": [
+   "deck.pptx",
+   "storyline.json",
+   "paper.json",
+   "result.json",
+   "change_log.json",
+   "preview.pdf",
+   "preview.png"
+  ],
+  "files_present": [
+   "deck.pptx",
+   "storyline.json",
+   "paper.json",
+   "result.json",
+   "change_log.json",
+   "preview.pdf",
+   "preview.png"
+  ],
+  "files_count": "7/7",
+  "coverage_stats": {
+   "figures": {
+    "referenced": 2,
+    "total": 3
+   },
+   "sections": {
+    "referenced": 6,
+    "total": 8
+   },
+   "tables": {
+    "referenced": 1,
+    "total": 2
+   },
+   "unreferenced": [
+    "F1",
+    "T1",
+    "S1",
+    "S10"
+   ]
+  },
+  "run_returncode": 0
+ },
+ "markdown_branch": {
+  "status": "ok",
+  "case_id": "case",
+  "has_result": true,
+  "run_returncode": 0,
+  "files": [
+   "change_log.json",
+   "deck.pptx",
+   "paper.json",
+   "preview.pdf",
+   "preview.png",
+   "result.json",
+   "storyline.json"
+  ]
+ },
+ "missing_template_negative": {
+  "status": "partial",
+  "missing_fields": [
+   "template",
+   "coverage:F1",
+   "coverage:T1",
+   "coverage:S1",
+   "coverage:S10"
+  ],
+  "deck_exists": false,
+  "run_returncode": 1
+ }
+}

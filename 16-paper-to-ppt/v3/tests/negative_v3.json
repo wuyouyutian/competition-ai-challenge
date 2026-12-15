@@ -1,0 +1,47 @@
+{
+ "positive_control": {
+  "status": "PASS",
+  "checks": {
+   "pdf_pages": true,
+   "font_embedded": true,
+   "text_extractable": true,
+   "bbox_inside": true,
+   "page_size": true,
+   "export_text_coverage": true,
+   "template_fonts": true
+  },
+  "text_coverage": 1.0
+ },
+ "neg1_clipped_deck": {
+  "status": "FAIL",
+  "checks": {
+   "pdf_pages": true,
+   "font_embedded": true,
+   "text_extractable": true,
+   "bbox_inside": true,
+   "page_size": true,
+   "export_text_coverage": false,
+   "template_fonts": true
+  },
+  "text_coverage": 0.0821,
+  "deck_chars": 1986,
+  "pdf_chars": 164,
+  "caught": true
+ },
+ "neg2_wrong_line_ref": {
+  "status": "FAIL",
+  "fail_ids": [
+   "ref_line_quote"
+  ],
+  "caught": true
+ },
+ "neg3_placeholder_missing": {
+  "status": "FAIL",
+  "fail_ids": [
+   "slide_count",
+   "notes_present",
+   "template_placeholders"
+  ],
+  "caught": true
+ }
+}

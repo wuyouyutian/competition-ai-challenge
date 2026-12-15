@@ -1,0 +1,85 @@
+{
+ "fixtures": {
+  "paper": {
+   "fixture": "examples/paper.md",
+   "ok": true,
+   "fail_ids": [],
+   "page_count": 8,
+   "refs": 11,
+   "claims": 8,
+   "values": 5,
+   "table_rows": 0,
+   "coverage_items": 13
+  },
+  "short": {
+   "fixture": "examples/cases/short.md",
+   "ok": true,
+   "fail_ids": [],
+   "page_count": 6,
+   "refs": 9,
+   "claims": 6,
+   "values": 3,
+   "table_rows": 0,
+   "coverage_items": 9
+  },
+  "multi": {
+   "fixture": "examples/cases/multi.md",
+   "ok": true,
+   "fail_ids": [],
+   "page_count": 11,
+   "refs": 18,
+   "claims": 11,
+   "values": 7,
+   "table_rows": 0,
+   "coverage_items": 14
+  },
+  "limited": {
+   "fixture": "examples/cases/limited.md",
+   "ok": true,
+   "fail_ids": [],
+   "page_count": 9,
+   "refs": 13,
+   "claims": 9,
+   "values": 2,
+   "table_rows": 0,
+   "coverage_items": 12
+  },
+  "table_body": {
+   "fixture": "examples/cases/table_body.md",
+   "ok": true,
+   "fail_ids": [],
+   "page_count": 6,
+   "refs": 9,
+   "claims": 6,
+   "values": 4,
+   "table_rows": 4,
+   "coverage_items": 9
+  }
+ },
+ "totals": {
+  "refs": 60,
+  "claims": 40,
+  "values": 21,
+  "coverage_items": 57,
+  "table_rows": 4
+ },
+ "all_fixtures_pass": true,
+ "neg_wrong_line": {
+  "status": "FAIL",
+  "fail_ids": [
+   "ref_line_quote"
+  ]
+ },
+ "neg_wrong_quote": {
+  "status": "FAIL",
+  "fail_ids": [
+   "ref_line_quote"
+  ]
+ },
+ "neg_uncovered_item": {
+  "status": "FAIL",
+  "fail_ids": [
+   "material_coverage"
+  ]
+ }
+}
