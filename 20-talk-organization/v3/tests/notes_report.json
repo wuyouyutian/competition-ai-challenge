@@ -1,0 +1,43 @@
+{
+ "metric": "character-set Jaccard of all page slide text vs notes text; plus exact title/body copy flags",
+ "threshold": 0.35,
+ "cases": {
+  "lab_10min": {
+   "threshold": 0.35,
+   "min": 0.271318,
+   "max": 0.309735,
+   "mean": 0.291356875,
+   "ok": true,
+   "negative_title_copy": {
+    "ok": false,
+    "title_copy": true,
+    "failed_as_expected": true
+   }
+  },
+  "defense_15min": {
+   "threshold": 0.35,
+   "min": 0.219512,
+   "max": 0.290076,
+   "mean": 0.26157591666666663,
+   "ok": true,
+   "negative_title_copy": {
+    "ok": false,
+    "title_copy": true,
+    "failed_as_expected": true
+   }
+  },
+  "review_8min": {
+   "threshold": 0.35,
+   "min": 0.224638,
+   "max": 0.301587,
+   "mean": 0.26059533333333335,
+   "ok": true,
+   "negative_title_copy": {
+    "ok": false,
+    "title_copy": true,
+    "failed_as_expected": true
+   }
+  }
+ },
+ "pass": true
+}

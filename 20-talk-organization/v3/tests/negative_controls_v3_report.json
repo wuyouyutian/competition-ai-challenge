@@ -1,0 +1,81 @@
+{
+ "schema": "talk-v3-negative-controls/v1",
+ "rows": [
+  {
+   "name": "audience_claim_overlap_over_threshold",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": {
+    "threshold": 0.25,
+    "sets_size": {
+     "mentor": 2,
+     "reviewer": 2,
+     "peer": 2
+    },
+    "pairs": [
+     {
+      "pair": [
+       "mentor",
+       "reviewer"
+      ],
+      "intersection": 2,
+      "denominator": 2,
+      "rate": 1.0,
+      "jaccard": 1.0
+     },
+     {
+      "pair": [
+       "mentor",
+       "peer"
+      ],
+      "intersection": 2,
+      "denominator": 2,
+      "rate": 1.0,
+      "jaccard": 1.0
+     },
+     {
+      "pair": [
+       "reviewer",
+       "peer"
+      ],
+      "intersection": 2,
+      "denominator": 2,
+      "rate": 1.0,
+      "jaccard": 1.0
+     }
+    ],
+    "max_pair_rate": 1.0,
+    "common_claims": [
+     "同一句 A",
+     "同一句 B"
+    ],
+    "common_count": 2,
+    "ok": false
+   }
+  },
+  {
+   "name": "page_count_over_slide_limit",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": {
+    "id": "slide_limit",
+    "status": "fail",
+    "detail": "main=9, total=9, slide_limit=8; main_ok=False, total_ok=False",
+    "expected": "main<=slide_limit 且 total<=slide_limit",
+    "actual": "main=9, total=9"
+   }
+  },
+  {
+   "name": "second_build_bytes_mismatch",
+   "caught": true,
+   "observed": "FAIL",
+   "detail": {
+    "status": "FAIL",
+    "mismatches": [
+     "lab_10min/deck.pptx"
+    ]
+   }
+  }
+ ],
+ "status": "PASS"
+}

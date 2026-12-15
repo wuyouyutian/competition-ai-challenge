@@ -1,0 +1,7 @@
+{"case_id":"calib","title":"切分校准","source":"source.md","language":"zh",
+ "audience":{"role":{"value":"同实验室成员","source_ref":"case:audience.role"},
+ "prior_knowledge":{"value":"熟悉模型","source_ref":"case:audience.prior_knowledge"},
+ "decision":{"value":"判断是否继续","source_ref":"case:audience.decision"},
+ "questions":[{"text":"结果是否可靠？","source_ref":"case:audience.questions[0]","match_terms":["结果","样本"]}],
+ "terminology_tolerance":{"value":"高","source_ref":"case:audience.terminology"}},
+ "constraints":{"minutes":5,"slide_limit":4,"qna_minutes":1,"language":"zh"}}

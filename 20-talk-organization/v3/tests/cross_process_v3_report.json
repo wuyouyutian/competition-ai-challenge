@@ -1,0 +1,73 @@
+{
+ "schema": "talk-v3-cross-process/v1",
+ "processes": 2,
+ "clean_dirs": [
+  "/tmp/talk-v3-cross-8l1nahfk/clean_a",
+  "/tmp/talk-v3-cross-8l1nahfk/clean_b"
+ ],
+ "files_checked": 9,
+ "rows": [
+  {
+   "case": "defense_15min",
+   "file": "deck.pptx",
+   "same": true,
+   "sha_a": "c17d99466a56ea99442fcce6447fd1241978ee7e6cc31eb744af9ebd864ae52e",
+   "sha_b": "c17d99466a56ea99442fcce6447fd1241978ee7e6cc31eb744af9ebd864ae52e"
+  },
+  {
+   "case": "defense_15min",
+   "file": "deck.pdf",
+   "same": true,
+   "sha_a": "ae956dd34d22467c3c7182e9914e487e18958c04454775badc46c0a1c294bbf6",
+   "sha_b": "ae956dd34d22467c3c7182e9914e487e18958c04454775badc46c0a1c294bbf6"
+  },
+  {
+   "case": "defense_15min",
+   "file": "render/png/page-*.png",
+   "count": 12,
+   "same": true
+  },
+  {
+   "case": "lab_10min",
+   "file": "deck.pptx",
+   "same": true,
+   "sha_a": "644cfcdc35f0c3e6331820be830f3a6348df313fe1330950d89bc470c5e18956",
+   "sha_b": "644cfcdc35f0c3e6331820be830f3a6348df313fe1330950d89bc470c5e18956"
+  },
+  {
+   "case": "lab_10min",
+   "file": "deck.pdf",
+   "same": true,
+   "sha_a": "b38ad9d9ca510306481a2341881f0e58f15814b8595a9998741a230ea5889ce8",
+   "sha_b": "b38ad9d9ca510306481a2341881f0e58f15814b8595a9998741a230ea5889ce8"
+  },
+  {
+   "case": "lab_10min",
+   "file": "render/png/page-*.png",
+   "count": 8,
+   "same": true
+  },
+  {
+   "case": "review_8min",
+   "file": "deck.pptx",
+   "same": true,
+   "sha_a": "52b0ec3f0a03a0fee5772d5b24ee0c2e9a2fd52f4a3fa82dd251380e2154e5fe",
+   "sha_b": "52b0ec3f0a03a0fee5772d5b24ee0c2e9a2fd52f4a3fa82dd251380e2154e5fe"
+  },
+  {
+   "case": "review_8min",
+   "file": "deck.pdf",
+   "same": true,
+   "sha_a": "9427ed50da4ff7d2c95db4306f401d5c30cf1095d12b7904572f589ca0e0e117",
+   "sha_b": "9427ed50da4ff7d2c95db4306f401d5c30cf1095d12b7904572f589ca0e0e117"
+  },
+  {
+   "case": "review_8min",
+   "file": "render/png/page-*.png",
+   "count": 6,
+   "same": true
+  }
+ ],
+ "mismatches": [],
+ "status": "PASS"
+}

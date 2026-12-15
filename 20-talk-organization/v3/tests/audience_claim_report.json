@@ -1,0 +1,259 @@
+{
+ "schema": "talk-v3-audience-claim/v1",
+ "threshold": 0.25,
+ "baseline_v2_pair_rates": {
+  "lab-review": "6/12",
+  "lab-defense": "8/15",
+  "defense-review": "9/15"
+ },
+ "rows": [
+  {
+   "case": "lab_10min",
+   "pages": {
+    "mentor": 8,
+    "reviewer": 8,
+    "peer": 8
+   },
+   "slide_limit": 8,
+   "claim_overlap": {
+    "threshold": 0.25,
+    "sets_size": {
+     "mentor": 8,
+     "reviewer": 8,
+     "peer": 8
+    },
+    "pairs": [
+     {
+      "pair": [
+       "mentor",
+       "reviewer"
+      ],
+      "intersection": 0,
+      "denominator": 8,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "mentor",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 8,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "reviewer",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 8,
+      "rate": 0.0,
+      "jaccard": 0.0
+     }
+    ],
+    "max_pair_rate": 0.0,
+    "common_claims": [],
+    "common_count": 0,
+    "ok": true
+   },
+   "same_unit": {
+    "common_units": 8,
+    "all_claims_distinct": true,
+    "support_distinct_units": 8,
+    "question_distinct_units": 4,
+    "notes_distinct_units": 8
+   },
+   "same_unit_example": {
+    "unit_id": "u:1311d5797c",
+    "claim_distinct": true,
+    "claims": {
+     "mentor": "推进边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；组会要明确哪项限制决定下一步补实验。",
+     "reviewer": "结论强度边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；评审据此判断资助风险与外推范围。",
+     "peer": "复现边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；同行据此判断外推与重复条件。"
+    },
+    "support_refs": {
+     "mentor": [
+      "sec:0:p0:s2"
+     ],
+     "reviewer": [
+      "sec:3:p0:s3"
+     ],
+     "peer": [
+      "sec:1:p0:s1-sec:1:p0:s3"
+     ]
+    },
+    "question_distinct": true,
+    "notes_distinct": true
+   }
+  },
+  {
+   "case": "defense_15min",
+   "pages": {
+    "mentor": 12,
+    "reviewer": 12,
+    "peer": 12
+   },
+   "slide_limit": 12,
+   "claim_overlap": {
+    "threshold": 0.25,
+    "sets_size": {
+     "mentor": 12,
+     "reviewer": 12,
+     "peer": 12
+    },
+    "pairs": [
+     {
+      "pair": [
+       "mentor",
+       "reviewer"
+      ],
+      "intersection": 0,
+      "denominator": 12,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "mentor",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 12,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "reviewer",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 12,
+      "rate": 0.0,
+      "jaccard": 0.0
+     }
+    ],
+    "max_pair_rate": 0.0,
+    "common_claims": [],
+    "common_count": 0,
+    "ok": true
+   },
+   "same_unit": {
+    "common_units": 12,
+    "all_claims_distinct": true,
+    "support_distinct_units": 12,
+    "question_distinct_units": 0,
+    "notes_distinct_units": 12
+   },
+   "same_unit_example": {
+    "unit_id": "u:1f17ced828",
+    "claim_distinct": true,
+    "claims": {
+     "mentor": "组会推进判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；先核对对照、样本量与重复性，再决定是否推进下一步。",
+     "reviewer": "结论强度判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+     "peer": "机制与复现判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+    },
+    "support_refs": {
+     "mentor": [
+      "sec:3:p1:s1"
+     ],
+     "reviewer": [
+      "sec:0:p0:s4#b"
+     ],
+     "peer": [
+      "sec:2:p0:s0"
+     ]
+    },
+    "question_distinct": false,
+    "notes_distinct": true
+   }
+  },
+  {
+   "case": "review_8min",
+   "pages": {
+    "mentor": 6,
+    "reviewer": 6,
+    "peer": 6
+   },
+   "slide_limit": 6,
+   "claim_overlap": {
+    "threshold": 0.25,
+    "sets_size": {
+     "mentor": 6,
+     "reviewer": 6,
+     "peer": 6
+    },
+    "pairs": [
+     {
+      "pair": [
+       "mentor",
+       "reviewer"
+      ],
+      "intersection": 0,
+      "denominator": 6,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "mentor",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 6,
+      "rate": 0.0,
+      "jaccard": 0.0
+     },
+     {
+      "pair": [
+       "reviewer",
+       "peer"
+      ],
+      "intersection": 0,
+      "denominator": 6,
+      "rate": 0.0,
+      "jaccard": 0.0
+     }
+    ],
+    "max_pair_rate": 0.0,
+    "common_claims": [],
+    "common_count": 0,
+    "ok": true
+   },
+   "same_unit": {
+    "common_units": 6,
+    "all_claims_distinct": true,
+    "support_distinct_units": 5,
+    "question_distinct_units": 0,
+    "notes_distinct_units": 6
+   },
+   "same_unit_example": {
+    "unit_id": "u:3cf3d97ef2",
+    "claim_distinct": true,
+    "claims": {
+     "mentor": "组会推进判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；先核对对照、样本量与重复性，再决定是否推进下一步。",
+     "reviewer": "结论强度判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+     "peer": "机制与复现判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+    },
+    "support_refs": {
+     "mentor": [
+      "sec:1:p0:s1"
+     ],
+     "reviewer": [
+      "sec:1:p0:s3"
+     ],
+     "peer": [
+      "sec:2:p1:s0-sec:2:p1:s4"
+     ]
+    },
+    "question_distinct": false,
+    "notes_distinct": true
+   }
+  }
+ ],
+ "failures": [],
+ "status": "PASS"
+}

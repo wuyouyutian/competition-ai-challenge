@@ -1,0 +1,190 @@
+{
+ "cases": [
+  {
+   "case": "lab_10min",
+   "pages": 8,
+   "appendix_pages": 0,
+   "total_pages": 8,
+   "pdf_pages": 8,
+   "target_pages": 8,
+   "slide_limit": 8,
+   "page_count_ok": true,
+   "page_limit_ok": true,
+   "ledger_consistency_ok": true,
+   "pdf_open_ok": true,
+   "budget": {
+    "available_seconds": 450,
+    "max_pages": 8,
+    "min_page_seconds": 5,
+    "min_pages": 8,
+    "minutes_target_pages": 12,
+    "page_rate": 1.25,
+    "qna_seconds": 120,
+    "slack_seconds": 0,
+    "slide_limit": 8,
+    "slide_limit_declared": 8,
+    "strict_slide_limit": true,
+    "target_pages": 8,
+    "target_pages_raw": 12,
+    "total_seconds": 450,
+    "transition_seconds": 30
+   },
+   "total_seconds": 450,
+   "budget_ok": true,
+   "hash_same": true,
+   "structure_sha256": "4cd1ad74bb4cfb24b96fdc792acd2444a9796d8f3c968530547f75fe90774438",
+   "omissions": [
+    {
+     "locator": "sec:2:p1:s4",
+     "page_budget": 8,
+     "reason": "time_budget",
+     "text": "CD8+ T 细胞比例由 9.2% 升至 14.6%，p=0.031。",
+     "unit_id": "u:4b361750dc"
+    },
+    {
+     "locator": "sec:2:p1:s5",
+     "page_budget": 8,
+     "reason": "time_budget",
+     "text": "脾脏重量两组差异无统计学意义，p=0.42。",
+     "unit_id": "u:b68c622eae"
+    },
+    {
+     "locator": "sec:4:p0:s0",
+     "page_budget": 8,
+     "reason": "time_budget",
+     "text": "样本量较小（每组 5–6 只），第二批实验的统计检验未达到显著。",
+     "unit_id": "u:c3647b3df0"
+    },
+    {
+     "locator": "sec:4:p0:s2",
+     "page_budget": 8,
+     "reason": "time_budget",
+     "text": "未设置同型对照以外的毒性指标，无法区分肿瘤微环境效应与全身毒性。",
+     "unit_id": "u:26d8db7452"
+    }
+   ],
+   "omissions_recorded": true,
+   "missing_page_fields": [],
+   "deck_bytes": 27323,
+   "overflow": 0,
+   "degraded": 0,
+   "placeholder": "Content",
+   "notes": 8
+  },
+  {
+   "case": "defense_15min",
+   "pages": 12,
+   "appendix_pages": 0,
+   "total_pages": 12,
+   "pdf_pages": 12,
+   "target_pages": 12,
+   "slide_limit": 12,
+   "page_count_ok": true,
+   "page_limit_ok": true,
+   "ledger_consistency_ok": true,
+   "pdf_open_ok": true,
+   "budget": {
+    "available_seconds": 630,
+    "max_pages": 12,
+    "min_page_seconds": 5,
+    "min_pages": 12,
+    "minutes_target_pages": 15,
+    "page_rate": 1.25,
+    "qna_seconds": 240,
+    "slack_seconds": 0,
+    "slide_limit": 12,
+    "slide_limit_declared": 12,
+    "strict_slide_limit": true,
+    "target_pages": 12,
+    "target_pages_raw": 15,
+    "total_seconds": 630,
+    "transition_seconds": 30
+   },
+   "total_seconds": 630,
+   "budget_ok": true,
+   "hash_same": true,
+   "structure_sha256": "30894f3c4659e7a209220a4f91b00f797e176abc429401df724843ee6bc64a5f",
+   "omissions": [
+    {
+     "locator": "sec:3:p3:s1",
+     "page_budget": 12,
+     "reason": "time_budget",
+     "text": "敲除小鼠肿瘤内 CD8+ T 细胞比例为 21.3%，野生型为 11.8%，p=0.006。",
+     "unit_id": "u:4d93cec474"
+    },
+    {
+     "locator": "sec:3:p3:s2",
+     "page_budget": 12,
+     "reason": "time_budget",
+     "text": "体外乳酸处理使 TAM 精氨酸酶活性升高 2.4 倍，p=0.002；",
+     "unit_id": "u:99e76e4d0d"
+    },
+    {
+     "locator": "sec:3:p3:s3",
+     "page_budget": 12,
+     "reason": "time_budget",
+     "text": "加入 GPR81 拮抗剂后降至 1.3 倍，p=0.018。",
+     "unit_id": "u:a65aa54835"
+    }
+   ],
+   "omissions_recorded": true,
+   "missing_page_fields": [],
+   "deck_bytes": 37704,
+   "overflow": 0,
+   "degraded": 0,
+   "placeholder": "Content",
+   "notes": 12
+  },
+  {
+   "case": "review_8min",
+   "pages": 6,
+   "appendix_pages": 0,
+   "total_pages": 6,
+   "pdf_pages": 6,
+   "target_pages": 6,
+   "slide_limit": 6,
+   "page_count_ok": true,
+   "page_limit_ok": true,
+   "ledger_consistency_ok": true,
+   "pdf_open_ok": true,
+   "budget": {
+    "available_seconds": 330,
+    "max_pages": 6,
+    "min_page_seconds": 5,
+    "min_pages": 6,
+    "minutes_target_pages": 10,
+    "page_rate": 1.25,
+    "qna_seconds": 120,
+    "slack_seconds": 2,
+    "slide_limit": 6,
+    "slide_limit_declared": 6,
+    "strict_slide_limit": true,
+    "target_pages": 6,
+    "target_pages_raw": 10,
+    "total_seconds": 328,
+    "transition_seconds": 30
+   },
+   "total_seconds": 328,
+   "budget_ok": true,
+   "hash_same": true,
+   "structure_sha256": "a863f8c8c69a2d0ca8abc1db760b1cf66a29afd0ed96fef9b0dd96a8a328f7c8",
+   "omissions": [
+    {
+     "locator": "sec:1:p0:s4",
+     "page_budget": 6,
+     "reason": "time_budget",
+     "text": "临床前 B16-OVA 模型中，GPR81 敲除小鼠肿瘤生长慢于野生型，p=0.003；",
+     "unit_id": "u:fd947764fe"
+    }
+   ],
+   "omissions_recorded": true,
+   "missing_page_fields": [],
+   "deck_bytes": 22379,
+   "overflow": 0,
+   "degraded": 0,
+   "placeholder": "Content",
+   "notes": 6
+  }
+ ],
+ "pass": true
+}

@@ -1,0 +1,68 @@
+{
+ "case": "lab_10min",
+ "appendix_count": 0,
+ "appendix_pages": [],
+ "qna": [
+  {
+   "answer_points": [
+    "组会方法可行性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；组会重点看对照与关键参数能否支撑下一轮。",
+    "组会推进判断：第一批实验中，抗 IL-6R 组第 14 天肿瘤体积为 420±85 mm³，IgG 组为 680±120 mm³，p=0.012；先核对对照、样本量与重复性，再决定是否推进下一步。"
+   ],
+   "appendix_refs": [],
+   "page_refs": [
+    "s02",
+    "s03"
+   ],
+   "question": "与上次组会相比，这批数据新增了什么、哪条结论变了？",
+   "question_index": 0,
+   "source_ref": "case:audience.questions[0]"
+  },
+  {
+   "answer_points": [
+    "组会推进判断：该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照；先核对对照、样本量与重复性，再决定是否推进下一步。",
+    "组会方法可行性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；组会重点看对照与关键参数能否支撑下一轮。"
+   ],
+   "appendix_refs": [],
+   "page_refs": [
+    "s01",
+    "s02"
+   ],
+   "question": "对照够不够，IL-6 阻断是否真的作用在肿瘤微环境而不是全身毒性？",
+   "question_index": 1,
+   "source_ref": "case:audience.questions[1]"
+  },
+  {
+   "answer_points": [
+    "组会推进判断：该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照；先核对对照、样本量与重复性，再决定是否推进下一步。",
+    "组会方法可行性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；组会重点看对照与关键参数能否支撑下一轮。"
+   ],
+   "appendix_refs": [],
+   "page_refs": [
+    "s01",
+    "s02"
+   ],
+   "question": "下一步联合用药先做哪个组合，卡点是什么？",
+   "question_index": 2,
+   "source_ref": "case:audience.questions[2]"
+  }
+ ],
+ "positive": {
+  "qna_count": 3,
+  "issues": [],
+  "ok": true
+ },
+ "negative": {
+  "mutation": "qna[0].page_refs=['s999']",
+  "result": {
+   "qna_count": 3,
+   "issues": [
+    "question_0:missing_pages=['s999']",
+    "question_0:point_not_in_page",
+    "question_0:point_not_in_page"
+   ],
+   "ok": false
+  },
+  "failed_as_expected": true
+ },
+ "pass": true
+}

@@ -1,0 +1,1359 @@
+{
+ "schema": "talk-v3-audience-render/v1",
+ "dpi": 45,
+ "cases": [
+  {
+   "case": "lab_10min",
+   "pages": 8,
+   "audience_audit": {
+    "status": "PASS",
+    "claim_overlap": {
+     "threshold": 0.25,
+     "sets_size": {
+      "mentor": 8,
+      "reviewer": 8,
+      "peer": 8
+     },
+     "pairs": [
+      {
+       "pair": [
+        "mentor",
+        "reviewer"
+       ],
+       "intersection": 0,
+       "denominator": 8,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "mentor",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 8,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "reviewer",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 8,
+       "rate": 0.0,
+       "jaccard": 0.0
+      }
+     ],
+     "max_pair_rate": 0.0,
+     "common_claims": [],
+     "common_count": 0,
+     "ok": true
+    },
+    "same_unit": {
+     "common_units": 8,
+     "rows": [
+      {
+       "unit_id": "u:1311d5797c",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "推进边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；组会要明确哪项限制决定下一步补实验。",
+        "reviewer": "结论强度边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；评审据此判断资助风险与外推范围。",
+        "peer": "复现边界：当前数据不足以证明全身 IL-6 阻断一定优于局部给药；同行据此判断外推与重复条件。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s3"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": true,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:27208b6639",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会方法可行性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；组会重点看对照与关键参数能否支撑下一轮。",
+        "reviewer": "评审方法可审性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；关注对照、样本量与混杂控制。",
+        "peer": "同行方法可复现性：当肿瘤体积达到 80–100 mm³ 时，随机分为 IgG 对照和抗 IL-6R 抗体组，每组 6 只，隔日腹腔给药，共 4 次；关注分组、检测窗口与独立重复。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:4925c5a67f",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "推进边界：联合 PD-1 的依据主要来自髓系细胞比例下降，尚缺少联合用药的直接实验；组会要明确哪项限制决定下一步补实验。",
+        "reviewer": "结论强度边界：联合 PD-1 的依据主要来自髓系细胞比例下降，尚缺少联合用药的直接实验；评审据此判断资助风险与外推范围。",
+        "peer": "复现边界：联合 PD-1 的依据主要来自髓系细胞比例下降，尚缺少联合用药的直接实验；同行据此判断外推与重复条件。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:6e4e615a6f",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照；当前为描述性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：该结果支持进一步评估 IL-6 阻断与 PD-1 联合，但需要补做局部给药与毒性对照；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": true,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:9212d38059",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：第二批瘤内给药组肿瘤体积为 510±95 mm³，对照组为 600±110 mm³，p=0.18；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：第二批瘤内给药组肿瘤体积为 510±95 mm³，对照组为 600±110 mm³，p=0.18；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：第二批瘤内给药组肿瘤体积为 510±95 mm³，对照组为 600±110 mm³，p=0.18；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:a5e759c0c2",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：第一批实验中，抗 IL-6R 组第 14 天肿瘤体积为 420±85 mm³，IgG 组为 680±120 mm³，p=0.012；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：第一批实验中，抗 IL-6R 组第 14 天肿瘤体积为 420±85 mm³，IgG 组为 680±120 mm³，p=0.012；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：第一批实验中，抗 IL-6R 组第 14 天肿瘤体积为 420±85 mm³，IgG 组为 680±120 mm³，p=0.012；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:e895b8ac2c",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：流式结果显示，阻断组肿瘤内 CD11b+Gr-1+ 细胞比例由 28.4% 降至 17.1%，p=0.008；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": true,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:ff6d394e50",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：终点肿瘤重量在阻断组降低约 32%，p=0.021；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：终点肿瘤重量在阻断组降低约 32%，p=0.021；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：终点肿瘤重量在阻断组降低约 32%，p=0.021；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:0:p0:s2"
+        ],
+        "reviewer": [
+         "sec:3:p0:s2"
+        ],
+        "peer": [
+         "sec:1:p0:s1-sec:1:p0:s3"
+        ]
+       },
+       "question_distinct": true,
+       "notes_distinct": true
+      }
+     ],
+     "all_claims_distinct": true,
+     "support_distinct_units": 8,
+     "question_distinct_units": 4,
+     "notes_distinct_units": 8,
+     "ok": true
+    }
+   },
+   "pairwise": [
+    {
+     "pair": [
+      "mentor",
+      "reviewer"
+     ],
+     "pages": 8,
+     "changed_pages": 8,
+     "total_changed_pixels": 110975,
+     "min_changed_pixels": 11255,
+     "pdf_text_changed_pages": 8,
+     "pdf_pages_a": 8,
+     "pdf_pages_b": 8,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 16119,
+       "fraction": 0.07935,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 14619,
+       "fraction": 0.071966,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 13391,
+       "fraction": 0.065921,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 15683,
+       "fraction": 0.077204,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 13664,
+       "fraction": 0.067265,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 13915,
+       "fraction": 0.0685,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 11255,
+       "fraction": 0.055406,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 12329,
+       "fraction": 0.060693,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "mentor",
+      "peer"
+     ],
+     "pages": 8,
+     "changed_pages": 8,
+     "total_changed_pixels": 93551,
+     "min_changed_pixels": 2894,
+     "pdf_text_changed_pages": 8,
+     "pdf_pages_a": 8,
+     "pdf_pages_b": 8,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 14352,
+       "fraction": 0.070651,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 11152,
+       "fraction": 0.054899,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 16381,
+       "fraction": 0.08064,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 14206,
+       "fraction": 0.069933,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 13941,
+       "fraction": 0.068628,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 14393,
+       "fraction": 0.070853,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 6232,
+       "fraction": 0.030679,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 2894,
+       "fraction": 0.014246,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "reviewer",
+      "peer"
+     ],
+     "pages": 8,
+     "changed_pages": 8,
+     "total_changed_pixels": 121526,
+     "min_changed_pixels": 12150,
+     "pdf_text_changed_pages": 8,
+     "pdf_pages_a": 8,
+     "pdf_pages_b": 8,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 18546,
+       "fraction": 0.091298,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 12150,
+       "fraction": 0.059812,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 17292,
+       "fraction": 0.085124,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 17540,
+       "fraction": 0.086345,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 15363,
+       "fraction": 0.075628,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 15474,
+       "fraction": 0.076175,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 12512,
+       "fraction": 0.061594,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 12649,
+       "fraction": 0.062268,
+       "size_mismatch": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case": "defense_15min",
+   "pages": 12,
+   "audience_audit": {
+    "status": "PASS",
+    "claim_overlap": {
+     "threshold": 0.25,
+     "sets_size": {
+      "mentor": 12,
+      "reviewer": 12,
+      "peer": 12
+     },
+     "pairs": [
+      {
+       "pair": [
+        "mentor",
+        "reviewer"
+       ],
+       "intersection": 0,
+       "denominator": 12,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "mentor",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 12,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "reviewer",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 12,
+       "rate": 0.0,
+       "jaccard": 0.0
+      }
+     ],
+     "max_pair_rate": 0.0,
+     "common_claims": [],
+     "common_count": 0,
+     "ok": true
+    },
+    "same_unit": {
+     "common_units": 12,
+     "rows": [
+      {
+       "unit_id": "u:1f17ced828",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：高表达组中位无进展生存期为 5.1 个月，低表达组为 9.8 个月，HR=2.1（95% CI 1.2–3.7），p=0.008；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:22726de684",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "推进边界：当前证据不能证明 GPR81 是唯一通路，也不能排除乳酸对 T 细胞的直接作用；组会要明确哪项限制决定下一步补实验。",
+        "reviewer": "结论强度边界：当前证据不能证明 GPR81 是唯一通路，也不能排除乳酸对 T 细胞的直接作用；评审据此判断资助风险与外推范围。",
+        "peer": "复现边界：当前证据不能证明 GPR81 是唯一通路，也不能排除乳酸对 T 细胞的直接作用；同行据此判断外推与重复条件。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:29f2d04762",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：在 B16-OVA 模型中，GPR81 敲除小鼠肿瘤生长慢于野生型，第 18 天体积分别为 310±70 mm³ 和 560±110 mm³，p=0.003；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：在 B16-OVA 模型中，GPR81 敲除小鼠肿瘤生长慢于野生型，第 18 天体积分别为 310±70 mm³ 和 560±110 mm³，p=0.003；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：在 B16-OVA 模型中，GPR81 敲除小鼠肿瘤生长慢于野生型，第 18 天体积分别为 310±70 mm³ 和 560±110 mm³，p=0.003；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:3e54ebab03",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：肿瘤相关巨噬细胞（TAM）在免疫治疗抵抗中起重要作用，但其代谢调控机制尚不清楚；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：肿瘤相关巨噬细胞（TAM）在免疫治疗抵抗中起重要作用，但其代谢调控机制尚不清楚；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：肿瘤相关巨噬细胞（TAM）在免疫治疗抵抗中起重要作用，但其代谢调控机制尚不清楚；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:3fa24b863d",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：多因素分析校正分期后，GPR81 高表达仍与不良预后相关，HR=1.9（95% CI 1.05–3.4）；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：多因素分析校正分期后，GPR81 高表达仍与不良预后相关，HR=1.9（95% CI 1.05–3.4）；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：多因素分析校正分期后，GPR81 高表达仍与不良预后相关，HR=1.9（95% CI 1.05–3.4）；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:4d93cec474",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：敲除小鼠肿瘤内 CD8+ T 细胞比例为 21.3%，野生型为 11.8%，p=0.006；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：敲除小鼠肿瘤内 CD8+ T 细胞比例为 21.3%，野生型为 11.8%，p=0.006；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：敲除小鼠肿瘤内 CD8+ T 细胞比例为 21.3%，野生型为 11.8%，p=0.006；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:99e76e4d0d",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：体外乳酸处理使 TAM 精氨酸酶活性升高 2.4 倍，p=0.002；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：体外乳酸处理使 TAM 精氨酸酶活性升高 2.4 倍，p=0.002；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：体外乳酸处理使 TAM 精氨酸酶活性升高 2.4 倍，p=0.002；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:a356e3dbf5",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "推进边界：临床样本量有限，机制证据主要来自体外；组会要明确哪项限制决定下一步补实验。",
+        "reviewer": "结论强度边界：临床样本量有限，机制证据主要来自体外；评审据此判断资助风险与外推范围。",
+        "peer": "复现边界：临床样本量有限，机制证据主要来自体外；同行据此判断外推与重复条件。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:4:p0:s4"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:a7e288ce15",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：我们结合人源样本、小鼠模型和体外共培养，发现 GPR81 高表达 TAM 与患者预后不良相关；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：我们结合人源样本、小鼠模型和体外共培养，发现 GPR81 高表达 TAM 与患者预后不良相关；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：我们结合人源样本、小鼠模型和体外共培养，发现 GPR81 高表达 TAM 与患者预后不良相关；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:d77a017cc1",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：体外拮抗剂与精氨酸酶抑制剂实验支持该通路；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：体外拮抗剂与精氨酸酶抑制剂实验支持该通路；当前为机制性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：体外拮抗剂与精氨酸酶抑制剂实验支持该通路；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:f1db15ee83",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：高表达组客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：高表达组客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：高表达组客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s2"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s0"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:f5ac9d1bc0",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会方法可行性：收集 42 例接受抗 PD-1 治疗的黑色素瘤患者治疗前样本，记录疗效与随访；组会重点看对照与关键参数能否支撑下一轮。",
+        "reviewer": "评审方法可审性：收集 42 例接受抗 PD-1 治疗的黑色素瘤患者治疗前样本，记录疗效与随访；关注对照、样本量与混杂控制。",
+        "peer": "同行方法可复现性：收集 42 例接受抗 PD-1 治疗的黑色素瘤患者治疗前样本，记录疗效与随访；关注分组、检测窗口与独立重复。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:3:p1:s1"
+        ],
+        "reviewer": [
+         "sec:0:p0:s4#b"
+        ],
+        "peer": [
+         "sec:2:p0:s2"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      }
+     ],
+     "all_claims_distinct": true,
+     "support_distinct_units": 12,
+     "question_distinct_units": 0,
+     "notes_distinct_units": 12,
+     "ok": true
+    }
+   },
+   "pairwise": [
+    {
+     "pair": [
+      "mentor",
+      "reviewer"
+     ],
+     "pages": 12,
+     "changed_pages": 12,
+     "total_changed_pixels": 169124,
+     "min_changed_pixels": 9386,
+     "pdf_text_changed_pages": 12,
+     "pdf_pages_a": 12,
+     "pdf_pages_b": 12,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 11611,
+       "fraction": 0.057158,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 17678,
+       "fraction": 0.087025,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 17661,
+       "fraction": 0.086941,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 17911,
+       "fraction": 0.088172,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 16729,
+       "fraction": 0.082353,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 11296,
+       "fraction": 0.055608,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 17235,
+       "fraction": 0.084844,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 12594,
+       "fraction": 0.061997,
+       "size_mismatch": false
+      },
+      {
+       "page": 9,
+       "changed_pixels": 17192,
+       "fraction": 0.084632,
+       "size_mismatch": false
+      },
+      {
+       "page": 10,
+       "changed_pixels": 10027,
+       "fraction": 0.049361,
+       "size_mismatch": false
+      },
+      {
+       "page": 11,
+       "changed_pixels": 9386,
+       "fraction": 0.046205,
+       "size_mismatch": false
+      },
+      {
+       "page": 12,
+       "changed_pixels": 9804,
+       "fraction": 0.048263,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "mentor",
+      "peer"
+     ],
+     "pages": 12,
+     "changed_pages": 12,
+     "total_changed_pixels": 152284,
+     "min_changed_pixels": 5558,
+     "pdf_text_changed_pages": 12,
+     "pdf_pages_a": 12,
+     "pdf_pages_b": 12,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 13377,
+       "fraction": 0.065852,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 14455,
+       "fraction": 0.071159,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 14688,
+       "fraction": 0.072306,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 11498,
+       "fraction": 0.056602,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 12936,
+       "fraction": 0.063681,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 16957,
+       "fraction": 0.083475,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 13167,
+       "fraction": 0.064818,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 15169,
+       "fraction": 0.074673,
+       "size_mismatch": false
+      },
+      {
+       "page": 9,
+       "changed_pixels": 12692,
+       "fraction": 0.06248,
+       "size_mismatch": false
+      },
+      {
+       "page": 10,
+       "changed_pixels": 13044,
+       "fraction": 0.064213,
+       "size_mismatch": false
+      },
+      {
+       "page": 11,
+       "changed_pixels": 8743,
+       "fraction": 0.04304,
+       "size_mismatch": false
+      },
+      {
+       "page": 12,
+       "changed_pixels": 5558,
+       "fraction": 0.027361,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "reviewer",
+      "peer"
+     ],
+     "pages": 12,
+     "changed_pages": 12,
+     "total_changed_pixels": 195307,
+     "min_changed_pixels": 12430,
+     "pdf_text_changed_pages": 12,
+     "pdf_pages_a": 12,
+     "pdf_pages_b": 12,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 15059,
+       "fraction": 0.074132,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 18144,
+       "fraction": 0.089319,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 18174,
+       "fraction": 0.089466,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 17488,
+       "fraction": 0.086089,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 17173,
+       "fraction": 0.084539,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 17703,
+       "fraction": 0.087148,
+       "size_mismatch": false
+      },
+      {
+       "page": 7,
+       "changed_pixels": 17759,
+       "fraction": 0.087423,
+       "size_mismatch": false
+      },
+      {
+       "page": 8,
+       "changed_pixels": 16379,
+       "fraction": 0.08063,
+       "size_mismatch": false
+      },
+      {
+       "page": 9,
+       "changed_pixels": 17666,
+       "fraction": 0.086966,
+       "size_mismatch": false
+      },
+      {
+       "page": 10,
+       "changed_pixels": 12919,
+       "fraction": 0.063597,
+       "size_mismatch": false
+      },
+      {
+       "page": 11,
+       "changed_pixels": 14413,
+       "fraction": 0.070952,
+       "size_mismatch": false
+      },
+      {
+       "page": 12,
+       "changed_pixels": 12430,
+       "fraction": 0.06119,
+       "size_mismatch": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "case": "review_8min",
+   "pages": 6,
+   "audience_audit": {
+    "status": "PASS",
+    "claim_overlap": {
+     "threshold": 0.25,
+     "sets_size": {
+      "mentor": 6,
+      "reviewer": 6,
+      "peer": 6
+     },
+     "pairs": [
+      {
+       "pair": [
+        "mentor",
+        "reviewer"
+       ],
+       "intersection": 0,
+       "denominator": 6,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "mentor",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 6,
+       "rate": 0.0,
+       "jaccard": 0.0
+      },
+      {
+       "pair": [
+        "reviewer",
+        "peer"
+       ],
+       "intersection": 0,
+       "denominator": 6,
+       "rate": 0.0,
+       "jaccard": 0.0
+      }
+     ],
+     "max_pair_rate": 0.0,
+     "common_claims": [],
+     "common_count": 0,
+     "ok": true
+    },
+    "same_unit": {
+     "common_units": 5,
+     "rows": [
+      {
+       "unit_id": "u:3cf3d97ef2",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：42 例回顾性队列显示，GPR81 高表达组抗 PD-1 客观缓解率为 22.2%，低表达组为 45.8%，p=0.041；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:1:p0:s1"
+        ],
+        "reviewer": [
+         "sec:1:p0:s3"
+        ],
+        "peer": [
+         "sec:2:p1:s0-sec:2:p1:s4"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:5452a58ba2",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "推进边界：该队列为单中心，治疗线数不一致，GPR81 切点来自样本内中位数，尚未外部验证；组会要明确哪项限制决定下一步补实验。",
+        "reviewer": "结论强度边界：该队列为单中心，治疗线数不一致，GPR81 切点来自样本内中位数，尚未外部验证；评审据此判断资助风险与外推范围。",
+        "peer": "复现边界：该队列为单中心，治疗线数不一致，GPR81 切点来自样本内中位数，尚未外部验证；同行据此判断外推与重复条件。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:1:p0:s0"
+        ],
+        "reviewer": [
+         "sec:1:p0:s5"
+        ],
+        "peer": [
+         "sec:2:p1:s0-sec:2:p1:s4"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:8d99526d84",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：前期研究提示 GPR81 高表达 TAM 与抗 PD-1 疗效不良相关，GPR81 拮抗剂在临床前模型中恢复 T 细胞功能；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：前期研究提示 GPR81 高表达 TAM 与抗 PD-1 疗效不良相关，GPR81 拮抗剂在临床前模型中恢复 T 细胞功能；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：前期研究提示 GPR81 高表达 TAM 与抗 PD-1 疗效不良相关，GPR81 拮抗剂在临床前模型中恢复 T 细胞功能；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:1:p0:s0"
+        ],
+        "reviewer": [
+         "sec:1:p0:s3"
+        ],
+        "peer": [
+         "sec:2:p1:s0-sec:2:p1:s4"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:bacbf8bdc9",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：多因素分析校正分期后 HR=1.9（95% CI 1.05–3.4）；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：多因素分析校正分期后 HR=1.9（95% CI 1.05–3.4）；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：多因素分析校正分期后 HR=1.9（95% CI 1.05–3.4）；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:1:p0:s0"
+        ],
+        "reviewer": [
+         "sec:1:p0:s3"
+        ],
+        "peer": [
+         "sec:2:p1:s0-sec:2:p1:s4"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      },
+      {
+       "unit_id": "u:ceaec11bd0",
+       "claim_distinct": true,
+       "claims": {
+        "mentor": "组会推进判断：高表达组中位无进展生存期 5.1 个月，低表达组 9.8 个月，HR=2.1（95% CI 1.2–3.7）；先核对对照、样本量与重复性，再决定是否推进下一步。",
+        "reviewer": "结论强度判断：高表达组中位无进展生存期 5.1 个月，低表达组 9.8 个月，HR=2.1（95% CI 1.2–3.7）；当前为推断性证据，按当前证据强度判断结论边界，需补关键限制与统计把握度。",
+        "peer": "机制与复现判断：高表达组中位无进展生存期 5.1 个月，低表达组 9.8 个月，HR=2.1（95% CI 1.2–3.7）；复现前需确认干预特异性、机制链与独立重复，不能只看单批结果。"
+       },
+       "support_refs": {
+        "mentor": [
+         "sec:1:p0:s0"
+        ],
+        "reviewer": [
+         "sec:1:p0:s3"
+        ],
+        "peer": [
+         "sec:2:p1:s0-sec:2:p1:s4"
+        ]
+       },
+       "question_distinct": false,
+       "notes_distinct": true
+      }
+     ],
+     "all_claims_distinct": true,
+     "support_distinct_units": 5,
+     "question_distinct_units": 0,
+     "notes_distinct_units": 5,
+     "ok": true
+    }
+   },
+   "pairwise": [
+    {
+     "pair": [
+      "mentor",
+      "reviewer"
+     ],
+     "pages": 6,
+     "changed_pages": 6,
+     "total_changed_pixels": 84408,
+     "min_changed_pixels": 10045,
+     "pdf_text_changed_pages": 6,
+     "pdf_pages_a": 6,
+     "pdf_pages_b": 6,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 14831,
+       "fraction": 0.073009,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 16487,
+       "fraction": 0.081162,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 15138,
+       "fraction": 0.074521,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 16822,
+       "fraction": 0.082811,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 11085,
+       "fraction": 0.054569,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 10045,
+       "fraction": 0.049449,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "mentor",
+      "peer"
+     ],
+     "pages": 6,
+     "changed_pages": 6,
+     "total_changed_pixels": 62240,
+     "min_changed_pixels": 2984,
+     "pdf_text_changed_pages": 6,
+     "pdf_pages_a": 6,
+     "pdf_pages_b": 6,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 12340,
+       "fraction": 0.060747,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 16583,
+       "fraction": 0.081634,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 10420,
+       "fraction": 0.051295,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 9785,
+       "fraction": 0.048169,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 10128,
+       "fraction": 0.049858,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 2984,
+       "fraction": 0.01469,
+       "size_mismatch": false
+      }
+     ]
+    },
+    {
+     "pair": [
+      "reviewer",
+      "peer"
+     ],
+     "pages": 6,
+     "changed_pages": 6,
+     "total_changed_pixels": 84472,
+     "min_changed_pixels": 10427,
+     "pdf_text_changed_pages": 6,
+     "pdf_pages_a": 6,
+     "pdf_pages_b": 6,
+     "pdf_bytes_differ": true,
+     "page_rows": [
+      {
+       "page": 1,
+       "changed_pixels": 15886,
+       "fraction": 0.078203,
+       "size_mismatch": false
+      },
+      {
+       "page": 2,
+       "changed_pixels": 12815,
+       "fraction": 0.063085,
+       "size_mismatch": false
+      },
+      {
+       "page": 3,
+       "changed_pixels": 16249,
+       "fraction": 0.07999,
+       "size_mismatch": false
+      },
+      {
+       "page": 4,
+       "changed_pixels": 17795,
+       "fraction": 0.087601,
+       "size_mismatch": false
+      },
+      {
+       "page": 5,
+       "changed_pixels": 11300,
+       "fraction": 0.055627,
+       "size_mismatch": false
+      },
+      {
+       "page": 6,
+       "changed_pixels": 10427,
+       "fraction": 0.05133,
+       "size_mismatch": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "status": "PASS"
+}
