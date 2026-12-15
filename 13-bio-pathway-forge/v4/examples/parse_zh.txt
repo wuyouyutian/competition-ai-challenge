@@ -1,0 +1,4 @@
+图 4 胞内信号与反馈
+胞内 EGFR 被 AKT 磷酸化，进而促进 MYC 的转录。
+膜外 EGF 激活膜上 EGFR；胞内 EGFR 抑制 PTEN 并激活 AKT。
+胞内 AKT 磷酸化 FOXO1。

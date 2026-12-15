@@ -1,0 +1,36 @@
+{
+  "schema": "bio-v4-parse/1",
+  "fixtures": {
+    "en": {
+      "file": "parse_en.txt",
+      "entities": 5,
+      "edges": 4,
+      "edge_type_counts": {"activation": 2, "inhibition": 1, "phosphorylation": 1},
+      "edge_asserts": [
+        {"from": "EGFR", "to": "PI3K", "type": "activation"},
+        {"from": "EGFR", "to": "AKT", "type": "activation"},
+        {"from": "PTEN", "to": "PI3K", "type": "inhibition"},
+        {"from": "AKT", "to": "mTOR", "type": "phosphorylation"}
+      ]
+    },
+    "zh": {
+      "file": "parse_zh.txt",
+      "entities": 6,
+      "edges": 6,
+      "entity_absent": ["进而", "并", "且", "而", "膜上", "的转录", "的", "随后", "然后", "同时", "之后"],
+      "edge_asserts": [{"from": "AKT", "to": "EGFR", "type": "phosphorylation"}],
+      "compartment_asserts": {"PTEN": "intracellular", "AKT": "intracellular", "FOXO1": "intracellular"}
+    },
+    "list": {
+      "file": "parse_list.txt",
+      "entities": 4,
+      "edges": 0,
+      "missing_nonempty": true
+    },
+    "unknown": {
+      "file": "parse_unknown.txt",
+      "uncovered_line": 2,
+      "status": "partial"
+    }
+  }
+}

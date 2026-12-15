@@ -1,0 +1,94 @@
+{
+ "schema": "bio-v4-layout/1",
+ "pass": true,
+ "fail_count": 0,
+ "checks": {
+  "layout_chain8": {
+   "pass": true,
+   "detail": {
+    "status": "success",
+    "fail": 0,
+    "n_entities": 8,
+    "overlaps": [],
+    "layout_no_overlap": "8 个实体矩形两两不相交",
+    "svg_size": [
+     "1200",
+     "1064"
+    ]
+   }
+  },
+  "layout_chain10": {
+   "pass": true,
+   "detail": {
+    "status": "success",
+    "fail": 0,
+    "n_entities": 10,
+    "overlaps": [],
+    "layout_no_overlap": "10 个实体矩形两两不相交",
+    "svg_size": [
+     "1200",
+     "1064"
+    ]
+   }
+  },
+  "layout_branch4": {
+   "pass": true,
+   "detail": {
+    "status": "success",
+    "fail": 0,
+    "n_entities": 7,
+    "overlaps": [],
+    "layout_no_overlap": "7 个实体矩形两两不相交",
+    "svg_size": [
+     "1200",
+     "1206"
+    ]
+   }
+  },
+  "label_contrast": {
+   "pass": true,
+   "detail": {
+    "encoded": {
+     "pass": true,
+     "detail": {
+      "labels": 6,
+      "entities": 6,
+      "min_contrast": 5.352,
+      "missing": [],
+      "fail": 0
+     }
+    },
+    "naming": {
+     "pass": true,
+     "detail": {
+      "labels": 8,
+      "entities": 8,
+      "min_contrast": 7.253,
+      "missing": [],
+      "fail": 0
+     }
+    },
+    "pathway": {
+     "pass": true,
+     "detail": {
+      "labels": 9,
+      "entities": 9,
+      "min_contrast": 7.253,
+      "missing": [],
+      "fail": 0
+     }
+    },
+    "full": {
+     "pass": true,
+     "detail": {
+      "labels": 5,
+      "entities": 5,
+      "min_contrast": 5.352,
+      "missing": [],
+      "fail": 0
+     }
+    }
+   }
+  }
+ }
+}

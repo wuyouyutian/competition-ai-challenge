@@ -1,0 +1,105 @@
+{
+ "schema": "bio-v4-parse/1",
+ "pass": true,
+ "fail_count": 0,
+ "checks": {
+  "en": {
+   "pass": true,
+   "detail": {
+    "entities": 5,
+    "edges": 4,
+    "edge_types": {
+     "activation": 2,
+     "inhibition": 1,
+     "phosphorylation": 1
+    },
+    "labels": [
+     "EGFR",
+     "PI3K",
+     "AKT",
+     "PTEN",
+     "mTOR"
+    ],
+    "problems": []
+   }
+  },
+  "zh": {
+   "pass": true,
+   "detail": {
+    "entities": 6,
+    "edges": 6,
+    "edge_types": {
+     "phosphorylation": 2,
+     "activation": 3,
+     "inhibition": 1
+    },
+    "labels": [
+     "EGFR",
+     "AKT",
+     "MYC",
+     "EGF",
+     "PTEN",
+     "FOXO1"
+    ],
+    "problems": []
+   }
+  },
+  "list": {
+   "pass": true,
+   "detail": {
+    "entities": 4,
+    "edges": 0,
+    "edge_types": {},
+    "labels": [
+     "EGFR",
+     "AKT",
+     "PTEN",
+     "MYC"
+    ],
+    "problems": []
+   }
+  },
+  "unknown": {
+   "pass": true,
+   "detail": {
+    "status": "partial",
+    "uncovered": [
+     {
+      "line": 2,
+      "text": "EGFR 调控 MYC"
+     }
+    ],
+    "fails": [
+     "material_coverage"
+    ]
+   }
+  },
+  "run_en": {
+   "pass": true,
+   "detail": {
+    "status": "success",
+    "fail": 0,
+    "pass": 30,
+    "material_coverage": "pass"
+   }
+  },
+  "run_zh": {
+   "pass": true,
+   "detail": {
+    "status": "success",
+    "fail": 0,
+    "pass": 32,
+    "material_coverage": "pass"
+   }
+  },
+  "run_list": {
+   "pass": true,
+   "detail": {
+    "status": "partial",
+    "fail": 0,
+    "pass": 29,
+    "material_coverage": "pass"
+   }
+  }
+ }
+}

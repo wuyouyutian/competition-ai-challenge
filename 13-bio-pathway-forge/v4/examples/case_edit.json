@@ -1,0 +1,10 @@
+{
+  "case_id": "edit-pathway",
+  "starting_figure": "starting_pathway.svg",
+  "edits": [
+    {"op": "rename_label", "entity": "protein-1", "to": "EGF_X"},
+    {"op": "set_metric", "entity": "protein-1", "metric": "表达量", "value": 5.0},
+    {"op": "add_edge", "from": "protein-2", "to": "gene-4", "type": "activation", "evidence": "inferred"},
+    {"op": "remove_edge", "id": "edge-4"}
+  ]
+}

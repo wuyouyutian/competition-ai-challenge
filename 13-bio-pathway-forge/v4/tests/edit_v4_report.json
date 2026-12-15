@@ -1,0 +1,142 @@
+{
+ "schema": "bio-v4-edit/1",
+ "pass": true,
+ "fail_count": 0,
+ "checks": {
+  "input_mode": {
+   "pass": true,
+   "detail": "starting_figure"
+  },
+  "edits": {
+   "pass": true,
+   "detail": {
+    "applied": 4,
+    "failed": [],
+    "ops": [
+     "rename_label",
+     "set_metric",
+     "add_edge",
+     "remove_edge"
+    ]
+   }
+  },
+  "preserved_entities": {
+   "pass": true,
+   "detail": {
+    "kept": 5,
+    "bad": [],
+    "edited": [
+     "protein-1"
+    ]
+   }
+  },
+  "pdf_label": {
+   "pass": true,
+   "detail": {
+    "pdf_has_EGF_X": true,
+    "svg_has_EGF_X": true
+   }
+  },
+  "png_diff_bbox_in_box": {
+   "pass": true,
+   "detail": {
+    "diff_bbox_px": [
+     259,
+     301,
+     401,
+     345
+    ],
+    "entity_box_px": [
+     209.4,
+     296.6,
+     445.9,
+     394.3
+    ],
+    "scale_px": 1.7717,
+    "components": 42,
+    "big": 9,
+    "noise_px": 74,
+    "signal_px": 2131
+   }
+  },
+  "set_metric_size": {
+   "pass": true,
+   "detail": {
+    "scale_before": "0.890",
+    "scale_after": "0.862",
+    "size_samples": 3,
+    "size_keys": [
+     "size:high",
+     "size:low",
+     "size:mid",
+     "size:title"
+    ],
+    "encoding_size_match": "pass"
+   }
+  },
+  "deterministic": {
+   "pass": true,
+   "detail": {
+    "svg_sha_equal": true,
+    "png_sha_equal": true,
+    "svg_sha256": "e4cd2f6a83e4387e6eda630b75933270a14d9e0d6fbfe5bc34fa0d06990417a4",
+    "png_sha256": "73c9660410823d880b43a1808ff6d2d130aeeeda4109150b4662bfa6d0815af5"
+   }
+  },
+  "bad_target": {
+   "pass": true,
+   "detail": {
+    "returncode": 1,
+    "stdout": "{\"case_id\": \"\", \"status\": \"error\", \"input_mode\": \"starting_figure\", \"error\": \"edit_target_not_found: entity 'does-not-exist'\"}"
+   }
+  },
+  "ambiguous": {
+   "pass": true,
+   "detail": {
+    "returncode": 1,
+    "stdout": "{\"case_id\": \"\", \"status\": \"error\", \"error\": \"starting_figure_ambiguous: /tmp/bio-v4-edit-lw_7poo7/amb/a.svg, /tmp/bio-v4-edit-lw_7poo7/amb/b.svg\"}"
+   }
+  },
+  "raster_refused": {
+   "pass": true,
+   "detail": {
+    "input_mode": "starting_figure_raster",
+    "status": "error",
+    "error": "starting_figure_raster: 位图不是可编辑源文件，拒绝编辑；不做 OCR 假装"
+   }
+  },
+  "external_inherited": {
+   "pass": true,
+   "detail": {
+    "format": 0,
+    "n": 2,
+    "sources": [
+     {
+      "provenance": "inherited"
+     },
+     {
+      "provenance": "inherited"
+     }
+    ]
+   }
+  },
+  "structured_consumed": {
+   "pass": true,
+   "detail": {
+    "input_mode": "structured_source",
+    "counts": {
+     "entities": 3,
+     "edges": 2,
+     "compartments": [
+      "membrane",
+      "intracellular",
+      "nucleus"
+     ],
+     "levels": 3,
+     "feedback_edges": []
+    },
+    "fail": 0
+   }
+  }
+ }
+}

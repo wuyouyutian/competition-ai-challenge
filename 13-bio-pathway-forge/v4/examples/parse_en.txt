@@ -1,0 +1,2 @@
+Figure 3. EGFR–PI3K–AKT pathway
+EGFR activates PI3K and AKT; PTEN inhibits PI3K. mTOR is phosphorylated by AKT.

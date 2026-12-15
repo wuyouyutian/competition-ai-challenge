@@ -1,0 +1,9 @@
+图 9 四分支
+编码：颜色=表达量
+表达量 EGFR=8、AKT=4、STAT3=2、FOXO1=6、PTEN=5、MYC=7
+膜外 EGF 结合 EGFR
+胞内 EGFR 激活 AKT
+胞内 EGFR 激活 STAT3
+胞内 EGFR 激活 FOXO1
+胞内 EGFR 激活 PTEN
+核内 EGFR 激活 MYC
