@@ -1,0 +1,43 @@
+{
+ "all_caught": true,
+ "baseline_fail": [],
+ "baseline_pass": 26,
+ "negative_controls": [
+  {
+   "caught": true,
+   "detail": "same_before=True, same_after=False",
+   "name": "changed_byte"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['entity_source_line_quote', 'point_verbatim', 'entity_render_match']",
+   "name": "wrong_line"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['value_source_line_quote', 'point_verbatim', 'value_traceable']",
+   "name": "wrong_quote"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['entity_render_match']",
+   "name": "missing_entity_source_attr"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['font_min']",
+   "name": "actual_font_under_8"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['relation_render_match']",
+   "name": "missing_relation_source_attr"
+  },
+  {
+   "caught": true,
+   "detail": "failed=['export_pdf_font_text_vector']",
+   "name": "raster_not_vector"
+  }
+ ],
+ "status": "PASS"
+}

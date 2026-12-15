@@ -1,0 +1,19 @@
+{
+ "case": "full",
+ "edited_target": "value-1 label",
+ "new_label": "68.4%EDITED",
+ "old_label": "68.4%",
+ "pdf_changed": true,
+ "pdf_contains_new_label": true,
+ "pdf_contains_old_sentinel": false,
+ "pdf_mode": "vector",
+ "png_changed_pixels": 1053,
+ "png_same_size": true,
+ "renderer": "matplotlib",
+ "status": "PASS",
+ "svg_bytes_before_after": [
+  7962,
+  7968
+ ],
+ "svg_changed": true
+}
