@@ -1,0 +1,56 @@
+{
+ "schema": "pptx-fallback-adapt/v5",
+ "status": "PASS",
+ "input_mode": "starting_deck",
+ "page_count": 6,
+ "layout_fallback": "no standard title+body layout; fallback to ppt/slideLayouts/slideLayout2.xml (missing_body_placeholder)",
+ "free_placeholders": 6,
+ "dropped_content": [
+  {
+   "page": 3,
+   "type": "image",
+   "count": 1,
+   "reason": "page retained native table; picture not attached to same page"
+  }
+ ],
+ "content_audit": {
+  "pass": true,
+  "legacy_pass": true,
+  "failed_pages": [],
+  "evidence_pass": true,
+  "evidence_failed_checks": {},
+  "pages": 6
+ },
+ "evidence_audit": {
+  "status": "PASS",
+  "pass": true,
+  "failed_pages": [],
+  "check_ids": [
+   "source_identity",
+   "claim_line_quote",
+   "body_line_quote",
+   "number_line_quote",
+   "ref_type_id",
+   "ref_line_quote",
+   "notes_present",
+   "notes_line_quote"
+  ],
+  "failed_checks": {},
+  "source_sha256": "54e76b14b1ec54863122d4ab2280384f47581eecc7f58c72376023e1a33f8625"
+ },
+ "visible_audit": {
+  "blue_pixels": 522392,
+  "placeholder_blue_pixels": 0,
+  "pages_with_blue": [
+   4,
+   5
+  ],
+  "pages_with_placeholder_blue": [],
+  "font_violations": 0
+ },
+ "font_fidelity": {
+  "violations": 0,
+  "pages": 6
+ },
+ "pass": true
+}

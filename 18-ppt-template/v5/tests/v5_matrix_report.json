@@ -1,0 +1,273 @@
+{
+ "schema": "pptx-matrix/v5",
+ "matrix": "3x3",
+ "materials": [
+  "lab_7min",
+  "defense_12min",
+  "review_5min"
+ ],
+ "modes": [
+  "source_generate",
+  "starting_deck",
+  "missing_layout_fallback"
+ ],
+ "cells": [
+  {
+   "material": "lab_7min",
+   "mode": "source_generate",
+   "status": "PASS",
+   "page_count": 6,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "pass": true
+  },
+  {
+   "material": "lab_7min",
+   "mode": "starting_deck",
+   "status": "PASS",
+   "page_count": 6,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "page_order_content_notes_preserved": true,
+    "dropped_image_recorded": true,
+    "notes_filled_empty": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "old_page_count": 6,
+   "page_order_content_notes_preserved": true,
+   "dropped_content": [
+    {
+     "page": 3,
+     "type": "image",
+     "count": 1,
+     "reason": "page retained native table; picture not attached to same page"
+    }
+   ],
+   "dropped_image_recorded": true,
+   "pass": true
+  },
+  {
+   "material": "lab_7min",
+   "mode": "missing_layout_fallback",
+   "status": "PASS",
+   "page_count": 6,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "fallback_recorded": true,
+    "free_placeholders_recorded": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "layout_fallback": "no standard title+body layout; fallback to ppt/slideLayouts/slideLayout2.xml (missing_body_placeholder)",
+   "free_placeholders": 6,
+   "pass": true
+  },
+  {
+   "material": "defense_12min",
+   "mode": "source_generate",
+   "status": "PASS",
+   "page_count": 9,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "pass": true
+  },
+  {
+   "material": "defense_12min",
+   "mode": "starting_deck",
+   "status": "PASS",
+   "page_count": 9,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "page_order_content_notes_preserved": true,
+    "dropped_image_recorded": true,
+    "notes_filled_empty": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "old_page_count": 9,
+   "page_order_content_notes_preserved": true,
+   "dropped_content": [
+    {
+     "page": 3,
+     "type": "image",
+     "count": 1,
+     "reason": "page retained native table; picture not attached to same page"
+    }
+   ],
+   "dropped_image_recorded": true,
+   "pass": true
+  },
+  {
+   "material": "defense_12min",
+   "mode": "missing_layout_fallback",
+   "status": "PASS",
+   "page_count": 9,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "fallback_recorded": true,
+    "free_placeholders_recorded": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "layout_fallback": "no standard title+body layout; fallback to ppt/slideLayouts/slideLayout2.xml (missing_body_placeholder)",
+   "free_placeholders": 9,
+   "pass": true
+  },
+  {
+   "material": "review_5min",
+   "mode": "source_generate",
+   "status": "PASS",
+   "page_count": 5,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "pass": true
+  },
+  {
+   "material": "review_5min",
+   "mode": "starting_deck",
+   "status": "PASS",
+   "page_count": 5,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "page_order_content_notes_preserved": true,
+    "dropped_image_recorded": true,
+    "notes_filled_empty": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "old_page_count": 5,
+   "page_order_content_notes_preserved": true,
+   "dropped_content": [
+    {
+     "page": 3,
+     "type": "image",
+     "count": 1,
+     "reason": "page retained native table; picture not attached to same page"
+    }
+   ],
+   "dropped_image_recorded": true,
+   "pass": true
+  },
+  {
+   "material": "review_5min",
+   "mode": "missing_layout_fallback",
+   "status": "PASS",
+   "page_count": 5,
+   "checks": {
+    "run_status": true,
+    "input_mode": true,
+    "placeholder_blue_zero": true,
+    "font_violations_zero": true,
+    "content_audit": true,
+    "evidence_audit": true,
+    "template_pass": true,
+    "export_pass": true,
+    "fallback_recorded": true,
+    "free_placeholders_recorded": true
+   },
+   "negative": {
+    "expected_check": "claim_line_quote",
+    "caught": true,
+    "status": "FAIL"
+   },
+   "layout_fallback": "no standard title+body layout; fallback to ppt/slideLayouts/slideLayout2.xml (missing_body_placeholder)",
+   "free_placeholders": 5,
+   "pass": true
+  }
+ ],
+ "summary": {
+  "cell_count": 9,
+  "pass_count": 9,
+  "all_pass": true
+ }
+}

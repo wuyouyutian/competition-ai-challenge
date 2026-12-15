@@ -1,0 +1,186 @@
+{
+ "schema": "pptx-repro/v5",
+ "branches": {
+  "source_generate": {
+   "input_mode": "source_generate",
+   "a": {
+    "deck_pptx": "42458841abd5d0db30561571bbc9eaf5deb18d43b2a3b20f1c64beef215d33d0",
+    "pdf": "31ad0962bc66b512ccfc96dd22da51ee8698507801fbaddb096b0efc245c19ef",
+    "pngs": {
+     "page-1.png": "3803a2449f63129706a8d4bea4e4e31a411220a3038c93fe0707ac07b122fb40",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "962d9f90f78dfca402993552780a3eb9b5875eb7d6836a81cb7f9cf64cd4a103",
+     "page-4.png": "538e63590fc86150c2441c3b1c760b0d1f3c939544a05ef6b3e1f342fb70a275",
+     "page-5.png": "725efa24ca4009d33782458f65b2370291959bd75805b668a6e8f46a138ca670",
+     "page-6.png": "ac57f7c4e36186edb289b66173163864b7e56c29af6e24a4a09c2782a59c91d9"
+    },
+    "png_combined": "03cd19c6436f07f264afcc257b663d597a13ef3550eaf53e8543944362abd161",
+    "audit": "277c176a1dda6c1c30b0723015b7594bf762645e7ef67e0cc807fea41a5d6c1a",
+    "audit_parts": {
+     "content_audit.json": "fe2dea3bff0bdb85e26ed8612adf3c8e85cfce511bb3bab286a83e1b5d458785",
+     "evidence_audit.json": "5e2b8f88554ca5365b0f85faf97fa77ef973d36689e5f26c2c93261d028f7847",
+     "font_audit.json": "1ab7be67b65084d1ebe81046ad9b70800c9dcca3c8a611955aa46a0deab559dc",
+     "visual_audit.json": "09b4ba258c2b8a09f206b5c55fc499e1e75221b419ab00bb862f6444cbe19f84",
+     "verify_template.json": "6eada7c61adfd95dc895df6d3600f90059a0129e59be8513d46f06a7f8aeb493",
+     "verify_export.json": "f5e57b63f846e9f69d8a855e8a39058490ca8ec364f1adb9617e4ecf28ced80d",
+     "result.json": "6448fff65602e66d6588b782f12004174cc99099744f68260129c5fb84ecca94",
+     "storyboard.json": "b7d8997acfc5e4bcf469bd21ad07f2c67ea30e20173a5c03ba57825825c4ed27",
+     "build_meta.json": "ff1f3ca25250558443f0447a1455589bad5cf9f15632f0a5eb7cdd56568d2e47"
+    }
+   },
+   "b": {
+    "deck_pptx": "42458841abd5d0db30561571bbc9eaf5deb18d43b2a3b20f1c64beef215d33d0",
+    "pdf": "31ad0962bc66b512ccfc96dd22da51ee8698507801fbaddb096b0efc245c19ef",
+    "pngs": {
+     "page-1.png": "3803a2449f63129706a8d4bea4e4e31a411220a3038c93fe0707ac07b122fb40",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "962d9f90f78dfca402993552780a3eb9b5875eb7d6836a81cb7f9cf64cd4a103",
+     "page-4.png": "538e63590fc86150c2441c3b1c760b0d1f3c939544a05ef6b3e1f342fb70a275",
+     "page-5.png": "725efa24ca4009d33782458f65b2370291959bd75805b668a6e8f46a138ca670",
+     "page-6.png": "ac57f7c4e36186edb289b66173163864b7e56c29af6e24a4a09c2782a59c91d9"
+    },
+    "png_combined": "03cd19c6436f07f264afcc257b663d597a13ef3550eaf53e8543944362abd161",
+    "audit": "277c176a1dda6c1c30b0723015b7594bf762645e7ef67e0cc807fea41a5d6c1a",
+    "audit_parts": {
+     "content_audit.json": "fe2dea3bff0bdb85e26ed8612adf3c8e85cfce511bb3bab286a83e1b5d458785",
+     "evidence_audit.json": "5e2b8f88554ca5365b0f85faf97fa77ef973d36689e5f26c2c93261d028f7847",
+     "font_audit.json": "1ab7be67b65084d1ebe81046ad9b70800c9dcca3c8a611955aa46a0deab559dc",
+     "visual_audit.json": "09b4ba258c2b8a09f206b5c55fc499e1e75221b419ab00bb862f6444cbe19f84",
+     "verify_template.json": "6eada7c61adfd95dc895df6d3600f90059a0129e59be8513d46f06a7f8aeb493",
+     "verify_export.json": "f5e57b63f846e9f69d8a855e8a39058490ca8ec364f1adb9617e4ecf28ced80d",
+     "result.json": "6448fff65602e66d6588b782f12004174cc99099744f68260129c5fb84ecca94",
+     "storyboard.json": "b7d8997acfc5e4bcf469bd21ad07f2c67ea30e20173a5c03ba57825825c4ed27",
+     "build_meta.json": "ff1f3ca25250558443f0447a1455589bad5cf9f15632f0a5eb7cdd56568d2e47"
+    }
+   },
+   "checks": {
+    "deck_pptx": true,
+    "pdf": true,
+    "pngs": true,
+    "audit": true
+   },
+   "all_equal": true
+  },
+  "starting_deck": {
+   "input_mode": "starting_deck",
+   "a": {
+    "deck_pptx": "92252797c93eef3ab4e7843c782b6fc9b50ad770c5fdc2c6ba5ea09cf2f250ab",
+    "pdf": "769434adc90f0e13929460140eccbec81aa9f4ba8c895950cba6e3cde93a523b",
+    "pngs": {
+     "page-1.png": "3803a2449f63129706a8d4bea4e4e31a411220a3038c93fe0707ac07b122fb40",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "e607f2d466b3ec3083c68573d59a18fb9ca74dddf3e866636d25883c77c7db7a",
+     "page-4.png": "795d4f478994276345c864e3711890432cff4df6ab90acdebb987b8e1cba4237",
+     "page-5.png": "9ad1403ada83b5161fbf16a7628f1f490e39ecbe3d0bd228ca3964b851fba0a1",
+     "page-6.png": "b9e1775673489c009689776dbf799cafb69033dab5eb5f04673d716b66fd2a19"
+    },
+    "png_combined": "4d29c7d909ae73e19e4c518043a22702117b8c74470a948c72f3da8be15a7e5d",
+    "audit": "50316998526508661024547ba5ba3c08d3ba37fbd8e6a9f448052d4c89101bfe",
+    "audit_parts": {
+     "content_audit.json": "562a9cbb8f12d1f7192e0764cdfe41b0c91b4218de141722338b40e7c8b6c03a",
+     "evidence_audit.json": "4405dcbc3dfeef759c440df726aea39a329fd6e381bf23f63be173eedf431783",
+     "font_audit.json": "1ab7be67b65084d1ebe81046ad9b70800c9dcca3c8a611955aa46a0deab559dc",
+     "visual_audit.json": "27f739c717d19c6019dff7c8a12567133be417696ec13eb8e33f9cd2648d58be",
+     "verify_template.json": "7f66c6b0026eca52b8fa43065f1a8df22aff02259c99e158bb731d7cbfa4729d",
+     "verify_export.json": "c7d4ffd2695dcbab49c2b3241aec9c85f76105a653db6564c61973875ceab5f3",
+     "result.json": "70b0564fa94ba4e285112f7ba3a3955e793a6c00d144351bc6059e2d2a2a6b88",
+     "storyboard.json": "ce972e4459272e18eb429c15bccc4f6c0f7da5921e40e868db81859bd5aaefa8",
+     "build_meta.json": "593994d526044cdc631b9cfe26f55ce7a30e9ba39506aec22e87d65ab279996c"
+    }
+   },
+   "b": {
+    "deck_pptx": "92252797c93eef3ab4e7843c782b6fc9b50ad770c5fdc2c6ba5ea09cf2f250ab",
+    "pdf": "769434adc90f0e13929460140eccbec81aa9f4ba8c895950cba6e3cde93a523b",
+    "pngs": {
+     "page-1.png": "3803a2449f63129706a8d4bea4e4e31a411220a3038c93fe0707ac07b122fb40",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "e607f2d466b3ec3083c68573d59a18fb9ca74dddf3e866636d25883c77c7db7a",
+     "page-4.png": "795d4f478994276345c864e3711890432cff4df6ab90acdebb987b8e1cba4237",
+     "page-5.png": "9ad1403ada83b5161fbf16a7628f1f490e39ecbe3d0bd228ca3964b851fba0a1",
+     "page-6.png": "b9e1775673489c009689776dbf799cafb69033dab5eb5f04673d716b66fd2a19"
+    },
+    "png_combined": "4d29c7d909ae73e19e4c518043a22702117b8c74470a948c72f3da8be15a7e5d",
+    "audit": "50316998526508661024547ba5ba3c08d3ba37fbd8e6a9f448052d4c89101bfe",
+    "audit_parts": {
+     "content_audit.json": "562a9cbb8f12d1f7192e0764cdfe41b0c91b4218de141722338b40e7c8b6c03a",
+     "evidence_audit.json": "4405dcbc3dfeef759c440df726aea39a329fd6e381bf23f63be173eedf431783",
+     "font_audit.json": "1ab7be67b65084d1ebe81046ad9b70800c9dcca3c8a611955aa46a0deab559dc",
+     "visual_audit.json": "27f739c717d19c6019dff7c8a12567133be417696ec13eb8e33f9cd2648d58be",
+     "verify_template.json": "7f66c6b0026eca52b8fa43065f1a8df22aff02259c99e158bb731d7cbfa4729d",
+     "verify_export.json": "c7d4ffd2695dcbab49c2b3241aec9c85f76105a653db6564c61973875ceab5f3",
+     "result.json": "70b0564fa94ba4e285112f7ba3a3955e793a6c00d144351bc6059e2d2a2a6b88",
+     "storyboard.json": "ce972e4459272e18eb429c15bccc4f6c0f7da5921e40e868db81859bd5aaefa8",
+     "build_meta.json": "593994d526044cdc631b9cfe26f55ce7a30e9ba39506aec22e87d65ab279996c"
+    }
+   },
+   "checks": {
+    "deck_pptx": true,
+    "pdf": true,
+    "pngs": true,
+    "audit": true
+   },
+   "all_equal": true
+  },
+  "missing_layout_fallback": {
+   "input_mode": "source_generate",
+   "a": {
+    "deck_pptx": "9e911265309376397a5cf3e3174ae9b99628663d3eb1c2144ecfc59635cd5c63",
+    "pdf": "8dd90d318a0ff39b87dbbd5fcfa1433e15bc22bf536224f58199f5e9c6009279",
+    "pngs": {
+     "page-1.png": "51a8f738f5ba376e0ec4718c5e2940c32fe6a543a10137cb36c36c9d45b75f13",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "962d9f90f78dfca402993552780a3eb9b5875eb7d6836a81cb7f9cf64cd4a103",
+     "page-4.png": "538e63590fc86150c2441c3b1c760b0d1f3c939544a05ef6b3e1f342fb70a275",
+     "page-5.png": "725efa24ca4009d33782458f65b2370291959bd75805b668a6e8f46a138ca670",
+     "page-6.png": "ac57f7c4e36186edb289b66173163864b7e56c29af6e24a4a09c2782a59c91d9"
+    },
+    "png_combined": "87158db9d0deafc09286ef3f432226590393ff7180e048a31eedaafd5aa43af4",
+    "audit": "1dfe3bb81b0d277851f1a7c0aa57d4b3264557a32cd2c979ac253bffba169051",
+    "audit_parts": {
+     "content_audit.json": "fe2dea3bff0bdb85e26ed8612adf3c8e85cfce511bb3bab286a83e1b5d458785",
+     "evidence_audit.json": "5e2b8f88554ca5365b0f85faf97fa77ef973d36689e5f26c2c93261d028f7847",
+     "font_audit.json": "139f88396fd8ce7ea057c8590626223cbc44460412cd569501c68cb5257a295a",
+     "visual_audit.json": "09b4ba258c2b8a09f206b5c55fc499e1e75221b419ab00bb862f6444cbe19f84",
+     "verify_template.json": "c54446186e388c0d2717d0c33e4b76f7e09bf9460740c817cfd265c5305ad9eb",
+     "verify_export.json": "329f4d12912d9b289893326ea1049429449cc58426e2d84bb7cede05ba48327a",
+     "result.json": "26437d1571daf2f35b03eda69b6d9202045a11e88be8c67a4645dc82280cce68",
+     "storyboard.json": "714ea5166a7e3fbc606a0019ac6094306ff69052ff41ced4ac5d2a16364cd3b5",
+     "build_meta.json": "fc174cef1b353c937f157a563f0c2bd72366260a07e7fb0791add98db8782dc8"
+    }
+   },
+   "b": {
+    "deck_pptx": "9e911265309376397a5cf3e3174ae9b99628663d3eb1c2144ecfc59635cd5c63",
+    "pdf": "8dd90d318a0ff39b87dbbd5fcfa1433e15bc22bf536224f58199f5e9c6009279",
+    "pngs": {
+     "page-1.png": "51a8f738f5ba376e0ec4718c5e2940c32fe6a543a10137cb36c36c9d45b75f13",
+     "page-2.png": "25c9b557f07988f03c28d7cc6cb0317b5aedfa0ec146a82be06560adffbd6d52",
+     "page-3.png": "962d9f90f78dfca402993552780a3eb9b5875eb7d6836a81cb7f9cf64cd4a103",
+     "page-4.png": "538e63590fc86150c2441c3b1c760b0d1f3c939544a05ef6b3e1f342fb70a275",
+     "page-5.png": "725efa24ca4009d33782458f65b2370291959bd75805b668a6e8f46a138ca670",
+     "page-6.png": "ac57f7c4e36186edb289b66173163864b7e56c29af6e24a4a09c2782a59c91d9"
+    },
+    "png_combined": "87158db9d0deafc09286ef3f432226590393ff7180e048a31eedaafd5aa43af4",
+    "audit": "1dfe3bb81b0d277851f1a7c0aa57d4b3264557a32cd2c979ac253bffba169051",
+    "audit_parts": {
+     "content_audit.json": "fe2dea3bff0bdb85e26ed8612adf3c8e85cfce511bb3bab286a83e1b5d458785",
+     "evidence_audit.json": "5e2b8f88554ca5365b0f85faf97fa77ef973d36689e5f26c2c93261d028f7847",
+     "font_audit.json": "139f88396fd8ce7ea057c8590626223cbc44460412cd569501c68cb5257a295a",
+     "visual_audit.json": "09b4ba258c2b8a09f206b5c55fc499e1e75221b419ab00bb862f6444cbe19f84",
+     "verify_template.json": "c54446186e388c0d2717d0c33e4b76f7e09bf9460740c817cfd265c5305ad9eb",
+     "verify_export.json": "329f4d12912d9b289893326ea1049429449cc58426e2d84bb7cede05ba48327a",
+     "result.json": "26437d1571daf2f35b03eda69b6d9202045a11e88be8c67a4645dc82280cce68",
+     "storyboard.json": "714ea5166a7e3fbc606a0019ac6094306ff69052ff41ced4ac5d2a16364cd3b5",
+     "build_meta.json": "fc174cef1b353c937f157a563f0c2bd72366260a07e7fb0791add98db8782dc8"
+    }
+   },
+   "checks": {
+    "deck_pptx": true,
+    "pdf": true,
+    "pngs": true,
+    "audit": true
+   },
+   "all_equal": true
+  }
+ },
+ "all_equal": true
+}

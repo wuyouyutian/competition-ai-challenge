@@ -1,0 +1,41 @@
+{
+ "schema": "pptx-input-order/v5",
+ "structural": {
+  "template": "brand_master.pptx",
+  "starting_deck": "aaa_starting_deck.pptx",
+  "pass": true
+ },
+ "explicit_fields": {
+  "template": "target_custom.pptx",
+  "starting_deck": "existing_custom.pptx",
+  "pass": true
+ },
+ "ambiguous_template": {
+  "raised": true,
+  "message": "template_not_explicit_or_ambiguous: a.pptx(slides=6,layouts=2,notes=0), b.pptx(slides=6,layouts=2,notes=0)"
+ },
+ "page_order": {
+  "status": "PASS",
+  "mode": "starting_deck",
+  "old_titles": [
+   "结论｜该结果支持进一步评估 I",
+   "边界｜单中心、单一肿瘤模型，结",
+   "关键结果｜终点肿瘤重量在阻断组降低",
+   "关键结果｜流式结果显示，阻断组肿瘤",
+   "方法｜终点取肿瘤和脾脏，流式检",
+   "问题｜IL-6 在肿瘤微环境中"
+  ],
+  "out_titles": [
+   "结论｜该结果支持进一步评估 I",
+   "边界｜单中心、单一肿瘤模型，结",
+   "关键结果｜终点肿瘤重量在阻断组降低",
+   "关键结果｜流式结果显示，阻断组肿瘤",
+   "方法｜终点取肿瘤和脾脏，流式检",
+   "问题｜IL-6 在肿瘤微环境中"
+  ],
+  "page_count": 6,
+  "order_preserved": true,
+  "pass": true
+ },
+ "all_pass": true
+}

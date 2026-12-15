@@ -1,0 +1,168 @@
+{
+ "schema": "pptx-negative/v5",
+ "base_status": "PASS",
+ "all_caught": true,
+ "mutations": [
+  {
+   "name": "alter_claim",
+   "expected_check": "claim_line_quote",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "claim_line_quote"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "claim",
+     "line": 6,
+     "quote": "关键结果为 420±85 mm³，p=0.012。",
+     "line_quote_ok": true,
+     "text_grounded": false
+    }
+   ]
+  },
+  {
+   "name": "wrong_line",
+   "expected_check": "claim_line_quote",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "claim_line_quote"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "claim",
+     "line": 7,
+     "quote": "关键结果为 420±85 mm³，p=0.012。",
+     "line_quote_ok": false,
+     "text_grounded": true
+    }
+   ]
+  },
+  {
+   "name": "wrong_quote",
+   "expected_check": "claim_line_quote",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "claim_line_quote"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "claim",
+     "line": 6,
+     "quote": "不存在的引文",
+     "line_quote_ok": false,
+     "text_grounded": false
+    }
+   ]
+  },
+  {
+   "name": "swap_figure_table",
+   "expected_check": "ref_type_id",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "ref_type_id"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "T1",
+     "type": "table",
+     "expected": {
+      "id": "T1",
+      "type": "table",
+      "line": 5,
+      "quote": "负控表一标题。"
+     },
+     "status": "fail"
+    }
+   ]
+  },
+  {
+   "name": "delete_notes",
+   "expected_check": "notes_present",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "notes_present"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "chars": 0,
+     "status": "fail"
+    }
+   ]
+  },
+  {
+   "name": "forge_source",
+   "expected_check": "source_identity",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "source_identity"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "item": "source",
+     "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "actual_sha256": "87f16df1d88f55d7eb15db8f59c86a374f67ce963361538b601e182bba75bbb7",
+     "status": "fail"
+    }
+   ]
+  },
+  {
+   "name": "body_wrong_quote",
+   "expected_check": "body_line_quote",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "body_line_quote"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "body[0]",
+     "text": "关键结果为 420±85 mm³，p=0.012。",
+     "line": 6,
+     "quote": "不存在的正文引文",
+     "line_quote_ok": false,
+     "text_grounded": false,
+     "status": "fail"
+    }
+   ]
+  },
+  {
+   "name": "notes_wrong_line",
+   "expected_check": "notes_line_quote",
+   "base_status": "PASS",
+   "status": "FAIL",
+   "actual_failed_checks": [
+    "notes_line_quote"
+   ],
+   "caught": true,
+   "detail": [
+    {
+     "page": 1,
+     "item": "notes",
+     "line": 99999,
+     "quote": "关键结果为 420±85 mm³，p=0.012。",
+     "line_quote_ok": false,
+     "status": "fail"
+    }
+   ]
+  }
+ ]
+}
