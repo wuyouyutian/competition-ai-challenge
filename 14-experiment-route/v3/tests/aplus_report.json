@@ -1,0 +1,41 @@
+{
+ "status": "pass",
+ "cases": [
+  {
+   "name": "linear",
+   "status": "success",
+   "evidence": "steps=5, export checks pass"
+  },
+  {
+   "name": "loop",
+   "status": "partial",
+   "evidence": "loop_count missing is visible"
+  },
+  {
+   "name": "parallel",
+   "status": "success",
+   "evidence": "parallel merge checks pass"
+  },
+  {
+   "name": "stages",
+   "status": "success",
+   "evidence": "3 stages, route PDF/PNG"
+  },
+  {
+   "name": "spike",
+   "status": "success",
+   "evidence": "3 entities, 2 connections, apparatus PDF/PNG"
+  },
+  {
+   "name": "long_text",
+   "status": "success",
+   "evidence": "PDF text complete, no truncation"
+  },
+  {
+   "name": "pdf_input",
+   "status": "success",
+   "evidence": "pdftotext adapter, 3 steps"
+  }
+ ],
+ "tmp": "/tmp/aplus-e2e-j7q4lqxj"
+}

@@ -1,0 +1,6 @@
+{
+  "case_id": "spike_apparatus",
+  "title": "最小装置关系：泵 → 反应器 → 收集瓶",
+  "mode": "apparatus",
+  "content": "装置清单：\n- 进料泵\n- 反应器\n- 收集瓶\n管路 A 进：进料泵 -> 反应器；介质：料液\n管路 B 出：反应器 -> 收集瓶；介质：产物\n"
+}

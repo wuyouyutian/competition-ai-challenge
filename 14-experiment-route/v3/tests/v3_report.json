@@ -1,0 +1,106 @@
+{
+ "tmp": "/tmp/v3-hard-yuo7zl10",
+ "diagnosis": {
+  "counts": {
+   "steps": 0,
+   "edges": 0,
+   "stages": 0,
+   "entities": 3,
+   "connections": 2,
+   "faults": 1,
+   "symptoms": 2,
+   "causes": 2,
+   "checks": 2,
+   "actions": 2
+  },
+  "diag": {
+   "detected": true,
+   "counts": {
+    "faults": 1,
+    "symptoms": 2,
+    "causes": 2,
+    "checks": 2,
+    "actions": 2
+   },
+   "targeted": 9,
+   "total": 9
+  },
+  "checks": {
+   "fault_source_line_quote": "pass",
+   "fault_explicit_inferred": "pass",
+   "fault_uncertainty": "pass",
+   "fault_target_port": "pass",
+   "fault_chain_complete": "pass"
+  }
+ },
+ "strict_line_quote": {
+  "fault": [
+   14,
+   14
+  ],
+  "linear": [
+   9,
+   9
+  ],
+  "stages": [
+   3,
+   3
+  ],
+  "total_passed": 26,
+  "total": 26
+ },
+ "cross_process": {
+  "match": 9,
+  "total": 9,
+  "cases": {
+   "fault": {
+    "artifacts": 6,
+    "mismatches": []
+   },
+   "linear": {
+    "artifacts": 3,
+    "mismatches": []
+   }
+  },
+  "pdf_metadata_normalized": true
+ },
+ "edit_reexport": {
+  "changed": {
+   "svg": true,
+   "pdf": true,
+   "png": true
+  },
+  "changed_count": 3,
+  "png_changed_pixels": 1921904,
+  "edited_label_present": true
+ },
+ "negative_controls": {
+  "caught": 7,
+  "total": 7,
+  "rows": {
+   "wrong_line": true,
+   "quote_not_in_line": true,
+   "dangling_endpoint": true,
+   "nonexistent_port": true,
+   "missing_dependency": true,
+   "edge_inferred_visible": true,
+   "direction_visible": true
+  }
+ },
+ "v2_export_regression": {
+  "rc": 0,
+  "status": "pass",
+  "cases": 7,
+  "all_pass": true,
+  "case_status": {
+   "linear": "success",
+   "loop": "partial",
+   "parallel": "success",
+   "stages": "success",
+   "spike": "success",
+   "long_text": "success",
+   "pdf_input": "success"
+  }
+ },
+ "tmp_cleaned": true
+}
