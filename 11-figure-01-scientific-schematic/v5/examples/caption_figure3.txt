@@ -1,0 +1,5 @@
+Figure 3. EGFR signalling sustains proliferation in tumour cells.
+EGF activates EGFR on the plasma membrane.
+EGFR promotes PI3K, and PI3K activates AKT.
+AKT is inhibited by PTEN.
+The EGFR pathway contains PI3K and AKT.

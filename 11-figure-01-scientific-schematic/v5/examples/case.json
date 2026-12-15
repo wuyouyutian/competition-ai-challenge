@@ -1,0 +1,8 @@
+{
+  "case_id": "demo-workorder-relation",
+  "material_path": "workorder_relation.txt",
+  "output_contract": {
+    "case_id": {"type": "string", "required": true},
+    "artifacts": {"type": "object", "required": true}
+  }
+}

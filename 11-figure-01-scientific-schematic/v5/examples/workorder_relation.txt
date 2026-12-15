@@ -1,0 +1,8 @@
+图 1 表皮生长因子信号通路示意
+表皮生长因子（EGF）→ EGFR：激活
+EGFR 激活 PI3K
+PI3K 促进 AKT
+PTEN 抑制 AKT
+AKT 抑制 GSK3β
+GSK3β 抑制 β-catenin
+Wnt 信号通路包含 β-catenin 与 GSK3β

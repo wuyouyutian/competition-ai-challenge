@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="459" viewBox="0 0 1200 459" font-family="'Noto Sans CJK SC','Source Han Sans SC','DejaVu Sans',sans-serif" role="img">
+<defs>
+<marker id="act-16788C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16788C"/></marker>
+<marker id="inh-16788C" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#16788C" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-2E8B57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+<marker id="inh-2E8B57" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#2E8B57" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-2F6DB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6DB3"/></marker>
+<marker id="inh-2F6DB3" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#2F6DB3" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-4B5563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker>
+<marker id="inh-4B5563" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#4B5563" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+<marker id="inh-6B7280" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#6B7280" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-7F8C8D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7F8C8D"/></marker>
+<marker id="inh-7F8C8D" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#7F8C8D" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-8E44AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E44AD"/></marker>
+<marker id="inh-8E44AD" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#8E44AD" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-B03A6D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B03A6D"/></marker>
+<marker id="inh-B03A6D" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#B03A6D" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-C0392B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+<marker id="inh-C0392B" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#C0392B" stroke-width="2.4" fill="none"/></marker>
+<marker id="act-D68910" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D68910"/></marker>
+<marker id="inh-D68910" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M1,1 L1,11" stroke="#D68910" stroke-width="2.4" fill="none"/></marker>
+</defs>
+<g id="layer-background" data-source="canvas">
+<rect x="0.0" y="0.0" width="1200.0" height="459.0" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" data-source="canvas" data-role="canvas"/>
+</g>
+<g id="layer-entities" data-source="canvas">
+<rect x="812.0" y="140.5" width="322.7" height="110.0" rx="10" fill="#F4F6F9" stroke="#6B7280" stroke-width="1.1" data-source="L8" data-span="workorder_relation.txt:L8:0-28" data-role="group" data-group="G1" data-relation-ids="R7,R8"/>
+<text x="822.0" y="158.5" font-size="14" fill="#3C4A5A" font-weight="bold" text-anchor="start" data-source="L8" data-span="workorder_relation.txt:L8:0-28" data-role="group-label" data-group="G1" data-entity="E8">Wnt 信号通路</text>
+<rect x="63.7" y="135.0" width="146.0" height="61.0" rx="7" fill="#EAF1F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="entity" data-entity="E1"/>
+<rect x="84.7" y="222.0" width="104.0" height="58.0" rx="7" fill="#F4F6F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="entity" data-entity="E5"/>
+<rect x="270.0" y="178.5" width="104.0" height="58.0" rx="7" fill="#EAF1F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="entity" data-entity="E2"/>
+<rect x="455.3" y="178.5" width="104.0" height="58.0" rx="7" fill="#EAF1F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L3" data-span="workorder_relation.txt:L3:0-12" data-role="entity" data-entity="E3"/>
+<rect x="640.7" y="178.5" width="104.0" height="58.0" rx="7" fill="#F4F6F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L4" data-span="workorder_relation.txt:L4:0-11" data-role="entity" data-entity="E4"/>
+<rect x="826.0" y="178.5" width="104.0" height="58.0" rx="7" fill="#F4F6F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L6" data-span="workorder_relation.txt:L6:0-12" data-role="entity" data-entity="E6"/>
+<rect x="1006.0" y="178.5" width="114.8" height="58.0" rx="7" fill="#EAF1F9" stroke="#3C4A5A" stroke-width="1.6" data-source="L7" data-span="workorder_relation.txt:L7:0-18" data-role="entity" data-entity="E7"/>
+</g>
+<g id="layer-relations" data-source="canvas">
+<path d="M209.7,165.5 H239.8 V207.5 H270.0" fill="none" stroke="#2F6DB3" stroke-width="2.2" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="relation" data-rel="R1" data-type="activation" data-marker="arrow" data-line-style="solid" marker-end="url(#act-2F6DB3)"/>
+<path d="M374.0,207.5 H455.3" fill="none" stroke="#2F6DB3" stroke-width="2.2" data-source="L3" data-span="workorder_relation.txt:L3:0-12" data-role="relation" data-rel="R2" data-type="activation" data-marker="arrow" data-line-style="solid" marker-end="url(#act-2F6DB3)"/>
+<path d="M559.3,207.5 H640.7" fill="none" stroke="#2F6DB3" stroke-width="2.2" data-source="L4" data-span="workorder_relation.txt:L4:0-11" data-role="relation" data-rel="R3" data-type="activation" data-marker="arrow" data-line-style="solid" marker-end="url(#act-2F6DB3)"/>
+<path d="M136.7,280.0 V294.0 H692.7 V236.5" fill="none" stroke="#4B5563" stroke-width="2.2" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="relation" data-rel="R4" data-type="inhibition" data-marker="inhibition" data-line-style="solid" marker-end="url(#inh-4B5563)"/>
+<path d="M744.7,207.5 H826.0" fill="none" stroke="#4B5563" stroke-width="2.2" data-source="L6" data-span="workorder_relation.txt:L6:0-12" data-role="relation" data-rel="R5" data-type="inhibition" data-marker="inhibition" data-line-style="solid" marker-end="url(#inh-4B5563)"/>
+<path d="M930.0,207.5 H1006.0" fill="none" stroke="#4B5563" stroke-width="2.2" data-source="L7" data-span="workorder_relation.txt:L7:0-18" data-role="relation" data-rel="R6" data-type="inhibition" data-marker="inhibition" data-line-style="solid" marker-end="url(#inh-4B5563)"/>
+</g>
+<g id="layer-labels" data-source="canvas">
+<text x="600.0" y="42.0" font-size="28" fill="#1B1F24" font-weight="bold" text-anchor="middle" data-source="L1" data-span="workorder_relation.txt:L1:0-16" data-role="title">图 1 表皮生长因子信号通路示意</text>
+<text x="136.7" y="161.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="entity-label" data-entity="E1">表皮生长因子</text>
+<text x="136.7" y="189.0" font-size="12" fill="#5A6472" font-weight="normal" text-anchor="middle" data-source="L2" data-span="workorder_relation.txt:L2:4-6" data-role="entity-type" data-entity="E1">蛋白</text>
+<text x="136.7" y="256.0" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="entity-label" data-entity="E5">PTEN</text>
+<text x="322.0" y="212.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="entity-label" data-entity="E2">EGFR</text>
+<text x="507.3" y="212.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L3" data-span="workorder_relation.txt:L3:0-12" data-role="entity-label" data-entity="E3">PI3K</text>
+<text x="692.7" y="212.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L4" data-span="workorder_relation.txt:L4:0-11" data-role="entity-label" data-entity="E4">AKT</text>
+<text x="878.0" y="212.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L6" data-span="workorder_relation.txt:L6:0-12" data-role="entity-label" data-entity="E6">GSK3β</text>
+<text x="1063.3" y="212.5" font-size="20" fill="#1B1F24" font-weight="normal" text-anchor="middle" data-source="L7" data-span="workorder_relation.txt:L7:0-18" data-role="entity-label" data-entity="E7">β-catenin</text>
+<text x="222.8" y="179.5" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="relation-label" data-rel="R1">激活</text>
+<text x="397.7" y="200.5" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L3" data-span="workorder_relation.txt:L3:0-12" data-role="relation-label" data-rel="R2">激活</text>
+<text x="583.0" y="200.5" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L4" data-span="workorder_relation.txt:L4:0-11" data-role="relation-label" data-rel="R3">促进</text>
+<text x="397.7" y="287.0" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="relation-label" data-rel="R4">抑制</text>
+<text x="768.3" y="200.5" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L6" data-span="workorder_relation.txt:L6:0-12" data-role="relation-label" data-rel="R5">抑制</text>
+<text x="951.0" y="200.5" font-size="17" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L7" data-span="workorder_relation.txt:L7:0-18" data-role="relation-label" data-rel="R6">抑制</text>
+</g>
+<g id="layer-legend" data-source="canvas">
+<text x="44.0" y="376.0" font-size="16" fill="#5A6472" font-weight="normal" text-anchor="start" data-source="L1" data-role="legend-title">图例</text>
+<line x1="44.0" y1="398.0" x2="66.0" y2="398.0" stroke="#2F6DB3" stroke-width="2.2" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="legend-mark" data-key="activation" data-marker="arrow" data-line-style="solid"/>
+<polygon points="66.0,393.0 74.0,398.0 66.0,403.0" fill="#2F6DB3" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="legend-mark" data-key="activation" data-marker="arrow" data-line-style="solid"/>
+<text x="82.0" y="403.0" font-size="16" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L2" data-span="workorder_relation.txt:L2:0-20" data-role="legend-label" data-key="activation">激活/促进（3）</text>
+<line x1="215.1" y1="398.0" x2="237.1" y2="398.0" stroke="#4B5563" stroke-width="2.2" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="legend-mark" data-key="inhibition" data-marker="arrow" data-line-style="solid"/>
+<line x1="237.1" y1="392.0" x2="237.1" y2="404.0" stroke="#4B5563" stroke-width="2.2" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="legend-mark" data-key="inhibition" data-marker="inhibition" data-line-style="solid"/>
+<text x="253.1" y="403.0" font-size="16" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L5" data-span="workorder_relation.txt:L5:0-11" data-role="legend-label" data-key="inhibition">抑制（3）</text>
+<rect x="348.0" y="390.0" width="30.0" height="16.0" rx="3" fill="#6B7280" stroke="#6B7280" stroke-width="0" data-source="L8" data-span="workorder_relation.txt:L8:0-28" data-role="legend-mark" data-key="containment" data-marker="swatch" data-line-style="solid"/>
+<text x="386.0" y="403.0" font-size="16" fill="#1B1F24" font-weight="normal" text-anchor="start" data-source="L8" data-span="workorder_relation.txt:L8:0-28" data-role="legend-label" data-key="containment">包含（2）</text>
+<text x="600.0" y="443.0" font-size="14" fill="#5A6472" font-weight="normal" text-anchor="middle" data-source="L2" data-role="caption">图 1  实体与关系示意（依据：workorder_relation.txt L2–L8）</text>
+</g>
+</svg>
