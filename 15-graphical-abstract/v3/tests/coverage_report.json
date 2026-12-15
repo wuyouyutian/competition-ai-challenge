@@ -1,0 +1,30 @@
+{
+ "ambiguous_unit": {
+  "bad": [],
+  "entities": 7,
+  "relations": 3,
+  "status": "PASS",
+  "values": 3
+ },
+ "full": {
+  "bad": [],
+  "entities": 11,
+  "relations": 4,
+  "status": "PASS",
+  "values": 2
+ },
+ "missing_conclusion": {
+  "bad": [],
+  "entities": 7,
+  "relations": 2,
+  "status": "PASS",
+  "values": 2
+ },
+ "mixed_unlabeled": {
+  "bad": [],
+  "entities": 6,
+  "relations": 2,
+  "status": "PASS",
+  "values": 1
+ }
+}

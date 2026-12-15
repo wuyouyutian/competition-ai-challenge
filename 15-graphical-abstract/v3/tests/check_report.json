@@ -1,0 +1,30 @@
+{
+ "ambiguous_unit": {
+  "fail": 0,
+  "missing_required": [],
+  "pass": 28,
+  "returncode": 0,
+  "status": "PASS"
+ },
+ "full": {
+  "fail": 0,
+  "missing_required": [],
+  "pass": 28,
+  "returncode": 0,
+  "status": "PASS"
+ },
+ "missing_conclusion": {
+  "fail": 0,
+  "missing_required": [],
+  "pass": 28,
+  "returncode": 0,
+  "status": "PASS"
+ },
+ "mixed_unlabeled": {
+  "fail": 0,
+  "missing_required": [],
+  "pass": 28,
+  "returncode": 0,
+  "status": "PASS"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "cases": {
+  "ambiguous_unit": {
+   "arrows": [
+    2,
+    2
+   ],
+   "fail": 0,
+   "nodes": [
+    7,
+    7
+   ],
+   "old": [
+    26,
+    26
+   ],
+   "status": "PASS",
+   "values": [
+    1,
+    1
+   ]
+  },
+  "full": {
+   "arrows": [
+    4,
+    4
+   ],
+   "fail": 0,
+   "nodes": [
+    11,
+    11
+   ],
+   "old": [
+    26,
+    26
+   ],
+   "status": "PASS",
+   "values": [
+    2,
+    2
+   ]
+  },
+  "missing_conclusion": {
+   "arrows": [
+    2,
+    2
+   ],
+   "fail": 0,
+   "nodes": [
+    7,
+    7
+   ],
+   "old": [
+    26,
+    26
+   ],
+   "status": "PASS",
+   "values": [
+    2,
+    2
+   ]
+  },
+  "mixed_unlabeled": {
+   "arrows": [
+    2,
+    2
+   ],
+   "fail": 0,
+   "nodes": [
+    6,
+    6
+   ],
+   "old": [
+    26,
+    26
+   ],
+   "status": "PASS",
+   "values": [
+    1,
+    1
+   ]
+  }
+ },
+ "status": "PASS",
+ "totals": {
+  "arrows": [
+   10,
+   10
+  ],
+  "nodes": [
+   31,
+   31
+  ],
+  "old": [
+   104,
+   104
+  ],
+  "values": [
+   6,
+   6
+  ]
+ }
+}

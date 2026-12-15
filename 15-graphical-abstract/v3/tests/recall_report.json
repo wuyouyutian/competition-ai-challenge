@@ -1,0 +1,64 @@
+{
+ "baseline_fail": [],
+ "baseline_pass": 29,
+ "caught": 6,
+ "controls": [
+  {
+   "caught": true,
+   "detail": "删除实体 肿瘤微环境",
+   "failed": [
+    "source_recall_complete"
+   ],
+   "name": "drop_entity"
+  },
+  {
+   "caught": true,
+   "detail": "删除关系 relation-1",
+   "failed": [
+    "source_recall_complete",
+    "relation_render_match"
+   ],
+   "name": "drop_relation"
+  },
+  {
+   "caught": true,
+   "detail": "删除数值 value-1",
+   "failed": [
+    "source_recall_complete",
+    "value_drawn_count",
+    "legend_covers"
+   ],
+   "name": "drop_value"
+  },
+  {
+   "caught": true,
+   "detail": "注入未绑定候选实体",
+   "failed": [
+    "source_recall_complete"
+   ],
+   "name": "inject_unbound_candidate"
+  },
+  {
+   "caught": true,
+   "detail": "实体标签改成不在来源中的文本",
+   "failed": [
+    "entity_source_line_quote",
+    "point_verbatim",
+    "source_recall_complete",
+    "entity_render_match",
+    "export_pdf_font_text_vector"
+   ],
+   "name": "relabel_entity"
+  },
+  {
+   "caught": true,
+   "detail": "删除 candidates 账本",
+   "failed": [
+    "source_recall_complete"
+   ],
+   "name": "drop_candidate_ledger"
+  }
+ ],
+ "status": "PASS",
+ "total": 6
+}
