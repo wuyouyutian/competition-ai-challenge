@@ -1,0 +1,12 @@
+{
+  "case_id": "synthetic-s02-raw",
+  "title": "Synthetic battery cycling check",
+  "active_mass": 5.0,
+  "active_mass_unit": "mg",
+  "target_cycle": 2,
+  "retention_baseline": 1,
+  "capacity_type": "discharge",
+  "coulombic_efficiency_definition": "discharge_over_charge",
+  "output_capacity_unit": "mAh/g",
+  "figure_width": 9.0
+}
