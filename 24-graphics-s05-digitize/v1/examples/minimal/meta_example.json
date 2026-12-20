@@ -1,0 +1,27 @@
+{
+  "case_id": "example-linear-line",
+  "plot_box": [110, 70, 720, 500],
+  "legend_box": [580, 84, 710, 140],
+  "x_axis": {
+    "label": "Time (s)",
+    "scale": "linear",
+    "ticks": [
+      {"value": 0, "pixel": 110},
+      {"value": 5, "pixel": 415},
+      {"value": 10, "pixel": 720}
+    ]
+  },
+  "y_axis": {
+    "label": "Value (%)",
+    "scale": "linear",
+    "ticks": [
+      {"value": 0, "pixel": 500},
+      {"value": 50, "pixel": 285},
+      {"value": 100, "pixel": 70}
+    ]
+  },
+  "series": [
+    {"name": "Series A", "color": "#1f77b4", "chart_type": "line"},
+    {"name": "Series B", "color": "#ff7f0e", "chart_type": "line"}
+  ]
+}
