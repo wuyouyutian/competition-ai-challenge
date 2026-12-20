@@ -1,0 +1,15 @@
+{
+  "_note": "最小调用示例，仅用于说明接口；不是正式评测案例，也不是预生成答案。",
+  "case_id": "minimal-example",
+  "material_path": "paper.md",
+  "template": "/tmp/template.pptx",
+  "audience": "组会",
+  "time_minutes": 8,
+  "slide_limit": 8,
+  "output_contract": {
+    "language": "zh",
+    "notes": true,
+    "previews": ["pdf", "png"],
+    "slide_count_max": 8
+  }
+}

@@ -1,0 +1,3 @@
+python-pptx==1.0.2
+# PDF 输入优先用系统 pdftotext (poppler-utils)；不可用时尝试可选 pypdf。
+# 渲染/导出检查依赖系统 soffice/libreoffice 与 poppler-utils (pdfinfo/pdffonts/pdftotext/pdftoppm)。
