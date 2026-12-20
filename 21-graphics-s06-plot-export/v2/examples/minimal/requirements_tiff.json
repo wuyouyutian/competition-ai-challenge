@@ -1,0 +1,20 @@
+{
+ "case_id": "minimal-tiff",
+ "file_name": "minimal.tiff",
+ "format": "tiff",
+ "physical_size": {
+  "width": 3.5,
+  "height": 2.5,
+  "unit": "in"
+ },
+ "resolution": 150,
+ "color_mode": "RGB",
+ "compression": "lzw",
+ "font": {
+  "family": "DejaVu Sans",
+  "embed": true
+ },
+ "transparent": false,
+ "line_width": 0.8,
+ "max_file_size_bytes": 2000000
+}
