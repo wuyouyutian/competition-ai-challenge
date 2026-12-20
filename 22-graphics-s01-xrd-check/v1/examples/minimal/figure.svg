@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+  <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
+  <g id="panel-a">
+    <text x="30" y="28" class="panel-title">(a) XRD patterns</text>
+    <path id="curve-s1" d="M 60 250 L 80 240 L 100 245 L 120 230 L 140 235 L 160 220 L 180 228 L 200 210 L 220 225 L 240 215" fill="none" stroke="#1f77b4" stroke-width="2"/>
+    <path id="curve-s2" d="M 60 280 L 80 270 L 100 275 L 120 260 L 140 265 L 160 250 L 180 258 L 200 240 L 220 255 L 240 245" fill="none" stroke="#d62728" stroke-width="2"/>
+    <g id="legend">
+      <g id="legend-s1">
+        <line id="swatch-s1" x1="270" y1="55" x2="300" y2="55" stroke="#d62728" stroke-width="3"/>
+        <text x="306" y="59" class="legend-text">γ-Fe2O3</text>
+      </g>
+      <g id="legend-s2">
+        <line id="swatch-s2" x1="270" y1="78" x2="300" y2="78" stroke="#d62728" stroke-width="3"/>
+        <text x="306" y="82" class="legend-text">γ-Fe2O3</text>
+      </g>
+    </g>
+    <text id="peak-s1-1" data-sample="s1" data-peak-index="0" x="130" y="190" class="peak-label">2θ = 20.0° (012)</text>
+    <text id="peak-s1-2" data-sample="s1" data-peak-index="1" x="180" y="170" class="peak-label">2θ = 35.1° (104)</text>
+    <text id="peak-s2-1" data-sample="s2" data-peak-index="0" x="120" y="300" class="peak-label">2θ = 30.2° (220)</text>
+    <g id="xticks">
+      <text class="xtick" x="60" y="335">10</text>
+      <text class="xtick" x="100" y="335">20</text>
+      <text class="xtick" x="140" y="335">25</text>
+      <text class="xtick" x="180" y="335">40</text>
+      <text class="xtick" x="220" y="335">50</text>
+      <text class="xtick" x="260" y="335">60</text>
+    </g>
+  </g>
+  <g id="panel-b">
+    <text x="500" y="28" class="panel-title">(b) PDF cards</text>
+    <text id="card-s1" data-sample="s1" x="500" y="70" class="pdf-card">PDF#01-074-9999</text>
+    <text id="card-s2" data-sample="s2" x="500" y="100" class="pdf-card">PDF#01-074-0002</text>
+    <text id="sample-label-s1" data-sample="s1" x="500" y="160" class="sample-name">α-Al2O3</text>
+  </g>
+</svg>

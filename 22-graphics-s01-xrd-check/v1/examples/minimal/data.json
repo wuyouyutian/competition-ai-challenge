@@ -1,0 +1,41 @@
+{
+  "case_id": "synthetic-xrd-01",
+  "layout": "double",
+  "samples": [
+    {
+      "id": "s1",
+      "name": "α-Al2O3",
+      "color": "#1f77b4",
+      "peaks": [
+        {"position": 25.3, "hkl": "(012)"},
+        {"position": 35.1, "hkl": "(104)"}
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "γ-Fe2O3",
+      "color": "#d62728",
+      "peaks": [
+        {"position": 30.2, "hkl": "(220)"},
+        {"position": 43.5, "hkl": "(311)"}
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "id": "std-s1",
+      "sample": "s1",
+      "card": "PDF#01-074-0001",
+      "peaks": [{"position": 25.3}, {"position": 35.1}]
+    },
+    {
+      "id": "std-s2",
+      "sample": "s2",
+      "card": "PDF#01-074-0002",
+      "peaks": [{"position": 30.2}, {"position": 43.5}]
+    }
+  ],
+  "requirements": {
+    "x_ticks": [10, 20, 30, 40, 50, 60]
+  }
+}
