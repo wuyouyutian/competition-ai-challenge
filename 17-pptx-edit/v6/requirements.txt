@@ -1,0 +1,10 @@
+# Python packages used by the runtime
+pypdf>=5
+Pillow>=10
+matplotlib>=3.8
+numpy>=1.26
+
+# System commands expected in the execution image:
+#   libreoffice/soffice, pdftotext, pdftoppm, pdfinfo, pdffonts
+# Fonts: Noto Sans CJK SC/JP and DejaVu Sans are used for Chinese/English previews.
+# `python-docx` is optional and only needed for local test PDF generation, not runtime.
