@@ -1,0 +1,2524 @@
+{
+  "case_id": "example_viz_synthetic_001",
+  "challenge_id": "challenge-9562cc8d",
+  "status": "completed",
+  "language": "zh",
+  "summary": "已读取 data：原始 18 行 × 5 列，清洗后 18 行 × 5 列；目标列=petal_width_cm，分组列=species，表布局=wide；生成 5 个图件（PNG 300dpi + PDF/SVG）、5 条图注、绘图代码与可复跑记录。缺失 0 格，重复 0 行，异常值列 0 个（均保留并标记）。",
+  "review_summary": "已读取 data：原始 18 行 × 5 列，清洗后 18 行 × 5 列；目标列=petal_width_cm，分组列=species，表布局=wide；生成 5 个图件（PNG 300dpi + PDF/SVG）、5 条图注、绘图代码与可复跑记录。缺失 0 格，重复 0 行，异常值列 0 个（均保留并标记）。",
+  "counts": {
+    "rows_raw": 18,
+    "rows_cleaned": 18,
+    "columns_raw": 5,
+    "columns_cleaned": 5,
+    "figures": 5,
+    "figure_files": 15,
+    "captions": 5,
+    "findings": 0,
+    "warnings": 0
+  },
+  "figures": [
+    {
+      "id": "fig01",
+      "title": "数值变量分布",
+      "chart_type": "distribution",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig01_distributions.png",
+          "bytes": 153646
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig01_distributions.pdf",
+          "bytes": 16428
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig01_distributions.svg",
+          "bytes": 46941
+        }
+      ],
+      "file": "figures/fig01_distributions.png",
+      "caption": "Figure 1. 数值变量分布。直方图叠加核密度与中位数虚线；展示 4 个数值变量中方差最大的 4 个；每个面板标注非缺失 n，未插补。 虚线=中位数；柱高=频数。 样本量：per panel n shown。数据来源：data。",
+      "variables": {
+        "x": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "y": "count",
+        "facet": "variable panel"
+      },
+      "encodings": {
+        "x": "value (position)",
+        "y": "count (length)",
+        "color": "single hue + density",
+        "facet": "small multiples by variable",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no pie/area encoding; bar length only for counts",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n shown per panel; total rows=18",
+      "statistics": "虚线=中位数；柱高=频数。",
+      "selection_reason": "Small multiples of histograms + KDE show distribution shape and skew for each continuous variable without overlapping series; median line aids robustness.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie",
+          "reason": "angle/area exaggerates and cannot show distribution shape"
+        },
+        {
+          "chart": "3D bars",
+          "reason": "perspective distorts length and hides density"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 7.0,
+        "font_embedded": null
+      },
+      "width_in": 7.0
+    },
+    {
+      "id": "fig02",
+      "title": "petal_length_cm 与 petal_width_cm 的关系",
+      "chart_type": "scatter_regression",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig02_relationship_scatter.png",
+          "bytes": 93124
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig02_relationship_scatter.pdf",
+          "bytes": 13663
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig02_relationship_scatter.svg",
+          "bytes": 24992
+        }
+      ],
+      "file": "figures/fig02_relationship_scatter.png",
+      "caption": "Figure 2. petal_length_cm 与 petal_width_cm 的关系。每个点为一个观测（非缺失 n=18）；OLS 拟合及 95% 置信带；颜色/形状按 species 区分。 Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points). 样本量：n=18。数据来源：data。",
+      "variables": {
+        "x": "petal_length_cm",
+        "y": "petal_width_cm",
+        "color": "species",
+        "shape": "species"
+      },
+      "encodings": {
+        "x": "position",
+        "y": "position",
+        "color": "group hue (Okabe-Ito)",
+        "shape": "redundant group marker",
+        "size": "fixed small",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "point size fixed; no bubble area encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18",
+      "statistics": "Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points).",
+      "selection_reason": "Scatter + OLS with CI is appropriate for two continuous variables; it shows direction, spread, and deviations without implying causality.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "dual-axis line",
+          "reason": "two arbitrary y scales invite spurious visual correlation"
+        },
+        {
+          "chart": "bubble chart",
+          "reason": "area encodes a third variable poorly and is hard to compare"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5
+    },
+    {
+      "id": "fig03",
+      "title": "species 各组 petal_width_cm 比较",
+      "chart_type": "group_comparison",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig03_group_comparison.png",
+          "bytes": 54900
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig03_group_comparison.pdf",
+          "bytes": 10727
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig03_group_comparison.svg",
+          "bytes": 16921
+        }
+      ],
+      "file": "figures/fig03_group_comparison.png",
+      "caption": "Figure 3. species 各组 petal_width_cm 比较。点为个体观测（少量抖动）；菱形为组均值；误差线为均值 ± SEM；每组标注 n。检验：one-way ANOVA（敏感性分析：Kruskal-Wallis H）； one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator). 样本量：n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}。数据来源：data。",
+      "variables": {
+        "x": "species",
+        "y": "petal_width_cm",
+        "color": "species",
+        "shape": "species",
+        "errorbar": "mean ± SEM"
+      },
+      "encodings": {
+        "x": "categorical position",
+        "y": "position",
+        "color": "group hue + marker shape",
+        "errorbar": "mean ± SEM",
+        "category_count": 3,
+        "category_policy": "all groups shown",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no bar area; point/errorbar encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}",
+      "statistics": "one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator).",
+      "selection_reason": "Point ± SEM with individual observations is preferred to bars/pie for group comparisons: it shows uncertainty and raw spread and avoids area exaggeration.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie",
+          "reason": "composition chart cannot show continuous outcome distribution or uncertainty"
+        },
+        {
+          "chart": "bar without error bars",
+          "reason": "hides variability and n; inference is not reproducible"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5,
+      "collapsed_categories": []
+    },
+    {
+      "id": "fig04",
+      "title": "数值变量相关性热图",
+      "chart_type": "correlation_heatmap",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig04_correlation_heatmap.png",
+          "bytes": 108261
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig04_correlation_heatmap.pdf",
+          "bytes": 14516
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig04_correlation_heatmap.svg",
+          "bytes": 20110
+        }
+      ],
+      "file": "figures/fig04_correlation_heatmap.png",
+      "caption": "Figure 4. 数值变量相关性热图。4 个数值变量的 Pearson r（成对完整观测；色标范围 −1 到 +1；变量≤15 时标注数值）； 色标固定 [−1,1]；Pearson r；缺失按成对删除。 样本量：n=18 total rows; pairwise n varies。数据来源：data。",
+      "variables": {
+        "x": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "y": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "color": "Pearson r"
+      },
+      "encodings": {
+        "x": "variable position",
+        "y": "variable position",
+        "color": "diverging Pearson r (fixed -1..1)",
+        "annotation": "value if <=12 variables",
+        "category_count": 4,
+        "category_policy": "max 15 numeric variables; lower-variance omitted with note",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "bounded color scale; no bubble/area encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18 total; pairwise complete",
+      "statistics": "色标固定 [−1,1]；Pearson r；缺失按成对删除。",
+      "selection_reason": "Heatmap with fixed symmetric color limits enables comparison of many correlation coefficients; numeric annotation preserves exact values.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "correlogram with ellipse area",
+          "reason": "ellipse/area overstates small correlation differences"
+        },
+        {
+          "chart": "3D surface",
+          "reason": "occlusion and perspective distort correlation magnitudes"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 4.6,
+        "font_embedded": null
+      },
+      "width_in": 4.6
+    },
+    {
+      "id": "fig05",
+      "title": "species 类别计数",
+      "chart_type": "categorical_bar",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig05_categorical_counts.png",
+          "bytes": 27411
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig05_categorical_counts.pdf",
+          "bytes": 8384
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig05_categorical_counts.svg",
+          "bytes": 9944
+        }
+      ],
+      "file": "figures/fig05_categorical_counts.png",
+      "caption": "Figure 5. species 类别计数。排序水平条形图展示各类别计数（非比例、无饼图/角度编码）；n=18 行；显示全部类别。 条长=计数；零基线。 样本量：n=18 rows。数据来源：data。",
+      "variables": {
+        "x": "count",
+        "y": "species",
+        "color": "species"
+      },
+      "encodings": {
+        "x": "count (length, zero baseline)",
+        "y": "category position",
+        "color": "category hue + text counts",
+        "category_count": 3,
+        "category_policy": "all categories",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no pie; bars only",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18 rows",
+      "statistics": "条长=计数；零基线。",
+      "selection_reason": "Horizontal bars with sorted counts are readable for categorical composition and avoid angle/area distortion; counts are printed for exact reading.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie/donut",
+          "reason": "angle and area are poor for comparing >3 categories and obscure exact counts"
+        },
+        {
+          "chart": "stacked 3D",
+          "reason": "perspective/occlusion makes counts unreadable"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5,
+      "collapsed_categories": null
+    }
+  ],
+  "figure_files": [
+    "figures/fig01_distributions.png",
+    "figures/fig01_distributions.pdf",
+    "figures/fig01_distributions.svg",
+    "figures/fig02_relationship_scatter.png",
+    "figures/fig02_relationship_scatter.pdf",
+    "figures/fig02_relationship_scatter.svg",
+    "figures/fig03_group_comparison.png",
+    "figures/fig03_group_comparison.pdf",
+    "figures/fig03_group_comparison.svg",
+    "figures/fig04_correlation_heatmap.png",
+    "figures/fig04_correlation_heatmap.pdf",
+    "figures/fig04_correlation_heatmap.svg",
+    "figures/fig05_categorical_counts.png",
+    "figures/fig05_categorical_counts.pdf",
+    "figures/fig05_categorical_counts.svg"
+  ],
+  "figure_specs": [
+    {
+      "id": "fig01",
+      "title": "数值变量分布",
+      "chart_type": "distribution",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig01_distributions.png",
+          "bytes": 153646
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig01_distributions.pdf",
+          "bytes": 16428
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig01_distributions.svg",
+          "bytes": 46941
+        }
+      ],
+      "file": "figures/fig01_distributions.png",
+      "caption": "Figure 1. 数值变量分布。直方图叠加核密度与中位数虚线；展示 4 个数值变量中方差最大的 4 个；每个面板标注非缺失 n，未插补。 虚线=中位数；柱高=频数。 样本量：per panel n shown。数据来源：data。",
+      "variables": {
+        "x": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "y": "count",
+        "facet": "variable panel"
+      },
+      "encodings": {
+        "x": "value (position)",
+        "y": "count (length)",
+        "color": "single hue + density",
+        "facet": "small multiples by variable",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no pie/area encoding; bar length only for counts",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n shown per panel; total rows=18",
+      "statistics": "虚线=中位数；柱高=频数。",
+      "selection_reason": "Small multiples of histograms + KDE show distribution shape and skew for each continuous variable without overlapping series; median line aids robustness.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie",
+          "reason": "angle/area exaggerates and cannot show distribution shape"
+        },
+        {
+          "chart": "3D bars",
+          "reason": "perspective distorts length and hides density"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 7.0,
+        "font_embedded": null
+      },
+      "width_in": 7.0
+    },
+    {
+      "id": "fig02",
+      "title": "petal_length_cm 与 petal_width_cm 的关系",
+      "chart_type": "scatter_regression",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig02_relationship_scatter.png",
+          "bytes": 93124
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig02_relationship_scatter.pdf",
+          "bytes": 13663
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig02_relationship_scatter.svg",
+          "bytes": 24992
+        }
+      ],
+      "file": "figures/fig02_relationship_scatter.png",
+      "caption": "Figure 2. petal_length_cm 与 petal_width_cm 的关系。每个点为一个观测（非缺失 n=18）；OLS 拟合及 95% 置信带；颜色/形状按 species 区分。 Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points). 样本量：n=18。数据来源：data。",
+      "variables": {
+        "x": "petal_length_cm",
+        "y": "petal_width_cm",
+        "color": "species",
+        "shape": "species"
+      },
+      "encodings": {
+        "x": "position",
+        "y": "position",
+        "color": "group hue (Okabe-Ito)",
+        "shape": "redundant group marker",
+        "size": "fixed small",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "point size fixed; no bubble area encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18",
+      "statistics": "Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points).",
+      "selection_reason": "Scatter + OLS with CI is appropriate for two continuous variables; it shows direction, spread, and deviations without implying causality.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "dual-axis line",
+          "reason": "two arbitrary y scales invite spurious visual correlation"
+        },
+        {
+          "chart": "bubble chart",
+          "reason": "area encodes a third variable poorly and is hard to compare"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5
+    },
+    {
+      "id": "fig03",
+      "title": "species 各组 petal_width_cm 比较",
+      "chart_type": "group_comparison",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig03_group_comparison.png",
+          "bytes": 54900
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig03_group_comparison.pdf",
+          "bytes": 10727
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig03_group_comparison.svg",
+          "bytes": 16921
+        }
+      ],
+      "file": "figures/fig03_group_comparison.png",
+      "caption": "Figure 3. species 各组 petal_width_cm 比较。点为个体观测（少量抖动）；菱形为组均值；误差线为均值 ± SEM；每组标注 n。检验：one-way ANOVA（敏感性分析：Kruskal-Wallis H）； one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator). 样本量：n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}。数据来源：data。",
+      "variables": {
+        "x": "species",
+        "y": "petal_width_cm",
+        "color": "species",
+        "shape": "species",
+        "errorbar": "mean ± SEM"
+      },
+      "encodings": {
+        "x": "categorical position",
+        "y": "position",
+        "color": "group hue + marker shape",
+        "errorbar": "mean ± SEM",
+        "category_count": 3,
+        "category_policy": "all groups shown",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no bar area; point/errorbar encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}",
+      "statistics": "one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator).",
+      "selection_reason": "Point ± SEM with individual observations is preferred to bars/pie for group comparisons: it shows uncertainty and raw spread and avoids area exaggeration.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie",
+          "reason": "composition chart cannot show continuous outcome distribution or uncertainty"
+        },
+        {
+          "chart": "bar without error bars",
+          "reason": "hides variability and n; inference is not reproducible"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5,
+      "collapsed_categories": []
+    },
+    {
+      "id": "fig04",
+      "title": "数值变量相关性热图",
+      "chart_type": "correlation_heatmap",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig04_correlation_heatmap.png",
+          "bytes": 108261
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig04_correlation_heatmap.pdf",
+          "bytes": 14516
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig04_correlation_heatmap.svg",
+          "bytes": 20110
+        }
+      ],
+      "file": "figures/fig04_correlation_heatmap.png",
+      "caption": "Figure 4. 数值变量相关性热图。4 个数值变量的 Pearson r（成对完整观测；色标范围 −1 到 +1；变量≤15 时标注数值）； 色标固定 [−1,1]；Pearson r；缺失按成对删除。 样本量：n=18 total rows; pairwise n varies。数据来源：data。",
+      "variables": {
+        "x": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "y": [
+          "sepal_length_cm",
+          "sepal_width_cm",
+          "petal_length_cm",
+          "petal_width_cm"
+        ],
+        "color": "Pearson r"
+      },
+      "encodings": {
+        "x": "variable position",
+        "y": "variable position",
+        "color": "diverging Pearson r (fixed -1..1)",
+        "annotation": "value if <=12 variables",
+        "category_count": 4,
+        "category_policy": "max 15 numeric variables; lower-variance omitted with note",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "bounded color scale; no bubble/area encoding",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18 total; pairwise complete",
+      "statistics": "色标固定 [−1,1]；Pearson r；缺失按成对删除。",
+      "selection_reason": "Heatmap with fixed symmetric color limits enables comparison of many correlation coefficients; numeric annotation preserves exact values.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "correlogram with ellipse area",
+          "reason": "ellipse/area overstates small correlation differences"
+        },
+        {
+          "chart": "3D surface",
+          "reason": "occlusion and perspective distort correlation magnitudes"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 4.6,
+        "font_embedded": null
+      },
+      "width_in": 4.6
+    },
+    {
+      "id": "fig05",
+      "title": "species 类别计数",
+      "chart_type": "categorical_bar",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig05_categorical_counts.png",
+          "bytes": 27411
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig05_categorical_counts.pdf",
+          "bytes": 8384
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig05_categorical_counts.svg",
+          "bytes": 9944
+        }
+      ],
+      "file": "figures/fig05_categorical_counts.png",
+      "caption": "Figure 5. species 类别计数。排序水平条形图展示各类别计数（非比例、无饼图/角度编码）；n=18 行；显示全部类别。 条长=计数；零基线。 样本量：n=18 rows。数据来源：data。",
+      "variables": {
+        "x": "count",
+        "y": "species",
+        "color": "species"
+      },
+      "encodings": {
+        "x": "count (length, zero baseline)",
+        "y": "category position",
+        "color": "category hue + text counts",
+        "category_count": 3,
+        "category_policy": "all categories",
+        "log_scale": false,
+        "dual_axis": false,
+        "area_angle_avoidance": "no pie; bars only",
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      "n": "n=18 rows",
+      "statistics": "条长=计数；零基线。",
+      "selection_reason": "Horizontal bars with sorted counts are readable for categorical composition and avoid angle/area distortion; counts are printed for exact reading.",
+      "alternatives_not_recommended": [
+        {
+          "chart": "pie/donut",
+          "reason": "angle and area are poor for comparing >3 categories and obscure exact counts"
+        },
+        {
+          "chart": "stacked 3D",
+          "reason": "perspective/occlusion makes counts unreadable"
+        }
+      ],
+      "export": {
+        "dpi": 300,
+        "formats": [
+          "png",
+          "pdf",
+          "svg"
+        ],
+        "width_in": 3.5,
+        "font_embedded": null
+      },
+      "width_in": 3.5,
+      "collapsed_categories": null
+    }
+  ],
+  "captions": [
+    {
+      "figure_id": "fig01",
+      "title": "数值变量分布",
+      "caption": "Figure 1. 数值变量分布。直方图叠加核密度与中位数虚线；展示 4 个数值变量中方差最大的 4 个；每个面板标注非缺失 n，未插补。 虚线=中位数；柱高=频数。 样本量：per panel n shown。数据来源：data。",
+      "file": "figures/fig01_distributions.png",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig01_distributions.png",
+          "bytes": 153646
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig01_distributions.pdf",
+          "bytes": 16428
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig01_distributions.svg",
+          "bytes": 46941
+        }
+      ]
+    },
+    {
+      "figure_id": "fig02",
+      "title": "petal_length_cm 与 petal_width_cm 的关系",
+      "caption": "Figure 2. petal_length_cm 与 petal_width_cm 的关系。每个点为一个观测（非缺失 n=18）；OLS 拟合及 95% 置信带；颜色/形状按 species 区分。 Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points). 样本量：n=18。数据来源：data。",
+      "file": "figures/fig02_relationship_scatter.png",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig02_relationship_scatter.png",
+          "bytes": 93124
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig02_relationship_scatter.pdf",
+          "bytes": 13663
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig02_relationship_scatter.svg",
+          "bytes": 24992
+        }
+      ]
+    },
+    {
+      "figure_id": "fig03",
+      "title": "species 各组 petal_width_cm 比较",
+      "caption": "Figure 3. species 各组 petal_width_cm 比较。点为个体观测（少量抖动）；菱形为组均值；误差线为均值 ± SEM；每组标注 n。检验：one-way ANOVA（敏感性分析：Kruskal-Wallis H）； one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator). 样本量：n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}。数据来源：data。",
+      "file": "figures/fig03_group_comparison.png",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig03_group_comparison.png",
+          "bytes": 54900
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig03_group_comparison.pdf",
+          "bytes": 10727
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig03_group_comparison.svg",
+          "bytes": 16921
+        }
+      ]
+    },
+    {
+      "figure_id": "fig04",
+      "title": "数值变量相关性热图",
+      "caption": "Figure 4. 数值变量相关性热图。4 个数值变量的 Pearson r（成对完整观测；色标范围 −1 到 +1；变量≤15 时标注数值）； 色标固定 [−1,1]；Pearson r；缺失按成对删除。 样本量：n=18 total rows; pairwise n varies。数据来源：data。",
+      "file": "figures/fig04_correlation_heatmap.png",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig04_correlation_heatmap.png",
+          "bytes": 108261
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig04_correlation_heatmap.pdf",
+          "bytes": 14516
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig04_correlation_heatmap.svg",
+          "bytes": 20110
+        }
+      ]
+    },
+    {
+      "figure_id": "fig05",
+      "title": "species 类别计数",
+      "caption": "Figure 5. species 类别计数。排序水平条形图展示各类别计数（非比例、无饼图/角度编码）；n=18 行；显示全部类别。 条长=计数；零基线。 样本量：n=18 rows。数据来源：data。",
+      "file": "figures/fig05_categorical_counts.png",
+      "files": [
+        {
+          "format": "png",
+          "path": "figures/fig05_categorical_counts.png",
+          "bytes": 27411
+        },
+        {
+          "format": "pdf",
+          "path": "figures/fig05_categorical_counts.pdf",
+          "bytes": 8384
+        },
+        {
+          "format": "svg",
+          "path": "figures/fig05_categorical_counts.svg",
+          "bytes": 9944
+        }
+      ]
+    }
+  ],
+  "chart_selection": [
+    {
+      "intent": "distribution",
+      "data_structure": "continuous numeric (one or more variables)",
+      "recommended_chart": "histogram + KDE in small multiples; box/strip for group distributions",
+      "why": "shows shape, center, spread, skew and gaps; small multiples avoid overplotting",
+      "alternatives_considered": [
+        "boxplot alone",
+        "violin",
+        "ECDF"
+      ],
+      "not_recommended": [
+        {
+          "chart": "pie",
+          "reason": "cannot show distribution and uses angle/area misleadingly"
+        },
+        {
+          "chart": "3D histogram",
+          "reason": "perspective distorts counts and bin heights"
+        }
+      ]
+    },
+    {
+      "intent": "comparison",
+      "data_structure": "categorical group + continuous outcome",
+      "recommended_chart": "mean ± SEM point/error-bar plot with jittered individual points (grouped by category)",
+      "why": "explicitly shows uncertainty and raw n; no area exaggeration; labels groups",
+      "alternatives_considered": [
+        "boxplot",
+        "violin",
+        "bar with error bars"
+      ],
+      "not_recommended": [
+        {
+          "chart": "bar chart without error bars",
+          "reason": "hides variability and sample size"
+        },
+        {
+          "chart": "pie",
+          "reason": "does not represent continuous outcome or uncertainty"
+        }
+      ]
+    },
+    {
+      "intent": "relationship",
+      "data_structure": "two continuous variables (optionally grouped)",
+      "recommended_chart": "scatter + OLS fit with 95% confidence band; color + marker shape for groups",
+      "why": "preserves individual observations and shows direction/spread/possible nonlinearity",
+      "alternatives_considered": [
+        "hexbin",
+        "binned means",
+        "2D density"
+      ],
+      "not_recommended": [
+        {
+          "chart": "dual-axis line",
+          "reason": "two arbitrary scales can create spurious correlation"
+        },
+        {
+          "chart": "bubble chart",
+          "reason": "area is a poor third continuous encoding"
+        }
+      ]
+    },
+    {
+      "intent": "correlation",
+      "data_structure": "multiple continuous variables",
+      "recommended_chart": "correlation heatmap with fixed symmetric color limits and numeric annotation",
+      "why": "compact comparison of many coefficients; bounded scale prevents visual exaggeration",
+      "alternatives_considered": [
+        "correlogram ellipses",
+        "scatter matrix"
+      ],
+      "not_recommended": [
+        {
+          "chart": "ellipse/area correlogram",
+          "reason": "area exaggerates small correlation differences"
+        },
+        {
+          "chart": "3D correlation surface",
+          "reason": "occlusion/perspective obscures values"
+        }
+      ]
+    },
+    {
+      "intent": "composition",
+      "data_structure": "categorical counts/proportions",
+      "recommended_chart": "sorted horizontal bars with exact counts; top-N + explicit Other only when categories are too many",
+      "why": "counts are readable, zero baseline is honest, long labels fit horizontally",
+      "alternatives_considered": [
+        "stacked bar",
+        "small multiples"
+      ],
+      "not_recommended": [
+        {
+          "chart": "pie/donut",
+          "reason": "angle differences are hard to read; many categories become illegible"
+        },
+        {
+          "chart": "3D stacked bars",
+          "reason": "perspective and occlusion hide counts"
+        }
+      ]
+    },
+    {
+      "intent": "trend",
+      "data_structure": "date/time + numeric variable",
+      "recommended_chart": "line with observed markers on a true date axis; groups as separate lines with redundant markers",
+      "why": "preserves temporal ordering and missing gaps; avoids dual-axis artifacts",
+      "alternatives_considered": [
+        "step chart",
+        "area chart",
+        "dual-axis line"
+      ],
+      "not_recommended": [
+        {
+          "chart": "dual-axis line",
+          "reason": "independent scales make crossings arbitrary"
+        },
+        {
+          "chart": "3D ribbon",
+          "reason": "occlusion and perspective obscure trend"
+        }
+      ]
+    }
+  ],
+  "encoding_decisions": {
+    "palette": {
+      "name": "Okabe-Ito",
+      "colors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#56B4E9",
+        "#D55E00",
+        "#F0E442",
+        "#000000"
+      ],
+      "luminance": {
+        "#0072B2": 0.152,
+        "#E69F00": 0.416,
+        "#009E73": 0.257,
+        "#CC79A7": 0.293,
+        "#56B4E9": 0.405,
+        "#D55E00": 0.222,
+        "#F0E442": 0.744,
+        "#000000": 0.0
+      },
+      "redundant_encoding": "marker shape and line style repeat hue for grayscale/CVD readers"
+    },
+    "figure_decisions": [
+      {
+        "figure": "fig01",
+        "mappings": {
+          "x": "value (position)",
+          "y": "count (length)",
+          "color": "single hue + density",
+          "facet": "small multiples by variable",
+          "log_scale": false,
+          "dual_axis": false,
+          "area_angle_avoidance": "no pie/area encoding; bar length only for counts",
+          "colorblind_safe": true,
+          "grayscale_distinguishable": true
+        },
+        "category_count": null,
+        "category_policy": null,
+        "log_axis": false,
+        "dual_axis": false,
+        "area_angle_avoided": true,
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      {
+        "figure": "fig02",
+        "mappings": {
+          "x": "position",
+          "y": "position",
+          "color": "group hue (Okabe-Ito)",
+          "shape": "redundant group marker",
+          "size": "fixed small",
+          "log_scale": false,
+          "dual_axis": false,
+          "area_angle_avoidance": "point size fixed; no bubble area encoding",
+          "colorblind_safe": true,
+          "grayscale_distinguishable": true
+        },
+        "category_count": null,
+        "category_policy": null,
+        "log_axis": false,
+        "dual_axis": false,
+        "area_angle_avoided": true,
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      {
+        "figure": "fig03",
+        "mappings": {
+          "x": "categorical position",
+          "y": "position",
+          "color": "group hue + marker shape",
+          "errorbar": "mean ± SEM",
+          "category_count": 3,
+          "category_policy": "all groups shown",
+          "log_scale": false,
+          "dual_axis": false,
+          "area_angle_avoidance": "no bar area; point/errorbar encoding",
+          "colorblind_safe": true,
+          "grayscale_distinguishable": true
+        },
+        "category_count": 3,
+        "category_policy": "all groups shown",
+        "log_axis": false,
+        "dual_axis": false,
+        "area_angle_avoided": true,
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      {
+        "figure": "fig04",
+        "mappings": {
+          "x": "variable position",
+          "y": "variable position",
+          "color": "diverging Pearson r (fixed -1..1)",
+          "annotation": "value if <=12 variables",
+          "category_count": 4,
+          "category_policy": "max 15 numeric variables; lower-variance omitted with note",
+          "log_scale": false,
+          "dual_axis": false,
+          "area_angle_avoidance": "bounded color scale; no bubble/area encoding",
+          "colorblind_safe": true,
+          "grayscale_distinguishable": true
+        },
+        "category_count": 4,
+        "category_policy": "max 15 numeric variables; lower-variance omitted with note",
+        "log_axis": false,
+        "dual_axis": false,
+        "area_angle_avoided": true,
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      },
+      {
+        "figure": "fig05",
+        "mappings": {
+          "x": "count (length, zero baseline)",
+          "y": "category position",
+          "color": "category hue + text counts",
+          "category_count": 3,
+          "category_policy": "all categories",
+          "log_scale": false,
+          "dual_axis": false,
+          "area_angle_avoidance": "no pie; bars only",
+          "colorblind_safe": true,
+          "grayscale_distinguishable": true
+        },
+        "category_count": 3,
+        "category_policy": "all categories",
+        "log_axis": false,
+        "dual_axis": false,
+        "area_angle_avoided": true,
+        "colorblind_safe": true,
+        "grayscale_distinguishable": true
+      }
+    ],
+    "global_rules": [
+      "position and length are primary encodings; hue and shape are redundant",
+      "no area/angle encoding for quantitative magnitudes",
+      "dual axes are not used; two measures use small multiples or indexed/standardized values",
+      "log scales only when explicitly justified by task or strictly positive skewed data; recorded in figure encodings",
+      "categories >8 use sorted bars/top-N + explicit Other or small multiples, never a single unreadable rainbow legend"
+    ],
+    "colorblind_and_grayscale": "Okabe-Ito palette plus distinct marker shapes/line styles; luminance values recorded for grayscale check"
+  },
+  "readability_checks": {
+    "font_family": "Noto Sans CJK JP",
+    "font_fallback": null,
+    "min_font_pt": 7,
+    "min_linewidth_pt": 0.7,
+    "single_column_width_in": 3.5,
+    "figure_widths_in": [
+      7.0,
+      3.5,
+      3.5,
+      4.6,
+      3.5
+    ],
+    "grid": "subtle y/x grid alpha <=0.35; top/right spines removed",
+    "panel_labels": "A/B/... labels on multi-panel figures",
+    "palette_luminance": {
+      "#0072B2": 0.152,
+      "#E69F00": 0.416,
+      "#009E73": 0.257,
+      "#CC79A7": 0.293,
+      "#56B4E9": 0.405,
+      "#D55E00": 0.222,
+      "#F0E442": 0.744,
+      "#000000": 0.0
+    },
+    "adjacent_luminance_differences": [
+      0.152,
+      0.069,
+      0.035,
+      0.036,
+      0.112,
+      0.011,
+      0.328
+    ],
+    "colorblind_safe": true,
+    "grayscale_distinguishable": true,
+    "pdf_font_embedding": {
+      "checked": true,
+      "fonts": [],
+      "embedded": true,
+      "method": "pdffonts",
+      "output": [
+        "name                                 type              encoding         emb sub uni object ID",
+        "------------------------------------ ----------------- ---------------- --- --- --- ---------",
+        "CVKVVF+NotoSansCJKjp-Bold            CID Type 0C (OT)  Identity-H       yes yes yes     15  0",
+        "CVKVVF+NotoSansCJKjp-Regular         CID Type 0C (OT)  Identity-H       yes yes yes     22  0"
+      ]
+    },
+    "passed": true
+  },
+  "export_specs": {
+    "formats": [
+      "png",
+      "pdf",
+      "svg"
+    ],
+    "dpi": 300,
+    "vector_formats": [
+      "pdf",
+      "svg"
+    ],
+    "single_column_width_in": 3.5,
+    "double_column_width_in": 7.0,
+    "font_family": "Noto Sans CJK JP",
+    "font_fallback": null,
+    "pdf_fonttype": 42,
+    "svg_fonttype": "none",
+    "min_font_pt": 7,
+    "min_linewidth_pt": 0.7,
+    "figure_count": 5,
+    "pdf_font_check": {
+      "checked": true,
+      "fonts": [],
+      "embedded": true,
+      "method": "pdffonts",
+      "output": [
+        "name                                 type              encoding         emb sub uni object ID",
+        "------------------------------------ ----------------- ---------------- --- --- --- ---------",
+        "CVKVVF+NotoSansCJKjp-Bold            CID Type 0C (OT)  Identity-H       yes yes yes     15  0",
+        "CVKVVF+NotoSansCJKjp-Regular         CID Type 0C (OT)  Identity-H       yes yes yes     22  0"
+      ]
+    },
+    "publication_ready": true,
+    "note": "Vector PDF/SVG plus 300 dpi PNG; fonts use Type 42 embedding when supported; CJK fallback recorded."
+  },
+  "statistics": {
+    "numeric_summary": [
+      {
+        "variable": "sepal_length_cm",
+        "label": "sepal_length_cm",
+        "unit": null,
+        "n": 18,
+        "missing": 0,
+        "mean": 5.934444444444444,
+        "sd": 0.6284829748475312,
+        "sem": 0.14813485779166125,
+        "median": 6.025,
+        "q1": 5.4375,
+        "q3": 6.4725,
+        "iqr": 1.0350000000000001,
+        "min": 4.76,
+        "max": 6.85
+      },
+      {
+        "variable": "sepal_width_cm",
+        "label": "sepal_width_cm",
+        "unit": null,
+        "n": 18,
+        "missing": 0,
+        "mean": 3.0083333333333337,
+        "sd": 0.12944451457261982,
+        "sem": 0.030510364680566785,
+        "median": 3.0149999999999997,
+        "q1": 2.91,
+        "q3": 3.115,
+        "iqr": 0.20500000000000007,
+        "min": 2.74,
+        "max": 3.2
+      },
+      {
+        "variable": "petal_length_cm",
+        "label": "petal_length_cm",
+        "unit": null,
+        "n": 18,
+        "missing": 0,
+        "mean": 3.8322222222222226,
+        "sd": 1.6964861801609596,
+        "sem": 0.3998656273936925,
+        "median": 4.3149999999999995,
+        "q1": 1.6824999999999999,
+        "q3": 5.4725,
+        "iqr": 3.79,
+        "min": 1.48,
+        "max": 5.71
+      },
+      {
+        "variable": "petal_width_cm",
+        "label": "petal_width_cm",
+        "unit": null,
+        "n": 18,
+        "missing": 0,
+        "mean": 1.1644444444444444,
+        "sd": 0.7505936648235199,
+        "sem": 0.17691662343745784,
+        "median": 1.3050000000000002,
+        "q1": 0.255,
+        "q3": 1.92,
+        "iqr": 1.665,
+        "min": 0.12,
+        "max": 2.05
+      }
+    ],
+    "group_summary": [
+      {
+        "variable": "sepal_length_cm",
+        "label": "sepal_length_cm",
+        "groups": [
+          {
+            "group": "setosa",
+            "n": 6,
+            "mean": 5.216666666666668,
+            "sd": 0.30644194665004126,
+            "sem": 0.12510440084629768,
+            "median": 5.23,
+            "q1": 5.075,
+            "q3": 5.355
+          },
+          {
+            "group": "versicolor",
+            "n": 6,
+            "mean": 6.0200000000000005,
+            "sd": 0.31999999999999995,
+            "sem": 0.13063945294843615,
+            "median": 6.025,
+            "q1": 5.782500000000001,
+            "q3": 6.17
+          },
+          {
+            "group": "virginica",
+            "n": 6,
+            "mean": 6.566666666666666,
+            "sd": 0.19996666388842574,
+            "sem": 0.0816360486822117,
+            "median": 6.62,
+            "q1": 6.425000000000001,
+            "q3": 6.635
+          }
+        ]
+      },
+      {
+        "variable": "sepal_width_cm",
+        "label": "sepal_width_cm",
+        "groups": [
+          {
+            "group": "setosa",
+            "n": 6,
+            "mean": 3.0666666666666664,
+            "sd": 0.10726913193769529,
+            "sem": 0.043792439733106675,
+            "median": 3.085,
+            "q1": 3.0125,
+            "q3": 3.1275
+          },
+          {
+            "group": "versicolor",
+            "n": 6,
+            "mean": 3.03,
+            "sd": 0.10881176406988359,
+            "sem": 0.044422216663887175,
+            "median": 3.045,
+            "q1": 2.9525,
+            "q3": 3.1225
+          },
+          {
+            "group": "virginica",
+            "n": 6,
+            "mean": 2.9283333333333332,
+            "sd": 0.1459337749346143,
+            "sem": 0.05957721413799443,
+            "median": 2.94,
+            "q1": 2.82,
+            "q3": 3.0225
+          }
+        ]
+      },
+      {
+        "variable": "petal_length_cm",
+        "label": "petal_length_cm",
+        "groups": [
+          {
+            "group": "setosa",
+            "n": 6,
+            "mean": 1.6283333333333332,
+            "sd": 0.08841191473249894,
+            "sem": 0.03609401304617952,
+            "median": 1.64,
+            "q1": 1.6075,
+            "q3": 1.6575
+          },
+          {
+            "group": "versicolor",
+            "n": 6,
+            "mean": 4.286666666666666,
+            "sd": 0.13155480480266277,
+            "sem": 0.05370702416299428,
+            "median": 4.3149999999999995,
+            "q1": 4.2075,
+            "q3": 4.3625
+          },
+          {
+            "group": "virginica",
+            "n": 6,
+            "mean": 5.581666666666667,
+            "sd": 0.10609743949156658,
+            "sem": 0.04331409829502521,
+            "median": 5.585,
+            "q1": 5.4975000000000005,
+            "q3": 5.665
+          }
+        ]
+      },
+      {
+        "variable": "petal_width_cm",
+        "label": "petal_width_cm",
+        "groups": [
+          {
+            "group": "setosa",
+            "n": 6,
+            "mean": 0.21166666666666667,
+            "sd": 0.05192943930629973,
+            "sem": 0.0212001048215438,
+            "median": 0.215,
+            "q1": 0.2025,
+            "q3": 0.2425
+          },
+          {
+            "group": "versicolor",
+            "n": 6,
+            "mean": 1.305,
+            "sd": 0.07286974680894671,
+            "sem": 0.029748949561287034,
+            "median": 1.3050000000000002,
+            "q1": 1.2825,
+            "q3": 1.335
+          },
+          {
+            "group": "virginica",
+            "n": 6,
+            "mean": 1.9766666666666666,
+            "sd": 0.053166405433005014,
+            "sem": 0.021705094128132936,
+            "median": 1.975,
+            "q1": 1.93,
+            "q3": 2.0125
+          }
+        ]
+      }
+    ],
+    "group_tests": [
+      {
+        "variable": "sepal_length_cm",
+        "label": "sepal_length_cm",
+        "n_groups": 3,
+        "group_n": {
+          "setosa": 6,
+          "versicolor": 6,
+          "virginica": 6
+        },
+        "primary_test": "one-way ANOVA",
+        "statistic": 35.12611443403681,
+        "p_value": 2.1897340748943195e-06,
+        "sensitivity_test": "Kruskal-Wallis H",
+        "sensitivity_p_value": 0.0009376747307528209,
+        "eta_squared": 0.8240515210081796,
+        "pairwise": [
+          {
+            "group_a": "setosa",
+            "group_b": "versicolor",
+            "mean_diff": -0.8033333333333328,
+            "p_value": 0.0012578037211683059,
+            "p_bonferroni": 0.003773411163504918
+          },
+          {
+            "group_a": "setosa",
+            "group_b": "virginica",
+            "mean_diff": -1.3499999999999988,
+            "p_value": 1.1158114913141877e-05,
+            "p_bonferroni": 3.347434473942563e-05
+          },
+          {
+            "group_a": "versicolor",
+            "group_b": "virginica",
+            "mean_diff": -0.546666666666666,
+            "p_value": 0.006970162423839707,
+            "p_bonferroni": 0.020910487271519118
+          }
+        ],
+        "assumptions": "Welch/ANOVA results reported with Mann-Whitney/Kruskal-Wallis sensitivity; normality checked with Shapiro-Wilk when 3<=n<=5000; no automatic exclusion of outliers.",
+        "shapiro": {
+          "setosa": {
+            "n": 6,
+            "p_value": 0.9942416183060017
+          },
+          "versicolor": {
+            "n": 6,
+            "p_value": 0.8693542060159438
+          },
+          "virginica": {
+            "n": 6,
+            "p_value": 0.41598249938779114
+          }
+        }
+      },
+      {
+        "variable": "sepal_width_cm",
+        "label": "sepal_width_cm",
+        "n_groups": 3,
+        "group_n": {
+          "setosa": 6,
+          "versicolor": 6,
+          "virginica": 6
+        },
+        "primary_test": "one-way ANOVA",
+        "statistic": 2.070857910848953,
+        "p_value": 0.16063048103971647,
+        "sensitivity_test": "Kruskal-Wallis H",
+        "sensitivity_p_value": 0.23379049558409024,
+        "eta_squared": 0.21637118951494885,
+        "pairwise": [
+          {
+            "group_a": "setosa",
+            "group_b": "versicolor",
+            "mean_diff": 0.036666666666666625,
+            "p_value": 0.5696995997005525,
+            "p_bonferroni": 1.0
+          },
+          {
+            "group_a": "setosa",
+            "group_b": "virginica",
+            "mean_diff": 0.1383333333333332,
+            "p_value": 0.09351555470522022,
+            "p_bonferroni": 0.28054666411566065
+          },
+          {
+            "group_a": "versicolor",
+            "group_b": "virginica",
+            "mean_diff": 0.10166666666666657,
+            "p_value": 0.2036194520739465,
+            "p_bonferroni": 0.6108583562218395
+          }
+        ],
+        "assumptions": "Welch/ANOVA results reported with Mann-Whitney/Kruskal-Wallis sensitivity; normality checked with Shapiro-Wilk when 3<=n<=5000; no automatic exclusion of outliers.",
+        "shapiro": {
+          "setosa": {
+            "n": 6,
+            "p_value": 0.87232604028833
+          },
+          "versicolor": {
+            "n": 6,
+            "p_value": 0.3466571898362361
+          },
+          "virginica": {
+            "n": 6,
+            "p_value": 0.8084940097815263
+          }
+        }
+      },
+      {
+        "variable": "petal_length_cm",
+        "label": "petal_length_cm",
+        "n_groups": 3,
+        "group_n": {
+          "setosa": 6,
+          "versicolor": 6,
+          "virginica": 6
+        },
+        "primary_test": "one-way ANOVA",
+        "statistic": 2009.8355323437127,
+        "p_value": 5.98581706639497e-19,
+        "sensitivity_test": "Kruskal-Wallis H",
+        "sensitivity_p_value": 0.0005110989388394336,
+        "eta_squared": 0.996282224806061,
+        "pairwise": [
+          {
+            "group_a": "setosa",
+            "group_b": "versicolor",
+            "mean_diff": -2.658333333333333,
+            "p_value": 2.5719751813643153e-11,
+            "p_bonferroni": 7.715925544092946e-11
+          },
+          {
+            "group_a": "setosa",
+            "group_b": "virginica",
+            "mean_diff": -3.953333333333334,
+            "p_value": 1.9603004263519896e-14,
+            "p_bonferroni": 5.880901279055969e-14
+          },
+          {
+            "group_a": "versicolor",
+            "group_b": "virginica",
+            "mean_diff": -1.2950000000000008,
+            "p_value": 7.173343605551732e-09,
+            "p_bonferroni": 2.1520030816655196e-08
+          }
+        ],
+        "assumptions": "Welch/ANOVA results reported with Mann-Whitney/Kruskal-Wallis sensitivity; normality checked with Shapiro-Wilk when 3<=n<=5000; no automatic exclusion of outliers.",
+        "shapiro": {
+          "setosa": {
+            "n": 6,
+            "p_value": 0.7019603619902193
+          },
+          "versicolor": {
+            "n": 6,
+            "p_value": 0.8691729865995685
+          },
+          "virginica": {
+            "n": 6,
+            "p_value": 0.6251442886903033
+          }
+        }
+      },
+      {
+        "variable": "petal_width_cm",
+        "label": "petal_width_cm",
+        "n_groups": 3,
+        "group_n": {
+          "setosa": 6,
+          "versicolor": 6,
+          "virginica": 6
+        },
+        "primary_test": "one-way ANOVA",
+        "statistic": 1318.6353846153731,
+        "p_value": 1.39171561764826e-17,
+        "sensitivity_test": "Kruskal-Wallis H",
+        "sensitivity_p_value": 0.0005071129188713245,
+        "eta_squared": 0.9943444688325125,
+        "pairwise": [
+          {
+            "group_a": "setosa",
+            "group_b": "versicolor",
+            "mean_diff": -1.0933333333333333,
+            "p_value": 2.3664359865952025e-10,
+            "p_bonferroni": 7.099307959785607e-10
+          },
+          {
+            "group_a": "setosa",
+            "group_b": "virginica",
+            "mean_diff": -1.765,
+            "p_value": 5.54563654797375e-14,
+            "p_bonferroni": 1.663690964392125e-13
+          },
+          {
+            "group_a": "versicolor",
+            "group_b": "virginica",
+            "mean_diff": -0.6716666666666666,
+            "p_value": 1.6667031041669322e-08,
+            "p_bonferroni": 5.0001093125007967e-08
+          }
+        ],
+        "assumptions": "Welch/ANOVA results reported with Mann-Whitney/Kruskal-Wallis sensitivity; normality checked with Shapiro-Wilk when 3<=n<=5000; no automatic exclusion of outliers.",
+        "shapiro": {
+          "setosa": {
+            "n": 6,
+            "p_value": 0.5038861361571053
+          },
+          "versicolor": {
+            "n": 6,
+            "p_value": 0.9278873433741102
+          },
+          "virginica": {
+            "n": 6,
+            "p_value": 0.5380215212462285
+          }
+        }
+      }
+    ],
+    "correlations": {
+      "pearson": {
+        "sepal_length_cm": {
+          "sepal_length_cm": 1.0,
+          "sepal_width_cm": -0.464325,
+          "petal_length_cm": 0.902321,
+          "petal_width_cm": 0.884225
+        },
+        "sepal_width_cm": {
+          "sepal_length_cm": -0.464325,
+          "sepal_width_cm": 1.0,
+          "petal_length_cm": -0.436925,
+          "petal_width_cm": -0.424506
+        },
+        "petal_length_cm": {
+          "sepal_length_cm": 0.902321,
+          "sepal_width_cm": -0.436925,
+          "petal_length_cm": 1.0,
+          "petal_width_cm": 0.994586
+        },
+        "petal_width_cm": {
+          "sepal_length_cm": 0.884225,
+          "sepal_width_cm": -0.424506,
+          "petal_length_cm": 0.994586,
+          "petal_width_cm": 1.0
+        }
+      },
+      "spearman": {
+        "sepal_length_cm": {
+          "sepal_length_cm": 1.0,
+          "sepal_width_cm": -0.475698,
+          "petal_length_cm": 0.835312,
+          "petal_width_cm": 0.784607
+        },
+        "sepal_width_cm": {
+          "sepal_length_cm": -0.475698,
+          "sepal_width_cm": 1.0,
+          "petal_length_cm": -0.465117,
+          "petal_width_cm": -0.357808
+        },
+        "petal_length_cm": {
+          "sepal_length_cm": 0.835312,
+          "sepal_width_cm": -0.465117,
+          "petal_length_cm": 1.0,
+          "petal_width_cm": 0.912752
+        },
+        "petal_width_cm": {
+          "sepal_length_cm": 0.784607,
+          "sepal_width_cm": -0.357808,
+          "petal_length_cm": 0.912752,
+          "petal_width_cm": 1.0
+        }
+      },
+      "pairs": [
+        {
+          "x": "petal_length_cm",
+          "y": "petal_width_cm",
+          "n": 18,
+          "pearson_r": 0.9945860261521282,
+          "pearson_p": 3.648754395373271e-17,
+          "spearman_rho": 0.9127517994887298,
+          "spearman_p": 1.280404122226075e-07
+        },
+        {
+          "x": "sepal_length_cm",
+          "y": "petal_length_cm",
+          "n": 18,
+          "pearson_r": 0.9023209252239739,
+          "pearson_p": 3.055343657521674e-07,
+          "spearman_rho": 0.8353124499845955,
+          "spearman_p": 1.600556005384971e-05
+        },
+        {
+          "x": "sepal_length_cm",
+          "y": "petal_width_cm",
+          "n": 18,
+          "pearson_r": 0.8842251716714151,
+          "pearson_p": 1.1220082826408043e-06,
+          "spearman_rho": 0.7846074380165291,
+          "spearman_p": 0.00011550056560998439
+        },
+        {
+          "x": "sepal_length_cm",
+          "y": "sepal_width_cm",
+          "n": 18,
+          "pearson_r": -0.46432457360649604,
+          "pearson_p": 0.05223236196715292,
+          "spearman_rho": -0.47569828952025783,
+          "spearman_p": 0.046004592607889326
+        },
+        {
+          "x": "sepal_width_cm",
+          "y": "petal_length_cm",
+          "n": 18,
+          "pearson_r": -0.43692466725748536,
+          "pearson_p": 0.06982892661811674,
+          "spearman_rho": -0.4651168380711707,
+          "spearman_p": 0.051779009378853345
+        },
+        {
+          "x": "sepal_width_cm",
+          "y": "petal_width_cm",
+          "n": 18,
+          "pearson_r": -0.42450596238952576,
+          "pearson_p": 0.0791091219805856,
+          "spearman_rho": -0.35780784385654174,
+          "spearman_p": 0.14488220867027266
+        }
+      ],
+      "n": 18
+    },
+    "regression": {
+      "method": "ordinary least squares (intercept + all numeric features; numpy.linalg.lstsq)",
+      "target": "petal_width_cm",
+      "features": [
+        "sepal_length_cm",
+        "sepal_width_cm",
+        "petal_length_cm"
+      ],
+      "n": 18,
+      "rank": 4,
+      "r_squared": 0.9901734244108145,
+      "adjusted_r_squared": 0.9880677296417033,
+      "coefficients": [
+        {
+          "term": "intercept",
+          "estimate": -0.2581936452537944,
+          "std_error": 0.6985171032153126,
+          "t_value": -0.3696311000336497,
+          "p_value": 0.7171885274769265
+        },
+        {
+          "term": "sepal_length_cm",
+          "estimate": -0.08198979672892055,
+          "std_error": 0.07463066723622637,
+          "t_value": -1.0986073120504274,
+          "p_value": 0.29047413907444364
+        },
+        {
+          "term": "sepal_width_cm",
+          "estimate": 0.03756971540301522,
+          "std_error": 0.17364792604249482,
+          "t_value": 0.2163556816326227,
+          "p_value": 0.8318313018672148
+        },
+        {
+          "term": "petal_length_cm",
+          "estimate": 0.46870448843256474,
+          "std_error": 0.027222612535811725,
+          "t_value": 17.217469036668597,
+          "p_value": 8.10801091695259e-11
+        }
+      ],
+      "equation": "petal_width_cm = -0.08199*sepal_length_cm + 0.03757*sepal_width_cm + 0.4687*petal_length_cm + -0.2582",
+      "note": "Observational association; not a causal claim; check multicollinearity and residuals before inference."
+    },
+    "categorical_counts": {
+      "species": {
+        "n": 18,
+        "counts": {
+          "setosa": 6,
+          "versicolor": 6,
+          "virginica": 6
+        }
+      }
+    },
+    "methods": [
+      {
+        "intent": "descriptive",
+        "method": "n, mean, SD, SEM, median, IQR, min/max per numeric variable; missing counted separately"
+      },
+      {
+        "intent": "group_comparison",
+        "method": "Welch t-test for 2 groups or one-way ANOVA for >=3 groups; Mann-Whitney/Kruskal-Wallis sensitivity; Shapiro-Wilk when 3<=n<=5000; pairwise Welch with Bonferroni for 3-6 groups"
+      },
+      {
+        "intent": "correlation",
+        "method": "Pearson r and Spearman rho with pairwise complete observations and p-values"
+      },
+      {
+        "intent": "regression",
+        "method": "OLS intercept + all numeric features using numpy.linalg.lstsq; R-squared/coefficients/SE/p; observational association only"
+      }
+    ],
+    "notes": [
+      "No multiple-imputation or automatic outlier deletion; reported n is the non-missing n for each statistic.",
+      "Group tests are reported with a nonparametric sensitivity test; assumptions and small-n limits remain visible."
+    ]
+  },
+  "cleaning_report": {
+    "table": "data",
+    "raw_shape": [
+      18,
+      5
+    ],
+    "cleaned_shape": [
+      18,
+      5
+    ],
+    "columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm",
+      "species"
+    ],
+    "raw_columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm",
+      "species"
+    ],
+    "missing_by_column": {
+      "sepal_length_cm": 0,
+      "sepal_width_cm": 0,
+      "petal_length_cm": 0,
+      "petal_width_cm": 0,
+      "species": 0
+    },
+    "missing_cells": 0,
+    "missing_cell_percent": 0.0,
+    "duplicate_rows": 0,
+    "duplicate_indices": [],
+    "constant_columns": [],
+    "numeric_coercion": {},
+    "date_parse": {},
+    "outlier_counts": {},
+    "outlier_indices": {},
+    "category_cardinality": {
+      "species": 3
+    },
+    "too_many_categories": [],
+    "cleaning_actions": [],
+    "cleaning_policy": [
+      "raw values are preserved in raw_snapshot.csv and never overwritten by plots",
+      "exact duplicate rows are removed with count and indices logged; first occurrence kept",
+      "missing values are not imputed; each analysis/figure reports its own non-missing n",
+      "invalid numeric entries are coerced to NaN only when >=80% of non-missing values are numeric; originals stay in raw snapshot",
+      "IQR outliers are flagged and retained; no silent removal/winsorization",
+      "categories >8 are flagged; >15 trigger a warning and a non-color-only policy in plotting",
+      "no silent modification: every action is recorded in cleaning_actions"
+    ],
+    "warnings": []
+  },
+  "cleaning_log": [],
+  "data_profile": {
+    "table": "data",
+    "shape": [
+      18,
+      5
+    ],
+    "analysis_shape": [
+      18,
+      5
+    ],
+    "columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm",
+      "species"
+    ],
+    "dtypes": {
+      "sepal_length_cm": "float64",
+      "sepal_width_cm": "float64",
+      "petal_length_cm": "float64",
+      "petal_width_cm": "float64",
+      "species": "object"
+    },
+    "numeric_columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm"
+    ],
+    "categorical_columns": [
+      "species"
+    ],
+    "datetime_columns": [],
+    "target_column": "petal_width_cm",
+    "group_column": "species",
+    "feature_columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm"
+    ],
+    "layout": "wide",
+    "long_variable_column": null,
+    "long_value_column": null,
+    "long_group_column": null,
+    "long_pivot_note": null,
+    "units": {
+      "sepal_length_cm": null,
+      "sepal_width_cm": null,
+      "petal_length_cm": null,
+      "petal_width_cm": null,
+      "species": null
+    },
+    "missing_after_cleaning": {
+      "sepal_length_cm": 0,
+      "sepal_width_cm": 0,
+      "petal_length_cm": 0,
+      "petal_width_cm": 0,
+      "species": 0
+    },
+    "analysis_mode": "group_comparison",
+    "task_mentioned_columns": [],
+    "preferred_x": null,
+    "preferred_y": "petal_width_cm",
+    "preferred_color": null,
+    "preferred_chart_type": null
+  },
+  "artifacts": [
+    {
+      "path": "data/raw_snapshot.csv",
+      "kind": "data",
+      "format": "csv",
+      "bytes": 591,
+      "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+    },
+    {
+      "path": "data/cleaned_data.csv",
+      "kind": "data",
+      "format": "csv",
+      "bytes": 591,
+      "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+    },
+    {
+      "path": "plot_specs.json",
+      "kind": "data",
+      "format": "json",
+      "bytes": 12930,
+      "sha256": "ba1731faeee91b53de2ea23f98e0c3f8e03821a8d610f327d18ad489a0bc352b"
+    },
+    {
+      "path": "figure_captions.json",
+      "kind": "data",
+      "format": "json",
+      "bytes": 4188,
+      "sha256": "d869c47695a886521e04ebff62b05fd2594eb02117417a54b428d0be72075304"
+    },
+    {
+      "path": "statistics.json",
+      "kind": "data",
+      "format": "json",
+      "bytes": 17406,
+      "sha256": "2c0537a224df27ce874e4d17415d57e9f1982ec41f9f8076337e4a8da3e8b364"
+    },
+    {
+      "path": "cleaning_report.json",
+      "kind": "data",
+      "format": "json",
+      "bytes": 1521,
+      "sha256": "65f6bbfb7ccb0e9082a8035cf8825cecaae8f39ca92d554e0c7e071dacb1ebe7"
+    },
+    {
+      "path": "figures/fig01_distributions.png",
+      "kind": "figure",
+      "format": "png",
+      "bytes": 153646,
+      "sha256": "20abba560a994d1e012d3e1e0371385887d672be9c558fad9db5272e417bf1ba"
+    },
+    {
+      "path": "figures/fig01_distributions.pdf",
+      "kind": "figure",
+      "format": "pdf",
+      "bytes": 16428,
+      "sha256": "0e33cf8bc108315bffbab085d0dce9108dfde3937a2ddf4307c2a7ba81e06097"
+    },
+    {
+      "path": "figures/fig01_distributions.svg",
+      "kind": "figure",
+      "format": "svg",
+      "bytes": 46941,
+      "sha256": "9bed8d91763c6a4f4fed278104e6629b39ff94a1eac8f9d42f5357104697cfe8"
+    },
+    {
+      "path": "figures/fig02_relationship_scatter.png",
+      "kind": "figure",
+      "format": "png",
+      "bytes": 93124,
+      "sha256": "df133cb3e49c42eee28d55e9b080974af165b88e6339da742e90b653956a0f30"
+    },
+    {
+      "path": "figures/fig02_relationship_scatter.pdf",
+      "kind": "figure",
+      "format": "pdf",
+      "bytes": 13663,
+      "sha256": "bf7d05423a3c316bcc2546e459fb801085ae9f93fd65f30d68b930109f38f2a6"
+    },
+    {
+      "path": "figures/fig02_relationship_scatter.svg",
+      "kind": "figure",
+      "format": "svg",
+      "bytes": 24992,
+      "sha256": "477d6c259b378b28759f807b2979db12ab30afeb08c3a23e27b81b666c66b8fd"
+    },
+    {
+      "path": "figures/fig03_group_comparison.png",
+      "kind": "figure",
+      "format": "png",
+      "bytes": 54900,
+      "sha256": "2da216c51c1853c79318381120e721b2c9b901712f13230c9abc3954a9ab575b"
+    },
+    {
+      "path": "figures/fig03_group_comparison.pdf",
+      "kind": "figure",
+      "format": "pdf",
+      "bytes": 10727,
+      "sha256": "1325c33b2d3253be612f347b220651ead5dd6ac2ece28cfe2f6c436d2fdb3cd0"
+    },
+    {
+      "path": "figures/fig03_group_comparison.svg",
+      "kind": "figure",
+      "format": "svg",
+      "bytes": 16921,
+      "sha256": "bc02fa93041707b0392af1de17e9fb23a897c3c03d2b48902e221b597763e875"
+    },
+    {
+      "path": "figures/fig04_correlation_heatmap.png",
+      "kind": "figure",
+      "format": "png",
+      "bytes": 108261,
+      "sha256": "25cdcac7f4647e93e37b673ea57a352aa21c5a1c0c01e7eb399e888235364bd8"
+    },
+    {
+      "path": "figures/fig04_correlation_heatmap.pdf",
+      "kind": "figure",
+      "format": "pdf",
+      "bytes": 14516,
+      "sha256": "581b755f928320899adb0bf0e7337b33f114d98e17fe88bb131a64db0f9925eb"
+    },
+    {
+      "path": "figures/fig04_correlation_heatmap.svg",
+      "kind": "figure",
+      "format": "svg",
+      "bytes": 20110,
+      "sha256": "33ba73b8e2cae3981c88c14193ce9024cfa0a1f1cbed7f011015b091603567ef"
+    },
+    {
+      "path": "figures/fig05_categorical_counts.png",
+      "kind": "figure",
+      "format": "png",
+      "bytes": 27411,
+      "sha256": "2ad55266f82ce16bad5d977e20f6be0ffd3320ab32e1a363ad7973ab41c5bb3f"
+    },
+    {
+      "path": "figures/fig05_categorical_counts.pdf",
+      "kind": "figure",
+      "format": "pdf",
+      "bytes": 8384,
+      "sha256": "2d6920734f9a8118d8ab031d482067b897970023a2918b5c737365c48e0594a9"
+    },
+    {
+      "path": "figures/fig05_categorical_counts.svg",
+      "kind": "figure",
+      "format": "svg",
+      "bytes": 9944,
+      "sha256": "366bdcf738409eccf4b843350fcb225aa05174eaf5275b67703ffc9ec82b0fce"
+    },
+    {
+      "path": "code/visualize_data.py",
+      "kind": "code",
+      "format": "py",
+      "bytes": 136647,
+      "sha256": "2a4947840ea2b8a65b7729ef409086c58271d8825d43f3aa393fb634a2125ea1"
+    },
+    {
+      "path": "code/plot_figures.py",
+      "kind": "code",
+      "format": "py",
+      "bytes": 1143,
+      "sha256": "09de0d919f39b784cd3b1ea83f552241249c3289a0a1ea5d8bc3f784ea1ed1ed"
+    },
+    {
+      "path": "code/README.md",
+      "kind": "code",
+      "format": "md",
+      "bytes": 735,
+      "sha256": "b988722621a278deb970f10f3b2c473468cf2ef6150a35e3b8f75fa6ed0e710d"
+    }
+  ],
+  "code": [
+    {
+      "path": "code/visualize_data.py",
+      "role": "full deterministic analysis/plotting pipeline"
+    },
+    {
+      "path": "code/plot_figures.py",
+      "role": "figure replot entry point"
+    },
+    {
+      "path": "code/README.md",
+      "role": "reproduction instructions"
+    }
+  ],
+  "code_files": [
+    {
+      "path": "code/visualize_data.py",
+      "role": "full deterministic analysis/plotting pipeline"
+    },
+    {
+      "path": "code/plot_figures.py",
+      "role": "figure replot entry point"
+    },
+    {
+      "path": "code/README.md",
+      "role": "reproduction instructions"
+    }
+  ],
+  "reproducibility": {
+    "command": "python3 scripts/visualize_data.py <case.json> <task.md> <output_dir>",
+    "deterministic": true,
+    "random_seed": null,
+    "sources": [
+      {
+        "file": "case.json",
+        "path": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/case.json",
+        "kind": "input_metadata",
+        "method": "json/text",
+        "status": "readable",
+        "sha256": "c1f1be6d1d66c131847ff4ae1cbde9c0c0127ac76d6ee98bb46e6b40fa698e50",
+        "bytes": 417
+      },
+      {
+        "file": "task.md",
+        "path": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/task.md",
+        "kind": "input_metadata",
+        "method": "json/text",
+        "status": "readable",
+        "sha256": "870a6894fbafd9692c70ad913c5cc9151a478ae8224206ad1a8a6cedac1f5508",
+        "bytes": 145
+      },
+      {
+        "file": "data.csv",
+        "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/data.csv",
+        "kind": "data_file",
+        "method": "csv",
+        "status": "readable",
+        "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298",
+        "bytes": 591
+      },
+      {
+        "file": "figure_captions.example.json",
+        "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/figure_captions.example.json",
+        "kind": "data_file",
+        "method": "json",
+        "status": "readable",
+        "sha256": "bd07e325c3c5790caaa4220096714dce169a5f2e229d713504af7598a09c4128",
+        "bytes": 4188
+      },
+      {
+        "file": "result.example.json",
+        "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/result.example.json",
+        "kind": "data_file",
+        "method": "json",
+        "status": "readable",
+        "sha256": "f9a29b83dd388d9eb8903487263fa1dc54672412350284f9ff0d5c67e2b7bf6e",
+        "bytes": 81229
+      }
+    ],
+    "raw_snapshot": {
+      "path": "data/raw_snapshot.csv",
+      "rows": 18,
+      "columns": 5,
+      "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+    },
+    "cleaned_data": {
+      "path": "data/cleaned_data.csv",
+      "rows": 18,
+      "columns": 5,
+      "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+    },
+    "cleaning_policy": [
+      "raw values are preserved in raw_snapshot.csv and never overwritten by plots",
+      "exact duplicate rows are removed with count and indices logged; first occurrence kept",
+      "missing values are not imputed; each analysis/figure reports its own non-missing n",
+      "invalid numeric entries are coerced to NaN only when >=80% of non-missing values are numeric; originals stay in raw snapshot",
+      "IQR outliers are flagged and retained; no silent removal/winsorization",
+      "categories >8 are flagged; >15 trigger a warning and a non-color-only policy in plotting",
+      "no silent modification: every action is recorded in cleaning_actions"
+    ],
+    "statistics_methods": [
+      {
+        "intent": "descriptive",
+        "method": "n, mean, SD, SEM, median, IQR, min/max per numeric variable; missing counted separately"
+      },
+      {
+        "intent": "group_comparison",
+        "method": "Welch t-test for 2 groups or one-way ANOVA for >=3 groups; Mann-Whitney/Kruskal-Wallis sensitivity; Shapiro-Wilk when 3<=n<=5000; pairwise Welch with Bonferroni for 3-6 groups"
+      },
+      {
+        "intent": "correlation",
+        "method": "Pearson r and Spearman rho with pairwise complete observations and p-values"
+      },
+      {
+        "intent": "regression",
+        "method": "OLS intercept + all numeric features using numpy.linalg.lstsq; R-squared/coefficients/SE/p; observational association only"
+      }
+    ],
+    "code_files": [
+      {
+        "path": "code/visualize_data.py",
+        "role": "full deterministic analysis/plotting pipeline"
+      },
+      {
+        "path": "code/plot_figures.py",
+        "role": "figure replot entry point"
+      },
+      {
+        "path": "code/README.md",
+        "role": "reproduction instructions"
+      }
+    ],
+    "environment": {
+      "python": "3.12.4",
+      "pandas": "2.3.1",
+      "numpy": "2.3.2",
+      "matplotlib": "3.10.9",
+      "seaborn": "0.13.2",
+      "scipy": "1.16.1"
+    },
+    "steps": [
+      {
+        "step": "read_inputs",
+        "description": "Read case.json, task.md and data dictionary; recorded source hashes and sizes."
+      },
+      {
+        "step": "load_data",
+        "description": "Loaded 3 table(s) from actual input files; selected primary table by rows×numeric columns."
+      },
+      {
+        "step": "clean_data",
+        "description": "Documented missing/duplicate/numeric/date/outlier/category actions; wrote raw_snapshot.csv and cleaned_data.csv without silent imputation."
+      },
+      {
+        "step": "compute_statistics",
+        "description": "Computed descriptive summaries, group tests, correlations, OLS (when numeric target) and categorical counts."
+      },
+      {
+        "step": "choose_charts",
+        "description": "Applied chart selection/encoding policy; documented rejected chart types and category handling."
+      },
+      {
+        "step": "render_figures",
+        "description": "Rendered 5 figure(s) as 300 dpi PNG, vector PDF and SVG with standalone captions."
+      },
+      {
+        "step": "export_and_code",
+        "description": "Wrote plot_specs.json, figure_captions.json, statistics.json, cleaning_report.json, data snapshots and reproducible code."
+      },
+      {
+        "step": "write_result",
+        "description": "Mirrored all output_contract fields and wrote result.json."
+      }
+    ]
+  },
+  "quality_checks": {
+    "data_loaded": true,
+    "raw_snapshot_written": true,
+    "cleaned_data_written": true,
+    "figures_exist": true,
+    "figure_count": 5,
+    "figure_files_count": 15,
+    "captions_complete": true,
+    "code_exists": true,
+    "plot_specs_exists": true,
+    "statistics_exists": true,
+    "cleaning_report_exists": true,
+    "export_300dpi": true,
+    "vector_export": true,
+    "font_embedded": true,
+    "colorblind_safe": true,
+    "grayscale_distinguishable": true,
+    "axis_labels_units": true,
+    "sample_n_and_test_in_captions": true,
+    "error_bar_definition": "defined as mean ± SEM where error bars appear",
+    "output_contract_present": true,
+    "contract_fields_present": true,
+    "contract_fields_missing": [],
+    "contract_fields_unresolved": []
+  },
+  "checks": {
+    "data_loaded": true,
+    "raw_snapshot_written": true,
+    "cleaned_data_written": true,
+    "figures_exist": true,
+    "figure_count": 5,
+    "figure_files_count": 15,
+    "captions_complete": true,
+    "code_exists": true,
+    "plot_specs_exists": true,
+    "statistics_exists": true,
+    "cleaning_report_exists": true,
+    "export_300dpi": true,
+    "vector_export": true,
+    "font_embedded": true,
+    "colorblind_safe": true,
+    "grayscale_distinguishable": true,
+    "axis_labels_units": true,
+    "sample_n_and_test_in_captions": true,
+    "error_bar_definition": "defined as mean ± SEM where error bars appear",
+    "output_contract_present": true,
+    "contract_fields_present": true,
+    "contract_fields_missing": [],
+    "contract_fields_unresolved": []
+  },
+  "warnings": [],
+  "pending_review": [],
+  "uncertainty": [],
+  "sources": [
+    {
+      "file": "case.json",
+      "path": "case.json",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "c1f1be6d1d66c131847ff4ae1cbde9c0c0127ac76d6ee98bb46e6b40fa698e50",
+      "bytes": 417
+    },
+    {
+      "file": "task.md",
+      "path": "task.md",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "870a6894fbafd9692c70ad913c5cc9151a478ae8224206ad1a8a6cedac1f5508",
+      "bytes": 145
+    },
+    {
+      "file": "data.csv",
+      "path": "data.csv",
+      "kind": "data_file",
+      "method": "csv",
+      "status": "readable",
+      "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298",
+      "bytes": 591
+    },
+    {
+      "file": "figure_captions.example.json",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/figure_captions.example.json",
+      "kind": "data_file",
+      "method": "json",
+      "status": "readable",
+      "sha256": "bd07e325c3c5790caaa4220096714dce169a5f2e229d713504af7598a09c4128",
+      "bytes": 4188
+    },
+    {
+      "file": "result.example.json",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/result.example.json",
+      "kind": "data_file",
+      "method": "json",
+      "status": "readable",
+      "sha256": "f9a29b83dd388d9eb8903487263fa1dc54672412350284f9ff0d5c67e2b7bf6e",
+      "bytes": 81229
+    }
+  ],
+  "change_records": [
+    {
+      "step": "read_inputs",
+      "description": "Read case.json, task.md and data dictionary; recorded source hashes and sizes."
+    },
+    {
+      "step": "load_data",
+      "description": "Loaded 3 table(s) from actual input files; selected primary table by rows×numeric columns."
+    },
+    {
+      "step": "clean_data",
+      "description": "Documented missing/duplicate/numeric/date/outlier/category actions; wrote raw_snapshot.csv and cleaned_data.csv without silent imputation."
+    },
+    {
+      "step": "compute_statistics",
+      "description": "Computed descriptive summaries, group tests, correlations, OLS (when numeric target) and categorical counts."
+    },
+    {
+      "step": "choose_charts",
+      "description": "Applied chart selection/encoding policy; documented rejected chart types and category handling."
+    },
+    {
+      "step": "render_figures",
+      "description": "Rendered 5 figure(s) as 300 dpi PNG, vector PDF and SVG with standalone captions."
+    },
+    {
+      "step": "export_and_code",
+      "description": "Wrote plot_specs.json, figure_captions.json, statistics.json, cleaning_report.json, data snapshots and reproducible code."
+    },
+    {
+      "step": "write_result",
+      "description": "Mirrored all output_contract fields and wrote result.json."
+    }
+  ],
+  "table": {
+    "primary_table": "data",
+    "source_file": "data.csv",
+    "source_path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9562cc8d/submission-v1/examples/minimal/data.csv",
+    "source_sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298",
+    "query": null,
+    "raw_shape": [
+      18,
+      5
+    ],
+    "cleaned_shape": [
+      18,
+      5
+    ]
+  },
+  "sql_queries": [],
+  "database": {},
+  "raw_snapshot": {
+    "path": "data/raw_snapshot.csv",
+    "rows": 18,
+    "columns": 5,
+    "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+  },
+  "cleaned_data": {
+    "path": "data/cleaned_data.csv",
+    "rows": 18,
+    "columns": 5,
+    "sha256": "7c1ca213d98505d58a986df2df5dcb77f7bcb0bd4d4b9032dfe271389b28b298"
+  },
+  "data_dictionary": {},
+  "task_requirements": {
+    "language": "zh",
+    "required_columns": [],
+    "missing_columns": [],
+    "target_column": "petal_width_cm",
+    "group_column": "species",
+    "feature_columns": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm"
+    ],
+    "data_dictionary_columns": [],
+    "task_text_excerpt": "请用合成示例数据展示按物种的分布、分组比较与相关关系；生成可发表图件、图注、绘图代码与 result.json。\n",
+    "requested_formats": [
+      "png",
+      "pdf",
+      "svg"
+    ],
+    "target_width": "single-column 3.5 in default"
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "figures",
+      "figure_files",
+      "captions",
+      "chart_selection",
+      "encoding_decisions",
+      "readability_checks",
+      "export_specs",
+      "statistics",
+      "cleaning_report",
+      "code",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "contract_fields_applied": [
+    "case_id",
+    "status",
+    "figures",
+    "figure_files",
+    "captions",
+    "chart_selection",
+    "encoding_decisions",
+    "readability_checks",
+    "export_specs",
+    "statistics",
+    "cleaning_report",
+    "code",
+    "sources",
+    "uncertainty",
+    "change_records"
+  ],
+  "primary_figure": "figures/fig01_distributions.png",
+  "primary_caption": "Figure 1. 数值变量分布。直方图叠加核密度与中位数虚线；展示 4 个数值变量中方差最大的 4 个；每个面板标注非缺失 n，未插补。 虚线=中位数；柱高=频数。 样本量：per panel n shown。数据来源：data。",
+  "example_note": "Synthetic example output only; actual run writes full PNG/PDF/SVG and complete artifact hashes. Values are from synthetic data, not real UCI.",
+  "review_report": {
+    "summary": "已读取 data：原始 18 行 × 5 列，清洗后 18 行 × 5 列；目标列=petal_width_cm，分组列=species，表布局=wide；生成 5 个图件（PNG 300dpi + PDF/SVG）、5 条图注、绘图代码与可复跑记录。缺失 0 格，重复 0 行，异常值列 0 个（均保留并标记）。",
+    "figure_count": 5,
+    "note": "Full review_report is produced by the script; example is compact."
+  }
+}

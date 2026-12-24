@@ -1,0 +1,117 @@
+[
+  {
+    "figure_id": "fig01",
+    "title": "数值变量分布",
+    "caption": "Figure 1. 数值变量分布。直方图叠加核密度与中位数虚线；展示 4 个数值变量中方差最大的 4 个；每个面板标注非缺失 n，未插补。 虚线=中位数；柱高=频数。 样本量：per panel n shown。数据来源：data。",
+    "file": "figures/fig01_distributions.png",
+    "files": [
+      {
+        "format": "png",
+        "path": "figures/fig01_distributions.png",
+        "bytes": 153646
+      },
+      {
+        "format": "pdf",
+        "path": "figures/fig01_distributions.pdf",
+        "bytes": 16428
+      },
+      {
+        "format": "svg",
+        "path": "figures/fig01_distributions.svg",
+        "bytes": 46941
+      }
+    ]
+  },
+  {
+    "figure_id": "fig02",
+    "title": "petal_length_cm 与 petal_width_cm 的关系",
+    "caption": "Figure 2. petal_length_cm 与 petal_width_cm 的关系。每个点为一个观测（非缺失 n=18）；OLS 拟合及 95% 置信带；颜色/形状按 species 区分。 Pearson r=0.995, p=3.6e-17; OLS slope/intercept shown by line; no error bars (individual points). 样本量：n=18。数据来源：data。",
+    "file": "figures/fig02_relationship_scatter.png",
+    "files": [
+      {
+        "format": "png",
+        "path": "figures/fig02_relationship_scatter.png",
+        "bytes": 93124
+      },
+      {
+        "format": "pdf",
+        "path": "figures/fig02_relationship_scatter.pdf",
+        "bytes": 13663
+      },
+      {
+        "format": "svg",
+        "path": "figures/fig02_relationship_scatter.svg",
+        "bytes": 24992
+      }
+    ]
+  },
+  {
+    "figure_id": "fig03",
+    "title": "species 各组 petal_width_cm 比较",
+    "caption": "Figure 3. species 各组 petal_width_cm 比较。点为个体观测（少量抖动）；菱形为组均值；误差线为均值 ± SEM；每组标注 n。检验：one-way ANOVA（敏感性分析：Kruskal-Wallis H）； one-way ANOVA: p=1.4e-17; n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}; error bars=mean ± SEM (n-1 denominator). 样本量：n per group {'setosa': 6, 'versicolor': 6, 'virginica': 6}。数据来源：data。",
+    "file": "figures/fig03_group_comparison.png",
+    "files": [
+      {
+        "format": "png",
+        "path": "figures/fig03_group_comparison.png",
+        "bytes": 54900
+      },
+      {
+        "format": "pdf",
+        "path": "figures/fig03_group_comparison.pdf",
+        "bytes": 10727
+      },
+      {
+        "format": "svg",
+        "path": "figures/fig03_group_comparison.svg",
+        "bytes": 16921
+      }
+    ]
+  },
+  {
+    "figure_id": "fig04",
+    "title": "数值变量相关性热图",
+    "caption": "Figure 4. 数值变量相关性热图。4 个数值变量的 Pearson r（成对完整观测；色标范围 −1 到 +1；变量≤15 时标注数值）； 色标固定 [−1,1]；Pearson r；缺失按成对删除。 样本量：n=18 total rows; pairwise n varies。数据来源：data。",
+    "file": "figures/fig04_correlation_heatmap.png",
+    "files": [
+      {
+        "format": "png",
+        "path": "figures/fig04_correlation_heatmap.png",
+        "bytes": 108261
+      },
+      {
+        "format": "pdf",
+        "path": "figures/fig04_correlation_heatmap.pdf",
+        "bytes": 14516
+      },
+      {
+        "format": "svg",
+        "path": "figures/fig04_correlation_heatmap.svg",
+        "bytes": 20110
+      }
+    ]
+  },
+  {
+    "figure_id": "fig05",
+    "title": "species 类别计数",
+    "caption": "Figure 5. species 类别计数。排序水平条形图展示各类别计数（非比例、无饼图/角度编码）；n=18 行；显示全部类别。 条长=计数；零基线。 样本量：n=18 rows。数据来源：data。",
+    "file": "figures/fig05_categorical_counts.png",
+    "files": [
+      {
+        "format": "png",
+        "path": "figures/fig05_categorical_counts.png",
+        "bytes": 27411
+      },
+      {
+        "format": "pdf",
+        "path": "figures/fig05_categorical_counts.pdf",
+        "bytes": 8384
+      },
+      {
+        "format": "svg",
+        "path": "figures/fig05_categorical_counts.svg",
+        "bytes": 9944
+      }
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "version": "1.0-viz",
+  "description": "Policy vocabulary for deterministic research data visualization: chart selection, encoding, annotation, readability, publication export, cleaning, statistics and contract mirroring. Actual data and organizer inputs are the only source of values; no fabricated data, quotes, approvals or scores.",
+  "chart_selection": [
+    {"intent": "distribution", "data": "continuous numeric", "recommended": ["histogram + KDE small multiples", "box/strip for grouped distributions"], "avoid": ["pie", "3D histogram", "bubble/area distortion"], "why": "shows shape, center, spread, skew, gaps; small multiples avoid overplotting"},
+    {"intent": "comparison", "data": "categorical group + continuous outcome", "recommended": ["mean ± SEM point/error-bar plot with jittered individual points", "box + strip"], "avoid": ["bar without error bars", "pie"], "why": "explicit uncertainty and n; no area exaggeration"},
+    {"intent": "relationship", "data": "two continuous variables", "recommended": ["scatter + OLS with 95% CI", "hexbin/binned means for very large n"], "avoid": ["dual-axis line", "bubble chart", "3D scatter"], "why": "preserves individual observations and direction/spread"},
+    {"intent": "correlation", "data": "multiple continuous variables", "recommended": ["correlation heatmap with fixed symmetric color limits", "annotated matrix"], "avoid": ["ellipse/area correlogram", "3D surface"], "why": "bounded color scale and exact annotations"},
+    {"intent": "composition", "data": "categorical counts", "recommended": ["sorted horizontal bars with counts", "top-N + explicit Other only when too many"], "avoid": ["pie/donut", "3D stacked bars"], "why": "honest zero baseline, readable category labels"},
+    {"intent": "trend", "data": "date/time + numeric", "recommended": ["line with observed markers on true date axis", "small multiples for groups"], "avoid": ["dual-axis line", "3D ribbon", "area chart"], "why": "preserves time order and missing gaps"}
+  ],
+  "encoding_rules": {
+    "primary": ["position", "length"],
+    "redundant": ["color hue", "marker shape", "line style", "direct labels"],
+    "avoid": ["quantitative area", "angle", "3D perspective", "dual axes", "rainbow palette"],
+    "color_palette": {"name": "Okabe-Ito", "colors": ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#F0E442", "#000000"], "grayscale_redundancy": "marker shape + line style + direct labels"},
+    "category_policy": ["<=8: color + shape redundancy", "8-15: sorted bars, direct labels, no rainbow legend", ">15: top 15 + explicit Other with counts retained in statistics; warning recorded"],
+    "log_scale": "recorded per figure; no log axis by default; only for justified positive skewed/log tasks",
+    "dual_axis": "not used; use small multiples or indexed/standardized series"
+  },
+  "caption_requirements": [
+    "standalone title + what is plotted", "n per panel/group and missing handling",
+    "x/y variable names and units when provided", "legend/series mapping",
+    "error bar definition: mean ± SEM or SD/CI, never ambiguous",
+    "statistical test/method and p-value when a test is shown",
+    "data source and cleaning/outlier note",
+    "panel labels and figure number"
+  ],
+  "readability": {
+    "font": "DejaVu Sans for Latin; Noto Sans CJK JP / available CJK fallback for Chinese; records fallback",
+    "min_font_pt": 7, "base_font_pt": 8, "min_linewidth_pt": 0.7,
+    "single_column_width_in": 3.5, "double_column_width_in": 7.0,
+    "grid_alpha_max": 0.35, "spines": "top/right removed",
+    "colorblind_safe": true, "grayscale_distinguishable": true,
+    "panel_labels": "A/B/... on multi-panel figures"
+  },
+  "export": {
+    "formats": ["png", "pdf", "svg"], "png_dpi": 300,
+    "vector": ["pdf", "svg"], "pdf_fonttype": 42, "svg_fonttype": "none",
+    "font_embedding_check": "pdffonts when available", "deterministic_metadata": true,
+    "minimum_linewidth_pt": 0.7, "minimum_font_pt": 7
+  },
+  "cleaning_policy": [
+    "raw snapshot preserved; cleaned snapshot written separately",
+    "exact duplicate rows removed with count and indices logged; first kept",
+    "missing values not imputed; per-statistic/figure non-missing n reported",
+    "numeric coercion only when >=80% of non-missing values parse; invalid entered as NaN and logged",
+    "date parsing logged with failed count and min/max",
+    "IQR outliers flagged (1.5 IQR) and retained; no automatic removal/winsorization",
+    "constant columns flagged; category cardinality >8 flagged; >15 warnings and explicit top-15+Other policy"
+  ],
+  "statistics": {
+    "descriptive": ["n", "mean", "SD", "SEM", "median", "IQR", "min", "max", "missing"],
+    "group_comparison": ["Welch t-test for 2 groups", "one-way ANOVA for >=3 groups", "Mann-Whitney/Kruskal-Wallis sensitivity", "Shapiro-Wilk when 3<=n<=5000", "pairwise Welch with Bonferroni for 3-6 groups"],
+    "correlation": ["Pearson r", "Spearman rho", "pairwise complete n and p"],
+    "regression": ["OLS intercept + numeric features via numpy.linalg.lstsq", "R-squared/adjusted R-squared", "coefficient SE/t/p", "observational association only"],
+    "no_fabrication": true
+  },
+  "output_contract": {
+    "always_include": ["case_id", "status", "sources", "uncertainty", "change_records", "figures", "figure_specs", "captions", "chart_selection", "encoding_decisions", "readability_checks", "export_specs", "statistics", "cleaning_report", "code", "artifacts", "checks"],
+    "mirror_rules": ["collect JSON Schema properties/required, fields mapping, required_fields and top-level non-meta fields", "mirror each contract field at top level", "unresolved field gets neutral value and pending/uncertainty with status partial"]
+  },
+  "limitations": [
+    "No network, no OCR, no fabricated vendor quotes/measurements/approvals",
+    "Cannot judge domain-specific scientific validity beyond input metadata/data dictionary",
+    "Statistical tests are descriptive/inferential defaults; not a substitute for pre-specified analysis plans or expert review",
+    "Very wide or complex tables may require custom figure design beyond the generic chart library"
+  ]
+}

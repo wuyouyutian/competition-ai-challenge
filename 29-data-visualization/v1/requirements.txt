@@ -1,0 +1,6 @@
+# Uses ONLY preinstalled packages in the evaluation environment:
+# pandas 2.3.1, numpy 2.3.2, matplotlib 3.10.9, seaborn 0.13.2,
+# scipy 1.16.1, Pillow 12.2.0, openpyxl 3.1.5, fontTools 4.62.1.
+# SQLite support uses the Python standard library sqlite3.
+# Optional system tool for the PDF font-embedding report: pdffonts (poppler-utils).
+# No network access and no additional pip installs are required.
