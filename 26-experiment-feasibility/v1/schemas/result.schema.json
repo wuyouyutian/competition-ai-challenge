@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Versioned feasibility review result",
+  "type": "object",
+  "required": [
+    "case_id", "status", "review_summary", "conclusion", "selected_candidate",
+    "candidate_assessments", "comparison", "constraint_review", "coverage",
+    "findings", "pending_review", "calculations", "sources", "uncertainty",
+    "change_records"
+  ],
+  "properties": {
+    "case_id": {"type": "string"},
+    "challenge_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["completed", "partial", "failed"]},
+    "language": {"type": "string", "enum": ["zh", "en"]},
+    "review_summary": {"type": "string"},
+    "summary": {"type": "string"},
+    "conclusion": {"type": "string"},
+    "conclusion_detail": {"type": "string"},
+    "feasibility_conclusion": {"type": "string"},
+    "selected_candidate": {"type": ["object", "null"]},
+    "selected_version": {"type": ["string", "null"]},
+    "recommended_version": {"type": ["string", "null"]},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "thresholds": {"type": "object"},
+    "candidate_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["version", "conclusion", "checks", "calculations"],
+        "properties": {
+          "version": {"type": "string"},
+          "conclusion": {"type": "string", "enum": ["feasible", "conditionally_feasible", "infeasible", "pending_review"]},
+          "checks": {"type": "array"},
+          "calculations": {"type": "object"},
+          "blocking_checks": {"type": "array"},
+          "conditions": {"type": "array"},
+          "findings": {"type": "array"},
+          "selection_score": {"type": "object"}
+        }
+      }
+    },
+    "comparison": {"type": "array"},
+    "constraint_review": {"type": "object"},
+    "coverage": {"type": "object"},
+    "calculations": {"type": "array"},
+    "budget_audit": {"type": "array"},
+    "timeline_audit": {"type": "array"},
+    "sample_audit": {"type": "array"},
+    "resource_audit": {"type": "array"},
+    "parameter_audit": {"type": "array"},
+    "approval_audit": {"type": "array"},
+    "findings": {"type": "array"},
+    "blocking_findings": {"type": "array"},
+    "selection_rationale": {"type": "object"},
+    "all_checks": {"type": "array"},
+    "pending_review": {"type": "array"},
+    "unchecked": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "sources": {"type": "array"},
+    "change_records": {"type": "array"},
+    "checks": {"type": "object"},
+    "review_report": {"type": "object"},
+    "output_contract": {"type": ["object", "array", "string"]},
+    "contract_fields_applied": {"type": "array"}
+  },
+  "additionalProperties": true
+}

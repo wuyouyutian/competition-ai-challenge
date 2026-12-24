@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "description": "Vocabulary and policy templates for deterministic versioned feasibility review. Organizer contracts are the only source of resource status, prices, booking/lead times, sample limits, parameter domains and approval durations; missing values are never assumed satisfied.",
+  "categories": {
+    "hypotheses_variables": {"zh": "假设与变量", "en": "Hypotheses and variables"},
+    "control_group": {"zh": "对照组", "en": "Control group"},
+    "equipment_materials": {"zh": "设备材料", "en": "Equipment and materials"},
+    "time_cost": {"zh": "时间成本", "en": "Time and cost"},
+    "parameter_range": {"zh": "参数范围", "en": "Parameter range"},
+    "risks_exceptions": {"zh": "风险与异常", "en": "Risks and exceptions"},
+    "ethics_safety": {"zh": "伦理与安全", "en": "Ethics and safety"}
+  },
+  "categories_zh": ["假设与变量", "对照组", "设备材料", "时间成本", "参数范围", "风险与异常", "伦理与安全"],
+  "resource_status_labels": {
+    "available_in_house": {"zh": "已具备", "en": "available in-house"},
+    "outsource": {"zh": "可外协", "en": "outsourceable"},
+    "purchase": {"zh": "需采购", "en": "purchase required"},
+    "unavailable": {"zh": "不具备", "en": "unavailable"},
+    "unknown": {"zh": "状态不明/待复核", "en": "status unknown / pending review"}
+  },
+  "conclusion_labels": {
+    "feasible": {"zh": "可行", "en": "feasible"},
+    "conditionally_feasible": {"zh": "有条件可行", "en": "conditionally feasible"},
+    "infeasible": {"zh": "不可行", "en": "infeasible"},
+    "pending_review": {"zh": "待复核", "en": "pending review"}
+  },
+  "vocabulary": {
+    "hypothesis": ["hypothesis", "hypotheses", "research question", "objective", "aim", "hypothesis", "假设", "研究问题", "研究目标", "目标"],
+    "variables": ["variable", "variables", "outcome", "endpoint", "primary outcome", "secondary outcome", "independent variable", "dependent variable", "covariate", "confounder", "measure", "指标", "变量", "结局", "终点", "自变量", "因变量", "协变量", "测量"],
+    "control": ["control", "controls", "control group", "comparator", "placebo", "sham", "vehicle", "negative control", "blank", "对照", "对照组", "安慰剂", "假手术", "空白对照", "阴性对照", "阳性对照"],
+    "no_control": ["no control", "without control", "no comparator", "uncontrolled", "无对照", "没有对照", "不设对照"],
+    "equipment": ["equipment", "device", "instrument", "machine", "apparatus", "facility", "设备", "仪器", "装置", "平台"],
+    "materials": ["material", "materials", "reagent", "reagents", "consumable", "consumables", "supply", "supplies", "antibody", "primer", "kit", "sample", "材料", "试剂", "耗材", "耗材", "抗体", "引物", "试剂盒"],
+    "human": ["human", "patient", "patients", "participant", "participants", "subject", "subjects", "volunteer", "clinical", "healthy volunteer", "人", "患者", "受试者", "志愿者", "临床", "人体"],
+    "animal": ["animal", "animals", "mouse", "mice", "rat", "rats", "rabbit", "rabbits", "pig", "pigs", "zebrafish", "动物", "小鼠", "大鼠", "兔", "猪", "斑马鱼"],
+    "hazard": ["hazard", "hazardous", "toxic", "toxin", "biohazard", "infectious", "pathogen", "radioactive", "radioactivity", "acid", "alkali", "flammable", "carcinogen", "BSL-2", "BSL-3", "危化品", "有毒", "生物安全", "感染", "放射性", "易燃", "腐蚀", "致癌"],
+    "personal_data": ["personal data", "privacy", "identifiable", "de-identified", "consent", "GDPR", "个人信息", "隐私", "可识别", "匿名化", "知情同意"],
+    "ethics": ["ethics", "ethical", "irb", "iacuc", "ethics committee", "ethics approval", "ethics review", "ethical approval", "伦理", "伦理委员会", "伦理审批", "伦理审查", "动物伦理", "审批"],
+    "consent": ["informed consent", "written consent", "consent", "知情同意", "同意书"],
+    "biosafety": ["biosafety", "biosecurity", "BSL", "chemical safety", "safety", "ppe", "waste disposal", "risk assessment", "生物安全", "化学安全", "安全", "个人防护", "废弃物", "风险评估"],
+    "risk": ["risk", "risks", "exception", "exceptions", "failure", "fallback", "contingency", "mitigation", "backup", "troubleshooting", "deviation", "风险", "异常", "失败", "应急", "备选", "降级", "替代", "处置", "偏差"],
+    "time": ["duration", "timeline", "lead time", "lead_time", "delivery", "delivery_time", "waiting", "wait", "booking", "schedule", "turnaround", "approval time", "person day", "person-day", "工期", "周期", "耗时", "到货", "预约", "排期", "周转", "审批时间", "人日"],
+    "cost": ["cost", "costs", "price", "pricing", "budget", "fee", "quote", "tariff", "expense", "funding", "费用", "价格", "预算", "报价", "成本", "经费", "单价"],
+    "budget_limit": ["budget_max", "max_budget", "budget_limit", "budget_cap", "total_budget", "available_budget", "maximum_budget", "预算上限", "预算", "经费上限", "可用预算"],
+    "deadline": ["deadline", "max_duration", "timeline_limit", "time_limit", "project_duration", "available_time", "horizon", "due_day", "截止", "工期上限", "时间上限", "周期上限", "项目周期"],
+    "sample_limit": ["sample_limit", "max_sample", "max_samples", "available_samples", "sample_available", "cohort_size", "sample_cap", "sample_quota", "样本上限", "可用样本", "库存样本", "最大样本量", "样本量上限"],
+    "sample_min": ["min_sample", "required_sample", "required_n", "minimum_sample", "target_sample", "最小样本量", "所需样本量", "目标样本量"],
+    "parameter": ["parameter", "parameters", "param", "params", "setting", "condition", "conditions", "domain", "range", "limit", "tolerance", "参数", "条件", "范围", "阈值", "容差", "量程"],
+    "approval": ["approval", "approval_time", "approval_days", "ethics_days", "irb_days", "iacuc_days", "review_time", "审批", "审批时间", "审批周期", "伦理审批", "审查周期"],
+    "booking": ["booking", "booked", "reservation", "reserve", "slot", "slots", "schedule", "calendar", "queue", "available_from", "next_available", "预约", "排期", "档期", "机时", "队列"],
+    "resource": ["resource", "resources", "equipment", "device", "instrument", "inventory", "capability", "facility", "service", "vendor", "supplier", "资源", "设备", "仪器", "库存", "能力", "平台", "外协", "供应商"],
+    "price": ["price", "prices", "pricing", "unit_price", "cost", "costs", "fee", "quote", "tariff", "rate", "单价", "价格", "费用", "报价", "费率"]
+  },
+  "status_keywords": {
+    "available_in_house": ["available", "in_house", "in-house", "in house", "owned", "own", "existing", "present", "yes", "有", "已有", "现有", "具备", "本实验室", "内部"],
+    "outsource": ["outsource", "outsourced", "external", "third_party", "third-party", "service", "collaborate", "collaboration", "外协", "外包", "第三方", "合作", "委托"],
+    "purchase": ["purchase", "buy", "procure", "order", "commercial", "vendor", "supplier", "采购", "购买", "订购", "外购", "供应商"],
+    "unavailable": ["unavailable", "not available", "none", "no", "missing", "unavailable", "out_of_service", "broken", "不具备", "没有", "无", "不可用", "故障", "缺"]
+  },
+  "conclusion_rules": {
+    "hard_violation_categories": ["time_cost", "equipment_materials", "parameter_range", "ethics_safety"],
+    "condition_types": ["missing_information", "pending_confirmation", "design_revision", "overlap_assumption"],
+    "selection_order": ["feasible", "conditionally_feasible", "infeasible"]
+  }
+}
