@@ -1,0 +1,23 @@
+{
+  "case_id": "example_argument_clean_001",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "review_summary",
+      "claims",
+      "core_claims",
+      "claim_evidence_matrix",
+      "findings",
+      "coverage",
+      "severity_guidelines",
+      "severity_summary",
+      "severity_rationales",
+      "revision_suggestions",
+      "pending_review",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
