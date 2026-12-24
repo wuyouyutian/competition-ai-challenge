@@ -1,0 +1,3301 @@
+{
+  "case_id": "example_plan_feasible_001",
+  "challenge_id": "challenge-cf1995b5",
+  "status": "completed",
+  "language": "en",
+  "review_summary": "Reviewed 3 versions. Recommended version v1: feasible. Estimated total cost=1000.0 USD; estimated parallel-lead timeline=14.0 days 33 checks, 0 issue/evidence findings, 0 pending items. Some output_contract fields could not be populated. Generated and refined a plan grounded in version v1 (status=ready_with_confirmations); compared 3 version(s), selected v1; 5 confirmation item(s), 0 proposed parameter adjustment(s).",
+  "summary": "Reviewed 3 versions. Recommended version v1: feasible. Estimated total cost=1000.0 USD; estimated parallel-lead timeline=14.0 days 33 checks, 0 issue/evidence findings, 0 pending items. Some output_contract fields could not be populated. Generated and refined a plan grounded in version v1 (status=ready_with_confirmations); compared 3 version(s), selected v1; 5 confirmation item(s), 0 proposed parameter adjustment(s).",
+  "counts": {
+    "candidates": 3,
+    "checks": 33,
+    "findings": 0,
+    "pending_review": 0,
+    "by_conclusion": {
+      "feasible": 3,
+      "conditionally_feasible": 0,
+      "infeasible": 0,
+      "pending_review": 0
+    },
+    "by_category": {
+      "hypotheses_variables": 0,
+      "control_group": 0,
+      "equipment_materials": 0,
+      "time_cost": 0,
+      "parameter_range": 0,
+      "risks_exceptions": 0,
+      "ethics_safety": 0
+    },
+    "versions": 3,
+    "confirmation_items": 5,
+    "basis_items": 16,
+    "risks": 2,
+    "parameter_rows": 2,
+    "proposed_changes": 0,
+    "plan_fields": 9
+  },
+  "generated_plan": {
+    "version": "v1",
+    "base_candidate_version": "v1",
+    "objective": "Test whether compound X reduces biomarker Y in 60 adult patients.",
+    "hypothesis": "Compound X reduces biomarker Y compared with placebo.",
+    "hypothesis_location": {
+      "file": "case.json",
+      "json_path": "$.hypothesis",
+      "key": "hypothesis",
+      "quote": "\"Compound X reduces biomarker Y compared with placebo.\""
+    },
+    "variables": {
+      "primary_outcome": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+      "independent_variable": "Compound X dose (0, 5, 10 mg/kg)",
+      "covariates": [
+        "age",
+        "sex"
+      ]
+    },
+    "variable_items": [
+      {
+        "name": "primary_outcome",
+        "definition": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+        "role": "dependent_variable",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "primary_outcome"
+        }
+      },
+      {
+        "name": "independent_variable",
+        "definition": "Compound X dose (0, 5, 10 mg/kg)",
+        "role": "independent_variable",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "independent_variable"
+        }
+      },
+      {
+        "name": "covariates",
+        "definition": [
+          "age",
+          "sex"
+        ],
+        "role": "covariate",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "covariates"
+        }
+      }
+    ],
+    "controls": [
+      "Placebo control group",
+      "Vehicle control",
+      "Positive reference control"
+    ],
+    "control_groups": [
+      "Placebo control group",
+      "Vehicle control",
+      "Positive reference control",
+      "control"
+    ],
+    "control_exclusion_notes": [
+      {
+        "control": "Placebo control group",
+        "control_type": "placebo/sham control",
+        "excludes": "separates specific intervention effect from placebo/nocebo, procedural and natural-history effects",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "Vehicle control",
+        "control_type": "vehicle/carrier control",
+        "excludes": "separates vehicle or solvent effects from the active intervention",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "Positive reference control",
+        "control_type": "positive control",
+        "excludes": "verifies assay sensitivity and detects a known effective reference response",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "control",
+        "control_type": "matched control/comparator",
+        "excludes": "provides the counterfactual comparator; confirm it matches the study question, assay and population",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      }
+    ],
+    "control_design_status": "provided",
+    "steps": [
+      {
+        "name": "Prepare assay",
+        "duration_days": 2.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[0]",
+        "quote": "{\"duration\": \"2 days\", \"name\": \"Prepare assay\"}",
+        "resources_used": [],
+        "depends_on": null
+      },
+      {
+        "name": "Incubate samples",
+        "duration_days": 1.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[1]",
+        "quote": "{\"duration\": \"1 day\", \"name\": \"Incubate samples\"}",
+        "resources_used": [],
+        "depends_on": null
+      },
+      {
+        "name": "Read plate",
+        "duration_days": 1.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[2]",
+        "quote": "{\"duration\": \"1 day\", \"name\": \"Read plate\"}",
+        "resources_used": [],
+        "depends_on": null
+      }
+    ],
+    "resources": [
+      {
+        "name": "Plate reader",
+        "quantity": 1.0,
+        "unit": null,
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.equipment[0]",
+        "plan_path": "$.candidate_plans[0].resources[0]",
+        "quote": "{\"model\": \"XR-200\", \"name\": \"Plate reader\", \"quantity\": 1}",
+        "model": "XR-200",
+        "range_or_capability": "fluorescence, 96-well",
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": false
+      },
+      {
+        "name": "Centrifuge",
+        "quantity": 1.0,
+        "unit": null,
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.equipment[1]",
+        "plan_path": "$.candidate_plans[0].resources[1]",
+        "quote": "{\"name\": \"Centrifuge\", \"quantity\": 1}",
+        "model": null,
+        "range_or_capability": null,
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": true
+      },
+      {
+        "name": "Assay kit",
+        "quantity": 2.0,
+        "unit": "kit",
+        "status": "purchase",
+        "contract_path": "$.resource_contract.materials[0]",
+        "plan_path": "$.candidate_plans[0].resources[2]",
+        "quote": "{\"catalog\": \"AK-96\", \"name\": \"Assay kit\", \"quantity\": 2, \"specification\": \"96-well ELISA\"}",
+        "model": "AK-96",
+        "range_or_capability": "96-well ELISA, 2-8 C",
+        "unit_price": 500.0,
+        "lead_time_days": 10.0,
+        "replaceable": false,
+        "irreplaceable": true,
+        "consumable_spec": "96-well ELISA",
+        "binding_status": "bound",
+        "confirmation_required": false
+      },
+      {
+        "name": "PBS",
+        "quantity": 5.0,
+        "unit": "L",
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.materials[1]",
+        "plan_path": "$.candidate_plans[0].resources[3]",
+        "quote": "{\"name\": \"PBS\", \"quantity\": 5, \"unit\": \"L\"}",
+        "model": null,
+        "range_or_capability": null,
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": true
+      }
+    ],
+    "resource_basis": [
+      {
+        "name": "Plate reader",
+        "status": "available_in_house",
+        "model": "XR-200",
+        "range": "fluorescence, 96-well",
+        "contract_path": "$.resource_contract.equipment[0]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "Centrifuge",
+        "status": "available_in_house",
+        "model": null,
+        "range": null,
+        "contract_path": "$.resource_contract.equipment[1]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "Assay kit",
+        "status": "purchase",
+        "model": "AK-96",
+        "range": "96-well ELISA, 2-8 C",
+        "contract_path": "$.resource_contract.materials[0]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "PBS",
+        "status": "available_in_house",
+        "model": null,
+        "range": null,
+        "contract_path": "$.resource_contract.materials[1]",
+        "binding_status": "bound"
+      }
+    ],
+    "parameters": {
+      "temperature_c": 25,
+      "incubation_hours": 4
+    },
+    "parameter_basis": [
+      {
+        "name": "temperature_c",
+        "unit": "°C",
+        "min": 20.0,
+        "max": 30.0,
+        "allowed": null,
+        "required": true,
+        "plan_value": 25.0,
+        "value_status": "within_range",
+        "basis": "Reader XR-200 manual section 4.2",
+        "basis_status": "provided",
+        "exceedance_action": "stop run and recalibrate",
+        "exceedance_action_status": "provided",
+        "domain_path": "$.parameter_domains.temperature_c",
+        "plan_value_path": "$.candidate_plans[0].parameters.temperature_c",
+        "quote": "temperature_c=25"
+      },
+      {
+        "name": "incubation_hours",
+        "unit": "h",
+        "min": 1.0,
+        "max": 6.0,
+        "allowed": null,
+        "required": true,
+        "plan_value": 4.0,
+        "value_status": "within_range",
+        "basis": "preliminary run P-03",
+        "basis_status": "provided",
+        "exceedance_action": "do not run outside the domain; stop, record the deviation, and revise the parameter or domain with documented evidence",
+        "exceedance_action_status": "default_rule",
+        "domain_path": "$.parameter_domains.incubation_hours",
+        "plan_value_path": "$.candidate_plans[0].parameters.incubation_hours",
+        "quote": "incubation_hours=4"
+      }
+    ],
+    "proposed_parameter_adjustments": [],
+    "sample": {
+      "direct": {
+        "value": 60.0,
+        "path": "$.candidate_plans[0].sample_size",
+        "quote": "sample_size=60",
+        "field": "sample_size"
+      },
+      "groups": [
+        {
+          "name": "treatment",
+          "n": 30.0,
+          "path": "$.candidate_plans[0].groups[0]"
+        },
+        {
+          "name": "control",
+          "n": 30.0,
+          "path": "$.candidate_plans[0].groups[1]"
+        }
+      ],
+      "group_sum": 60.0
+    },
+    "schedule": {
+      "step_count": 3,
+      "step_duration_sum_days": 4.0,
+      "step_missing_duration": false,
+      "explicit_duration_days": null,
+      "duration_source": "sum of step durations",
+      "base_days": 4.0,
+      "lead_items": [
+        {
+          "item": "Plate reader",
+          "status": "available_in_house",
+          "lead_days": 3.0,
+          "path": "$.booking_contract.equipment[0]",
+          "contract_path": "$.resource_contract.equipment[0]"
+        },
+        {
+          "item": "Assay kit",
+          "status": "purchase",
+          "lead_days": 10.0,
+          "path": "$.resource_contract.materials[0]",
+          "contract_path": "$.resource_contract.materials[0]"
+        }
+      ],
+      "max_lead_days": 10.0,
+      "sum_lead_days": 13.0,
+      "missing_lead_items": [],
+      "approval_items": [],
+      "approval_obtained_claimed": true,
+      "approval_days_added": 0.0,
+      "total_days_parallel_leads": 14.0,
+      "total_days_sequential_leads": 17.0,
+      "formula": "base + max(resource lead times) + approval_days (parallel); all components separately reported",
+      "deadline": {
+        "days": 30.0,
+        "raw": "30 days",
+        "unit": "day",
+        "path": "$.deadline",
+        "quote": "deadline=30 days",
+        "key": "deadline"
+      },
+      "deadline_days": 30.0,
+      "margin_parallel_days": 16.0,
+      "margin_sequential_days": 13.0
+    },
+    "budget": {
+      "items": [
+        {
+          "item": "Plate reader",
+          "quantity": 1.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[0]",
+          "contract_path": "$.resource_contract.equipment[0]"
+        },
+        {
+          "item": "Centrifuge",
+          "quantity": 1.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[1]",
+          "contract_path": "$.resource_contract.equipment[1]"
+        },
+        {
+          "item": "Assay kit",
+          "quantity": 2.0,
+          "unit_price": 500.0,
+          "subtotal": 1000.0,
+          "currency": "",
+          "path": "$.candidate_plans[0].resources[2]",
+          "contract_path": "$.resource_contract.materials[0]"
+        },
+        {
+          "item": "PBS",
+          "quantity": 5.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[3]",
+          "contract_path": "$.resource_contract.materials[1]"
+        }
+      ],
+      "computed_from_items": 1000.0,
+      "all_items_priced": true,
+      "explicit_cost": null,
+      "currency": "USD",
+      "total_cost": 1000.0,
+      "cost_basis": "complete",
+      "budget_limit": 50000.0,
+      "budget_limit_path": "$.budget_contract.max_budget",
+      "margin": 49000.0
+    },
+    "readouts": "Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.",
+    "readout_location": {
+      "file": "case.json",
+      "json_path": "$.readouts",
+      "key": "readouts",
+      "quote": "\"Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.\""
+    },
+    "risks": [
+      {
+        "risk": "plate reader failure",
+        "mitigation": "use backup reader",
+        "fallback": "schedule second reader",
+        "trigger": "QC drift > 10%",
+        "fallback_extra": null,
+        "owner": "core facility",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.risk_plan",
+          "key": "risk_plan",
+          "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+          "index": 0
+        },
+        "raw": {
+          "risk": "plate reader failure",
+          "mitigation": "use backup reader",
+          "fallback": "schedule second reader",
+          "trigger": "QC drift > 10%",
+          "owner": "core facility"
+        }
+      },
+      {
+        "risk": "low signal",
+        "mitigation": "repeat standard curve",
+        "fallback": "increase incubation within domain",
+        "trigger": "CV > 20%",
+        "fallback_extra": null,
+        "owner": "assay lead",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.risk_plan",
+          "key": "risk_plan",
+          "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+          "index": 1
+        },
+        "raw": {
+          "risk": "low signal",
+          "mitigation": "repeat standard curve",
+          "fallback": "increase incubation within domain",
+          "trigger": "CV > 20%",
+          "owner": "assay lead"
+        }
+      }
+    ],
+    "ethics_safety": "Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.",
+    "ethics_location": {
+      "file": "case.json",
+      "json_path": "$.ethics",
+      "key": "ethics",
+      "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+    },
+    "assumptions": [
+      "Assumes current plate-reader calibration is valid."
+    ],
+    "source_map": {
+      "hypothesis": {
+        "file": "case.json",
+        "json_path": "$.hypothesis",
+        "key": "hypothesis",
+        "quote": "\"Compound X reduces biomarker Y compared with placebo.\""
+      },
+      "variables": {
+        "file": "case.json",
+        "json_path": "$.variables",
+        "key": "variables",
+        "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}"
+      },
+      "controls": {
+        "file": "case.json",
+        "json_path": "$.control_group",
+        "key": "control_group",
+        "quote": "[\"Placebo control group\", \"Vehicle control\", \"Positive reference control\"]"
+      },
+      "readouts": {
+        "file": "case.json",
+        "json_path": "$.readouts",
+        "key": "readouts",
+        "quote": "\"Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.\""
+      },
+      "risks": {
+        "file": "case.json",
+        "json_path": "$.risk_plan",
+        "key": "risk_plan",
+        "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]"
+      },
+      "ethics": {
+        "file": "case.json",
+        "json_path": "$.ethics",
+        "key": "ethics",
+        "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+      },
+      "steps": [
+        {
+          "name": "Prepare assay",
+          "path": "$.candidate_plans[0].steps[0]"
+        },
+        {
+          "name": "Incubate samples",
+          "path": "$.candidate_plans[0].steps[1]"
+        },
+        {
+          "name": "Read plate",
+          "path": "$.candidate_plans[0].steps[2]"
+        }
+      ],
+      "resources": [
+        {
+          "name": "Plate reader",
+          "path": "$.candidate_plans[0].resources[0]"
+        },
+        {
+          "name": "Centrifuge",
+          "path": "$.candidate_plans[0].resources[1]"
+        },
+        {
+          "name": "Assay kit",
+          "path": "$.candidate_plans[0].resources[2]"
+        },
+        {
+          "name": "PBS",
+          "path": "$.candidate_plans[0].resources[3]"
+        }
+      ]
+    },
+    "basis": [
+      {
+        "type": "parameter_domain",
+        "name": "temperature_c",
+        "source": "case.json",
+        "location": "$.parameter_domains.temperature_c",
+        "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+      },
+      {
+        "type": "parameter_domain",
+        "name": "incubation_hours",
+        "source": "case.json",
+        "location": "$.parameter_domains.incubation_hours",
+        "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Plate reader",
+        "source": "case.json",
+        "location": "$.resource_contract.equipment[0]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Centrifuge",
+        "source": "case.json",
+        "location": "$.resource_contract.equipment[1]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Assay kit",
+        "source": "case.json",
+        "location": "$.resource_contract.materials[0]",
+        "status": "purchase",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "PBS",
+        "source": "case.json",
+        "location": "$.resource_contract.materials[1]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Prepare assay",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[0]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Incubate samples",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[1]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Read plate",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[2]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "case_objective",
+        "name": "research objective",
+        "source": "case.json",
+        "location": "$.objective",
+        "used_for": "plan objective/hypothesis framing"
+      },
+      {
+        "type": "plan_basis",
+        "name": "basis",
+        "source": "case.json",
+        "location": "$.basis",
+        "quote": "basis=Reader XR-200 manual section 4.2; preliminary run P-03",
+        "used_for": "plan-provided basis; verify original manual/preliminary/literature record"
+      },
+      {
+        "type": "input_material",
+        "name": "README.md",
+        "source": "README.md",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/README.md",
+        "sha256": "4148a48cf7f993a1f42d686f482aadf6bfb6eab69a8c652942167fbd59ce8124",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "manuscript.md",
+        "source": "manuscript.md",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/manuscript.md",
+        "sha256": "598c6ce1ba7230fc3ee4c8caf657d513ad72fe25d746bb1471ddad7b624be901",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "result.example.json",
+        "source": "result.example.json",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/result.example.json",
+        "sha256": "f02c5c2e4549aa03336638466d0fbf0c05a7a9d15561b9bfa8fd954dc810ae6d",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "case.json",
+        "source": "case.json",
+        "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/case.json",
+        "sha256": "5863706dc4a5b7db101fec90efe92f7fda331bf4bb23aab05634b70b21a76a0a",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "task.md",
+        "source": "task.md",
+        "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/task.md",
+        "sha256": "8ed7a2dad03ebc467bb506d0a22cb41aaa4b99a7015c3ae9dc4b91c2736a3f69",
+        "used_for": "source-grounded material read for plan grounding"
+      }
+    ],
+    "scope_note": "Values come from organizer contracts and candidate-plan text; plans are prospective planning artifacts, not vendor quotes, measured results, bookings or safety/ethics approvals.",
+    "unresolved_fields": [],
+    "confirmation_items": [
+      {
+        "item": "Confirm current ethics/IRB approval, informed consent and biosafety requirements before any human/animal or hazardous work.",
+        "category": "ethics_safety",
+        "why": "Planning text is not an approval; approval status must be verified against the current protocol.",
+        "status": "human_approval_required",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.ethics",
+          "key": "ethics",
+          "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm equipment model, measurement range, calibration and booking availability against the organizer resource contract.",
+        "category": "equipment_materials",
+        "why": "A plan-level resource name is not a verified instrument booking or model.",
+        "status": "verify_before_schedule",
+        "location": {
+          "resources": [
+            "$.resource_contract.equipment[0]",
+            "$.resource_contract.equipment[1]",
+            "$.resource_contract.materials[0]",
+            "$.resource_contract.materials[1]"
+          ]
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm reagent catalog number, lot, expiry, storage and lead time; do not substitute without documented equivalence.",
+        "category": "equipment_materials",
+        "why": "Supply/price contracts are planning inputs, not vendor quotes or lot-specific certificates.",
+        "status": "verify_before_order",
+        "location": {},
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm parameter basis (device manual, preliminary experiment or literature) and out-of-range action with the device owner.",
+        "category": "parameter_range",
+        "why": "A finite domain alone does not establish the scientific or device basis.",
+        "status": "needs_basis_confirmation",
+        "location": {
+          "parameters": []
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Obtain domain-expert/statistician review of the hypothesis, controls, sample size and decision rules.",
+        "category": "expert_review",
+        "why": "The generated plan is a structured draft, not a substitute for scientific or ethics review.",
+        "status": "expert_review_required",
+        "location": {},
+        "owner": "experiment owner / reviewer"
+      }
+    ],
+    "status": "ready_with_confirmations",
+    "selected": true,
+    "selection_status": "selected",
+    "candidate_conclusion": "feasible",
+    "candidate_conditions": [],
+    "candidate_findings_count": 0,
+    "refinement_actions": [
+      {
+        "action": "Resolve confirmation: Confirm parameter basis (device manual, preliminary experiment or literature) and out-of-range action with the device owner.",
+        "type": "confirmation",
+        "basis": "A finite domain alone does not establish the scientific or device basis.",
+        "status": "open",
+        "category": "parameter_range"
+      }
+    ],
+    "constraint_adjustments": [],
+    "adjustment_rationale": [],
+    "conclusion_scope_impact": "No blocking constraint reduces the planned scope; confirmation gates and conditions still apply before execution.",
+    "ready_for_execution": true
+  },
+  "optimized_plan": {
+    "version": "v1",
+    "base_candidate_version": "v1",
+    "objective": "Test whether compound X reduces biomarker Y in 60 adult patients.",
+    "hypothesis": "Compound X reduces biomarker Y compared with placebo.",
+    "hypothesis_location": {
+      "file": "case.json",
+      "json_path": "$.hypothesis",
+      "key": "hypothesis",
+      "quote": "\"Compound X reduces biomarker Y compared with placebo.\""
+    },
+    "variables": {
+      "primary_outcome": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+      "independent_variable": "Compound X dose (0, 5, 10 mg/kg)",
+      "covariates": [
+        "age",
+        "sex"
+      ]
+    },
+    "variable_items": [
+      {
+        "name": "primary_outcome",
+        "definition": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+        "role": "dependent_variable",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "primary_outcome"
+        }
+      },
+      {
+        "name": "independent_variable",
+        "definition": "Compound X dose (0, 5, 10 mg/kg)",
+        "role": "independent_variable",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "independent_variable"
+        }
+      },
+      {
+        "name": "covariates",
+        "definition": [
+          "age",
+          "sex"
+        ],
+        "role": "covariate",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.variables",
+          "key": "variables",
+          "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}",
+          "field": "covariates"
+        }
+      }
+    ],
+    "controls": [
+      "Placebo control group",
+      "Vehicle control",
+      "Positive reference control"
+    ],
+    "control_groups": [
+      "Placebo control group",
+      "Vehicle control",
+      "Positive reference control",
+      "control"
+    ],
+    "control_exclusion_notes": [
+      {
+        "control": "Placebo control group",
+        "control_type": "placebo/sham control",
+        "excludes": "separates specific intervention effect from placebo/nocebo, procedural and natural-history effects",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "Vehicle control",
+        "control_type": "vehicle/carrier control",
+        "excludes": "separates vehicle or solvent effects from the active intervention",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "Positive reference control",
+        "control_type": "positive control",
+        "excludes": "verifies assay sensitivity and detects a known effective reference response",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      },
+      {
+        "control": "control",
+        "control_type": "matched control/comparator",
+        "excludes": "provides the counterfactual comparator; confirm it matches the study question, assay and population",
+        "status": "design_inference",
+        "confirmation": "confirm this control matches the study question and assay"
+      }
+    ],
+    "control_design_status": "provided",
+    "steps": [
+      {
+        "name": "Prepare assay",
+        "duration_days": 2.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[0]",
+        "quote": "{\"duration\": \"2 days\", \"name\": \"Prepare assay\"}",
+        "resources_used": [],
+        "depends_on": null
+      },
+      {
+        "name": "Incubate samples",
+        "duration_days": 1.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[1]",
+        "quote": "{\"duration\": \"1 day\", \"name\": \"Incubate samples\"}",
+        "resources_used": [],
+        "depends_on": null
+      },
+      {
+        "name": "Read plate",
+        "duration_days": 1.0,
+        "unit": "day",
+        "path": "$.candidate_plans[0].steps[2]",
+        "quote": "{\"duration\": \"1 day\", \"name\": \"Read plate\"}",
+        "resources_used": [],
+        "depends_on": null
+      }
+    ],
+    "resources": [
+      {
+        "name": "Plate reader",
+        "quantity": 1.0,
+        "unit": null,
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.equipment[0]",
+        "plan_path": "$.candidate_plans[0].resources[0]",
+        "quote": "{\"model\": \"XR-200\", \"name\": \"Plate reader\", \"quantity\": 1}",
+        "model": "XR-200",
+        "range_or_capability": "fluorescence, 96-well",
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": false
+      },
+      {
+        "name": "Centrifuge",
+        "quantity": 1.0,
+        "unit": null,
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.equipment[1]",
+        "plan_path": "$.candidate_plans[0].resources[1]",
+        "quote": "{\"name\": \"Centrifuge\", \"quantity\": 1}",
+        "model": null,
+        "range_or_capability": null,
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": true
+      },
+      {
+        "name": "Assay kit",
+        "quantity": 2.0,
+        "unit": "kit",
+        "status": "purchase",
+        "contract_path": "$.resource_contract.materials[0]",
+        "plan_path": "$.candidate_plans[0].resources[2]",
+        "quote": "{\"catalog\": \"AK-96\", \"name\": \"Assay kit\", \"quantity\": 2, \"specification\": \"96-well ELISA\"}",
+        "model": "AK-96",
+        "range_or_capability": "96-well ELISA, 2-8 C",
+        "unit_price": 500.0,
+        "lead_time_days": 10.0,
+        "replaceable": false,
+        "irreplaceable": true,
+        "consumable_spec": "96-well ELISA",
+        "binding_status": "bound",
+        "confirmation_required": false
+      },
+      {
+        "name": "PBS",
+        "quantity": 5.0,
+        "unit": "L",
+        "status": "available_in_house",
+        "contract_path": "$.resource_contract.materials[1]",
+        "plan_path": "$.candidate_plans[0].resources[3]",
+        "quote": "{\"name\": \"PBS\", \"quantity\": 5, \"unit\": \"L\"}",
+        "model": null,
+        "range_or_capability": null,
+        "unit_price": null,
+        "lead_time_days": null,
+        "replaceable": null,
+        "irreplaceable": null,
+        "consumable_spec": null,
+        "binding_status": "bound",
+        "confirmation_required": true
+      }
+    ],
+    "resource_basis": [
+      {
+        "name": "Plate reader",
+        "status": "available_in_house",
+        "model": "XR-200",
+        "range": "fluorescence, 96-well",
+        "contract_path": "$.resource_contract.equipment[0]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "Centrifuge",
+        "status": "available_in_house",
+        "model": null,
+        "range": null,
+        "contract_path": "$.resource_contract.equipment[1]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "Assay kit",
+        "status": "purchase",
+        "model": "AK-96",
+        "range": "96-well ELISA, 2-8 C",
+        "contract_path": "$.resource_contract.materials[0]",
+        "binding_status": "bound"
+      },
+      {
+        "name": "PBS",
+        "status": "available_in_house",
+        "model": null,
+        "range": null,
+        "contract_path": "$.resource_contract.materials[1]",
+        "binding_status": "bound"
+      }
+    ],
+    "parameters": {
+      "temperature_c": 25,
+      "incubation_hours": 4
+    },
+    "parameter_basis": [
+      {
+        "name": "temperature_c",
+        "unit": "°C",
+        "min": 20.0,
+        "max": 30.0,
+        "allowed": null,
+        "required": true,
+        "plan_value": 25.0,
+        "value_status": "within_range",
+        "basis": "Reader XR-200 manual section 4.2",
+        "basis_status": "provided",
+        "exceedance_action": "stop run and recalibrate",
+        "exceedance_action_status": "provided",
+        "domain_path": "$.parameter_domains.temperature_c",
+        "plan_value_path": "$.candidate_plans[0].parameters.temperature_c",
+        "quote": "temperature_c=25"
+      },
+      {
+        "name": "incubation_hours",
+        "unit": "h",
+        "min": 1.0,
+        "max": 6.0,
+        "allowed": null,
+        "required": true,
+        "plan_value": 4.0,
+        "value_status": "within_range",
+        "basis": "preliminary run P-03",
+        "basis_status": "provided",
+        "exceedance_action": "do not run outside the domain; stop, record the deviation, and revise the parameter or domain with documented evidence",
+        "exceedance_action_status": "default_rule",
+        "domain_path": "$.parameter_domains.incubation_hours",
+        "plan_value_path": "$.candidate_plans[0].parameters.incubation_hours",
+        "quote": "incubation_hours=4"
+      }
+    ],
+    "proposed_parameter_adjustments": [],
+    "sample": {
+      "direct": {
+        "value": 60.0,
+        "path": "$.candidate_plans[0].sample_size",
+        "quote": "sample_size=60",
+        "field": "sample_size"
+      },
+      "groups": [
+        {
+          "name": "treatment",
+          "n": 30.0,
+          "path": "$.candidate_plans[0].groups[0]"
+        },
+        {
+          "name": "control",
+          "n": 30.0,
+          "path": "$.candidate_plans[0].groups[1]"
+        }
+      ],
+      "group_sum": 60.0
+    },
+    "schedule": {
+      "step_count": 3,
+      "step_duration_sum_days": 4.0,
+      "step_missing_duration": false,
+      "explicit_duration_days": null,
+      "duration_source": "sum of step durations",
+      "base_days": 4.0,
+      "lead_items": [
+        {
+          "item": "Plate reader",
+          "status": "available_in_house",
+          "lead_days": 3.0,
+          "path": "$.booking_contract.equipment[0]",
+          "contract_path": "$.resource_contract.equipment[0]"
+        },
+        {
+          "item": "Assay kit",
+          "status": "purchase",
+          "lead_days": 10.0,
+          "path": "$.resource_contract.materials[0]",
+          "contract_path": "$.resource_contract.materials[0]"
+        }
+      ],
+      "max_lead_days": 10.0,
+      "sum_lead_days": 13.0,
+      "missing_lead_items": [],
+      "approval_items": [],
+      "approval_obtained_claimed": true,
+      "approval_days_added": 0.0,
+      "total_days_parallel_leads": 14.0,
+      "total_days_sequential_leads": 17.0,
+      "formula": "base + max(resource lead times) + approval_days (parallel); all components separately reported",
+      "deadline": {
+        "days": 30.0,
+        "raw": "30 days",
+        "unit": "day",
+        "path": "$.deadline",
+        "quote": "deadline=30 days",
+        "key": "deadline"
+      },
+      "deadline_days": 30.0,
+      "margin_parallel_days": 16.0,
+      "margin_sequential_days": 13.0
+    },
+    "budget": {
+      "items": [
+        {
+          "item": "Plate reader",
+          "quantity": 1.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[0]",
+          "contract_path": "$.resource_contract.equipment[0]"
+        },
+        {
+          "item": "Centrifuge",
+          "quantity": 1.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[1]",
+          "contract_path": "$.resource_contract.equipment[1]"
+        },
+        {
+          "item": "Assay kit",
+          "quantity": 2.0,
+          "unit_price": 500.0,
+          "subtotal": 1000.0,
+          "currency": "",
+          "path": "$.candidate_plans[0].resources[2]",
+          "contract_path": "$.resource_contract.materials[0]"
+        },
+        {
+          "item": "PBS",
+          "quantity": 5.0,
+          "unit_price": 0.0,
+          "subtotal": 0.0,
+          "note": "available in-house",
+          "path": "$.candidate_plans[0].resources[3]",
+          "contract_path": "$.resource_contract.materials[1]"
+        }
+      ],
+      "computed_from_items": 1000.0,
+      "all_items_priced": true,
+      "explicit_cost": null,
+      "currency": "USD",
+      "total_cost": 1000.0,
+      "cost_basis": "complete",
+      "budget_limit": 50000.0,
+      "budget_limit_path": "$.budget_contract.max_budget",
+      "margin": 49000.0
+    },
+    "readouts": "Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.",
+    "readout_location": {
+      "file": "case.json",
+      "json_path": "$.readouts",
+      "key": "readouts",
+      "quote": "\"Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.\""
+    },
+    "risks": [
+      {
+        "risk": "plate reader failure",
+        "mitigation": "use backup reader",
+        "fallback": "schedule second reader",
+        "trigger": "QC drift > 10%",
+        "fallback_extra": null,
+        "owner": "core facility",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.risk_plan",
+          "key": "risk_plan",
+          "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+          "index": 0
+        },
+        "raw": {
+          "risk": "plate reader failure",
+          "mitigation": "use backup reader",
+          "fallback": "schedule second reader",
+          "trigger": "QC drift > 10%",
+          "owner": "core facility"
+        }
+      },
+      {
+        "risk": "low signal",
+        "mitigation": "repeat standard curve",
+        "fallback": "increase incubation within domain",
+        "trigger": "CV > 20%",
+        "fallback_extra": null,
+        "owner": "assay lead",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.risk_plan",
+          "key": "risk_plan",
+          "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+          "index": 1
+        },
+        "raw": {
+          "risk": "low signal",
+          "mitigation": "repeat standard curve",
+          "fallback": "increase incubation within domain",
+          "trigger": "CV > 20%",
+          "owner": "assay lead"
+        }
+      }
+    ],
+    "ethics_safety": "Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.",
+    "ethics_location": {
+      "file": "case.json",
+      "json_path": "$.ethics",
+      "key": "ethics",
+      "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+    },
+    "assumptions": [
+      "Assumes current plate-reader calibration is valid."
+    ],
+    "source_map": {
+      "hypothesis": {
+        "file": "case.json",
+        "json_path": "$.hypothesis",
+        "key": "hypothesis",
+        "quote": "\"Compound X reduces biomarker Y compared with placebo.\""
+      },
+      "variables": {
+        "file": "case.json",
+        "json_path": "$.variables",
+        "key": "variables",
+        "quote": "{\"covariates\": [\"age\", \"sex\"], \"independent_variable\": \"Compound X dose (0, 5, 10 mg/kg)\", \"primary_outcome\": \"Change in biomarker Y at 24 h (fluorescence units, % baseline)\"}"
+      },
+      "controls": {
+        "file": "case.json",
+        "json_path": "$.control_group",
+        "key": "control_group",
+        "quote": "[\"Placebo control group\", \"Vehicle control\", \"Positive reference control\"]"
+      },
+      "readouts": {
+        "file": "case.json",
+        "json_path": "$.readouts",
+        "key": "readouts",
+        "quote": "\"Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.\""
+      },
+      "risks": {
+        "file": "case.json",
+        "json_path": "$.risk_plan",
+        "key": "risk_plan",
+        "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]"
+      },
+      "ethics": {
+        "file": "case.json",
+        "json_path": "$.ethics",
+        "key": "ethics",
+        "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+      },
+      "steps": [
+        {
+          "name": "Prepare assay",
+          "path": "$.candidate_plans[0].steps[0]"
+        },
+        {
+          "name": "Incubate samples",
+          "path": "$.candidate_plans[0].steps[1]"
+        },
+        {
+          "name": "Read plate",
+          "path": "$.candidate_plans[0].steps[2]"
+        }
+      ],
+      "resources": [
+        {
+          "name": "Plate reader",
+          "path": "$.candidate_plans[0].resources[0]"
+        },
+        {
+          "name": "Centrifuge",
+          "path": "$.candidate_plans[0].resources[1]"
+        },
+        {
+          "name": "Assay kit",
+          "path": "$.candidate_plans[0].resources[2]"
+        },
+        {
+          "name": "PBS",
+          "path": "$.candidate_plans[0].resources[3]"
+        }
+      ]
+    },
+    "basis": [
+      {
+        "type": "parameter_domain",
+        "name": "temperature_c",
+        "source": "case.json",
+        "location": "$.parameter_domains.temperature_c",
+        "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+      },
+      {
+        "type": "parameter_domain",
+        "name": "incubation_hours",
+        "source": "case.json",
+        "location": "$.parameter_domains.incubation_hours",
+        "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Plate reader",
+        "source": "case.json",
+        "location": "$.resource_contract.equipment[0]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Centrifuge",
+        "source": "case.json",
+        "location": "$.resource_contract.equipment[1]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "Assay kit",
+        "source": "case.json",
+        "location": "$.resource_contract.materials[0]",
+        "status": "purchase",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "resource_contract",
+        "name": "PBS",
+        "source": "case.json",
+        "location": "$.resource_contract.materials[1]",
+        "status": "available_in_house",
+        "used_for": "equipment/material binding, price and lead-time arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Prepare assay",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[0]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Incubate samples",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[1]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "plan_step_duration",
+        "name": "Read plate",
+        "source": "case.json",
+        "location": "$.candidate_plans[0].steps[2]",
+        "used_for": "timeline arithmetic"
+      },
+      {
+        "type": "case_objective",
+        "name": "research objective",
+        "source": "case.json",
+        "location": "$.objective",
+        "used_for": "plan objective/hypothesis framing"
+      },
+      {
+        "type": "plan_basis",
+        "name": "basis",
+        "source": "case.json",
+        "location": "$.basis",
+        "quote": "basis=Reader XR-200 manual section 4.2; preliminary run P-03",
+        "used_for": "plan-provided basis; verify original manual/preliminary/literature record"
+      },
+      {
+        "type": "input_material",
+        "name": "README.md",
+        "source": "README.md",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/README.md",
+        "sha256": "4148a48cf7f993a1f42d686f482aadf6bfb6eab69a8c652942167fbd59ce8124",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "manuscript.md",
+        "source": "manuscript.md",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/manuscript.md",
+        "sha256": "598c6ce1ba7230fc3ee4c8caf657d513ad72fe25d746bb1471ddad7b624be901",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "result.example.json",
+        "source": "result.example.json",
+        "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/result.example.json",
+        "sha256": "f02c5c2e4549aa03336638466d0fbf0c05a7a9d15561b9bfa8fd954dc810ae6d",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "case.json",
+        "source": "case.json",
+        "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/case.json",
+        "sha256": "5863706dc4a5b7db101fec90efe92f7fda331bf4bb23aab05634b70b21a76a0a",
+        "used_for": "source-grounded material read for plan grounding"
+      },
+      {
+        "type": "input_material",
+        "name": "task.md",
+        "source": "task.md",
+        "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/task.md",
+        "sha256": "8ed7a2dad03ebc467bb506d0a22cb41aaa4b99a7015c3ae9dc4b91c2736a3f69",
+        "used_for": "source-grounded material read for plan grounding"
+      }
+    ],
+    "scope_note": "Values come from organizer contracts and candidate-plan text; plans are prospective planning artifacts, not vendor quotes, measured results, bookings or safety/ethics approvals.",
+    "unresolved_fields": [],
+    "status": "selected_with_confirmations",
+    "selected": true,
+    "selection_status": "selected",
+    "candidate_conclusion": "feasible",
+    "candidate_conditions": [],
+    "candidate_findings_count": 0,
+    "constraint_adjustments": [],
+    "adjustment_rationale": [],
+    "conclusion_scope_impact": "No blocking constraint reduces the planned scope; confirmation gates and conditions still apply before execution.",
+    "ready_for_execution": true,
+    "base_version": "v1",
+    "proposed_changes": [],
+    "refinement_actions": [
+      {
+        "action": "Resolve confirmation: Confirm parameter basis (device manual, preliminary experiment or literature) and out-of-range action with the device owner.",
+        "type": "confirmation",
+        "basis": "A finite domain alone does not establish the scientific or device basis.",
+        "status": "open",
+        "category": "parameter_range"
+      }
+    ],
+    "confirmation_items": [
+      {
+        "item": "Confirm current ethics/IRB approval, informed consent and biosafety requirements before any human/animal or hazardous work.",
+        "category": "ethics_safety",
+        "why": "Planning text is not an approval; approval status must be verified against the current protocol.",
+        "status": "human_approval_required",
+        "location": {
+          "file": "case.json",
+          "json_path": "$.ethics",
+          "key": "ethics",
+          "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm equipment model, measurement range, calibration and booking availability against the organizer resource contract.",
+        "category": "equipment_materials",
+        "why": "A plan-level resource name is not a verified instrument booking or model.",
+        "status": "verify_before_schedule",
+        "location": {
+          "resources": [
+            "$.resource_contract.equipment[0]",
+            "$.resource_contract.equipment[1]",
+            "$.resource_contract.materials[0]",
+            "$.resource_contract.materials[1]"
+          ]
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm reagent catalog number, lot, expiry, storage and lead time; do not substitute without documented equivalence.",
+        "category": "equipment_materials",
+        "why": "Supply/price contracts are planning inputs, not vendor quotes or lot-specific certificates.",
+        "status": "verify_before_order",
+        "location": {},
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Confirm parameter basis (device manual, preliminary experiment or literature) and out-of-range action with the device owner.",
+        "category": "parameter_range",
+        "why": "A finite domain alone does not establish the scientific or device basis.",
+        "status": "needs_basis_confirmation",
+        "location": {
+          "parameters": []
+        },
+        "owner": "experiment owner / reviewer"
+      },
+      {
+        "item": "Obtain domain-expert/statistician review of the hypothesis, controls, sample size and decision rules.",
+        "category": "expert_review",
+        "why": "The generated plan is a structured draft, not a substitute for scientific or ethics review.",
+        "status": "expert_review_required",
+        "location": {},
+        "owner": "experiment owner / reviewer"
+      }
+    ],
+    "note": "Values are inherited from the selected grounded candidate; proposed parameter changes are explicit and require confirmation, not silently applied."
+  },
+  "selected_version": "v1",
+  "version_comparison": [
+    {
+      "version": "v1",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "blocking_count": 0,
+      "issue_count": 0,
+      "insufficient_count": 0,
+      "total_cost": 1000.0,
+      "total_days": 14.0,
+      "selected": true,
+      "best_effort": false,
+      "conditions": [],
+      "findings_count": 0,
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      },
+      "why_not_selected": [],
+      "rank": 1,
+      "plan_status": "ready_with_confirmations"
+    },
+    {
+      "version": "v2",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "blocking_count": 0,
+      "issue_count": 0,
+      "insufficient_count": 0,
+      "total_cost": 1000.0,
+      "total_days": 14.0,
+      "selected": false,
+      "best_effort": false,
+      "conditions": [],
+      "findings_count": 0,
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      },
+      "why_not_selected": [
+        "tie-break by margin/cost/order"
+      ],
+      "rank": 2,
+      "plan_status": "ready_with_confirmations"
+    },
+    {
+      "version": "v3",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "blocking_count": 0,
+      "issue_count": 0,
+      "insufficient_count": 0,
+      "total_cost": 1000.0,
+      "total_days": 14.0,
+      "selected": false,
+      "best_effort": false,
+      "conditions": [],
+      "findings_count": 0,
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      },
+      "why_not_selected": [
+        "tie-break by margin/cost/order"
+      ],
+      "rank": 3,
+      "plan_status": "ready_with_confirmations"
+    }
+  ],
+  "selection": {
+    "selected_version": "v1",
+    "best_effort_version": null,
+    "active_version": "v1",
+    "selection_status": "selected",
+    "reasons": [
+      "Selected v1 (conclusion=feasible) under the stated selection rule.",
+      "Blocking checks=0; issue checks=0; insufficient checks=0.",
+      "Estimated total cost=1000.0; timeline=14.0 days (parallel lead-time estimate)."
+    ],
+    "rule": "Prefer feasible over conditionally feasible over infeasible; then fewer blocking checks, fewer issues, fewer insufficient checks, better budget/time margin, lower cost and original order."
+  },
+  "selection_rationale": {
+    "selected_version": "v1",
+    "best_effort_version": null,
+    "active_version": "v1",
+    "selection_status": "selected",
+    "reasons": [
+      "Selected v1 (conclusion=feasible) under the stated selection rule.",
+      "Blocking checks=0; issue checks=0; insufficient checks=0.",
+      "Estimated total cost=1000.0; timeline=14.0 days (parallel lead-time estimate)."
+    ],
+    "rule": "Prefer feasible over conditionally feasible over infeasible; then fewer blocking checks, fewer issues, fewer insufficient checks, better budget/time margin, lower cost and original order."
+  },
+  "confirmation_items": [
+    {
+      "item": "Confirm current ethics/IRB approval, informed consent and biosafety requirements before any human/animal or hazardous work.",
+      "category": "ethics_safety",
+      "why": "Planning text is not an approval; approval status must be verified against the current protocol.",
+      "status": "human_approval_required",
+      "location": {
+        "file": "case.json",
+        "json_path": "$.ethics",
+        "key": "ethics",
+        "quote": "\"Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.\""
+      },
+      "owner": "experiment owner / reviewer"
+    },
+    {
+      "item": "Confirm equipment model, measurement range, calibration and booking availability against the organizer resource contract.",
+      "category": "equipment_materials",
+      "why": "A plan-level resource name is not a verified instrument booking or model.",
+      "status": "verify_before_schedule",
+      "location": {
+        "resources": [
+          "$.resource_contract.equipment[0]",
+          "$.resource_contract.equipment[1]",
+          "$.resource_contract.materials[0]",
+          "$.resource_contract.materials[1]"
+        ]
+      },
+      "owner": "experiment owner / reviewer"
+    },
+    {
+      "item": "Confirm reagent catalog number, lot, expiry, storage and lead time; do not substitute without documented equivalence.",
+      "category": "equipment_materials",
+      "why": "Supply/price contracts are planning inputs, not vendor quotes or lot-specific certificates.",
+      "status": "verify_before_order",
+      "location": {},
+      "owner": "experiment owner / reviewer"
+    },
+    {
+      "item": "Confirm parameter basis (device manual, preliminary experiment or literature) and out-of-range action with the device owner.",
+      "category": "parameter_range",
+      "why": "A finite domain alone does not establish the scientific or device basis.",
+      "status": "needs_basis_confirmation",
+      "location": {
+        "parameters": []
+      },
+      "owner": "experiment owner / reviewer"
+    },
+    {
+      "item": "Obtain domain-expert/statistician review of the hypothesis, controls, sample size and decision rules.",
+      "category": "expert_review",
+      "why": "The generated plan is a structured draft, not a substitute for scientific or ethics review.",
+      "status": "expert_review_required",
+      "location": {},
+      "owner": "experiment owner / reviewer"
+    }
+  ],
+  "basis": [
+    {
+      "type": "parameter_domain",
+      "name": "temperature_c",
+      "source": "case.json",
+      "location": "$.parameter_domains.temperature_c",
+      "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+    },
+    {
+      "type": "parameter_domain",
+      "name": "incubation_hours",
+      "source": "case.json",
+      "location": "$.parameter_domains.incubation_hours",
+      "used_for": "allowed parameter interval; basis still requires device/manual/preliminary/literature confirmation"
+    },
+    {
+      "type": "resource_contract",
+      "name": "Plate reader",
+      "source": "case.json",
+      "location": "$.resource_contract.equipment[0]",
+      "status": "available_in_house",
+      "used_for": "equipment/material binding, price and lead-time arithmetic"
+    },
+    {
+      "type": "resource_contract",
+      "name": "Centrifuge",
+      "source": "case.json",
+      "location": "$.resource_contract.equipment[1]",
+      "status": "available_in_house",
+      "used_for": "equipment/material binding, price and lead-time arithmetic"
+    },
+    {
+      "type": "resource_contract",
+      "name": "Assay kit",
+      "source": "case.json",
+      "location": "$.resource_contract.materials[0]",
+      "status": "purchase",
+      "used_for": "equipment/material binding, price and lead-time arithmetic"
+    },
+    {
+      "type": "resource_contract",
+      "name": "PBS",
+      "source": "case.json",
+      "location": "$.resource_contract.materials[1]",
+      "status": "available_in_house",
+      "used_for": "equipment/material binding, price and lead-time arithmetic"
+    },
+    {
+      "type": "plan_step_duration",
+      "name": "Prepare assay",
+      "source": "case.json",
+      "location": "$.candidate_plans[0].steps[0]",
+      "used_for": "timeline arithmetic"
+    },
+    {
+      "type": "plan_step_duration",
+      "name": "Incubate samples",
+      "source": "case.json",
+      "location": "$.candidate_plans[0].steps[1]",
+      "used_for": "timeline arithmetic"
+    },
+    {
+      "type": "plan_step_duration",
+      "name": "Read plate",
+      "source": "case.json",
+      "location": "$.candidate_plans[0].steps[2]",
+      "used_for": "timeline arithmetic"
+    },
+    {
+      "type": "case_objective",
+      "name": "research objective",
+      "source": "case.json",
+      "location": "$.objective",
+      "used_for": "plan objective/hypothesis framing"
+    },
+    {
+      "type": "plan_basis",
+      "name": "basis",
+      "source": "case.json",
+      "location": "$.basis",
+      "quote": "basis=Reader XR-200 manual section 4.2; preliminary run P-03",
+      "used_for": "plan-provided basis; verify original manual/preliminary/literature record"
+    },
+    {
+      "type": "input_material",
+      "name": "README.md",
+      "source": "README.md",
+      "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/README.md",
+      "sha256": "4148a48cf7f993a1f42d686f482aadf6bfb6eab69a8c652942167fbd59ce8124",
+      "used_for": "source-grounded material read for plan grounding"
+    },
+    {
+      "type": "input_material",
+      "name": "manuscript.md",
+      "source": "manuscript.md",
+      "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/manuscript.md",
+      "sha256": "598c6ce1ba7230fc3ee4c8caf657d513ad72fe25d746bb1471ddad7b624be901",
+      "used_for": "source-grounded material read for plan grounding"
+    },
+    {
+      "type": "input_material",
+      "name": "result.example.json",
+      "source": "result.example.json",
+      "location": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/result.example.json",
+      "sha256": "f02c5c2e4549aa03336638466d0fbf0c05a7a9d15561b9bfa8fd954dc810ae6d",
+      "used_for": "source-grounded material read for plan grounding"
+    },
+    {
+      "type": "input_material",
+      "name": "case.json",
+      "source": "case.json",
+      "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/case.json",
+      "sha256": "5863706dc4a5b7db101fec90efe92f7fda331bf4bb23aab05634b70b21a76a0a",
+      "used_for": "source-grounded material read for plan grounding"
+    },
+    {
+      "type": "input_material",
+      "name": "task.md",
+      "source": "task.md",
+      "location": "/bohr-workspace/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/task.md",
+      "sha256": "8ed7a2dad03ebc467bb506d0a22cb41aaa4b99a7015c3ae9dc4b91c2736a3f69",
+      "used_for": "source-grounded material read for plan grounding"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "plate reader failure",
+      "mitigation": "use backup reader",
+      "fallback": "schedule second reader",
+      "trigger": "QC drift > 10%",
+      "fallback_extra": null,
+      "owner": "core facility",
+      "location": {
+        "file": "case.json",
+        "json_path": "$.risk_plan",
+        "key": "risk_plan",
+        "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+        "index": 0
+      },
+      "raw": {
+        "risk": "plate reader failure",
+        "mitigation": "use backup reader",
+        "fallback": "schedule second reader",
+        "trigger": "QC drift > 10%",
+        "owner": "core facility"
+      }
+    },
+    {
+      "risk": "low signal",
+      "mitigation": "repeat standard curve",
+      "fallback": "increase incubation within domain",
+      "trigger": "CV > 20%",
+      "fallback_extra": null,
+      "owner": "assay lead",
+      "location": {
+        "file": "case.json",
+        "json_path": "$.risk_plan",
+        "key": "risk_plan",
+        "quote": "[{\"fallback\": \"schedule second reader\", \"mitigation\": \"use backup reader\", \"owner\": \"core facility\", \"risk\": \"plate reader failure\", \"trigger\": \"QC drift > 10%\"}, {\"fallback\": \"increase incubation within domain\", \"mitigation\": \"repeat standard curve\", \"owner\": \"assay lead\", \"risk\": \"low signal\", \"trigger\": \"CV > 20%\"}]",
+        "index": 1
+      },
+      "raw": {
+        "risk": "low signal",
+        "mitigation": "repeat standard curve",
+        "fallback": "increase incubation within domain",
+        "trigger": "CV > 20%",
+        "owner": "assay lead"
+      }
+    }
+  ],
+  "parameter_basis": [
+    {
+      "name": "temperature_c",
+      "unit": "°C",
+      "min": 20.0,
+      "max": 30.0,
+      "allowed": null,
+      "required": true,
+      "plan_value": 25.0,
+      "value_status": "within_range",
+      "basis": "Reader XR-200 manual section 4.2",
+      "basis_status": "provided",
+      "exceedance_action": "stop run and recalibrate",
+      "exceedance_action_status": "provided",
+      "domain_path": "$.parameter_domains.temperature_c",
+      "plan_value_path": "$.candidate_plans[0].parameters.temperature_c",
+      "quote": "temperature_c=25"
+    },
+    {
+      "name": "incubation_hours",
+      "unit": "h",
+      "min": 1.0,
+      "max": 6.0,
+      "allowed": null,
+      "required": true,
+      "plan_value": 4.0,
+      "value_status": "within_range",
+      "basis": "preliminary run P-03",
+      "basis_status": "provided",
+      "exceedance_action": "do not run outside the domain; stop, record the deviation, and revise the parameter or domain with documented evidence",
+      "exceedance_action_status": "default_rule",
+      "domain_path": "$.parameter_domains.incubation_hours",
+      "plan_value_path": "$.candidate_plans[0].parameters.incubation_hours",
+      "quote": "incubation_hours=4"
+    }
+  ],
+  "assumptions": [
+    "Assumes current plate-reader calibration is valid."
+  ],
+  "scope_note": "Values come from organizer contracts and candidate-plan text; plans are prospective planning artifacts, not vendor quotes, measured results, bookings or safety/ethics approvals.",
+  "constraint_adjustments": [],
+  "adjustment_rationale": [],
+  "conclusion_scope_impact": "No blocking constraint reduces the planned scope; confirmation gates and conditions still apply before execution.",
+  "candidate_assessments": [
+    {
+      "version": "v1",
+      "id": "v1",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "conditions": [],
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      }
+    },
+    {
+      "version": "v2",
+      "id": "v2",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "conditions": [],
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      }
+    },
+    {
+      "version": "v3",
+      "id": "v3",
+      "conclusion": "feasible",
+      "conclusion_label": "feasible",
+      "conditions": [],
+      "selection_score": {
+        "conclusion_rank": 2,
+        "blocking_count": 0,
+        "issue_count": 0,
+        "insufficient_count": 0,
+        "margin_score": 15.133333333333333,
+        "total_cost": 1000.0,
+        "total_days": 14.0
+      }
+    }
+  ],
+  "findings": [],
+  "coverage": {
+    "categories": {
+      "hypotheses_variables": {
+        "zh": "假设与变量",
+        "en": "Hypotheses and variables"
+      },
+      "control_group": {
+        "zh": "对照组",
+        "en": "Control group"
+      },
+      "equipment_materials": {
+        "zh": "设备材料",
+        "en": "Equipment and materials"
+      },
+      "time_cost": {
+        "zh": "时间成本",
+        "en": "Time and cost"
+      },
+      "parameter_range": {
+        "zh": "参数范围",
+        "en": "Parameter range"
+      },
+      "risks_exceptions": {
+        "zh": "风险与异常",
+        "en": "Risks and exceptions"
+      },
+      "ethics_safety": {
+        "zh": "伦理与安全",
+        "en": "Ethics and safety"
+      }
+    },
+    "matrix": {
+      "hypotheses_variables": {
+        "zh": "假设与变量",
+        "en": "Hypotheses and variables",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_hypothesis",
+              "v1_variables"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_hypothesis",
+              "v2_variables"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_hypothesis",
+              "v3_variables"
+            ]
+          }
+        ]
+      },
+      "control_group": {
+        "zh": "对照组",
+        "en": "Control group",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_control"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_control"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_control"
+            ]
+          }
+        ]
+      },
+      "equipment_materials": {
+        "zh": "设备材料",
+        "en": "Equipment and materials",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_resources_summary"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_resources_summary"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_resources_summary"
+            ]
+          }
+        ]
+      },
+      "time_cost": {
+        "zh": "时间成本",
+        "en": "Time and cost",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_budget",
+              "v1_timeline",
+              "v1_sample"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_budget",
+              "v2_timeline",
+              "v2_sample"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_budget",
+              "v3_timeline",
+              "v3_sample"
+            ]
+          }
+        ]
+      },
+      "parameter_range": {
+        "zh": "参数范围",
+        "en": "Parameter range",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_param_temperaturec",
+              "v1_param_incubationhours"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_param_temperaturec",
+              "v2_param_incubationhours"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_param_temperaturec",
+              "v3_param_incubationhours"
+            ]
+          }
+        ]
+      },
+      "risks_exceptions": {
+        "zh": "风险与异常",
+        "en": "Risks and exceptions",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_risk"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_risk"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_risk"
+            ]
+          }
+        ]
+      },
+      "ethics_safety": {
+        "zh": "伦理与安全",
+        "en": "Ethics and safety",
+        "by_candidate": [
+          {
+            "version": "v1",
+            "status": "checked_pass",
+            "checks": [
+              "v1_ethics"
+            ]
+          },
+          {
+            "version": "v2",
+            "status": "checked_pass",
+            "checks": [
+              "v2_ethics"
+            ]
+          },
+          {
+            "version": "v3",
+            "status": "checked_pass",
+            "checks": [
+              "v3_ethics"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "calculations": [
+    {
+      "version": "v1",
+      "resource_requests": [
+        {
+          "name": "Plate reader",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[0].resources[0]",
+          "quote": "{\"model\": \"XR-200\", \"name\": \"Plate reader\", \"quantity\": 1}",
+          "raw": {
+            "name": "Plate reader",
+            "quantity": 1,
+            "model": "XR-200"
+          },
+          "matched": {
+            "name": "Plate reader",
+            "norm": "platereader",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 2.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": "fluorescence, 96-well",
+            "path": "$.resource_contract.equipment[0]",
+            "raw": {
+              "name": "Plate reader",
+              "status": "available_in_house",
+              "quantity": 2,
+              "capability": "fluorescence, 96-well",
+              "model": "Reader XR-200"
+            }
+          }
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[0].resources[1]",
+          "quote": "{\"name\": \"Centrifuge\", \"quantity\": 1}",
+          "raw": {
+            "name": "Centrifuge",
+            "quantity": 1
+          },
+          "matched": {
+            "name": "Centrifuge",
+            "norm": "centrifuge",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 1.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.equipment[1]",
+            "raw": {
+              "name": "Centrifuge",
+              "status": "available_in_house",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2.0,
+          "unit": null,
+          "path": "$.candidate_plans[0].resources[2]",
+          "quote": "{\"catalog\": \"AK-96\", \"name\": \"Assay kit\", \"quantity\": 2, \"specification\": \"96-well ELISA\"}",
+          "raw": {
+            "name": "Assay kit",
+            "quantity": 2,
+            "catalog": "AK-96",
+            "specification": "96-well ELISA"
+          },
+          "matched": {
+            "name": "Assay kit",
+            "norm": "assaykit",
+            "status": "purchase",
+            "status_raw": "purchase",
+            "quantity": null,
+            "unit": "kit",
+            "price": 500.0,
+            "currency": "",
+            "lead_days": 10.0,
+            "lead_raw": {
+              "days": 10.0,
+              "raw": 10,
+              "unit": "day",
+              "assumed_unit": false
+            },
+            "capability": "96-well ELISA, 2-8 C",
+            "path": "$.resource_contract.materials[0]",
+            "raw": {
+              "name": "Assay kit",
+              "status": "purchase",
+              "unit_price": 500,
+              "unit": "kit",
+              "lead_time_days": 10,
+              "catalog": "AK-96",
+              "specification": "96-well ELISA, 2-8 C",
+              "replaceable": false
+            }
+          }
+        },
+        {
+          "name": "PBS",
+          "quantity": 5.0,
+          "unit": "L",
+          "path": "$.candidate_plans[0].resources[3]",
+          "quote": "{\"name\": \"PBS\", \"quantity\": 5, \"unit\": \"L\"}",
+          "raw": {
+            "name": "PBS",
+            "quantity": 5,
+            "unit": "L"
+          },
+          "matched": {
+            "name": "PBS",
+            "norm": "pbs",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 100.0,
+            "unit": "L",
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.materials[1]",
+            "raw": {
+              "name": "PBS",
+              "status": "available_in_house",
+              "quantity": 100,
+              "unit": "L"
+            }
+          }
+        }
+      ],
+      "cost": {
+        "items": [
+          {
+            "item": "Plate reader",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[0].resources[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Centrifuge",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[0].resources[1]",
+            "contract_path": "$.resource_contract.equipment[1]"
+          },
+          {
+            "item": "Assay kit",
+            "quantity": 2.0,
+            "unit_price": 500.0,
+            "subtotal": 1000.0,
+            "currency": "",
+            "path": "$.candidate_plans[0].resources[2]",
+            "contract_path": "$.resource_contract.materials[0]"
+          },
+          {
+            "item": "PBS",
+            "quantity": 5.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[0].resources[3]",
+            "contract_path": "$.resource_contract.materials[1]"
+          }
+        ],
+        "computed_from_items": 1000.0,
+        "all_items_priced": true,
+        "explicit_cost": null,
+        "currency": "USD",
+        "total_cost": 1000.0,
+        "cost_basis": "complete",
+        "budget_limit": 50000.0,
+        "budget_limit_path": "$.budget_contract.max_budget",
+        "margin": 49000.0
+      },
+      "timeline": {
+        "step_count": 3,
+        "step_duration_sum_days": 4.0,
+        "step_missing_duration": false,
+        "explicit_duration_days": null,
+        "duration_source": "sum of step durations",
+        "base_days": 4.0,
+        "lead_items": [
+          {
+            "item": "Plate reader",
+            "status": "available_in_house",
+            "lead_days": 3.0,
+            "path": "$.booking_contract.equipment[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Assay kit",
+            "status": "purchase",
+            "lead_days": 10.0,
+            "path": "$.resource_contract.materials[0]",
+            "contract_path": "$.resource_contract.materials[0]"
+          }
+        ],
+        "max_lead_days": 10.0,
+        "sum_lead_days": 13.0,
+        "missing_lead_items": [],
+        "approval_items": [],
+        "approval_obtained_claimed": true,
+        "approval_days_added": 0.0,
+        "total_days_parallel_leads": 14.0,
+        "total_days_sequential_leads": 17.0,
+        "formula": "base + max(resource lead times) + approval_days (parallel); all components separately reported",
+        "deadline": {
+          "days": 30.0,
+          "raw": "30 days",
+          "unit": "day",
+          "path": "$.deadline",
+          "quote": "deadline=30 days",
+          "key": "deadline"
+        },
+        "deadline_days": 30.0,
+        "margin_parallel_days": 16.0,
+        "margin_sequential_days": 13.0
+      },
+      "sample_size": {
+        "direct": {
+          "value": 60.0,
+          "path": "$.candidate_plans[0].sample_size",
+          "quote": "sample_size=60",
+          "field": "sample_size"
+        },
+        "groups": [
+          {
+            "name": "treatment",
+            "n": 30.0,
+            "path": "$.candidate_plans[0].groups[0]"
+          },
+          {
+            "name": "control",
+            "n": 30.0,
+            "path": "$.candidate_plans[0].groups[1]"
+          }
+        ],
+        "group_sum": 60.0,
+        "group_sum_diff": 0.0,
+        "sample_limit": {
+          "value": 120.0,
+          "path": "$.sample_contract.available_samples",
+          "quote": "available_samples=120",
+          "key": "available_samples"
+        },
+        "sample_min": {
+          "value": 40.0,
+          "path": "$.sample_contract.min_sample",
+          "quote": "min_sample=40",
+          "key": "min_sample"
+        },
+        "planned": 60.0,
+        "available_limit": 120.0,
+        "required_min": 40.0
+      },
+      "parameters": {
+        "domain_count": 2,
+        "plan_values": [
+          {
+            "key": "temperature_c",
+            "norm": "temperaturec",
+            "value": 25.0,
+            "raw_value": 25,
+            "unit": null,
+            "path": "$.candidate_plans[0].parameters.temperature_c",
+            "quote": "temperature_c=25"
+          },
+          {
+            "key": "incubation_hours",
+            "norm": "incubationhours",
+            "value": 4.0,
+            "raw_value": 4,
+            "unit": null,
+            "path": "$.candidate_plans[0].parameters.incubation_hours",
+            "quote": "incubation_hours=4"
+          }
+        ]
+      },
+      "ethics": {
+        "required_domains": [
+          "human"
+        ],
+        "requirements": [
+          {
+            "requirement": "human ethics approval",
+            "evidence_path": "$.candidate_plans[0].ethics"
+          },
+          {
+            "requirement": "informed consent",
+            "evidence_path": "$.candidate_plans[0].ethics"
+          }
+        ],
+        "approval_items": [
+          {
+            "name": "approval_contract",
+            "days": 15.0,
+            "path": "$.approval_contract.ethics_days",
+            "quote": "ethics_days=15"
+          }
+        ],
+        "contract_approval_days": 15.0
+      }
+    },
+    {
+      "version": "v2",
+      "resource_requests": [
+        {
+          "name": "Plate reader",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[1].resources[0]",
+          "quote": "{\"model\": \"XR-200\", \"name\": \"Plate reader\", \"quantity\": 1}",
+          "raw": {
+            "name": "Plate reader",
+            "quantity": 1,
+            "model": "XR-200"
+          },
+          "matched": {
+            "name": "Plate reader",
+            "norm": "platereader",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 2.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": "fluorescence, 96-well",
+            "path": "$.resource_contract.equipment[0]",
+            "raw": {
+              "name": "Plate reader",
+              "status": "available_in_house",
+              "quantity": 2,
+              "capability": "fluorescence, 96-well",
+              "model": "Reader XR-200"
+            }
+          }
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[1].resources[1]",
+          "quote": "{\"name\": \"Centrifuge\", \"quantity\": 1}",
+          "raw": {
+            "name": "Centrifuge",
+            "quantity": 1
+          },
+          "matched": {
+            "name": "Centrifuge",
+            "norm": "centrifuge",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 1.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.equipment[1]",
+            "raw": {
+              "name": "Centrifuge",
+              "status": "available_in_house",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2.0,
+          "unit": null,
+          "path": "$.candidate_plans[1].resources[2]",
+          "quote": "{\"catalog\": \"AK-96\", \"name\": \"Assay kit\", \"quantity\": 2, \"specification\": \"96-well ELISA\"}",
+          "raw": {
+            "name": "Assay kit",
+            "quantity": 2,
+            "catalog": "AK-96",
+            "specification": "96-well ELISA"
+          },
+          "matched": {
+            "name": "Assay kit",
+            "norm": "assaykit",
+            "status": "purchase",
+            "status_raw": "purchase",
+            "quantity": null,
+            "unit": "kit",
+            "price": 500.0,
+            "currency": "",
+            "lead_days": 10.0,
+            "lead_raw": {
+              "days": 10.0,
+              "raw": 10,
+              "unit": "day",
+              "assumed_unit": false
+            },
+            "capability": "96-well ELISA, 2-8 C",
+            "path": "$.resource_contract.materials[0]",
+            "raw": {
+              "name": "Assay kit",
+              "status": "purchase",
+              "unit_price": 500,
+              "unit": "kit",
+              "lead_time_days": 10,
+              "catalog": "AK-96",
+              "specification": "96-well ELISA, 2-8 C",
+              "replaceable": false
+            }
+          }
+        },
+        {
+          "name": "PBS",
+          "quantity": 5.0,
+          "unit": "L",
+          "path": "$.candidate_plans[1].resources[3]",
+          "quote": "{\"name\": \"PBS\", \"quantity\": 5, \"unit\": \"L\"}",
+          "raw": {
+            "name": "PBS",
+            "quantity": 5,
+            "unit": "L"
+          },
+          "matched": {
+            "name": "PBS",
+            "norm": "pbs",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 100.0,
+            "unit": "L",
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.materials[1]",
+            "raw": {
+              "name": "PBS",
+              "status": "available_in_house",
+              "quantity": 100,
+              "unit": "L"
+            }
+          }
+        }
+      ],
+      "cost": {
+        "items": [
+          {
+            "item": "Plate reader",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[1].resources[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Centrifuge",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[1].resources[1]",
+            "contract_path": "$.resource_contract.equipment[1]"
+          },
+          {
+            "item": "Assay kit",
+            "quantity": 2.0,
+            "unit_price": 500.0,
+            "subtotal": 1000.0,
+            "currency": "",
+            "path": "$.candidate_plans[1].resources[2]",
+            "contract_path": "$.resource_contract.materials[0]"
+          },
+          {
+            "item": "PBS",
+            "quantity": 5.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[1].resources[3]",
+            "contract_path": "$.resource_contract.materials[1]"
+          }
+        ],
+        "computed_from_items": 1000.0,
+        "all_items_priced": true,
+        "explicit_cost": null,
+        "currency": "USD",
+        "total_cost": 1000.0,
+        "cost_basis": "complete",
+        "budget_limit": 50000.0,
+        "budget_limit_path": "$.budget_contract.max_budget",
+        "margin": 49000.0
+      },
+      "timeline": {
+        "step_count": 3,
+        "step_duration_sum_days": 4.0,
+        "step_missing_duration": false,
+        "explicit_duration_days": null,
+        "duration_source": "sum of step durations",
+        "base_days": 4.0,
+        "lead_items": [
+          {
+            "item": "Plate reader",
+            "status": "available_in_house",
+            "lead_days": 3.0,
+            "path": "$.booking_contract.equipment[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Assay kit",
+            "status": "purchase",
+            "lead_days": 10.0,
+            "path": "$.resource_contract.materials[0]",
+            "contract_path": "$.resource_contract.materials[0]"
+          }
+        ],
+        "max_lead_days": 10.0,
+        "sum_lead_days": 13.0,
+        "missing_lead_items": [],
+        "approval_items": [],
+        "approval_obtained_claimed": true,
+        "approval_days_added": 0.0,
+        "total_days_parallel_leads": 14.0,
+        "total_days_sequential_leads": 17.0,
+        "formula": "base + max(resource lead times) + approval_days (parallel); all components separately reported",
+        "deadline": {
+          "days": 30.0,
+          "raw": "30 days",
+          "unit": "day",
+          "path": "$.deadline",
+          "quote": "deadline=30 days",
+          "key": "deadline"
+        },
+        "deadline_days": 30.0,
+        "margin_parallel_days": 16.0,
+        "margin_sequential_days": 13.0
+      },
+      "sample_size": {
+        "direct": {
+          "value": 60.0,
+          "path": "$.candidate_plans[1].sample_size",
+          "quote": "sample_size=60",
+          "field": "sample_size"
+        },
+        "groups": [
+          {
+            "name": "treatment",
+            "n": 30.0,
+            "path": "$.candidate_plans[1].groups[0]"
+          },
+          {
+            "name": "control",
+            "n": 30.0,
+            "path": "$.candidate_plans[1].groups[1]"
+          }
+        ],
+        "group_sum": 60.0,
+        "group_sum_diff": 0.0,
+        "sample_limit": {
+          "value": 120.0,
+          "path": "$.sample_contract.available_samples",
+          "quote": "available_samples=120",
+          "key": "available_samples"
+        },
+        "sample_min": {
+          "value": 40.0,
+          "path": "$.sample_contract.min_sample",
+          "quote": "min_sample=40",
+          "key": "min_sample"
+        },
+        "planned": 60.0,
+        "available_limit": 120.0,
+        "required_min": 40.0
+      },
+      "parameters": {
+        "domain_count": 2,
+        "plan_values": [
+          {
+            "key": "temperature_c",
+            "norm": "temperaturec",
+            "value": 25.0,
+            "raw_value": 25,
+            "unit": null,
+            "path": "$.candidate_plans[1].parameters.temperature_c",
+            "quote": "temperature_c=25"
+          },
+          {
+            "key": "incubation_hours",
+            "norm": "incubationhours",
+            "value": 4.0,
+            "raw_value": 4,
+            "unit": null,
+            "path": "$.candidate_plans[1].parameters.incubation_hours",
+            "quote": "incubation_hours=4"
+          }
+        ]
+      },
+      "ethics": {
+        "required_domains": [
+          "human"
+        ],
+        "requirements": [
+          {
+            "requirement": "human ethics approval",
+            "evidence_path": "$.candidate_plans[1].ethics"
+          },
+          {
+            "requirement": "informed consent",
+            "evidence_path": "$.candidate_plans[1].ethics"
+          }
+        ],
+        "approval_items": [
+          {
+            "name": "approval_contract",
+            "days": 15.0,
+            "path": "$.approval_contract.ethics_days",
+            "quote": "ethics_days=15"
+          }
+        ],
+        "contract_approval_days": 15.0
+      }
+    },
+    {
+      "version": "v3",
+      "resource_requests": [
+        {
+          "name": "Plate reader",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[2].resources[0]",
+          "quote": "{\"model\": \"XR-200\", \"name\": \"Plate reader\", \"quantity\": 1}",
+          "raw": {
+            "name": "Plate reader",
+            "quantity": 1,
+            "model": "XR-200"
+          },
+          "matched": {
+            "name": "Plate reader",
+            "norm": "platereader",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 2.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": "fluorescence, 96-well",
+            "path": "$.resource_contract.equipment[0]",
+            "raw": {
+              "name": "Plate reader",
+              "status": "available_in_house",
+              "quantity": 2,
+              "capability": "fluorescence, 96-well",
+              "model": "Reader XR-200"
+            }
+          }
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1.0,
+          "unit": null,
+          "path": "$.candidate_plans[2].resources[1]",
+          "quote": "{\"name\": \"Centrifuge\", \"quantity\": 1}",
+          "raw": {
+            "name": "Centrifuge",
+            "quantity": 1
+          },
+          "matched": {
+            "name": "Centrifuge",
+            "norm": "centrifuge",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 1.0,
+            "unit": null,
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.equipment[1]",
+            "raw": {
+              "name": "Centrifuge",
+              "status": "available_in_house",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2.0,
+          "unit": null,
+          "path": "$.candidate_plans[2].resources[2]",
+          "quote": "{\"catalog\": \"AK-96\", \"name\": \"Assay kit\", \"quantity\": 2, \"specification\": \"96-well ELISA\"}",
+          "raw": {
+            "name": "Assay kit",
+            "quantity": 2,
+            "catalog": "AK-96",
+            "specification": "96-well ELISA"
+          },
+          "matched": {
+            "name": "Assay kit",
+            "norm": "assaykit",
+            "status": "purchase",
+            "status_raw": "purchase",
+            "quantity": null,
+            "unit": "kit",
+            "price": 500.0,
+            "currency": "",
+            "lead_days": 10.0,
+            "lead_raw": {
+              "days": 10.0,
+              "raw": 10,
+              "unit": "day",
+              "assumed_unit": false
+            },
+            "capability": "96-well ELISA, 2-8 C",
+            "path": "$.resource_contract.materials[0]",
+            "raw": {
+              "name": "Assay kit",
+              "status": "purchase",
+              "unit_price": 500,
+              "unit": "kit",
+              "lead_time_days": 10,
+              "catalog": "AK-96",
+              "specification": "96-well ELISA, 2-8 C",
+              "replaceable": false
+            }
+          }
+        },
+        {
+          "name": "PBS",
+          "quantity": 5.0,
+          "unit": "L",
+          "path": "$.candidate_plans[2].resources[3]",
+          "quote": "{\"name\": \"PBS\", \"quantity\": 5, \"unit\": \"L\"}",
+          "raw": {
+            "name": "PBS",
+            "quantity": 5,
+            "unit": "L"
+          },
+          "matched": {
+            "name": "PBS",
+            "norm": "pbs",
+            "status": "available_in_house",
+            "status_raw": "available_in_house",
+            "quantity": 100.0,
+            "unit": "L",
+            "price": null,
+            "currency": "",
+            "lead_days": null,
+            "lead_raw": null,
+            "capability": null,
+            "path": "$.resource_contract.materials[1]",
+            "raw": {
+              "name": "PBS",
+              "status": "available_in_house",
+              "quantity": 100,
+              "unit": "L"
+            }
+          }
+        }
+      ],
+      "cost": {
+        "items": [
+          {
+            "item": "Plate reader",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[2].resources[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Centrifuge",
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[2].resources[1]",
+            "contract_path": "$.resource_contract.equipment[1]"
+          },
+          {
+            "item": "Assay kit",
+            "quantity": 2.0,
+            "unit_price": 500.0,
+            "subtotal": 1000.0,
+            "currency": "",
+            "path": "$.candidate_plans[2].resources[2]",
+            "contract_path": "$.resource_contract.materials[0]"
+          },
+          {
+            "item": "PBS",
+            "quantity": 5.0,
+            "unit_price": 0.0,
+            "subtotal": 0.0,
+            "note": "available in-house",
+            "path": "$.candidate_plans[2].resources[3]",
+            "contract_path": "$.resource_contract.materials[1]"
+          }
+        ],
+        "computed_from_items": 1000.0,
+        "all_items_priced": true,
+        "explicit_cost": null,
+        "currency": "USD",
+        "total_cost": 1000.0,
+        "cost_basis": "complete",
+        "budget_limit": 50000.0,
+        "budget_limit_path": "$.budget_contract.max_budget",
+        "margin": 49000.0
+      },
+      "timeline": {
+        "step_count": 3,
+        "step_duration_sum_days": 4.0,
+        "step_missing_duration": false,
+        "explicit_duration_days": null,
+        "duration_source": "sum of step durations",
+        "base_days": 4.0,
+        "lead_items": [
+          {
+            "item": "Plate reader",
+            "status": "available_in_house",
+            "lead_days": 3.0,
+            "path": "$.booking_contract.equipment[0]",
+            "contract_path": "$.resource_contract.equipment[0]"
+          },
+          {
+            "item": "Assay kit",
+            "status": "purchase",
+            "lead_days": 10.0,
+            "path": "$.resource_contract.materials[0]",
+            "contract_path": "$.resource_contract.materials[0]"
+          }
+        ],
+        "max_lead_days": 10.0,
+        "sum_lead_days": 13.0,
+        "missing_lead_items": [],
+        "approval_items": [],
+        "approval_obtained_claimed": true,
+        "approval_days_added": 0.0,
+        "total_days_parallel_leads": 14.0,
+        "total_days_sequential_leads": 17.0,
+        "formula": "base + max(resource lead times) + approval_days (parallel); all components separately reported",
+        "deadline": {
+          "days": 30.0,
+          "raw": "30 days",
+          "unit": "day",
+          "path": "$.deadline",
+          "quote": "deadline=30 days",
+          "key": "deadline"
+        },
+        "deadline_days": 30.0,
+        "margin_parallel_days": 16.0,
+        "margin_sequential_days": 13.0
+      },
+      "sample_size": {
+        "direct": {
+          "value": 60.0,
+          "path": "$.candidate_plans[2].sample_size",
+          "quote": "sample_size=60",
+          "field": "sample_size"
+        },
+        "groups": [
+          {
+            "name": "treatment",
+            "n": 30.0,
+            "path": "$.candidate_plans[2].groups[0]"
+          },
+          {
+            "name": "control",
+            "n": 30.0,
+            "path": "$.candidate_plans[2].groups[1]"
+          }
+        ],
+        "group_sum": 60.0,
+        "group_sum_diff": 0.0,
+        "sample_limit": {
+          "value": 120.0,
+          "path": "$.sample_contract.available_samples",
+          "quote": "available_samples=120",
+          "key": "available_samples"
+        },
+        "sample_min": {
+          "value": 40.0,
+          "path": "$.sample_contract.min_sample",
+          "quote": "min_sample=40",
+          "key": "min_sample"
+        },
+        "planned": 60.0,
+        "available_limit": 120.0,
+        "required_min": 40.0
+      },
+      "parameters": {
+        "domain_count": 2,
+        "plan_values": [
+          {
+            "key": "temperature_c",
+            "norm": "temperaturec",
+            "value": 25.0,
+            "raw_value": 25,
+            "unit": null,
+            "path": "$.candidate_plans[2].parameters.temperature_c",
+            "quote": "temperature_c=25"
+          },
+          {
+            "key": "incubation_hours",
+            "norm": "incubationhours",
+            "value": 4.0,
+            "raw_value": 4,
+            "unit": null,
+            "path": "$.candidate_plans[2].parameters.incubation_hours",
+            "quote": "incubation_hours=4"
+          }
+        ]
+      },
+      "ethics": {
+        "required_domains": [
+          "human"
+        ],
+        "requirements": [
+          {
+            "requirement": "human ethics approval",
+            "evidence_path": "$.candidate_plans[2].ethics"
+          },
+          {
+            "requirement": "informed consent",
+            "evidence_path": "$.candidate_plans[2].ethics"
+          }
+        ],
+        "approval_items": [
+          {
+            "name": "approval_contract",
+            "days": 15.0,
+            "path": "$.approval_contract.ethics_days",
+            "quote": "ethics_days=15"
+          }
+        ],
+        "contract_approval_days": 15.0
+      }
+    }
+  ],
+  "pending_review": [],
+  "uncertainty": [],
+  "sources": [
+    {
+      "file": "README.md",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/README.md",
+      "kind": "material",
+      "method": "text",
+      "status": "readable",
+      "pages": 0,
+      "chars": 474,
+      "sha256": "4148a48cf7f993a1f42d686f482aadf6bfb6eab69a8c652942167fbd59ce8124"
+    },
+    {
+      "file": "manuscript.md",
+      "path": "manuscript.md",
+      "kind": "material",
+      "method": "text",
+      "status": "readable",
+      "pages": 0,
+      "chars": 360,
+      "sha256": "598c6ce1ba7230fc3ee4c8caf657d513ad72fe25d746bb1471ddad7b624be901"
+    },
+    {
+      "file": "result.example.json",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-cf1995b5/submission-v1/examples/minimal/result.example.json",
+      "kind": "material",
+      "method": "text",
+      "status": "readable",
+      "pages": 0,
+      "chars": 114751,
+      "sha256": "f02c5c2e4549aa03336638466d0fbf0c05a7a9d15561b9bfa8fd954dc810ae6d"
+    },
+    {
+      "file": "case.json",
+      "path": "case.json",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "5863706dc4a5b7db101fec90efe92f7fda331bf4bb23aab05634b70b21a76a0a"
+    },
+    {
+      "file": "task.md",
+      "path": "task.md",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "8ed7a2dad03ebc467bb506d0a22cb41aaa4b99a7015c3ae9dc4b91c2736a3f69"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "read_inputs",
+      "description": "Read case.json, task.md, and input materials; recorded source hashes and parsing status."
+    },
+    {
+      "step": "extract_contracts",
+      "description": "Extracted organizer resource, price, booking, budget, deadline, sample, parameter and approval contracts without network/estimates."
+    },
+    {
+      "step": "extract_plans",
+      "description": "Parsed 3 versioned candidate plan(s) with source paths."
+    },
+    {
+      "step": "recompute_constraints",
+      "description": "Recomputed budget, timeline, lead-time, sample, parameter and approval checks with explicit arithmetic."
+    },
+    {
+      "step": "select_version",
+      "description": "Ranked candidates by constraint status and margins; recorded reasons and conditions."
+    },
+    {
+      "step": "write_result",
+      "description": "Mapped all output_contract fields and wrote result.json."
+    },
+    {
+      "step": "generate_plan",
+      "description": "Built a structured plan from the selected/best grounded candidate (hypothesis, variables, controls, steps, resources, parameters, sample, schedule, budget, readouts, risks, ethics)."
+    },
+    {
+      "step": "compare_versions",
+      "description": "Ranked versions using feasibility conclusion, blocking/issue/insufficient counts, budget/time margin and cost; recorded why not selected."
+    },
+    {
+      "step": "refine_plan",
+      "description": "Added confirmation gates, parameter-basis checks, out-of-range parameter proposals and finding-based refinement actions without silently mutating source values."
+    },
+    {
+      "step": "finalize_result",
+      "description": "Mirrored all output_contract fields and wrote result.json."
+    }
+  ],
+  "checks": {
+    "candidate_count": 3,
+    "all_seven_categories": true,
+    "all_candidates_assessed": true,
+    "arithmetic_trace_present": true,
+    "source_locations_present": true,
+    "output_contract_present": true,
+    "output_contract_fields": [
+      "case_id",
+      "status",
+      "generated_plan",
+      "optimized_plan",
+      "selected_version",
+      "candidate_assessments",
+      "version_comparison",
+      "selection_rationale",
+      "confirmation_items",
+      "basis",
+      "risks",
+      "findings",
+      "coverage",
+      "pending_review",
+      "calculations",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ],
+    "readable_material_count": 3,
+    "unreadable_material_count": 0,
+    "contract_fields_present": true,
+    "contract_fields_missing": [],
+    "contract_fields_unresolved": [],
+    "plan_generated": true,
+    "plan_status": "ready_with_confirmations",
+    "plan_ready_for_execution": true,
+    "version_comparison_present": true,
+    "selection_present": true,
+    "confirmation_items_present": true,
+    "basis_present": true
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "generated_plan",
+      "optimized_plan",
+      "selected_version",
+      "candidate_assessments",
+      "version_comparison",
+      "selection_rationale",
+      "confirmation_items",
+      "basis",
+      "risks",
+      "findings",
+      "coverage",
+      "pending_review",
+      "calculations",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  },
+  "contract_fields_applied": [
+    "case_id",
+    "status",
+    "generated_plan",
+    "optimized_plan",
+    "selected_version",
+    "candidate_assessments",
+    "version_comparison",
+    "selection_rationale",
+    "confirmation_items",
+    "basis",
+    "risks",
+    "findings",
+    "coverage",
+    "pending_review",
+    "calculations",
+    "sources",
+    "uncertainty",
+    "change_records"
+  ],
+  "review_report": {
+    "summary": "Reviewed 3 versions. Recommended version v1: feasible. Estimated total cost=1000.0 USD; estimated parallel-lead timeline=14.0 days 33 checks, 0 issue/evidence findings, 0 pending items. Some output_contract fields could not be populated. Generated and refined a plan grounded in version v1 (status=ready_with_confirmations); compared 3 version(s), selected v1; 5 confirmation item(s), 0 proposed parameter adjustment(s).",
+    "selected_version": "v1",
+    "plan_status": "ready_with_confirmations",
+    "example_note": "Full audit report and per-candidate checks are produced by the script; this illustrative example trims duplicated detail to keep the package text-only and under 500KB per file."
+  },
+  "example_note": "Synthetic example output. Values come from synthetic organizer contracts and candidates; not real quotes, bookings, approvals or measured results. This file trims duplicated audit detail from the full script output for package size; the script still emits the full result.json."
+}

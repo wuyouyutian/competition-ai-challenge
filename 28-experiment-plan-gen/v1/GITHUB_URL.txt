@@ -1,0 +1,2 @@
+https://github.com/wuyouyutian/competition-ai-challenge/tree/main/28-experiment-plan-gen/v1
+SKILL.md

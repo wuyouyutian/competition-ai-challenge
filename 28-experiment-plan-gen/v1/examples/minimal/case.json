@@ -1,0 +1,393 @@
+{
+  "case_id": "example_plan_feasible_001",
+  "objective": "Test whether compound X reduces biomarker Y in 60 adult patients.",
+  "resource_contract": {
+    "equipment": [
+      {
+        "name": "Plate reader",
+        "status": "available_in_house",
+        "quantity": 2,
+        "capability": "fluorescence, 96-well",
+        "model": "Reader XR-200"
+      },
+      {
+        "name": "Centrifuge",
+        "status": "available_in_house",
+        "quantity": 1
+      },
+      {
+        "name": "Freezer",
+        "status": "purchase",
+        "unit_price": 12000,
+        "currency": "USD",
+        "lead_time_days": 20
+      }
+    ],
+    "materials": [
+      {
+        "name": "Assay kit",
+        "status": "purchase",
+        "unit_price": 500,
+        "unit": "kit",
+        "lead_time_days": 10,
+        "catalog": "AK-96",
+        "specification": "96-well ELISA, 2-8 C",
+        "replaceable": false
+      },
+      {
+        "name": "PBS",
+        "status": "available_in_house",
+        "quantity": 100,
+        "unit": "L"
+      }
+    ]
+  },
+  "price_contract": {
+    "currency": "USD",
+    "items": [
+      {
+        "name": "Assay kit",
+        "unit_price": 500,
+        "unit": "kit"
+      },
+      {
+        "name": "Freezer",
+        "unit_price": 12000
+      }
+    ]
+  },
+  "booking_contract": {
+    "equipment": [
+      {
+        "name": "Plate reader",
+        "lead_time_days": 3,
+        "capacity": 2
+      }
+    ]
+  },
+  "budget_contract": {
+    "max_budget": 50000,
+    "currency": "USD"
+  },
+  "deadline": "30 days",
+  "sample_contract": {
+    "available_samples": 120,
+    "min_sample": 40,
+    "source": "Hospital biobank"
+  },
+  "parameter_domains": {
+    "temperature_c": {
+      "min": 20,
+      "max": 30,
+      "unit": "°C",
+      "required": true,
+      "basis": "Reader XR-200 manual section 4.2",
+      "exceedance_action": "stop run and recalibrate"
+    },
+    "incubation_hours": {
+      "min": 1,
+      "max": 6,
+      "unit": "h",
+      "required": true,
+      "basis": "preliminary run P-03"
+    }
+  },
+  "approval_contract": {
+    "ethics_days": 15,
+    "note": "IRB review"
+  },
+  "candidate_plans": [
+    {
+      "version": "v1",
+      "hypothesis": "Compound X reduces biomarker Y compared with placebo.",
+      "variables": {
+        "primary_outcome": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+        "independent_variable": "Compound X dose (0, 5, 10 mg/kg)",
+        "covariates": [
+          "age",
+          "sex"
+        ]
+      },
+      "control_group": [
+        "Placebo control group",
+        "Vehicle control",
+        "Positive reference control"
+      ],
+      "sample_size": 60,
+      "groups": [
+        {
+          "name": "treatment",
+          "n": 30
+        },
+        {
+          "name": "control",
+          "n": 30
+        }
+      ],
+      "steps": [
+        {
+          "name": "Prepare assay",
+          "duration": "2 days"
+        },
+        {
+          "name": "Incubate samples",
+          "duration": "1 day"
+        },
+        {
+          "name": "Read plate",
+          "duration": "1 day"
+        }
+      ],
+      "resources": [
+        {
+          "name": "Plate reader",
+          "quantity": 1,
+          "model": "XR-200"
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2,
+          "catalog": "AK-96",
+          "specification": "96-well ELISA"
+        },
+        {
+          "name": "PBS",
+          "quantity": 5,
+          "unit": "L"
+        }
+      ],
+      "parameters": {
+        "temperature_c": 25,
+        "incubation_hours": 4
+      },
+      "readouts": "Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.",
+      "risk_plan": [
+        {
+          "risk": "plate reader failure",
+          "mitigation": "use backup reader",
+          "fallback": "schedule second reader",
+          "trigger": "QC drift > 10%",
+          "owner": "core facility"
+        },
+        {
+          "risk": "low signal",
+          "mitigation": "repeat standard curve",
+          "fallback": "increase incubation within domain",
+          "trigger": "CV > 20%",
+          "owner": "assay lead"
+        }
+      ],
+      "ethics": "Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.",
+      "assumptions": [
+        "Assumes current plate-reader calibration is valid."
+      ],
+      "basis": "Reader XR-200 manual section 4.2; preliminary run P-03"
+    },
+    {
+      "version": "v2",
+      "hypothesis": "Compound X reduces biomarker Y compared with placebo.",
+      "variables": {
+        "primary_outcome": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+        "independent_variable": "Compound X dose (0, 5, 10 mg/kg)",
+        "covariates": [
+          "age",
+          "sex"
+        ]
+      },
+      "control_group": [
+        "Placebo control group",
+        "Vehicle control",
+        "Positive reference control"
+      ],
+      "sample_size": 60,
+      "groups": [
+        {
+          "name": "treatment",
+          "n": 30
+        },
+        {
+          "name": "control",
+          "n": 30
+        }
+      ],
+      "steps": [
+        {
+          "name": "Prepare assay",
+          "duration": "2 days"
+        },
+        {
+          "name": "Incubate samples",
+          "duration": "1 day"
+        },
+        {
+          "name": "Read plate",
+          "duration": "1 day"
+        }
+      ],
+      "resources": [
+        {
+          "name": "Plate reader",
+          "quantity": 1,
+          "model": "XR-200"
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2,
+          "catalog": "AK-96",
+          "specification": "96-well ELISA"
+        },
+        {
+          "name": "PBS",
+          "quantity": 5,
+          "unit": "L"
+        }
+      ],
+      "parameters": {
+        "temperature_c": 25,
+        "incubation_hours": 4
+      },
+      "readouts": "Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.",
+      "risk_plan": [
+        {
+          "risk": "plate reader failure",
+          "mitigation": "use backup reader",
+          "fallback": "schedule second reader",
+          "trigger": "QC drift > 10%",
+          "owner": "core facility"
+        },
+        {
+          "risk": "low signal",
+          "mitigation": "repeat standard curve",
+          "fallback": "increase incubation within domain",
+          "trigger": "CV > 20%",
+          "owner": "assay lead"
+        }
+      ],
+      "ethics": "Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.",
+      "assumptions": [
+        "Assumes current plate-reader calibration is valid."
+      ],
+      "basis": "Reader XR-200 manual section 4.2; preliminary run P-03"
+    },
+    {
+      "version": "v3",
+      "hypothesis": "Compound X reduces biomarker Y compared with placebo.",
+      "variables": {
+        "primary_outcome": "Change in biomarker Y at 24 h (fluorescence units, % baseline)",
+        "independent_variable": "Compound X dose (0, 5, 10 mg/kg)",
+        "covariates": [
+          "age",
+          "sex"
+        ]
+      },
+      "control_group": [
+        "Placebo control group",
+        "Vehicle control",
+        "Positive reference control"
+      ],
+      "sample_size": 60,
+      "groups": [
+        {
+          "name": "treatment",
+          "n": 30
+        },
+        {
+          "name": "control",
+          "n": 30
+        }
+      ],
+      "steps": [
+        {
+          "name": "Prepare assay",
+          "duration": "2 days"
+        },
+        {
+          "name": "Incubate samples",
+          "duration": "1 day"
+        },
+        {
+          "name": "Read plate",
+          "duration": "1 day"
+        }
+      ],
+      "resources": [
+        {
+          "name": "Plate reader",
+          "quantity": 1,
+          "model": "XR-200"
+        },
+        {
+          "name": "Centrifuge",
+          "quantity": 1
+        },
+        {
+          "name": "Assay kit",
+          "quantity": 2,
+          "catalog": "AK-96",
+          "specification": "96-well ELISA"
+        },
+        {
+          "name": "PBS",
+          "quantity": 5,
+          "unit": "L"
+        }
+      ],
+      "parameters": {
+        "temperature_c": 25,
+        "incubation_hours": 4
+      },
+      "readouts": "Primary readout: change in biomarker Y at 24 h; success if treatment-control difference >= 10% with p<0.05 and QC within range.",
+      "risk_plan": [
+        {
+          "risk": "plate reader failure",
+          "mitigation": "use backup reader",
+          "fallback": "schedule second reader",
+          "trigger": "QC drift > 10%",
+          "owner": "core facility"
+        },
+        {
+          "risk": "low signal",
+          "mitigation": "repeat standard curve",
+          "fallback": "increase incubation within domain",
+          "trigger": "CV > 20%",
+          "owner": "assay lead"
+        }
+      ],
+      "ethics": "Ethics committee approved the study (IRB approval obtained); written informed consent; no hazardous reagents; 60 adult patients enrolled.",
+      "assumptions": [
+        "Assumes current plate-reader calibration is valid."
+      ],
+      "basis": "Reader XR-200 manual section 4.2; preliminary run P-03"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "generated_plan",
+      "optimized_plan",
+      "selected_version",
+      "candidate_assessments",
+      "version_comparison",
+      "selection_rationale",
+      "confirmation_items",
+      "basis",
+      "risks",
+      "findings",
+      "coverage",
+      "pending_review",
+      "calculations",
+      "sources",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
