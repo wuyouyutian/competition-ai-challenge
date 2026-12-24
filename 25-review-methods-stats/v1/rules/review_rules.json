@@ -1,0 +1,1427 @@
+{
+  "version": "1.0",
+  "description": "Deterministic vocabulary and absence rules for methods/statistics review. Rules never create a finding without a source quote.",
+  "check_facets": {
+    "research_design": {
+      "zh": "研究设计",
+      "en": "Research design"
+    },
+    "variable_definitions": {
+      "zh": "变量定义",
+      "en": "Variable definitions"
+    },
+    "statistical_methods": {
+      "zh": "统计方法",
+      "en": "Statistical methods"
+    },
+    "sample_size_power": {
+      "zh": "样本量与检验效能",
+      "en": "Sample size and power"
+    },
+    "results_reporting": {
+      "zh": "结果报告",
+      "en": "Results reporting"
+    }
+  },
+  "review_facets": {
+    "fact_check": {
+      "zh": "事实核验",
+      "en": "Fact checking"
+    },
+    "citation_support": {
+      "zh": "引用支持",
+      "en": "Citation support"
+    },
+    "method_design": {
+      "zh": "方法设计",
+      "en": "Method design"
+    },
+    "statistical_reporting": {
+      "zh": "统计报告",
+      "en": "Statistical reporting"
+    },
+    "argument_chain": {
+      "zh": "论证链",
+      "en": "Argument chain"
+    },
+    "academic_norms": {
+      "zh": "学术规范",
+      "en": "Academic norms"
+    }
+  },
+  "severity": {
+    "critical": {
+      "rank": 4,
+      "zh": "严重",
+      "en": "critical"
+    },
+    "major": {
+      "rank": 3,
+      "zh": "主要",
+      "en": "major"
+    },
+    "moderate": {
+      "rank": 2,
+      "zh": "中等",
+      "en": "moderate"
+    },
+    "minor": {
+      "rank": 1,
+      "zh": "轻微",
+      "en": "minor"
+    },
+    "suggestion": {
+      "rank": 0,
+      "zh": "建议",
+      "en": "suggestion"
+    }
+  },
+  "defect_types": {
+    "error": {
+      "zh": "错误",
+      "en": "error"
+    },
+    "insufficient_evidence": {
+      "zh": "证据不足/未报告",
+      "en": "insufficient evidence"
+    },
+    "norm_issue": {
+      "zh": "规范问题",
+      "en": "norm/reporting issue"
+    },
+    "suggestion": {
+      "zh": "建议",
+      "en": "suggestion"
+    }
+  },
+  "terms": {
+    "trial": [
+      "randomized",
+      "randomised",
+      "randomly assigned",
+      "randomly allocated",
+      "randomized controlled trial",
+      "randomised controlled trial",
+      "rct",
+      "随机对照",
+      "随机分组",
+      "随机分配"
+    ],
+    "observational": [
+      "cohort",
+      "case-control",
+      "case control",
+      "cross-sectional",
+      "cross sectional",
+      "survey",
+      "retrospective",
+      "prospective",
+      "队列",
+      "病例对照",
+      "横断面",
+      "回顾性",
+      "前瞻性",
+      "现况调查"
+    ],
+    "human": [
+      "patients",
+      "participants",
+      "subjects",
+      "volunteers",
+      "children",
+      "adults",
+      "women",
+      "men",
+      "individuals",
+      "患者",
+      "受试者",
+      "志愿者",
+      "儿童",
+      "成人",
+      "孕妇",
+      "人群"
+    ],
+    "animal": [
+      "mice",
+      "mouse",
+      "rats",
+      "rat",
+      "animals",
+      "animal model",
+      "rabbits",
+      "dogs",
+      "小鼠",
+      "大鼠",
+      "动物",
+      "兔",
+      "犬"
+    ],
+    "intervention": [
+      "intervention",
+      "treatment group",
+      "drug",
+      "therapy",
+      "supplement",
+      "exercise program",
+      "干预",
+      "治疗组",
+      "药物",
+      "治疗",
+      "补充剂",
+      "运动方案"
+    ],
+    "comparative": [
+      "compared",
+      "comparison",
+      "versus",
+      "vs.",
+      "between groups",
+      "between-group",
+      "compared with",
+      "比较",
+      "组间",
+      "差异",
+      "对照"
+    ],
+    "longitudinal": [
+      "follow-up",
+      "followed up",
+      "follow-up period",
+      "longitudinal",
+      "prospective cohort",
+      "time points",
+      "随访",
+      "纵向",
+      "前瞻性队列",
+      "观察时间"
+    ],
+    "repeated": [
+      "repeated measures",
+      "repeated measurement",
+      "repeated-measures",
+      "longitudinal",
+      "pre-post",
+      "pre-post",
+      "before and after",
+      "crossover",
+      "cross-over",
+      "time points",
+      "重复测量",
+      "前后",
+      "交叉设计",
+      "多个时间点"
+    ],
+    "multiple_cues": [
+      "multiple outcomes",
+      "several outcomes",
+      "multiple comparisons",
+      "multiple testing",
+      "subgroups",
+      "multiple groups",
+      "several endpoints",
+      "多个结局",
+      "多个终点",
+      "多组",
+      "亚组",
+      "多重比较"
+    ],
+    "parametric": [
+      "t-test",
+      "t test",
+      "student's t",
+      "anova",
+      "analysis of variance",
+      "linear regression",
+      "pearson",
+      "方差分析",
+      "t检验",
+      "t 检验",
+      "线性回归"
+    ],
+    "stats_test": [
+      "t-test",
+      "t test",
+      "anova",
+      "analysis of variance",
+      "chi-square",
+      "chi square",
+      "χ2",
+      "fisher",
+      "mann-whitney",
+      "wilcoxon",
+      "kruskal",
+      "regression",
+      "logistic",
+      "cox",
+      "mixed model",
+      "gee",
+      "correlation",
+      "检验",
+      "方差分析",
+      "卡方",
+      "秩和",
+      "回归",
+      "模型",
+      "fisher"
+    ],
+    "stats_software": [
+      "spss",
+      "sas",
+      "stata",
+      "r software",
+      "r version",
+      "python",
+      "graphpad",
+      "prism",
+      "statistica",
+      "软件",
+      "版本"
+    ],
+    "normality_assumption": [
+      "normality",
+      "normal distribution",
+      "shapiro",
+      "kolmogorov",
+      "skewness",
+      "qq plot",
+      "q-q plot",
+      "variance homogeneity",
+      "levene",
+      "residual",
+      "正态性",
+      "shapiro",
+      "方差齐性",
+      "残差"
+    ],
+    "effect_ci": [
+      "effect size",
+      "cohen",
+      "odds ratio",
+      "risk ratio",
+      "relative risk",
+      "hazard ratio",
+      "95% ci",
+      "95 % ci",
+      "confidence interval",
+      "mean difference",
+      "β",
+      "beta",
+      "效应量",
+      "比值比",
+      "风险比",
+      "风险比",
+      "95%置信区间",
+      "置信区间",
+      "均数差"
+    ],
+    "exact_p": [
+      "p =",
+      "p=",
+      "p <",
+      "p<",
+      "p >",
+      "p>",
+      "p <",
+      "p值",
+      "p 値",
+      "p-value"
+    ],
+    "primary_endpoint": [
+      "primary outcome",
+      "primary endpoint",
+      "primary end point",
+      "primary endpoint",
+      "主要终点",
+      "主要结局",
+      "主要指标"
+    ],
+    "sample_size_power": [
+      "sample size",
+      "power calculation",
+      "power analysis",
+      "statistical power",
+      "effect size",
+      "sample size calculation",
+      "样本量",
+      "样本量估算",
+      "检验效能",
+      "把握度",
+      "功效",
+      "效应量"
+    ],
+    "power_parameters": [
+      "effect size",
+      "alpha",
+      "α",
+      "power",
+      "80%",
+      "90%",
+      "效应量",
+      "检验水准",
+      "把握度",
+      "检验效能"
+    ],
+    "attrition": [
+      "attrition",
+      "dropout",
+      "drop-out",
+      "lost to follow-up",
+      "withdrawal",
+      "excluded",
+      "missing data",
+      "失访",
+      "脱落",
+      "退出",
+      "剔除",
+      "缺失"
+    ],
+    "ethics": [
+      "ethics committee",
+      "ethical approval",
+      "institutional review board",
+      "irb",
+      "ethics approval",
+      "informed consent",
+      "伦理委员会",
+      "伦理批准",
+      "伦理审批",
+      "知情同意"
+    ],
+    "consent": [
+      "informed consent",
+      "written consent",
+      "知情同意",
+      "签署知情同意"
+    ],
+    "funding_conflict": [
+      "funding",
+      "financial support",
+      "grant",
+      "competing interest",
+      "conflict of interest",
+      "conflicts of interest",
+      "利益冲突",
+      "资助",
+      "基金",
+      "竞争性利益"
+    ],
+    "data_availability": [
+      "data availability",
+      "data are available",
+      "data available",
+      "data sharing",
+      "数据可用性",
+      "数据可获取",
+      "数据共享"
+    ],
+    "limitations": [
+      "limitation",
+      "limitations",
+      "局限",
+      "局限性",
+      "本研究存在"
+    ],
+    "reporting_guideline": [
+      "consort",
+      "strobe",
+      "prisma",
+      "stard",
+      "arrive",
+      "reporting guideline",
+      "报告规范",
+      "consort",
+      "strobe"
+    ],
+    "control": [
+      "control group",
+      "healthy control",
+      "placebo",
+      "sham",
+      "comparator",
+      "blank control",
+      "vehicle control",
+      "对照组",
+      "健康对照",
+      "安慰剂",
+      "假手术",
+      "空白对照",
+      "对照"
+    ],
+    "randomization_detail": [
+      "random sequence",
+      "sequence generation",
+      "random number",
+      "computer-generated",
+      "computer generated",
+      "stratified random",
+      "block random",
+      "allocation concealment",
+      "随机数字表",
+      "随机序列",
+      "区组随机",
+      "分层随机",
+      "分配隐藏",
+      "计算机随机"
+    ],
+    "blinding": [
+      "blind",
+      "blinded",
+      "blinding",
+      "masked",
+      "masking",
+      "single-blind",
+      "double-blind",
+      "盲法",
+      "盲态",
+      "设盲",
+      "双盲",
+      "单盲"
+    ],
+    "registration": [
+      "registered",
+      "registration",
+      "trial registry",
+      "clinicaltrials.gov",
+      "clinicaltrials",
+      "预注册",
+      "注册",
+      "试验注册"
+    ],
+    "adjustment": [
+      "adjusted",
+      "adjustment",
+      "adjusting",
+      "confounder",
+      "confounding",
+      "multivariable",
+      "multivariate",
+      "propensity",
+      "regression model",
+      "covariate",
+      "校正",
+      "调整",
+      "混杂",
+      "多因素",
+      "多变量",
+      "协变量",
+      "倾向性评分"
+    ],
+    "inclusion": [
+      "inclusion criteria",
+      "exclusion criteria",
+      "eligible",
+      "eligibility",
+      "included if",
+      "excluded if",
+      "纳入标准",
+      "排除标准",
+      "入选标准",
+      "纳入条件",
+      "排除条件"
+    ],
+    "adverse_safety": [
+      "adverse event",
+      "adverse events",
+      "side effect",
+      "side effects",
+      "toxicity",
+      "safety",
+      "不良反应",
+      "不良事件",
+      "安全性",
+      "毒性"
+    ],
+    "cutoff": [
+      "cut-off",
+      "cutoff",
+      "threshold",
+      "dichotomized",
+      "dichotomised",
+      "categorized",
+      "categorised",
+      "dichotomization",
+      "截断值",
+      "切点",
+      "阈值",
+      "二分类",
+      "分组界值"
+    ],
+    "missing_data": [
+      "missing data",
+      "missing values",
+      "missingness",
+      "缺失数据",
+      "缺失值",
+      "数据缺失"
+    ],
+    "missing_handling": [
+      "imputation",
+      "multiple imputation",
+      "complete-case",
+      "complete case",
+      "last observation carried forward",
+      "locf",
+      "inverse probability weighting",
+      "ipw",
+      "handling of missing",
+      "缺失值处理",
+      "插补",
+      "完整病例",
+      "末次观测",
+      "逆概率加权"
+    ],
+    "categorical_outcome": [
+      "binary outcome",
+      "dichotomous outcome",
+      "categorical outcome",
+      "binary variable",
+      "二分类结局",
+      "二分类变量",
+      "分类结局",
+      "分类变量"
+    ],
+    "linear_test": [
+      "t-test",
+      "t test",
+      "anova",
+      "linear regression",
+      "pearson",
+      "t检验",
+      "t 检验",
+      "方差分析",
+      "线性回归"
+    ],
+    "logistic_model": [
+      "logistic regression",
+      "logistic model",
+      "conditional logistic",
+      "cox regression",
+      "log-binomial",
+      "logistic",
+      "逻辑回归",
+      "logistic回归",
+      "cox回归"
+    ],
+    "control_trial": [
+      "control group",
+      "healthy control",
+      "placebo",
+      "sham",
+      "comparator",
+      "对照组",
+      "健康对照",
+      "安慰剂",
+      "假手术"
+    ],
+    "followup_detail": [
+      "follow-up",
+      "followed up",
+      "follow-up period",
+      "follow-up duration",
+      "time points",
+      "观察时间",
+      "随访",
+      "随访时长",
+      "随访时间"
+    ],
+    "multiple_adjustment": [
+      "bonferroni",
+      "holm",
+      "tukey",
+      "false discovery",
+      "fdr",
+      "multiple comparison correction",
+      "multiple testing correction",
+      "多重比较校正",
+      "多重检验校正",
+      "校正多重比较"
+    ],
+    "repeated_model": [
+      "mixed model",
+      "mixed-effects",
+      "mixed effects",
+      "repeated measures anova",
+      "repeated-measure anova",
+      "generalized estimating equation",
+      "gee",
+      "paired t-test",
+      "paired t test",
+      "linear mixed",
+      "混合模型",
+      "重复测量方差分析",
+      "广义估计方程",
+      "配对t检验"
+    ],
+    "test_statistic": [
+      "t(",
+      "t (",
+      "f(",
+      "f (",
+      "χ2",
+      "χ²",
+      "chi-square =",
+      "chi square =",
+      "r =",
+      "r=",
+      "or =",
+      "or=",
+      "rr =",
+      "rr=",
+      "hr =",
+      "hr=",
+      "β =",
+      "beta =",
+      "coefficient",
+      "test statistic",
+      "degrees of freedom",
+      "df =",
+      "统计量",
+      "自由度",
+      "系数"
+    ]
+  },
+  "absence_rules": [
+    {
+      "id": "design_control_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "control"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "试验缺少对照组设置",
+        "en": "No control/comparator group reported for the trial"
+      },
+      "description": {
+        "zh": "稿件将研究描述为随机/试验性研究，但未报告对照组、安慰剂、假手术或比较组设置，无法判断干预效应是否可归因于干预本身。",
+        "en": "The manuscript describes a randomized/trial study but does not report a control, placebo, sham, or comparator group, so the intervention effect cannot be attributed to the intervention."
+      },
+      "recommendation": {
+        "zh": "在方法部分明确对照组类型、样本量、干预内容和分组依据；若为单臂研究，应将设计改为单臂并限定结论。",
+        "en": "Specify the control/comparator type, sample size, and allocation in Methods; if single-arm, relabel the design and limit causal conclusions."
+      }
+    },
+    {
+      "id": "design_randomization_method_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "randomization_detail"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "随机化方法未报告",
+        "en": "Randomization method not reported"
+      },
+      "description": {
+        "zh": "稿件声称随机分组，但未说明随机序列生成、区组/分层随机或分配隐藏方法，随机化的可信度无法复核。",
+        "en": "The manuscript claims random allocation but does not report sequence generation, block/stratified randomization, or allocation concealment, so the randomization cannot be verified."
+      },
+      "recommendation": {
+        "zh": "补充随机序列生成方法、分配隐藏方式及实施人员；若未随机分组，应删除随机化表述。",
+        "en": "Report sequence generation, allocation concealment, and who performed allocation; if not randomized, remove the randomization claim."
+      }
+    },
+    {
+      "id": "design_blinding_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "blinding"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "盲法信息缺失",
+        "en": "Blinding/masking not reported"
+      },
+      "description": {
+        "zh": "试验未报告受试者、干预实施者或结局评价者是否设盲，无法评估检测偏倚和安慰剂效应。",
+        "en": "The trial does not report blinding of participants, providers, or outcome assessors, leaving detection and performance bias unassessed."
+      },
+      "recommendation": {
+        "zh": "说明设盲对象、方法和破盲流程；若无法设盲，说明原因并讨论偏倚风险。",
+        "en": "State who was blinded, the masking method, and unblinding procedure; if blinding was impossible, justify it and discuss bias."
+      }
+    },
+    {
+      "id": "design_primary_endpoint_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "primary_endpoint"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "未明确主要终点",
+        "en": "Primary endpoint/outcome not specified"
+      },
+      "description": {
+        "zh": "稿件未明确主要终点或主要结局，无法判断主要比较是否预先设定以及多重检验是否需要控制。",
+        "en": "The manuscript does not specify a primary endpoint/outcome, so the main comparison and multiplicity control cannot be evaluated."
+      },
+      "recommendation": {
+        "zh": "在方法部分预先指定一个主要终点及测量时间点，区分主要和次要终点，并说明多重比较策略。",
+        "en": "Pre-specify one primary endpoint and measurement time, distinguish primary from secondary outcomes, and state the multiplicity strategy."
+      }
+    },
+    {
+      "id": "design_registration_missing",
+      "check_facet": "research_design",
+      "review_facet": "academic_norms",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "registration"
+      ],
+      "defect_type": "norm_issue",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "试验注册信息未报告",
+        "en": "Trial registration not reported"
+      },
+      "description": {
+        "zh": "稿件报告了随机/试验性研究，但未提供试验注册号或预注册平台信息，无法核对主要终点是否事后更改。",
+        "en": "A randomized/trial study is reported without a trial registration ID or preregistration platform, so outcome switching cannot be checked."
+      },
+      "recommendation": {
+        "zh": "提供试验注册平台、注册号和注册日期；如为回顾性登记或未注册，应如实说明。",
+        "en": "Provide registry name, registration ID, and date; if unregistered or retrospectively registered, state this explicitly."
+      }
+    },
+    {
+      "id": "design_confounding_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "observational",
+        "comparative"
+      ],
+      "absent": [
+        "adjustment"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "observational"
+      ],
+      "title": {
+        "zh": "观察性比较未报告混杂校正",
+        "en": "Confounding adjustment not reported in an observational comparison"
+      },
+      "description": {
+        "zh": "稿件为观察性比较研究，但未说明混杂因素、匹配、分层、多变量模型或倾向性评分等校正方法，组间效应可能受混杂影响。",
+        "en": "This observational comparison does not report confounder adjustment, matching, stratification, multivariable modeling, or propensity scoring, so the group contrast may be confounded."
+      },
+      "recommendation": {
+        "zh": "列出预设混杂因素并说明测量、匹配/分层或模型校正方法；报告未校正与校正结果及敏感性分析。",
+        "en": "List pre-specified confounders, measurement, and matching/stratification/model adjustment; report unadjusted and adjusted estimates plus sensitivity analyses."
+      }
+    },
+    {
+      "id": "design_followup_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "observational"
+      ],
+      "absent": [
+        "followup_detail"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "observational"
+      ],
+      "title": {
+        "zh": "随访时长/观察窗口未报告",
+        "en": "Follow-up duration/window not reported"
+      },
+      "description": {
+        "zh": "纵向/队列研究未报告随访起止、时长或观察窗口，无法判断结局发生时间与失访偏倚。",
+        "en": "The longitudinal/cohort study does not report follow-up start, duration, or observation window, so outcome timing and attrition bias cannot be assessed."
+      },
+      "recommendation": {
+        "zh": "补充招募/入组日期、随访起止、中位或平均随访时长及失访情况。",
+        "en": "Add enrollment dates, follow-up start/end, median or mean follow-up, and loss to follow-up."
+      }
+    },
+    {
+      "id": "design_inclusion_criteria_missing",
+      "check_facet": "research_design",
+      "review_facet": "method_design",
+      "scope": [
+        "human"
+      ],
+      "absent": [
+        "inclusion"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "human"
+      ],
+      "title": {
+        "zh": "纳入/排除标准未报告",
+        "en": "Inclusion/exclusion criteria not reported"
+      },
+      "description": {
+        "zh": "人类研究未报告纳入或排除标准，无法判断样本选择是否造成选择偏倚或限制外推。",
+        "en": "The human study does not report inclusion/exclusion criteria, so selection bias and generalizability cannot be assessed."
+      },
+      "recommendation": {
+        "zh": "在方法部分列出诊断/入组标准、年龄/性别等关键限定、排除标准和样本来源。",
+        "en": "List diagnostic/enrollment criteria, key restrictions, exclusion criteria, and recruitment source in Methods."
+      }
+    },
+    {
+      "id": "design_adverse_events_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "method_design",
+      "scope": [
+        "trial"
+      ],
+      "absent": [
+        "adverse_safety"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial"
+      ],
+      "title": {
+        "zh": "安全性/不良反应结果未报告",
+        "en": "Adverse events/safety results not reported"
+      },
+      "description": {
+        "zh": "干预试验未报告不良事件、副作用、毒性或安全性监测，无法权衡获益与风险。",
+        "en": "The intervention trial does not report adverse events, side effects, toxicity, or safety monitoring, so benefits and harms cannot be weighed."
+      },
+      "recommendation": {
+        "zh": "按组报告不良事件定义、严重程度、发生例数/率及处理；说明安全性监测流程。",
+        "en": "Report adverse event definitions, severity, counts/rates by arm, and management; describe safety monitoring."
+      }
+    },
+    {
+      "id": "aggregate_reporting_guideline_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "academic_norms",
+      "scope": [
+        "human"
+      ],
+      "absent": [
+        "reporting_guideline"
+      ],
+      "defect_type": "suggestion",
+      "severity": "suggestion",
+      "evidence_terms": [
+        "human"
+      ],
+      "title": {
+        "zh": "未说明报告规范",
+        "en": "Reporting guideline not stated"
+      },
+      "description": {
+        "zh": "稿件未说明遵循的临床/观察性研究报告规范，报告完整性不易核对。",
+        "en": "The manuscript does not state a clinical/observational reporting guideline, making completeness harder to audit."
+      },
+      "recommendation": {
+        "zh": "按研究设计引用并遵循相应报告规范（如 CONSORT/STROBE），在方法或附件中说明。",
+        "en": "Cite and follow the appropriate reporting guideline (e.g., CONSORT/STROBE) in Methods or supplementary material."
+      }
+    },
+    {
+      "id": "variable_missing_data_handling_missing",
+      "check_facet": "variable_definitions",
+      "review_facet": "statistical_reporting",
+      "present": [
+        "missing_data"
+      ],
+      "absent": [
+        "missing_handling"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "missing_data"
+      ],
+      "title": {
+        "zh": "缺失值处理未说明",
+        "en": "Missing-data handling not described"
+      },
+      "description": {
+        "zh": "稿件提到缺失数据或缺失值，但没有说明缺失比例、缺失机制假设、完整病例/插补或其他处理方式，结果可能受缺失机制影响。",
+        "en": "The manuscript mentions missing data but does not describe missingness proportion, assumptions, complete-case analysis, imputation, or other handling, so results may be sensitive to missingness."
+      },
+      "recommendation": {
+        "zh": "报告各变量缺失比例、处理方式、缺失机制假设，并提供完整病例与插补/加权分析的敏感性比较。",
+        "en": "Report missingness by variable, handling method, assumptions, and sensitivity comparisons (e.g., complete-case vs imputation/weighting)."
+      }
+    },
+    {
+      "id": "stats_test_missing",
+      "check_facet": "statistical_methods",
+      "review_facet": "statistical_reporting",
+      "needs_p_value": true,
+      "absent": [
+        "stats_test"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "p_value"
+      ],
+      "title": {
+        "zh": "未说明统计检验方法",
+        "en": "Statistical test method not described"
+      },
+      "description": {
+        "zh": "结果部分报告了 p 值或显著性判断，但方法/结果中没有明确命名的统计检验或模型，读者无法复核检验是否匹配数据类型。",
+        "en": "The results report p-values or significance statements without naming the statistical test or model, so whether the test matches the data structure cannot be verified."
+      },
+      "recommendation": {
+        "zh": "在统计方法部分写明每个主要比较使用的检验/模型、双侧或单侧、配对/独立结构及软件版本。",
+        "en": "State the test/model for each main comparison, sidedness, paired/independent structure, and software version."
+      }
+    },
+    {
+      "id": "stats_multiple_comparisons_missing",
+      "check_facet": "statistical_methods",
+      "review_facet": "statistical_reporting",
+      "needs_multiple_cue": true,
+      "absent": [
+        "multiple_adjustment"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "multiple_cues"
+      ],
+      "title": {
+        "zh": "多重比较校正未说明",
+        "en": "Multiple-comparison correction not reported"
+      },
+      "description": {
+        "zh": "稿件涉及多个结局/多组/亚组比较，但未说明多重比较校正或预先限定主要比较，假阳性风险无法评估。",
+        "en": "The manuscript involves multiple outcomes/groups/subgroups but does not report multiplicity adjustment or pre-specified primary comparisons, so false-positive risk is unclear."
+      },
+      "recommendation": {
+        "zh": "预先指定主要比较；对次要/多组比较说明 Bonferroni、Holm、FDR 等校正方法，或明确标为探索性分析。",
+        "en": "Pre-specify primary comparisons; state Bonferroni/Holm/FDR or other adjustment for secondary/multiple comparisons, or label them exploratory."
+      }
+    },
+    {
+      "id": "stats_normality_missing",
+      "check_facet": "statistical_methods",
+      "review_facet": "statistical_reporting",
+      "present": [
+        "parametric"
+      ],
+      "absent": [
+        "normality_assumption"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "minor",
+      "evidence_terms": [
+        "parametric"
+      ],
+      "title": {
+        "zh": "参数检验前提未报告",
+        "en": "Parametric-test assumptions not reported"
+      },
+      "description": {
+        "zh": "稿件使用了参数检验/线性模型，但没有报告正态性、方差齐性或残差诊断，检验前提是否满足无法复核。",
+        "en": "Parametric tests/linear models are used without reporting normality, equal-variance, or residual diagnostics, so assumptions cannot be verified."
+      },
+      "recommendation": {
+        "zh": "报告正态性/方差齐性检验或残差诊断；若不满足，说明数据转换或非参数/稳健方法。",
+        "en": "Report normality/variance checks or residual diagnostics; if violated, describe transformation or nonparametric/robust alternatives."
+      }
+    },
+    {
+      "id": "stats_repeated_measures_missing",
+      "check_facet": "statistical_methods",
+      "review_facet": "statistical_reporting",
+      "scope": [
+        "repeated"
+      ],
+      "absent": [
+        "repeated_model"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "repeated"
+      ],
+      "title": {
+        "zh": "重复测量/纵向数据结构未匹配相应模型",
+        "en": "Repeated/longitudinal data not matched to a repeated-measures model"
+      },
+      "description": {
+        "zh": "数据包含重复测量、前后或纵向时间点，但未报告重复测量模型、混合效应模型、GEE 或配对分析，独立性假设可能不成立。",
+        "en": "The data include repeated measures, pre-post, or longitudinal time points, but no repeated-measures, mixed-effects, GEE, or paired analysis is reported, so the independence assumption may be violated."
+      },
+      "recommendation": {
+        "zh": "明确重复测量结构、受试者内相关性、使用的混合模型/GEE/配对检验及协方差结构。",
+        "en": "Specify the repeated-measures structure, within-subject correlation, and mixed/GEE/paired model with covariance structure."
+      }
+    },
+    {
+      "id": "stats_effect_size_ci_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "statistical_reporting",
+      "needs_p_value": true,
+      "absent": [
+        "effect_ci"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "p_value"
+      ],
+      "title": {
+        "zh": "只报告显著性，缺少效应量与置信区间",
+        "en": "Significance reported without effect size and confidence interval"
+      },
+      "description": {
+        "zh": "结果部分报告了 p 值/显著性，但未报告效应量（均数差、OR/RR/HR、β 等）和置信区间，无法判断效应大小与精度。",
+        "en": "Results report p-values/significance without effect sizes (mean difference, OR/RR/HR, beta) or confidence intervals, so effect magnitude and precision cannot be judged."
+      },
+      "recommendation": {
+        "zh": "为主要比较补充点估计、效应量和 95% 置信区间；不要仅用 p 值表述临床/科学意义。",
+        "en": "Add point estimates, effect sizes, and 95% CIs for main comparisons; do not rely on p-values alone."
+      }
+    },
+    {
+      "id": "stats_exact_p_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "statistical_reporting",
+      "needs_inexact_p": true,
+      "defect_type": "insufficient_evidence",
+      "severity": "minor",
+      "evidence_terms": [
+        "inexact_p"
+      ],
+      "title": {
+        "zh": "p 值只报告不等式",
+        "en": "Only thresholded p-values reported"
+      },
+      "description": {
+        "zh": "结果仅以 p<0.05 或 p>0.05 之类不等式报告，缺少精确 p 值，读者无法评估证据强度。",
+        "en": "Results report only inequalities such as p<0.05 or p>0.05 without exact p-values, limiting assessment of evidence strength."
+      },
+      "recommendation": {
+        "zh": "除极小 p 值可报告 p<0.001 外，尽量给出精确到合理位数的 p 值和检验统计量。",
+        "en": "Report exact p-values to reasonable precision (p<0.001 acceptable only for very small values) with test statistics."
+      }
+    },
+    {
+      "id": "stats_test_statistic_df_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "statistical_reporting",
+      "needs_p_value": true,
+      "absent": [
+        "test_statistic"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "p_value"
+      ],
+      "title": {
+        "zh": "统计量与自由度未报告",
+        "en": "Test statistic and degrees of freedom not reported"
+      },
+      "description": {
+        "zh": "结果报告了 p 值但未提供检验统计量、自由度或模型参数，统计结果不可独立复核。",
+        "en": "Results report p-values without test statistics, degrees of freedom, or model parameters, so the statistical result cannot be independently verified."
+      },
+      "recommendation": {
+        "zh": "补充检验统计量、自由度、模型系数及软件输出；确保与 p 值和表格一致。",
+        "en": "Add test statistics, degrees of freedom, model coefficients, and software output; ensure consistency with p-values and tables."
+      }
+    },
+    {
+      "id": "stats_software_missing",
+      "check_facet": "statistical_methods",
+      "review_facet": "statistical_reporting",
+      "present": [
+        "stats_test"
+      ],
+      "absent": [
+        "stats_software"
+      ],
+      "defect_type": "suggestion",
+      "severity": "suggestion",
+      "evidence_terms": [
+        "stats_test"
+      ],
+      "title": {
+        "zh": "统计软件及版本未报告",
+        "en": "Statistical software/version not reported"
+      },
+      "description": {
+        "zh": "稿件描述了统计检验但未报告统计软件或版本，复现时可能出现实现差异。",
+        "en": "Statistical tests are described without the software/version, which may cause implementation differences on reproduction."
+      },
+      "recommendation": {
+        "zh": "注明统计软件、版本、关键包和主要命令或代码可得性。",
+        "en": "State software, version, key packages, and availability of commands/code."
+      }
+    },
+    {
+      "id": "sample_size_power_missing",
+      "check_facet": "sample_size_power",
+      "review_facet": "method_design",
+      "scope": [
+        "human"
+      ],
+      "absent": [
+        "sample_size_power"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "major",
+      "evidence_terms": [
+        "human"
+      ],
+      "title": {
+        "zh": "样本量/检验效能依据未报告",
+        "en": "Sample-size/power justification not reported"
+      },
+      "description": {
+        "zh": "人类研究未报告样本量估算或检验效能分析（效应量、α、把握度、软件），无法判断研究是否足以检验主要假设。",
+        "en": "The human study reports no sample-size or power justification (effect size, alpha, power, software), so whether it can test the main hypothesis is unclear."
+      },
+      "recommendation": {
+        "zh": "补充样本量估算的效应量来源、α、把握度、计算方法和软件；说明实际样本与计划差异及失访影响。",
+        "en": "Add effect-size source, alpha, power, calculation method, and software; explain planned vs actual sample and attrition."
+      }
+    },
+    {
+      "id": "power_parameters_incomplete",
+      "check_facet": "sample_size_power",
+      "review_facet": "method_design",
+      "present": [
+        "sample_size_power"
+      ],
+      "absent": [
+        "power_parameters"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "sample_size_power"
+      ],
+      "title": {
+        "zh": "样本量/效能参数不完整",
+        "en": "Sample-size/power parameters incomplete"
+      },
+      "description": {
+        "zh": "稿件提到样本量或效能，但未报告效应量、α、把握度等关键参数，无法复核样本量估算的合理性。",
+        "en": "Sample size or power is mentioned without effect size, alpha, power, or related parameters, so the calculation cannot be verified."
+      },
+      "recommendation": {
+        "zh": "报告效应量及来源、显著性水平、把握度、单双侧检验和计算软件。",
+        "en": "Report effect size and source, alpha, power, sidedness, and calculation software."
+      }
+    },
+    {
+      "id": "design_attrition_missing",
+      "check_facet": "sample_size_power",
+      "review_facet": "results_reporting",
+      "scope": [
+        "trial",
+        "longitudinal"
+      ],
+      "absent": [
+        "attrition"
+      ],
+      "defect_type": "insufficient_evidence",
+      "severity": "moderate",
+      "evidence_terms": [
+        "trial",
+        "longitudinal"
+      ],
+      "title": {
+        "zh": "失访/脱落/剔除情况未报告",
+        "en": "Attrition/dropout/exclusions not reported"
+      },
+      "description": {
+        "zh": "试验或纵向研究未报告失访、脱落、退出或剔除的数量与原因，实际分析样本可能不同于入组样本。",
+        "en": "The trial/longitudinal study does not report loss to follow-up, dropout, withdrawal, or exclusions, so the analyzed sample may differ from enrolled participants."
+      },
+      "recommendation": {
+        "zh": "使用流程图报告各阶段人数、脱落/失访原因及分析集（ITT/PP），并比较完成者与脱落者。",
+        "en": "Use a flow diagram with numbers at each stage, reasons for attrition, analysis set (ITT/PP), and comparison of completers vs dropouts."
+      }
+    },
+    {
+      "id": "academic_ethics_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "academic_norms",
+      "scope": [
+        "human",
+        "animal"
+      ],
+      "absent": [
+        "ethics"
+      ],
+      "defect_type": "norm_issue",
+      "severity": "moderate",
+      "evidence_terms": [
+        "human",
+        "animal"
+      ],
+      "title": {
+        "zh": "伦理审批/知情同意声明缺失",
+        "en": "Ethics approval/informed consent statement missing"
+      },
+      "description": {
+        "zh": "涉及人类或动物受试者的研究未报告伦理委员会审批或知情同意/动物伦理声明，不符合学术规范。",
+        "en": "A human or animal study lacks an ethics committee approval or informed-consent/animal-ethics statement, which is an academic-norm issue."
+      },
+      "recommendation": {
+        "zh": "补充伦理委员会名称、批准号、知情同意获取方式；动物实验补充伦理批准及遵循的指南。",
+        "en": "Add ethics committee name, approval number, consent procedure; for animal studies add approval and guideline compliance."
+      }
+    },
+    {
+      "id": "academic_consent_missing",
+      "check_facet": "academic_norms",
+      "review_facet": "academic_norms",
+      "scope": [
+        "human"
+      ],
+      "present": [
+        "ethics"
+      ],
+      "absent": [
+        "consent"
+      ],
+      "defect_type": "norm_issue",
+      "severity": "minor",
+      "evidence_terms": [
+        "human"
+      ],
+      "title": {
+        "zh": "知情同意信息未明确",
+        "en": "Informed consent not explicitly stated"
+      },
+      "description": {
+        "zh": "人类研究提到伦理审批，但未明确说明是否获得受试者知情同意或豁免情况。",
+        "en": "The human study mentions ethics approval but does not state whether informed consent was obtained or waived."
+      },
+      "recommendation": {
+        "zh": "明确知情同意获取方式（书面/口头）或伦理委员会豁免依据。",
+        "en": "State whether written/oral informed consent was obtained or the ethics waiver basis."
+      }
+    },
+    {
+      "id": "academic_funding_conflict_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "academic_norms",
+      "absent": [
+        "funding_conflict"
+      ],
+      "defect_type": "norm_issue",
+      "severity": "minor",
+      "evidence_terms": [
+        "abstract"
+      ],
+      "title": {
+        "zh": "资助与利益冲突声明缺失",
+        "en": "Funding/conflict-of-interest statement missing"
+      },
+      "description": {
+        "zh": "稿件未报告资助来源或利益冲突声明，影响透明度与利益冲突评估。",
+        "en": "The manuscript does not report funding sources or competing interests, reducing transparency and conflict-of-interest assessment."
+      },
+      "recommendation": {
+        "zh": "补充资助项目/资助方、资助方角色及所有作者的利益冲突声明；无资助也需明确写明。",
+        "en": "Add funding source, funder role, and competing-interest declaration for all authors; state explicitly if unfunded."
+      }
+    },
+    {
+      "id": "academic_data_availability_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "academic_norms",
+      "absent": [
+        "data_availability"
+      ],
+      "defect_type": "suggestion",
+      "severity": "suggestion",
+      "evidence_terms": [
+        "abstract"
+      ],
+      "title": {
+        "zh": "数据可用性声明缺失",
+        "en": "Data-availability statement missing"
+      },
+      "description": {
+        "zh": "稿件未提供数据可用性或共享方式说明，其他研究者难以复核分析。",
+        "en": "No data-availability or sharing statement is provided, making independent verification of analyses difficult."
+      },
+      "recommendation": {
+        "zh": "补充数据可用性声明、共享仓库/合理申请渠道及伦理限制。",
+        "en": "Add a data-availability statement with repository or reasonable request route and any ethics restrictions."
+      }
+    },
+    {
+      "id": "reporting_limitations_missing",
+      "check_facet": "results_reporting",
+      "review_facet": "argument_chain",
+      "absent": [
+        "limitations"
+      ],
+      "defect_type": "suggestion",
+      "severity": "suggestion",
+      "evidence_terms": [
+        "abstract"
+      ],
+      "title": {
+        "zh": "研究局限未讨论",
+        "en": "Study limitations not discussed"
+      },
+      "description": {
+        "zh": "稿件未报告研究局限，读者无法判断结论的适用边界和偏倚风险。",
+        "en": "The manuscript does not discuss study limitations, leaving the boundaries and bias risks of conclusions unclear."
+      },
+      "recommendation": {
+        "zh": "在讨论中列出设计、样本、测量、统计和外推方面的局限，并说明对结论的影响。",
+        "en": "Discuss design, sample, measurement, statistical, and generalizability limitations and their impact on conclusions."
+      }
+    }
+  ]
+}

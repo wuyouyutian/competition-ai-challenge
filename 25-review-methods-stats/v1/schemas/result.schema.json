@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Methods and statistics review result",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "review_summary",
+    "findings",
+    "coverage",
+    "pending_review",
+    "unchecked",
+    "uncertainty",
+    "sources",
+    "change_records",
+    "checks",
+    "output_contract"
+  ],
+  "properties": {
+    "case_id": {"type": "string"},
+    "challenge_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["completed", "partial", "failed"]},
+    "language": {"type": "string", "enum": ["zh", "en"]},
+    "review_summary": {"type": "string"},
+    "summary": {"type": "string"},
+    "counts": {
+      "type": "object",
+      "properties": {
+        "total": {"type": "integer"},
+        "by_severity": {"type": "object"},
+        "by_defect_type": {"type": "object"},
+        "by_check_facet": {"type": "object"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "check_facet", "review_facet", "defect_type", "severity", "location", "quote", "evidence", "recommendation"],
+        "properties": {
+          "id": {"type": "string"},
+          "rule_id": {"type": "string"},
+          "check_facet": {"type": "string"},
+          "review_facet": {"type": "string"},
+          "check_dimension": {"type": "string"},
+          "review_dimension": {"type": "string"},
+          "defect_type": {"type": "string", "enum": ["error", "insufficient_evidence", "norm_issue", "suggestion"]},
+          "type": {"type": "string"},
+          "severity": {"type": "string", "enum": ["critical", "major", "moderate", "minor", "suggestion"]},
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "rationale": {"type": "string"},
+          "recommendation": {"type": "string"},
+          "location": {
+            "type": "object",
+            "required": ["file", "quote"],
+            "properties": {
+              "file": {"type": "string"},
+              "page": {"type": ["integer", "null"]},
+              "section": {"type": ["string", "null"]},
+              "paragraph": {"type": ["integer", "null"]},
+              "sentence": {"type": ["integer", "null"]},
+              "line": {"type": ["integer", "null"]},
+              "quote": {"type": "string"}
+            }
+          },
+          "quote": {"type": "string"},
+          "evidence": {"type": "array"},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "status": {"type": "string"},
+          "needs_review": {"type": "boolean"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["check_facets", "review_facets", "matrix"],
+      "properties": {
+        "check_facets": {"type": "object"},
+        "review_facets": {"type": "object"},
+        "matrix": {"type": "array"}
+      }
+    },
+    "pending_review": {"type": "array"},
+    "unchecked": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "sources": {"type": "array"},
+    "change_records": {"type": "array"},
+    "checks": {"type": "object"},
+    "review_report": {"type": "object"},
+    "output_contract": {"type": ["object", "array", "string"]},
+    "contract_fields_applied": {"type": "array"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,528 @@
+{
+  "case_id": "example_clean_001",
+  "challenge_id": "challenge-9e7302fd",
+  "status": "completed",
+  "language": "en",
+  "review_summary": "No verifiable defect finding was identified; the readable material was checked and coverage status is recorded.",
+  "summary": "No verifiable defect finding was identified; the readable material was checked and coverage status is recorded.",
+  "counts": {
+    "total": 0,
+    "by_severity": {
+      "critical": 0,
+      "major": 0,
+      "moderate": 0,
+      "minor": 0,
+      "suggestion": 0
+    },
+    "by_defect_type": {
+      "error": 0,
+      "insufficient_evidence": 0,
+      "norm_issue": 0,
+      "suggestion": 0
+    },
+    "by_check_facet": {
+      "research_design": 0,
+      "variable_definitions": 0,
+      "statistical_methods": 0,
+      "sample_size_power": 0,
+      "results_reporting": 0
+    }
+  },
+  "review_report": {
+    "summary": "No verifiable defect finding was identified; the readable material was checked and coverage status is recorded.",
+    "counts": {
+      "total": 0,
+      "by_severity": {
+        "critical": 0,
+        "major": 0,
+        "moderate": 0,
+        "minor": 0,
+        "suggestion": 0
+      },
+      "by_defect_type": {
+        "error": 0,
+        "insufficient_evidence": 0,
+        "norm_issue": 0,
+        "suggestion": 0
+      },
+      "by_check_facet": {
+        "research_design": 0,
+        "variable_definitions": 0,
+        "statistical_methods": 0,
+        "sample_size_power": 0,
+        "results_reporting": 0
+      }
+    },
+    "findings": [],
+    "coverage": {
+      "check_facets": {
+        "research_design": {
+          "zh": "研究设计",
+          "en": "Research design",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "variable_definitions": {
+          "zh": "变量定义",
+          "en": "Variable definitions",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "statistical_methods": {
+          "zh": "统计方法",
+          "en": "Statistical methods",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "sample_size_power": {
+          "zh": "样本量与检验效能",
+          "en": "Sample size and power",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "results_reporting": {
+          "zh": "结果报告",
+          "en": "Results reporting",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        }
+      },
+      "review_facets": {
+        "fact_check": {
+          "zh": "事实核验",
+          "en": "Fact checking",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "citation_support": {
+          "zh": "引用支持",
+          "en": "Citation support",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "method_design": {
+          "zh": "方法设计",
+          "en": "Method design",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "statistical_reporting": {
+          "zh": "统计报告",
+          "en": "Statistical reporting",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "argument_chain": {
+          "zh": "论证链",
+          "en": "Argument chain",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        },
+        "academic_norms": {
+          "zh": "学术规范",
+          "en": "Academic norms",
+          "status": "checked_pass",
+          "finding_ids": [],
+          "count": 0,
+          "note": "checked"
+        }
+      },
+      "matrix": [
+        {
+          "axis": "check",
+          "facet": "research_design",
+          "label": "Research design",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "check",
+          "facet": "variable_definitions",
+          "label": "Variable definitions",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "check",
+          "facet": "statistical_methods",
+          "label": "Statistical methods",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "check",
+          "facet": "sample_size_power",
+          "label": "Sample size and power",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "check",
+          "facet": "results_reporting",
+          "label": "Results reporting",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "fact_check",
+          "label": "Fact checking",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "citation_support",
+          "label": "Citation support",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "method_design",
+          "label": "Method design",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "statistical_reporting",
+          "label": "Statistical reporting",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "argument_chain",
+          "label": "Argument chain",
+          "status": "checked_pass",
+          "count": 0
+        },
+        {
+          "axis": "review",
+          "facet": "academic_norms",
+          "label": "Academic norms",
+          "status": "checked_pass",
+          "count": 0
+        }
+      ]
+    },
+    "pending_review": []
+  },
+  "findings": [],
+  "coverage": {
+    "check_facets": {
+      "research_design": {
+        "zh": "研究设计",
+        "en": "Research design",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "variable_definitions": {
+        "zh": "变量定义",
+        "en": "Variable definitions",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "statistical_methods": {
+        "zh": "统计方法",
+        "en": "Statistical methods",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "sample_size_power": {
+        "zh": "样本量与检验效能",
+        "en": "Sample size and power",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "results_reporting": {
+        "zh": "结果报告",
+        "en": "Results reporting",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      }
+    },
+    "review_facets": {
+      "fact_check": {
+        "zh": "事实核验",
+        "en": "Fact checking",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "citation_support": {
+        "zh": "引用支持",
+        "en": "Citation support",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "method_design": {
+        "zh": "方法设计",
+        "en": "Method design",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "statistical_reporting": {
+        "zh": "统计报告",
+        "en": "Statistical reporting",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "argument_chain": {
+        "zh": "论证链",
+        "en": "Argument chain",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      },
+      "academic_norms": {
+        "zh": "学术规范",
+        "en": "Academic norms",
+        "status": "checked_pass",
+        "finding_ids": [],
+        "count": 0,
+        "note": "checked"
+      }
+    },
+    "matrix": [
+      {
+        "axis": "check",
+        "facet": "research_design",
+        "label": "Research design",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "check",
+        "facet": "variable_definitions",
+        "label": "Variable definitions",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "check",
+        "facet": "statistical_methods",
+        "label": "Statistical methods",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "check",
+        "facet": "sample_size_power",
+        "label": "Sample size and power",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "check",
+        "facet": "results_reporting",
+        "label": "Results reporting",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "fact_check",
+        "label": "Fact checking",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "citation_support",
+        "label": "Citation support",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "method_design",
+        "label": "Method design",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "statistical_reporting",
+        "label": "Statistical reporting",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "argument_chain",
+        "label": "Argument chain",
+        "status": "checked_pass",
+        "count": 0
+      },
+      {
+        "axis": "review",
+        "facet": "academic_norms",
+        "label": "Academic norms",
+        "status": "checked_pass",
+        "count": 0
+      }
+    ]
+  },
+  "pending_review": [],
+  "unchecked": [],
+  "uncertainty": [],
+  "sources": [
+    {
+      "file": "README.md",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9e7302fd/submission-v1/examples/minimal/README.md",
+      "kind": "document",
+      "method": "text",
+      "status": "readable",
+      "blocks": 5,
+      "sentences": 5,
+      "chars": 361,
+      "sha256": "d4e149a4d956083e902b3ee11d539d5418b03bff401a3bfc963eb4d8bc6d06c3"
+    },
+    {
+      "file": "manuscript.md",
+      "path": "manuscript.md",
+      "kind": "document",
+      "method": "text",
+      "status": "readable",
+      "blocks": 21,
+      "sentences": 35,
+      "chars": 3190,
+      "sha256": "964822e2e261bc4588b7389f86ea8ce7e2e0bfccadebd9384077f3bbdff3cabc"
+    },
+    {
+      "file": "result.example.json",
+      "path": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/157d5890-7dc3-4f36-bcab-ceec2fd69e59/challenge-9e7302fd/submission-v1/examples/minimal/result.example.json",
+      "kind": "document",
+      "method": "json-text",
+      "status": "readable",
+      "blocks": 24,
+      "sentences": 24,
+      "chars": 1539,
+      "sha256": "d6371c58f31e43663834f02319defa2f127a1b82c29957d9c7b609e9bad73bb4"
+    },
+    {
+      "file": "case.json",
+      "path": "case.json",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "1cac0497eca3c7bbd256e581e0272d195704318420a6623adf838f4cadfd1eba",
+      "chars": 0
+    },
+    {
+      "file": "task.md",
+      "path": "task.md",
+      "kind": "input_metadata",
+      "method": "json/text",
+      "status": "readable",
+      "sha256": "cc310622a796f00ffedd0f1ff15f040f1271336d9ccfed4f6ef87581c96b5a2d",
+      "chars": 77
+    }
+  ],
+  "change_records": [
+    {
+      "step": "read_inputs",
+      "description": "Read case.json, task.md, and all readable input materials; preserved source files and hashes."
+    },
+    {
+      "step": "parse_materials",
+      "description": "Parsed 3 material source(s); readable text blocks/sentences indexed."
+    },
+    {
+      "step": "rule_audit",
+      "description": "Applied deterministic check rules, numeric consistency checks, citation checks, and argument-chain checks."
+    },
+    {
+      "step": "compose_output",
+      "description": "Mapped results into output_contract fields and wrote result.json."
+    }
+  ],
+  "checks": {
+    "all_finding_quotes_in_sources": true,
+    "findings_have_locations": true,
+    "output_contract_present": true,
+    "output_contract_fields": [
+      "case_id",
+      "status",
+      "review_summary",
+      "findings",
+      "coverage",
+      "pending_review",
+      "uncertainty",
+      "sources",
+      "change_records"
+    ],
+    "readable_material_count": 3,
+    "unreadable_material_count": 0,
+    "sentence_count": 64,
+    "table_count": 0,
+    "contract_fields_present": true,
+    "contract_fields_missing": [],
+    "contract_fields_unresolved": []
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "review_summary",
+      "findings",
+      "coverage",
+      "pending_review",
+      "uncertainty",
+      "sources",
+      "change_records"
+    ]
+  },
+  "contract_fields_applied": [
+    "case_id",
+    "status",
+    "review_summary",
+    "findings",
+    "coverage",
+    "pending_review",
+    "uncertainty",
+    "sources",
+    "change_records"
+  ],
+  "output_contract_fields_missing": []
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "example_clean_001",
+  "materials": [
+    {
+      "name": "manuscript.md",
+      "path": "manuscript.md"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "review_summary",
+      "findings",
+      "coverage",
+      "pending_review",
+      "uncertainty",
+      "sources",
+      "change_records"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+# The entry script uses only the Python standard library.
+# Optional PDF backends are tried if present; no package is required.
+# pypdf>=4.0
+# pdfplumber>=0.10
+# PyMuPDF>=1.24
+# pdftotext (poppler-utils) may also be available on PATH.
